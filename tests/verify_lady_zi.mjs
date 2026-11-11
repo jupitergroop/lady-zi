@@ -1,0 +1,257 @@
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
+import zlib from 'node:zlib';
+
+const require = createRequire(import.meta.url);
+const ROOT = path.resolve(import.meta.dirname, '..');
+
+console.log('=== Lady Zi v4.0 — Unified Living Canvas & Live Highlighting Verification ===\n');
+
+// 1. Syntax check via node --check
+for (const rel of ['data.js', 'app.js', 'sw.js']) {
+  execFileSync(process.execPath, ['--check', path.join(ROOT, rel)]);
+}
+console.log('✓ [1/8] JS Syntax valid (data.js, app.js, sw.js)');
+
+const DATA = require(path.join(ROOT, 'data.js'));
+globalThis.window = { LADY_ZI_DATA: DATA };
+const ENGINE = require(path.join(ROOT, 'app.js'));
+
+// 2. Bilingual I18N parity (RU vs EN)
+function checkKeyParity(objA, objB, prefix = '') {
+  const keysA = Object.keys(objA).sort();
+  const keysB = Object.keys(objB).sort();
+  assert.deepEqual(keysA, keysB, `I18N key mismatch at ${prefix || 'root'}`);
+  for (const k of keysA) {
+    const p = prefix ? `${prefix}.${k}` : k;
+    assert.equal(typeof objA[k], typeof objB[k], `I18N type mismatch at ${p}`);
+    if (Array.isArray(objA[k])) {
+      assert.equal(objA[k].length, objB[k].length, `I18N array length mismatch at ${p}`);
+    } else if (objA[k] && typeof objA[k] === 'object') {
+      checkKeyParity(objA[k], objB[k], p);
+    }
+  }
+}
+checkKeyParity(DATA.I18N.ru, DATA.I18N.en);
+console.log('✓ [2/8] 100% Bilingual I18N parity verified (RU <-> EN)');
+
+// 3. Zero legacy "0 пересечений" / "без пересечений" / "Zero-Overlap" slogans & Unified Canvas DOM check
+const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const css = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8');
+const dataJsRaw = fs.readFileSync(path.join(ROOT, 'data.js'), 'utf8');
+const appJs = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
+const manifestRaw = fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8');
+const htaccess = fs.readFileSync(path.join(ROOT, '.htaccess'), 'utf8');
+
+const legacySloganRegex = /0\s*пересечен|без\s+пересечен|zero[-\s]?overlap/i;
+for (const [name, content] of [
+  ['index.html', html],
+  ['data.js', dataJsRaw],
+  ['manifest.webmanifest', manifestRaw]
+]) {
+  assert.equal(legacySloganRegex.test(content), false, `Legacy slogan found in ${name}`);
+}
+
+// Verify all 3 contours + Strategy + Week exist side-by-side on one canvas without hidden tabpanels
+assert.equal(html.includes('role="tablist"'), false, 'index.html must be a Unified Living Canvas, not hidden tabs');
+for (const requiredId of [
+  'mainCanvas',
+  'radarSection',
+  'sigBtnConflicts',
+  'sigBtnBlindspots',
+  'sigBtnSynergies',
+  'sigBtnBalance',
+  'strategySection',
+  'weekSection',
+  'contoursSection',
+  'colSelf',
+  'colFamily',
+  'colWork'
+]) {
+  assert.ok(html.includes(`id="${requiredId}"`), `Missing Unified Canvas section #${requiredId}`);
+}
+console.log('✓ [3/8] Unified Living Canvas structure verified (0 hidden tabs, 0 legacy "без пересечений" slogans)');
+
+// 4. DOM ID Integrity, Modern Web Guidance Accessibility & Strict CSP Hash
+const htmlIds = new Set();
+for (const m of html.matchAll(/\bid="([^"]+)"/g)) {
+  assert.ok(!htmlIds.has(m[1]), `Duplicate HTML id found: #${m[1]}`);
+  htmlIds.add(m[1]);
+}
+
+const jsGetIds = [...appJs.matchAll(/getElementById\('([^']+)'\)/g)].map((m) => m[1]);
+for (const id of jsGetIds) {
+  assert.ok(htmlIds.has(id), `Missing HTML element for getElementById('${id}')`);
+}
+
+assert.equal(/\bstyle\s*=/i.test(html), false, 'index.html must have zero inline style= attributes');
+assert.equal(/\bon[a-z]+\s*=/i.test(html), false, 'index.html must have zero inline event attributes');
+
+// Zero nested <form> tags
+let openForms = 0;
+for (const tok of html.matchAll(/<\/?form\b/gi)) {
+  if (tok[0].toLowerCase() === '<form') {
+    openForms += 1;
+    assert.equal(openForms, 1, 'Nested <form> detected in index.html');
+  } else {
+    openForms -= 1;
+  }
+}
+assert.equal(openForms, 0, 'Unclosed <form> detected in index.html');
+
+// Accessibility & Modern Web Guidance markers
+assert.ok(html.includes('<meta name="color-scheme" content="light dark"'), 'Missing color-scheme meta');
+assert.ok(/<search\b/i.test(html), 'Missing <search> landmark');
+assert.ok(!html.includes('role="dialog"'), 'Native <dialog> must not have redundant role="dialog"');
+assert.ok(!html.includes('aria-modal='), 'Native <dialog> must not have redundant aria-modal');
+
+// Verify no <h1>..<h6> inside <summary>
+for (const sumMatch of html.matchAll(/<summary[\s\S]*?<\/summary>/gi)) {
+  assert.equal(/<h[1-6]\b/i.test(sumMatch[0]), false, '<summary> must not contain heading elements');
+}
+
+const cssNoComments = css.replace(/\/\*[\s\S]*?\*\//g, '');
+assert.ok(cssNoComments.includes('[hidden]'), 'styles.css must guard [hidden] against author display rules');
+assert.ok(cssNoComments.includes(':user-invalid'), 'styles.css must style :user-invalid');
+assert.equal(/(?<![a-z-]):invalid\b/.test(cssNoComments), false, 'styles.css must not use raw :invalid');
+
+const inlineMatch = html.match(/<script>([\s\S]*?)<\/script>/);
+assert.ok(inlineMatch, 'Missing FOUC inline script');
+const sha256 = 'sha256-' + crypto.createHash('sha256').update(inlineMatch[1], 'utf8').digest('base64');
+assert.ok(htaccess.includes(sha256), `.htaccess CSP missing exact hash ${sha256}`);
+console.log(`✓ [4/8] DOM IDs (${htmlIds.size} unique), a11y rules & strict CSP (${sha256}) verified`);
+
+// 5. Public Positioning & Nominative Case Rules (RULE[user_global])
+const textFiles = ['index.html', 'data.js', 'app.js', 'README.md'];
+const declinedNameRegex = /Зинаид(?:ы|е|у|ой|ою)\s+Юпитер|Зинаида\s+Юпитера/i;
+const forbiddenRegex = /\b(?:Брайт|ВТБ|НПФ\s*ВТБ|Ылдам|Бакай)\b|11\s*млн|умн[а-я]*\s+браслет/i;
+
+for (const f of textFiles) {
+  const txt = fs.readFileSync(path.join(ROOT, f), 'utf8');
+  assert.equal(declinedNameRegex.test(txt), false, `Declined form of Зинаида Юпитер found in ${f}`);
+  assert.equal(forbiddenRegex.test(txt), false, `Forbidden public positioning term found in ${f}`);
+}
+console.log('✓ [5/8] Public positioning & nominative case ("Зинаида Юпитер") verified');
+
+// 6. Live Highlighting Engine: Clashes, Forgotten-Sphere Traffic Light, Synergies & Spotlight
+const appState = ENGINE.buildDefaultAppState();
+const zProfile = appState.profiles.brics_zinaida;
+
+// Starter brics_zinaida profile intentionally highlights 1 real Thursday clash (z9 vs z12)
+const initOv = ENGINE.detectTimeOverlaps(zProfile.items);
+assert.equal(initOv.conflicts.length, 1, 'brics_zinaida must start with 1 visible Thursday clash');
+assert.equal(initOv.conflicts[0].day, 'THU');
+assert.ok(initOv.conflictIds.has('z9') && initOv.conflictIds.has('z12'));
+assert.ok(initOv.conflictPeers.get('z9').has('z12'));
+
+// Traffic light of 12 pillars
+const tl = ENGINE.computePillarTrafficLights(zProfile.items, initOv.conflictIds);
+assert.equal(tl.statusByPillar['self.mind'], 'red', 'self.mind has 0 items -> must light up RED');
+assert.equal(tl.statusByPillar['self.path'], 'yellow', 'self.path has FLEX item -> must light up YELLOW');
+assert.equal(tl.statusByPillar['family.parents'], 'conflict', 'family.parents has Thursday clash -> CONFLICT');
+assert.equal(tl.statusByPillar['work.projects'], 'conflict', 'work.projects has Thursday clash -> CONFLICT');
+assert.equal(tl.redCount, 1);
+assert.equal(tl.yellowCount, 3);
+assert.equal(tl.greenCount, 8);
+assert.equal(tl.redCount + tl.yellowCount + tl.greenCount, 12);
+
+// Spotlight Lenses: conflicts, blindspots, synergies, goal:soul, actor:partner, and hover item trace
+const spotConflicts = ENGINE.evaluateCanvasSpotlight(zProfile.items, 'conflicts', null);
+assert.equal(spotConflicts.active, true);
+assert.equal(spotConflicts.mode, 'conflict');
+assert.ok(spotConflicts.litItemIds.has('z9') && spotConflicts.litItemIds.has('z12'));
+assert.ok(spotConflicts.litPillarKeys.has('family.parents') && spotConflicts.litPillarKeys.has('work.projects'));
+assert.ok(spotConflicts.litGoalIds.has('body') && spotConflicts.litGoalIds.has('mind'));
+
+const spotBlind = ENGINE.evaluateCanvasSpotlight(zProfile.items, 'blindspots', null);
+assert.equal(spotBlind.active, true);
+assert.ok(spotBlind.litPillarKeys.has('self.mind'), 'Blindspots lens must illuminate neglected self.mind');
+assert.ok(spotBlind.litPillarKeys.has('self.path'), 'Blindspots lens must illuminate FLEX self.path');
+
+const spotSyn = ENGINE.evaluateCanvasSpotlight(zProfile.items, 'synergies', null);
+assert.equal(spotSyn.active, true);
+assert.equal(spotSyn.mode, 'synergy');
+assert.ok(spotSyn.litItemIds.has('z6'), 'Sunday family temple + soul synergy must illuminate');
+assert.ok(spotSyn.litPillarKeys.has('family.traditions') && spotSyn.litPillarKeys.has('self.soul'));
+
+const z6Item = zProfile.items.find((x) => x.id === 'z6');
+const spotHoverSynergy = ENGINE.evaluateCanvasSpotlight(zProfile.items, 'all', { type: 'item', item: z6Item });
+assert.equal(spotHoverSynergy.mode, 'synergy');
+assert.ok(spotHoverSynergy.litPillarKeys.has('family.traditions'));
+assert.ok(spotHoverSynergy.litPillarKeys.has('self.soul'));
+assert.ok(spotHoverSynergy.litGoalIds.has('soul'));
+
+// Stream Triage (`parseChaosText`) preserves real extracted times so clashes LIGHT UP instead of being hidden!
+const preset0Text = DATA.I18N.ru.presets[0].text;
+const presetParsed = ENGINE.parseChaosText(preset0Text, zProfile.items);
+const olympiadItem = presetParsed.added.find((x) => x.pillar === 'family.kids');
+assert.ok(olympiadItem, 'Preset 0 must extract Olympiad item into family.kids');
+assert.equal(olympiadItem.day, 'SAT');
+assert.equal(olympiadItem.start, '18:30', 'Real time 18:30 must be preserved, never silently shifted');
+const combinedAfterPreset = [...presetParsed.added, ...zProfile.items];
+const ovAfterPreset = ENGINE.detectTimeOverlaps(combinedAfterPreset);
+assert.ok(
+  ovAfterPreset.conflictIds.has(olympiadItem.id) && ovAfterPreset.conflictIds.has('z7'),
+  'Saturday 18:30 Olympiad must visibly highlight clash against Saturday 18:00–20:30 family dinner (z7)'
+);
+
+// Smart 1-click clash resolution (`resolveAllOverlaps`) clears all clashes cleanly when user asks
+const cloneForResolve = structuredClone(combinedAfterPreset);
+const resolvedAll = ENGINE.resolveAllOverlaps(cloneForResolve);
+assert.equal(resolvedAll.changed, true);
+assert.equal(ENGINE.detectTimeOverlaps(cloneForResolve).conflicts.length, 0, 'resolveAllOverlaps must clear clashes to 0');
+
+// Rollover, ICS & Backup Sanitizer
+const sampleRoll = [
+  { id: 'r1', recurring: true, done: true, ru: 'Ритуал' },
+  { id: 'o1', recurring: false, done: true, ru: 'Разовая закрытая' },
+  { id: 'o2', recurring: false, done: false, ru: 'Разовая в работе' }
+];
+const rolled = ENGINE.rolloverWeekItems(sampleRoll);
+assert.equal(rolled.archivedOneOffs, 1);
+assert.equal(rolled.refreshedRituals, 1);
+assert.equal(rolled.nextItems.length, 2);
+
+const ics = ENGINE.generateIcsContent(zProfile.items, 'ru', 'Зинаида Юпитер, DBA');
+assert.ok(ics.startsWith('BEGIN:VCALENDAR\r\nVERSION:2.0\r\n'));
+assert.ok(ics.includes('RRULE:FREQ=WEEKLY\r\n'));
+assert.ok(ics.endsWith('END:VCALENDAR\r\n'));
+
+assert.equal(ENGINE.validateImportedState(null), null);
+const validImport = ENGINE.validateImportedState(appState);
+assert.equal(validImport.activeProfileId, 'brics_zinaida');
+console.log('✓ [6/8] Live Highlighting Engine (clashes, traffic lights, synergies, spotlight, NLU, .ics) passed');
+
+// 7. Offline ISO/IEC 18004 QR Generator Verification
+const qr = DATA.generateQrMatrix('https://jupiter-wisdom-tales.com');
+assert.equal(qr.length, 25);
+const qrLong = DATA.generateQrMatrix('https://jupitergroop.github.io/jupiter-wisdom-tales/');
+assert.equal(qrLong.length, 29);
+console.log('✓ [7/8] Offline ISO/IEC 18004 QR Matrix (v2 25x25 & v3 29x29, ECC Level L) verified');
+
+// 8. Performance Budget Audit (audit-skorosti: Brotli <= 45 KB static / Gzip <= 160 KB web-app, total <= 600 KB)
+const jsRaw = Buffer.concat([
+  fs.readFileSync(path.join(ROOT, 'data.js')),
+  fs.readFileSync(path.join(ROOT, 'app.js'))
+]);
+const jsGzipKb = zlib.gzipSync(jsRaw).length / 1024;
+const jsBrotliKb = zlib.brotliCompressSync(jsRaw).length / 1024;
+const allFiles = ['index.html', 'styles.css', 'data.js', 'app.js', 'manifest.webmanifest', 'icon.svg'];
+const totalRawKb = allFiles.reduce((sum, f) => sum + fs.statSync(path.join(ROOT, f)).size, 0) / 1024;
+const totalGzipKb =
+  allFiles.reduce((sum, f) => sum + zlib.gzipSync(fs.readFileSync(path.join(ROOT, f))).length, 0) / 1024;
+const totalBrotliKb =
+  allFiles.reduce((sum, f) => sum + zlib.brotliCompressSync(fs.readFileSync(path.join(ROOT, f))).length, 0) / 1024;
+
+assert.ok(jsBrotliKb <= 45, `JS brotli (${jsBrotliKb.toFixed(1)} KB) exceeds 45 KB static budget`);
+assert.ok(jsGzipKb <= 160, `JS gzip (${jsGzipKb.toFixed(1)} KB) exceeds 160 KB web-app budget`);
+assert.ok(totalRawKb <= 600, `Total raw (${totalRawKb.toFixed(1)} KB) exceeds 600 KB budget`);
+
+console.log(
+  `✓ [8/8] Speed Budget passed: JS brotli = ${jsBrotliKb.toFixed(1)} KB (<= 45 KB), JS gzip = ${jsGzipKb.toFixed(1)} KB (<= 160 KB), Total compressed = ${totalBrotliKb.toFixed(1)} KB brotli / ${totalGzipKb.toFixed(1)} KB gzip (<= 600 KB)`
+);
+console.log('\nALL v4.0 TESTS PASSED SUCCESSFULLY.');

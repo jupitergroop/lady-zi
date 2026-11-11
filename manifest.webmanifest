@@ -1,0 +1,18 @@
+{
+  "name": "Lady Zi — ИИ-система женщины (AI Co-Pilot for Women)",
+  "short_name": "Lady Zi",
+  "description": "Unified Living Canvas & Live Highlighting Radar: Family Strategy ('We' Core) + 3 Contours (Me · Family · Business/Career) + 7-Day Schedule with transparent clash, synergy, and attention-traffic-light highlighting. Created by Dr. Zinaida Jupiter, DBA.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#faf8f5",
+  "theme_color": "#1e293b",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
