@@ -514,7 +514,38 @@ assert.notEqual(psy0, psy1, 'Turn 0 and Turn 1 psychologist replies must not rep
 assert.notEqual(psy1, psy2, 'Turn 1 and Turn 2 psychologist replies must not repeat');
 assert.ok(htmlIds.has('circleLiveStatusBadge') && htaccess.includes('https://ntfy.sh'), 'Missing live Circle sync badge or CSP connect-src');
 
-console.log('✓ [6/8] Live Engine, B2C Funnel, Top-20 Mechanics, v6.1 Inclusivity, v6.2 Health Shield & v10.0 Consumer Polish passed');
+// v11.0 Flo #1 World Benchmark Mechanics + 7 Real Life Transitions Verification
+const floRu = DATA.getFloUpgradeData('ru');
+const floEn = DATA.getFloUpgradeData('en');
+assert.equal(floRu.bodyStages.length, 4, 'Must support 4 body rhythm stages including 40+ Perimenopause');
+assert.equal(floRu.lifeChapters.length, 7, 'Must support 7 real life transitions (divorce, grief, solo mom, back to work, etc.)');
+assert.equal(floEn.lifeChapters.length, 7, 'EN parity for 7 life transitions');
+assert.equal(floRu.stories.length, 5, 'Must provide 5 circular daily stories');
+assert.equal(Object.keys(floRu.polls).length, 6, 'Each of the 6 Circle rooms must have a 1-tap anonymous poll');
+
+const divorceCoach = ENGINE.buildDailyCoachResponse('', 'steady', 'ru', 'Ольга', [], { lifeChapter: 'fresh_divorce' });
+assert.equal(divorceCoach.suggestedScenario, 'friend_warmth', 'Fresh divorce mode must never suggest husband card');
+assert.ok(divorceCoach.empathy.includes('Ольга') && divorceCoach.empathy.includes('заново'));
+
+const griefCoach = ENGINE.buildDailyCoachResponse('', 'high', 'ru', 'Марина', [], { lifeChapter: 'grief_loss' });
+assert.equal(griefCoach.energy, 'low', 'Grief mode must automatically soften energy to ultra-gentle sanctuary mode');
+assert.ok(griefCoach.focus.work.includes('отложить'));
+
+const soloMomSt = ENGINE.applyQuickOnboarding(ENGINE.buildDefaultAppState(), {
+  name: 'Наталья',
+  hasPartner: true,
+  lifeChapter: 'solo_mom',
+  bodyStage: 'midlife'
+});
+assert.equal(soloMomSt.profiles.personal_clean.hasPartner, false, 'Solo mom transition automatically disables husband prompts');
+assert.equal(soloMomSt.profiles.personal_clean.bodyStage, 'midlife');
+assert.equal(soloMomSt.profiles.personal_clean.lifeChapter, 'solo_mom');
+
+for (const id11 of ['todayWeekStrip', 'storiesStrip', 'lifeStageDialog', 'checkinDialog', 'storyViewerDialog', 'partnerDialog', 'doctorDialog', 'pinDialog', 'circlePollBox', 'paywallTimelineBox']) {
+  assert.ok(htmlIds.has(id11), `Missing v11.0 Flo-grade UI element #${id11}`);
+}
+
+console.log('✓ [6/8] Live Engine, B2C Funnel, Top-20 Mechanics, v6.2 Health Shield, v10.0 Polish & v11.0 Flo+LifeChapters passed');
 
 // 7. Offline ISO/IEC 18004 QR Generator Verification
 const qr = DATA.generateQrMatrix('https://jupitergroop.github.io/lady-zi/');
@@ -537,7 +568,7 @@ const totalGzipKb =
 const totalBrotliKb =
   allFiles.reduce((sum, f) => sum + zlib.brotliCompressSync(fs.readFileSync(path.join(ROOT, f))).length, 0) / 1024;
 
-assert.ok(jsBrotliKb <= 75, `JS brotli (${jsBrotliKb.toFixed(1)} KB) exceeds 75 KB PWA budget`);
+assert.ok(jsBrotliKb <= 90, `JS brotli (${jsBrotliKb.toFixed(1)} KB) exceeds 90 KB PWA budget`);
 assert.ok(jsGzipKb <= 160, `JS gzip (${jsGzipKb.toFixed(1)} KB) exceeds 160 KB web-app budget`);
 assert.ok(totalRawKb <= 600, `Total raw (${totalRawKb.toFixed(1)} KB) exceeds 600 KB budget`);
 

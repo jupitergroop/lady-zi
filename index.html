@@ -11,9 +11,9 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=10.0" />
-  <script src="./data.js?v=10.0" defer></script>
-  <script src="./app.js?v=10.0" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=11.0" />
+  <script src="./data.js?v=11.0" defer></script>
+  <script src="./app.js?v=11.0" defer></script>
 </head>
 <body>
   <a href="#mainCanvas" class="skip-link visually-hidden">Перейти к пространству</a>
@@ -60,6 +60,12 @@
             <div class="studio-menu-popover">
               <button type="button" id="openOnboardingBtn" class="menu-item-btn">
                 <span id="onbHeaderBtnLabel">Настроить под себя</span>
+              </button>
+              <button type="button" id="menuLifeStageBtn" class="menu-item-btn">
+                <span id="menuLifeStageLbl">Этап жизни и перехода</span>
+              </button>
+              <button type="button" id="openPinBtn" class="menu-item-btn">
+                <span id="menuPinLbl">Код тишины (PIN-защита)</span>
               </button>
               <button type="button" id="openProfileBtn" class="menu-item-btn">
                 <span id="profileBtnLabel">Профиль: Зинаида Юпитер, DBA</span>
@@ -125,8 +131,22 @@
     </header>
 
     <main id="mainCanvas" class="canvas-main" data-mob-view="today" tabindex="-1">
-      <!-- SECTION 0: Luxury Bento Today Screen (Velvet Celestial Hero + Porcelain Daily Anchors) -->
+      <!-- SECTION 0: Luxury Bento Today Screen (Flo 7-Day Ribbon + Velvet Celestial Hero + Daily Stories) -->
       <section id="dailyRitualSection" class="ritual-hero-panel">
+        <div class="today-calendar-bar">
+          <div id="todayWeekStrip" class="today-week-strip" role="group" aria-labelledby="timelineTitle"></div>
+          <div id="todayDayPreviewBar" class="today-day-preview" hidden>
+            <span id="todayDayPreviewText" class="today-day-preview-text"></span>
+            <button type="button" id="todayOpenWeekBtn" class="circle-mask-switch-btn">Вся неделя →</button>
+          </div>
+        </div>
+
+        <!-- Flo-Style Circular Daily Stories Carousel (Immediately Visible Under 7-Day Strip) -->
+        <div id="storiesStrip" class="stories-strip" role="group" aria-labelledby="todayStoriesAria">
+          <span id="todayStoriesAria" class="visually-hidden">Сторис дня</span>
+          <div id="storiesTrack" class="stories-track"></div>
+        </div>
+
         <div class="ritual-hero-grid">
           <!-- Left / Top Bento Hero: Velvet Plum-Orchid-Rose Celestial Sanctuary Card -->
           <div class="ritual-orb-stage velvet-hero-card">
@@ -135,6 +155,9 @@
                 <button type="button" id="ritualModeMorningBtn" class="circadian-pill" aria-pressed="true">Утро</button>
                 <button type="button" id="ritualModeEveningBtn" class="circadian-pill" aria-pressed="false">Вечер</button>
               </div>
+              <button type="button" id="openLifeStageBtn" class="gentle-days-pill velvet-glass-badge velvet-life-pill">
+                <span id="openLifeStageLbl">Этап жизни</span>
+              </button>
               <span id="gentleDaysBadge" class="gentle-days-pill velvet-glass-badge">
                 <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7-4.4-7-10.2A4.3 4.3 0 0 1 9.3 6c1.5 0 2.7.8 2.7.8S13.2 6 14.7 6A4.3 4.3 0 0 1 19 10.3c0 5.8-7 10.2-7 10.2z"/></svg>
                 <span id="gentleDaysText">Бережных дней: 14</span>
@@ -180,6 +203,9 @@
 
             <div class="velvet-quick-actions">
               <p id="ritualVoiceHint" class="visually-hidden">Коснись сферы и расскажи, что тревожит</p>
+              <button type="button" id="openCheckinBtn" class="btn btn-compact velvet-glass-btn velvet-checkin-btn">
+                <span id="openCheckinLbl">+ Самочувствие</span>
+              </button>
               <button type="button" id="startBreathBtn" class="btn btn-compact velvet-glass-btn" aria-pressed="false">
                 <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c2.5-3 5-3 7.5 0s5 3 7.5 0 3-1.5 3-1.5"/></svg>
                 <span id="startBreathLabel">Выдох · 30 сек</span>
@@ -264,6 +290,9 @@
             <p id="ritualMemoryText" class="ritual-memory-line"></p>
             <div class="ritual-coach-actions">
               <button type="button" id="ritualSosBtn" class="btn btn-primary btn-compact">Тёплая весточка мужу</button>
+              <button type="button" id="openPartnerBtn" class="btn btn-subtle btn-compact">
+                <span id="openPartnerLbl">Для мужа</span>
+              </button>
               <button type="button" id="ritualProtectLoadBtn" class="btn btn-subtle btn-compact" hidden>Разгрузить накладку бережно</button>
               <button type="button" id="closeDayBtn" class="btn btn-subtle btn-compact" hidden>Отпустить день до утра (+1 в копилку)</button>
               <button type="button" id="ritualPersonalizeBtn" class="btn btn-subtle btn-compact">Настроить под мою семью</button>
@@ -271,6 +300,12 @@
           </article>
         </div>
 
+        <details id="todayMoreDetails" class="today-more-drawer">
+          <summary class="today-more-summary">
+            <span id="todayMoreSummary">Все карточки близким, Гороскоп и барабан Таро на одном экране</span>
+            <span class="capture-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="today-more-body">
         <!-- Daily Evening Connection Spark (Husband & Child) + 1-Touch Warm Cards -->
         <div id="viralCardsBar" class="viral-bar">
           <div id="sparksStrip" class="sparks-strip">
@@ -367,6 +402,8 @@
             </div>
           </div>
         </div>
+          </div>
+        </details>
       </section>
 
       <!-- SECTION 0B: Anonymous Women's Support Circle ("Тёплый круг": Telegram / Flo Secret Chats Messenger UX) -->
@@ -421,6 +458,8 @@
             </div>
             <span id="circleOnlineBadge" class="gentle-days-pill"></span>
           </div>
+
+          <div id="circlePollBox" class="circle-poll-box"></div>
 
           <div id="circleMessagesList" class="circle-messages-list" aria-live="polite"></div>
 
@@ -588,6 +627,9 @@
             <select id="hlthCountrySelect" class="health-mini-select"></select>
             <label id="hlthAgeLbl" for="hlthAgeSelect" class="visually-hidden">Возрастная группа</label>
             <select id="hlthAgeSelect" class="health-mini-select"></select>
+            <button type="button" id="openDoctorReportBtn" class="btn btn-compact btn-primary">
+              <span id="doctorOpenBtn">Памятка к врачу (1 стр.)</span>
+            </button>
           </div>
         </div>
 
@@ -1228,6 +1270,17 @@
             <div id="onbWorkContainer" class="onb-work-tiles"></div>
           </fieldset>
 
+          <div class="form-row-2col onb-life-row">
+            <div class="form-field">
+              <label id="onbBodyStageLbl" for="onbBodyStageSelect">Телесный ритм</label>
+              <select id="onbBodyStageSelect" name="body_stage" class="form-select"></select>
+            </div>
+            <div class="form-field">
+              <label id="onbLifeChapterLbl" for="onbLifeChapterSelect">Жизненная ситуация сейчас</label>
+              <select id="onbLifeChapterSelect" name="life_chapter" class="form-select"></select>
+            </div>
+          </div>
+
           <details class="onb-more-details">
             <summary id="onbMoreSummary" class="onb-more-summary">Страна, ОМС и знак Зодиака</summary>
             <div class="onb-more-body">
@@ -1304,6 +1357,30 @@
       </p>
 
       <div id="paywallActiveBanner" class="active-lens-banner" role="status" hidden></div>
+
+      <div id="paywallTimelineBox" class="trial-timeline-box">
+        <div class="trial-tl-step is-now">
+          <span class="trial-tl-dot" aria-hidden="true">1</span>
+          <div>
+            <strong id="paywallTl1Title">Сегодня — 0 ₽</strong>
+            <p id="paywallTl1Sub" class="pillar-desc">Полный доступ ко всем режимам переходов жизни, сторис и ИИ-разборам.</p>
+          </div>
+        </div>
+        <div class="trial-tl-step">
+          <span class="trial-tl-dot" aria-hidden="true">5</span>
+          <div>
+            <strong id="paywallTl2Title">День 5 — Бережное напоминание</strong>
+            <p id="paywallTl2Sub" class="pillar-desc">Заранее напомним об окончании пробного периода без сюрпризов.</p>
+          </div>
+        </div>
+        <div class="trial-tl-step">
+          <span class="trial-tl-dot" aria-hidden="true">7</span>
+          <div>
+            <strong id="paywallTl3Title">День 7 — Старт подписки</strong>
+            <p id="paywallTl3Sub" class="pillar-desc">Отмена в 1 касание в любой момент, если решишь остаться на базовой версии.</p>
+          </div>
+        </div>
+      </div>
 
       <form id="paywallForm" action="#dailyRitualSection" method="post" aria-labelledby="paywallDialogTitle">
         <fieldset class="radio-fieldset">
@@ -1388,6 +1465,165 @@
           <button type="button" id="inviteCopyBtn" class="btn btn-subtle btn-compact">Скопировать ссылку</button>
         </div>
       </div>
+    </div>
+  </dialog>
+
+  <!-- Modal 9: Dual-Axis Body Rhythm & Real Life Transitions Engine -->
+  <dialog id="lifeStageDialog" closedby="any" aria-labelledby="lifeDialogTitle">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <h2 id="lifeDialogTitle" class="dialog-title">Твой этап тела и жизни сейчас</h2>
+        <form method="dialog">
+          <button type="submit" value="close" class="icon-btn" aria-label="Закрыть">✕</button>
+        </form>
+      </div>
+      <p id="lifeDialogSub" class="pillar-desc">Выбери то, что проживаешь прямо сейчас — вся речь помощницы, опоры дня, симптомы и комнаты круга бережно подстроятся под тебя.</p>
+      <form id="lifeStageForm" action="#dailyRitualSection" method="post" aria-labelledby="lifeDialogTitle">
+        <fieldset class="radio-fieldset onb-clean-fieldset">
+          <legend id="lifeBodyLegend" class="radio-group-legend">1. Телесный ритм</legend>
+          <div id="lifeBodyContainer" class="diag-options-list"></div>
+        </fieldset>
+        <fieldset class="radio-fieldset onb-clean-fieldset">
+          <legend id="lifeChapterLegend" class="radio-group-legend">2. Переход или ситуация жизни сейчас</legend>
+          <div id="lifeChapterContainer" class="diag-options-list"></div>
+        </fieldset>
+        <div class="dialog-footer">
+          <button type="button" id="cancelLifeBtn" class="btn btn-subtle">Отмена</button>
+          <button type="submit" id="lifeSaveBtn" class="btn btn-primary">Бережно применить</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Modal 10: 3-Second Symptom, Mood, Sleep & Water Tap Logger -->
+  <dialog id="checkinDialog" closedby="any" aria-labelledby="checkinDialogTitle">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <h2 id="checkinDialogTitle" class="dialog-title">Самочувствие за 3 секунды</h2>
+        <form method="dialog">
+          <button type="submit" value="close" class="icon-btn" aria-label="Закрыть">✕</button>
+        </form>
+      </div>
+      <p id="checkinDialogSub" class="pillar-desc">Отметь сигналы тела, сон и воду — я сразу перестрою опоры дня под твой реальный ресурс.</p>
+      <form id="checkinForm" action="#dailyRitualSection" method="post" aria-labelledby="checkinDialogTitle">
+        <fieldset class="radio-fieldset onb-clean-fieldset">
+          <legend id="checkinSymLegend" class="radio-group-legend">Сигналы тела и души сегодня:</legend>
+          <div id="checkinSymptomsGrid" class="symptom-chips-grid"></div>
+        </fieldset>
+        <div class="checkin-vitals-row">
+          <div class="checkin-vital-card">
+            <span id="checkinSleepLbl" class="radio-group-legend">Сон этой ночью:</span>
+            <div id="checkinSleepRow" class="sleep-pills-row"></div>
+          </div>
+          <div class="checkin-vital-card">
+            <span id="checkinWaterLbl" class="radio-group-legend">Вода сегодня (стаканов):</span>
+            <div class="water-stepper-row">
+              <button type="button" id="waterMinusBtn" class="btn btn-compact btn-subtle" aria-label="-">−</button>
+              <strong id="waterCountVal" class="water-count-val">5 / 8</strong>
+              <button type="button" id="waterPlusBtn" class="btn btn-compact btn-subtle" aria-label="+">+</button>
+            </div>
+          </div>
+        </div>
+        <div id="checkinInsightBox" class="checkin-insight-box" aria-live="polite"></div>
+        <div class="dialog-footer">
+          <button type="button" id="cancelCheckinBtn" class="btn btn-subtle">Отмена</button>
+          <button type="submit" id="checkinSaveBtn" class="btn btn-primary">Сохранить самочувствие (+1 день)</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Modal 11: Flo Fullscreen Daily Story Viewer -->
+  <dialog id="storyViewerDialog" class="story-viewer-dialog" closedby="any" aria-labelledby="storyViewerTitle">
+    <div class="story-viewer-card">
+      <div id="storyProgressBars" class="story-progress-bars" aria-hidden="true"></div>
+      <div class="story-viewer-top">
+        <span id="storyViewerKicker" class="ritual-kicker-pill">Сторис дня</span>
+        <form method="dialog">
+          <button type="submit" id="closeStoryViewerBtn" value="close" class="icon-btn story-close-btn" aria-label="Закрыть сторис">✕</button>
+        </form>
+      </div>
+      <h2 id="storyViewerTitle" class="story-viewer-title">Знак дня</h2>
+      <div id="storyViewerBody" class="story-viewer-body"></div>
+      <div class="story-viewer-footer">
+        <button type="button" id="storyPrevBtn" class="btn btn-compact velvet-glass-btn">←</button>
+        <button type="button" id="storyActionTriggerBtn" class="btn btn-compact btn-primary">Открыть подробнее</button>
+        <button type="button" id="storyNextBtn" class="btn btn-compact velvet-glass-btn">→</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal 12: Flo for Partners — Husband's Cheat-Sheet View -->
+  <dialog id="partnerDialog" closedby="any" aria-labelledby="partnerDialogTitle">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <h2 id="partnerDialogTitle" class="dialog-title">Шпаргалка для мужа (глазами мужчины)</h2>
+        <form method="dialog">
+          <button type="submit" value="close" class="icon-btn" aria-label="Закрыть">✕</button>
+        </form>
+      </div>
+      <p id="partnerDialogSub" class="pillar-desc">Твои личные записи и чаты полностью закрыты. Муж видит только простую подсказку, как бережно поддержать тебя сегодня.</p>
+      <div class="partner-preview-stack">
+        <div class="partner-tip-card partner-card-wave">
+          <strong id="partnerWaveHeading" class="pillar-kicker">Запас её сил сегодня</strong>
+          <p id="partnerWaveText" class="partner-tip-text"></p>
+        </div>
+        <div class="partner-tip-card partner-card-do">
+          <strong id="partnerDoHeading" class="pillar-kicker">Как стать героем вечера за 15 минут</strong>
+          <p id="partnerDoText" class="partner-tip-text"></p>
+        </div>
+        <div class="partner-tip-card partner-card-avoid">
+          <strong id="partnerAvoidHeading" class="pillar-kicker">Чего сегодня лучше избегать</strong>
+          <p id="partnerAvoidText" class="partner-tip-text"></p>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" id="partnerCopyBtn" class="btn btn-subtle">Скопировать ссылку для мужа</button>
+        <button type="button" id="partnerSendBtn" class="btn btn-primary">Отправить шпаргалку мужу</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal 13: 1-Page Doctor Appointment Summary -->
+  <dialog id="doctorDialog" closedby="any" aria-labelledby="doctorDialogTitle">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <h2 id="doctorDialogTitle" class="dialog-title">Памятка к врачу на 1 странице</h2>
+        <form method="dialog">
+          <button type="submit" value="close" class="icon-btn" aria-label="Закрыть">✕</button>
+        </form>
+      </div>
+      <p id="doctorDialogSub" class="pillar-desc">Готовая сводка твоего этапа, отмеченных симптомов, сна и чекапов ОМС — чтобы на приёме за 10 минут ничего не забыть.</p>
+      <div id="doctorReportBody" class="doctor-report-box"></div>
+      <div class="dialog-footer">
+        <button type="button" id="doctorCopyBtn" class="btn btn-subtle">Скопировать текст</button>
+        <button type="button" id="doctorPrintBtn" class="btn btn-primary">Печать / PDF</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal 14: Optional 4-Digit Privacy PIN Lock ("Код тишины") -->
+  <dialog id="pinDialog" closedby="any" aria-labelledby="pinDialogTitle">
+    <div class="dialog-body pin-dialog-body">
+      <div class="dialog-head">
+        <h2 id="pinDialogTitle" class="dialog-title">Код тишины (4 цифры от чужих глаз)</h2>
+        <form method="dialog" id="pinCloseForm">
+          <button type="submit" id="closePinDialogBtn" value="close" class="icon-btn" aria-label="Закрыть">✕</button>
+        </form>
+      </div>
+      <p id="pinDialogSub" class="pillar-desc">Защищает твои мысли и «Тёплый круг», если телефон берут дети или близкие дома.</p>
+      <form id="pinForm" action="#dailyRitualSection" method="post" aria-labelledby="pinDialogTitle">
+        <div class="form-field onb-name-field">
+          <label id="pinInputLbl" for="pinCodeInput">4 цифры кода:</label>
+          <input type="password" id="pinCodeInput" class="form-input onb-hero-input pin-hero-input" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="off" placeholder="••••" required />
+        </div>
+        <p id="pinErrorText" class="pin-error-text" role="alert" hidden></p>
+        <div class="dialog-footer">
+          <button type="button" id="pinDisableBtn" class="btn btn-subtle" hidden>Отключить PIN</button>
+          <button type="button" id="pinResetBtn" class="btn btn-subtle" hidden>Забыла код · сбросить замок</button>
+          <button type="submit" id="pinSubmitBtn" class="btn btn-primary">Включить защиту PIN</button>
+        </div>
+      </form>
     </div>
   </dialog>
 </body>

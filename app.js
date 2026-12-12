@@ -4,10 +4,13 @@ const DATA = typeof window !== 'undefined' && window.LADY_ZI_DATA
 ? window.LADY_ZI_DATA
 : typeof require === 'function' ? require('./data.js') : null;
 if (!DATA) throw new Error('LADY_ZI_DATA missing');
-const { PILLAR_KEYS, DAYS, SUBSCRIPTION_PLANS, COUNTRY_DEFAULTS, I18N, buildFamilyHealthCards, buildDailyHoroscope, buildTarotCard, getTarotDeckMeta, pickDailyTarotIdx, getCircleInitData, buildCirclePsychReply, buildOpportunities, buildProfilePresets, buildMessageTemplate, generateQrMatrix } = DATA;
+const { PILLAR_KEYS, DAYS, SUBSCRIPTION_PLANS, COUNTRY_DEFAULTS, I18N, buildFamilyHealthCards, buildDailyHoroscope, buildTarotCard, getTarotDeckMeta, pickDailyTarotIdx, getCircleInitData, buildCirclePsychReply, getFloUpgradeData, buildOpportunities, buildProfilePresets, buildMessageTemplate, generateQrMatrix } = DATA;
 const STORAGE_KEY = 'lady_zi_state_v5';
 const LEGACY_KEY = 'lady_zi_state_v4';
 const GEMINI_KEY = 'lady_zi_gemini_key';
+const PIN_KEY = 'lady_zi_pin_v1';
+const BODY_STAGES = ['cycle', 'postpartum', 'midlife', 'biorhythm'];
+const LIFE_CHAPTERS = ['steady_life', 'fresh_divorce', 'grief_loss', 'solo_mom', 'back_to_work', 'elder_care', 'new_start'];
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const WEEKDAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
 const DELEGATES = ['me', 'partner', 'kids', 'caregiver', 'ai'];
@@ -346,17 +349,24 @@ const trimmed = String(rawText || '').trim();
 const selfTxt = (fb) => (!opts.restorePref ? fb : isEn
 ? `Gift yourself ${anchor}.${isSoft ? ' Honor your gentle rhythm with earlier sleep.' : ''}`
 : `Подари себе ${anchor}.${isSoft ? ' В дни чуткости ложись спать пораньше.' : ''}`);
-const hasP = opts.hasPartner !== false;
+const hasP = opts.hasPartner !== false && !['fresh_divorce', 'solo_mom'].includes(opts.lifeChapter);
 const famFb = (b) => (!hasP ? (isEn ? 'Send a warm note to your best friend or loved ones tonight.' : 'Отправить тёплую весточку близкой подруге или родным.') : b.family);
+const fd = getFloUpgradeData(lang), chMeta = fd.lifeChapters.find((c) => c.id === opts.lifeChapter);
+const symToday = opts.checkin && opts.checkin.date === opts.todayIso && Array.isArray(opts.checkin.symptoms) ? opts.checkin.symptoms : [];
+const firstSym = symToday.length ? fd.symptoms.find((s) => s.id === symToday[0]) : null;
 if (!trimmed) {
-const eff = isSoft && eKey === 'high' ? 'steady' : eKey;
+const isGrief = chMeta && chMeta.id === 'grief_loss';
+const eff = isGrief ? 'low' : isSoft && eKey === 'high' ? 'steady' : eKey;
 const base = t.coachDefaults[eff];
+const useCh = chMeta && chMeta.id !== 'steady_life' && chMeta.empathy;
+const baseSelf = useCh ? chMeta.self : selfTxt(base.self);
 return {
-energy: eff, cyclePhase, ritualMode, protectLoad: isSoft && conflicts.length > 0,
-empathy: `${firstName}, ${ritualMode === 'evening' ? t.eveningEmpathy : base.empathy}`,
+energy: eff, cyclePhase, ritualMode, protectLoad: (isSoft || isGrief) && conflicts.length > 0,
+empathy: useCh ? `${firstName}, ${chMeta.empathy}` : `${firstName}, ${ritualMode === 'evening' ? t.eveningEmpathy : base.empathy}`,
 focus: {
-self: selfTxt(base.self), family: famFb(base),
-work: isSoft && conflicts.length > 0 ? (isEn ? 'Gentle care: clear your clash in 1 tap and delegate to AI.' : 'Бережная защита: разведи накладку в 1 касание и отдай рутину ИИ.') : base.work
+self: firstSym ? `${baseSelf} (${firstSym.label}: ${firstSym.insight})` : baseSelf,
+family: useCh ? chMeta.family : famFb(base),
+work: useCh ? chMeta.work : isSoft && conflicts.length > 0 ? (isEn ? 'Gentle care: clear your clash in 1 tap and delegate to AI.' : 'Бережная защита: разведи накладку в 1 касание и отдай рутину ИИ.') : base.work
 },
 suggestedScenario: (eff === 'low' || isSoft) ? (hasP ? 'sos_husband' : 'friend_warmth') : (hasP ? 'partner' : 'friend_warmth'), added: []
 };
@@ -407,9 +417,11 @@ const b = sanitizeProfileData(presets.personal_clean, presets.personal_clean);
 const name = String(opts.name || 'Анна').trim().slice(0, 60) || 'Анна';
 const pain = PAINS.includes(opts.pain) ? opts.pain : 'overload';
 const restorePref = RESTORES.includes(opts.restorePref) ? opts.restorePref : 'tea';
-const hasPartner = opts.hasPartner !== false;
-const hasKids = opts.hasKids !== false;
-const trackCycle = opts.trackCycle !== false;
+const lifeChapter = LIFE_CHAPTERS.includes(opts.lifeChapter) ? opts.lifeChapter : 'steady_life';
+const bodyStage = BODY_STAGES.includes(opts.bodyStage) ? opts.bodyStage : (opts.trackCycle === false ? 'biorhythm' : 'cycle');
+const hasPartner = (lifeChapter === 'fresh_divorce' || lifeChapter === 'solo_mom') ? false : opts.hasPartner !== false;
+const hasKids = lifeChapter === 'solo_mom' || lifeChapter === 'back_to_work' || bodyStage === 'postpartum' ? true : opts.hasKids !== false;
+const trackCycle = bodyStage === 'biorhythm' ? false : opts.trackCycle !== false;
 const country = COUNTRIES.includes(opts.country) ? opts.country : detectCountryFromTimezone();
 const ageGroup = AGE_GROUPS.includes(opts.ageGroup) ? opts.ageGroup : '30_39';
 const tradition = TRADITIONS.includes(opts.tradition) ? opts.tradition : COUNTRY_DEFAULTS[country] || 'secular';
@@ -419,7 +431,7 @@ const famH = opts.familyHealth !== false;
 const enableMystic = opts.enableMystic !== undefined ? Boolean(opts.enableMystic) : tradition !== 'friday';
 const zodiacSign = ZODIAC_KEYS.includes(opts.zodiacSign) ? opts.zodiacSign : 'libra';
 const healthOpts = { me: true, kids: Boolean(famH && hasKids), partner: Boolean(famH && hasPartner), parents: Boolean(famH && opts.hasParents) };
-Object.assign(b, { ownerRu: name, ownerEn: name, workMode, hasPartner, hasKids, trackCycle, country, ageGroup, tradition, supportMode, enableMystic, zodiacSign, healthOpts, pain, restorePref, energy: pain === 'overload' || pain === 'noself' ? 'low' : 'steady' });
+Object.assign(b, { ownerRu: name, ownerEn: name, workMode, bodyStage, lifeChapter, hasPartner, hasKids, trackCycle, country, ageGroup, tradition, supportMode, enableMystic, zodiacSign, healthOpts, pain, restorePref, energy: lifeChapter === 'grief_loss' || pain === 'overload' || pain === 'noself' ? 'low' : 'steady' });
 b.team.ru.partner = hasPartner ? 'Муж и семья' : 'Подруга и близкие';
 b.team.en.partner = hasPartner ? 'Husband & Family' : 'Best Friend & Kin';
 if (supportMode === 'kin') { b.team.ru.caregiver = I18N.ru.kinHelperLabel; b.team.en.caregiver = I18N.en.kinHelperLabel; }
@@ -517,6 +529,14 @@ zodiacSign: ZODIAC_KEYS.includes(raw.zodiacSign) ? raw.zodiacSign : fb.zodiacSig
 tarotMode: raw.tarotMode === 'daily' ? 'daily' : 'drum',
 tarotCardIdx: Number.isInteger(raw.tarotCardIdx) && raw.tarotCardIdx >= 0 && raw.tarotCardIdx < 22 ? raw.tarotCardIdx : -1,
 tarotDate: String(raw.tarotDate || '').slice(0, 16),
+bodyStage: BODY_STAGES.includes(raw.bodyStage) ? raw.bodyStage : (raw.trackCycle === false ? 'biorhythm' : fb.bodyStage || 'cycle'),
+lifeChapter: LIFE_CHAPTERS.includes(raw.lifeChapter) ? raw.lifeChapter : fb.lifeChapter || 'steady_life',
+checkin: {
+date: String(raw.checkin?.date || '').slice(0, 16),
+symptoms: Array.isArray(raw.checkin?.symptoms) ? raw.checkin.symptoms.map((x) => String(x).slice(0, 24)).slice(0, 10) : [],
+sleep: String(raw.checkin?.sleep || '7_8').slice(0, 12),
+water: Math.max(0, Math.min(14, Number(raw.checkin?.water ?? 5) || 5))
+},
 healthOpts: { me: hoRaw.me !== false, kids: Boolean(hoRaw.kids), partner: Boolean(hoRaw.partner), parents: Boolean(hoRaw.parents) },
 healthDone: { me: Boolean(hdRaw.me), kids: Boolean(hdRaw.kids), partner: Boolean(hdRaw.partner), parents: Boolean(hdRaw.parents) },
 energy: ENERGIES.includes(raw.energy) ? raw.energy : fb.energy || 'steady',
@@ -549,7 +569,7 @@ if (raw.activeProfileId && presets[raw.activeProfileId]) b.activeProfileId = raw
 b.onboardingDone = Boolean(raw.onboardingDone);
 if (raw.subscription && typeof raw.subscription === 'object') b.subscription = { trialActive: Boolean(raw.subscription.trialActive), plan: raw.subscription.plan === 'monthly' ? 'monthly' : 'yearly', activatedAt: String(raw.subscription.activatedAt || '').slice(0, 24) };
 if (raw.diagAnswers && typeof raw.diagAnswers === 'object') for (const qk of QUIZ_KEYS) { const v = Number(raw.diagAnswers[qk]); if (v >= 1 && v <= 4) b.diagAnswers[qk] = Math.round(v); }
-if (raw.circle && typeof raw.circle === 'object') b.circle = { maskIdx: Math.max(0, Number(raw.circle.maskIdx) || 0) % 8, mode: ['rooms', 'pair', 'beacon'].includes(raw.circle.mode) ? raw.circle.mode : 'rooms', roomId: String(raw.circle.roomId || 'overload').slice(0, 24), pairIdx: Math.max(1, Number(raw.circle.pairIdx) || 1) % 7 || 1, hugs: typeof raw.circle.hugs === 'object' && raw.circle.hugs ? raw.circle.hugs : {}, posts: typeof raw.circle.posts === 'object' && raw.circle.posts ? raw.circle.posts : {}, beacons: Array.isArray(raw.circle.beacons) ? raw.circle.beacons.slice(0, 20) : [] };
+if (raw.circle && typeof raw.circle === 'object') b.circle = { maskIdx: Math.max(0, Number(raw.circle.maskIdx) || 0) % 8, mode: ['rooms', 'pair', 'beacon'].includes(raw.circle.mode) ? raw.circle.mode : 'rooms', roomId: String(raw.circle.roomId || 'overload').slice(0, 24), pairIdx: Math.max(1, Number(raw.circle.pairIdx) || 1) % 7 || 1, turnCount: Math.max(0, Number(raw.circle.turnCount) || 0), hugs: typeof raw.circle.hugs === 'object' && raw.circle.hugs ? raw.circle.hugs : {}, votes: typeof raw.circle.votes === 'object' && raw.circle.votes ? raw.circle.votes : {}, hiddenMsgs: typeof raw.circle.hiddenMsgs === 'object' && raw.circle.hiddenMsgs ? raw.circle.hiddenMsgs : {}, posts: typeof raw.circle.posts === 'object' && raw.circle.posts ? raw.circle.posts : {}, beacons: Array.isArray(raw.circle.beacons) ? raw.circle.beacons.slice(0, 20) : [] };
 if (raw.profiles && typeof raw.profiles === 'object') { for (const k of Object.keys(presets)) if (raw.profiles[k]) b.profiles[k] = sanitizeProfileData(raw.profiles[k], presets[k]); return b; }
 if (Array.isArray(raw.items)) { b.profiles[b.activeProfileId] = sanitizeProfileData(raw, presets[b.activeProfileId]); return b; }
 return null;
@@ -598,7 +618,7 @@ const getTeam = () => {
 const p = activeProfile(), t = getT(), base = p.team?.[state.lang] || t.delegatesDefault;
 return p.supportMode === 'kin' ? { ...base, caregiver: t.kinHelperLabel } : base;
 };
-const profOpts = (p = activeProfile()) => ({ hasPartner: p.hasPartner !== false, hasKids: p.hasKids !== false });
+const profOpts = (p = activeProfile()) => ({ hasPartner: p.hasPartner !== false && !['fresh_divorce', 'solo_mom'].includes(p.lifeChapter), hasKids: p.hasKids !== false });
 const qVal = (n, fb = '') => document.querySelector(`input[name="${n}"]:checked`)?.value || fb;
 const fillSel = (id, obj, val) => { const s = $(id); s.replaceChildren(); for (const [k, l] of Object.entries(obj)) { const o = mk('option', '', l); o.value = k; s.appendChild(o); } if (val) s.value = val; return s; };
 const getRitualMode = () => (state.ritualMode === 'morning' || state.ritualMode === 'evening' ? state.ritualMode : detectCircadianMode());
@@ -634,7 +654,7 @@ const out = (e, d) => { const r = d.getBoundingClientRect(); return e.clientX < 
 for (const d of document.querySelectorAll('dialog[closedby="any"]')) {
 let dn = false;
 d.addEventListener('pointerdown', (e) => { dn = out(e, d); });
-d.addEventListener('pointerup', (e) => { if (dn && out(e, d)) d.close(); });
+d.addEventListener('pointerup', (e) => { if (dn && out(e, d) && d.getAttribute('closedby') !== 'none') d.close(); });
 }
 }
 for (const d of document.querySelectorAll('dialog')) d.addEventListener('close', () => { d.returnValue = ''; });
@@ -739,17 +759,75 @@ el.addEventListener('pointerenter', () => { hoverTrace = tr; applySpotlightClass
 el.addEventListener('pointerleave', () => { hoverTrace = null; applySpotlightClasses(); });
 };
 const pctOf = (pfx) => { const l = activeProfile().items.filter((i) => i.pillar.startsWith(pfx)); return l.length ? Math.round((l.filter((i) => i.done).length / l.length) * 100) : 0; };
+let selectedStripDay = '';
+function renderTodayWeekStrip(prof) {
+const t = getT(), wrap = $('todayWeekStrip'), prev = $('todayDayPreviewBar');
+const now = new Date(), jsDay = now.getDay(), todayKey = WEEKDAYS[jsDay === 0 ? 6 : jsDay - 1];
+const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (jsDay === 0 ? -6 : 1 - jsDay));
+const activeDay = WEEKDAYS.includes(selectedStripDay) ? selectedStripDay : todayKey;
+const { conflictIds } = detectTimeOverlaps(prof.items);
+wrap.replaceChildren();
+WEEKDAYS.forEach((dk, idx) => {
+const dt = new Date(mon); dt.setDate(mon.getDate() + idx);
+const dItems = prof.items.filter((i) => !i.done && i.day === dk);
+const hasClash = dItems.some((i) => conflictIds.has(i.id));
+const btn = mkBtn(`today-day-pill${dk === todayKey ? ' is-today' : ''}${dItems.length ? ' has-steps' : ''}${hasClash ? ' has-clash' : ''}`, '', () => {
+selectedStripDay = selectedStripDay === dk ? '' : dk;
+renderTodayWeekStrip(prof);
+});
+btn.setAttribute('aria-pressed', String(selectedStripDay === dk));
+btn.append(mk('span', 'today-day-lbl', t.daysShort[dk]), mk('span', 'today-day-num', String(dt.getDate())), mk('span', 'today-day-dot'));
+wrap.appendChild(btn);
+});
+if (selectedStripDay && WEEKDAYS.includes(selectedStripDay)) {
+const list = prof.items.filter((i) => !i.done && i.day === activeDay);
+const summary = list.length ? `${t.days[activeDay]}: ${list.map(titleOf).slice(0, 2).join(' · ')}` : `${t.days[activeDay]}: ${t.emptyDaySlot}`;
+prev.hidden = false;
+setTexts({ todayDayPreviewText: summary, todayOpenWeekBtn: t.todayOpenWeekBtn });
+} else prev.hidden = true;
+}
+const STORY_ICONS = {
+tarot: 'M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4L12 3z',
+horo: 'M18.5 14.5A7.5 7.5 0 0 1 9.5 5.5a7.5 7.5 0 1 0 9 9z',
+spark: 'M12 20s-6.8-4.2-7.3-9.5C4.3 7.3 6.5 5.3 9 5.6c1.4.2 2.5 1 3 2 .5-1 1.6-1.8 3-2 2.5-.3 4.7 1.7 4.3 4.9C18.8 15.8 12 20 12 20z',
+partner: 'M16 11a4 4 0 1 0-4-4 4 4 0 0 0 4 4zM8 13a3 3 0 1 0-3-3 3 3 0 0 0 3 3zM3 20c0-2.5 2.2-4.5 5-4.5M10 20c0-3 2.7-5.5 6-5.5s6 2.5 6 5.5',
+health: 'M12 3l7 3v6c0 4.8-3 8.2-7 9.5-4-1.3-7-4.7-7-9.5V6l7-3zM9.5 12l1.8 1.8 3.5-3.6'
+};
+let activeStoryIdx = 0;
+function renderStoriesStrip(prof, hasP) {
+const fd = getFloUpgradeData(state.lang), t = getT(), track = $('storiesTrack');
+bindT(t, ['todayStoriesAria', 'todayMoreSummary']);
+track.replaceChildren();
+fd.stories.forEach((st, idx) => {
+const lbl = st.id === 'partner' && !hasP ? t.openSupportLbl : st.label;
+const btn = mkBtn('story-ring-btn', '', () => openStoryViewer(idx));
+const ring = mk('span', 'story-ring-circle'), inn = mk('span', 'story-ring-inner');
+const sv = svgEl('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' });
+sv.appendChild(svgEl('path', { d: STORY_ICONS[st.id] || STORY_ICONS.tarot }));
+inn.appendChild(sv); ring.appendChild(inn);
+btn.append(ring, mk('span', 'story-ring-lbl', lbl));
+track.appendChild(btn);
+});
+}
 function renderDailyRitualSection() {
-const t = getT(), prof = activeProfile(), fn = extractFirstName(ownerOf(prof));
+const t = getT(), fd = getFloUpgradeData(state.lang), prof = activeProfile(), fn = extractFirstName(ownerOf(prof));
 const energy = ENERGIES.includes(prof.energy) ? prof.energy : 'steady';
 const cycle = CYCLES.includes(prof.cyclePhase) ? prof.cyclePhase : 'rise';
-const hasP = prof.hasPartner !== false, hasK = prof.hasKids !== false, isCycle = prof.trackCycle !== false;
+const pOpts = profOpts(prof), hasP = pOpts.hasPartner, isCycle = prof.trackCycle !== false && prof.bodyStage !== 'biorhythm';
 const mode = getRitualMode(), isEve = mode === 'evening';
+const chObj = fd.lifeChapters.find((c) => c.id === prof.lifeChapter) || fd.lifeChapters[0];
+const bsObj = fd.bodyStages.find((b) => b.id === prof.bodyStage) || fd.bodyStages[0];
+const lifeBadgeTxt = chObj.id !== 'steady_life' ? chObj.title.split(/[/:(]/)[0].trim().slice(0, 20)
+: bsObj.id !== 'cycle' ? bsObj.title.split(/[/:(]/)[0].trim().slice(0, 20) : t.openLifeStageLbl;
+renderTodayWeekStrip(prof);
+renderStoriesStrip(prof, hasP);
 $('ritualModeMorningBtn').setAttribute('aria-pressed', String(!isEve));
 $('ritualModeEveningBtn').setAttribute('aria-pressed', String(isEve));
-bindT(t, ['energyLegend', 'ritualTriggersLabel', 'writeToggleLabel', 'ritualInputLabel', 'ritualPersonalizeBtn', 'sparksTitle', 'nextSparkBtn', 'viralBarTitle']);
-const sparks = getConnectionSparks(state.lang, state.sparkIndex, profOpts(prof));
+bindT(t, ['energyLegend', 'ritualTriggersLabel', 'writeToggleLabel', 'ritualInputLabel', 'ritualPersonalizeBtn', 'sparksTitle', 'nextSparkBtn', 'viralBarTitle', 'openCheckinLbl', 'menuLifeStageLbl', 'menuPinLbl']);
+const sparks = getConnectionSparks(state.lang, state.sparkIndex, pOpts);
 setTexts({
+openLifeStageLbl: lifeBadgeTxt,
+openPartnerLbl: hasP ? t.openPartnerLbl : t.openSupportLbl,
 ritualModeMorningBtn: t.ritualModeMorning, ritualModeEveningBtn: t.ritualModeEvening,
 gentleDaysText: t.gentleDaysLabel(Math.max(1, Number(prof.gentleDays) || 1)),
 ritualKicker: isEve ? t.ritualEveningKicker : t.ritualKicker,
@@ -771,7 +849,7 @@ for (const [v, id] of [['rise', 'cycleBtnRise'], ['peak', 'cycleBtnPeak'], ['sen
 const trigWrap = $('ritualTriggersWrap'); trigWrap.replaceChildren();
 for (const tr of t.ritualTriggers) trigWrap.appendChild(mkBtn('btn btn-compact btn-subtle ritual-trigger-chip', tr.label, () => { $('ritualInput').value = tr.text; handleRitualDumpSubmit(tr.text); }));
 $('ritualInput').placeholder = t.ritualPlaceholder;
-const coach = lastCoachOverride && lastCoachOverride.lang === state.lang ? lastCoachOverride.data : buildDailyCoachResponse('', energy, state.lang, fn, prof.items, { cyclePhase: cycle, restorePref: prof.restorePref, ritualMode: mode, hasPartner: hasP, supportMode: prof.supportMode });
+const coach = lastCoachOverride && lastCoachOverride.lang === state.lang ? lastCoachOverride.data : buildDailyCoachResponse('', energy, state.lang, fn, prof.items, { cyclePhase: cycle, restorePref: prof.restorePref, ritualMode: mode, hasPartner: hasP, supportMode: prof.supportMode, lifeChapter: prof.lifeChapter, checkin: prof.checkin, todayIso: todayIso() });
 $('ritualCoachCard').setAttribute('data-energy-state', coach.energy);
 $('ritualProtectLoadBtn').hidden = !coach.protectLoad;
 $('closeDayBtn').hidden = !isEve;
@@ -1068,7 +1146,7 @@ og.appendChild(card);
 }
 function renderHealthShieldSection() {
 const t = getT(), prof = activeProfile(), ho = prof.healthOpts || { me: true };
-bindT(t, ['healthShieldTitle', 'healthShieldSub', 'hlthOptMeLbl', 'hlthOptKidsLbl', 'hlthOptPartnerLbl', 'hlthOptParentsLbl', 'hlthCountryLbl', 'hlthAgeLbl', 'healthDisclaimer']);
+bindT(t, ['healthShieldTitle', 'healthShieldSub', 'hlthOptMeLbl', 'hlthOptKidsLbl', 'hlthOptPartnerLbl', 'hlthOptParentsLbl', 'hlthCountryLbl', 'hlthAgeLbl', 'doctorOpenBtn', 'healthDisclaimer']);
 $('hlthOptMe').checked = ho.me !== false;
 $('hlthOptKids').checked = Boolean(ho.kids);
 $('hlthOptPartner').checked = Boolean(ho.partner);
@@ -1163,7 +1241,7 @@ $('qrSvgContainer').replaceChildren(svg);
 }
 function renderPaywallContent() {
 const t = getT(), isEn = state.lang === 'en', sub = state.subscription || { trialActive: false, plan: 'yearly' };
-bindT(t, ['paywallDialogTitle', 'paywallDialogSub', 'paywallPlansLegend', 'paywallBadgeBest', 'paywallPlanYearlyTitle', 'paywallPlanMonthlyTitle', 'paywallFeaturesTitle', 'paywallLegalNote']);
+bindT(t, ['paywallDialogTitle', 'paywallDialogSub', 'paywallTl1Title', 'paywallTl1Sub', 'paywallTl2Title', 'paywallTl2Sub', 'paywallTl3Title', 'paywallTl3Sub', 'paywallPlansLegend', 'paywallBadgeBest', 'paywallPlanYearlyTitle', 'paywallPlanMonthlyTitle', 'paywallFeaturesTitle', 'paywallLegalNote']);
 setTexts({
 paywallYearlyPrice: isEn ? SUBSCRIPTION_PLANS.yearly.priceEn : SUBSCRIPTION_PLANS.yearly.priceRu,
 paywallYearlySub: isEn ? SUBSCRIPTION_PLANS.yearly.perMonthEn : SUBSCRIPTION_PLANS.yearly.perMonthRu,
@@ -1182,7 +1260,7 @@ else { b.hidden = true; b.textContent = ''; }
 const NTFY_BASE = 'https://ntfy.sh/ladyzi_v10_';
 const CAN_SYNC = typeof window !== 'undefined' && typeof window.fetch === 'function' && /^https?:/.test(window.location?.protocol || '');
 let circleEs = null, circleEsTopic = '', circleLiveOk = false;
-const circlePolled = new Set(), livePosts = {}, liveBeacons = [];
+const circlePolled = new Set(), livePosts = {}, liveBeacons = [], liveVotes = {};
 const sanitizeAnonText = (s) => String(s || '').replace(/\S+@\S+\.\S+/g, '[почта скрыта]').replace(/(?:\+?\d[\s()-]*){10,}/g, '[номер скрыт]').trim().slice(0, 520);
 async function askGeminiOptional(prompt, onReply) {
 if (!CAN_SYNC) return;
@@ -1202,9 +1280,11 @@ if (txt && txt.length > 15) onReply(txt.slice(0, 520));
 function ensureCircleState() {
 const prof = activeProfile();
 if (!state.circle || typeof state.circle !== 'object') {
-state.circle = { cid: uid('cl'), maskIdx: 0, mode: 'rooms', roomId: prof.hasPartner === false ? 'divorce' : 'overload', pairIdx: 1, turnCount: 0, hugs: {}, posts: {}, beacons: [] };
+state.circle = { cid: uid('cl'), maskIdx: 0, mode: 'rooms', roomId: prof.hasPartner === false ? 'divorce' : 'overload', pairIdx: 1, turnCount: 0, hugs: {}, votes: {}, hiddenMsgs: {}, posts: {}, beacons: [] };
 }
 if (!state.circle.cid) state.circle.cid = uid('cl');
+if (!state.circle.votes) state.circle.votes = {};
+if (!state.circle.hiddenMsgs) state.circle.hiddenMsgs = {};
 return state.circle;
 }
 const circleTopicOf = (cs, roomId) => (cs.mode === 'beacon' ? 'beacons' : cs.mode === 'pair' ? `pr_${roomId}_${(cs.pairIdx || 1) % 4}` : `rm_${roomId}`);
@@ -1222,6 +1302,11 @@ if (liveBeacons.some((b) => b.id === d.id) || (cs.beacons || []).some((b) => b.i
 liveBeacons.unshift({ id: d.id, text: clean, waiting: 1 });
 if (liveBeacons.length > 20) liveBeacons.length = 20;
 return true;
+}
+if (d.kind === 'vote') {
+const oi = Number(clean);
+if (oi >= 0 && oi <= 2) { liveVotes[topic] = liveVotes[topic] || [0, 0, 0]; liveVotes[topic][oi] += 1; return true; }
+return false;
 }
 livePosts[topic] = livePosts[topic] || [];
 if (livePosts[topic].some((m) => m.id === d.id)) return false;
@@ -1315,26 +1400,62 @@ circleActiveRoomTitle: isPair ? `${room.title} · ${partnerMask}` : isBeacon ? t
 circleActiveRoomSub: isPair ? t.circlePairBanner : room.sub,
 circleOnlineBadge: isPair ? '1 : 1' : `${room.online}`
 });
+const fd = getFloUpgradeData(state.lang), poll = fd.polls[room.id], pBox = $('circlePollBox');
+pBox.hidden = isBeacon || !poll;
+pBox.replaceChildren();
+if (!isBeacon && poll) {
+const myVote = cs.votes[room.id], lv = liveVotes[topic] || [0, 0, 0];
+const counts = poll.weights.map((w, idx) => w + (lv[idx] || 0) + (myVote === idx ? 1 : 0));
+const sumC = counts.reduce((a, b) => a + b, 0) || 1;
+pBox.append(mk('span', 'micro-kicker', t.circlePollTag), mk('strong', 'circle-poll-q', poll.q));
+const oWrap = mk('div', 'circle-poll-opts');
+poll.opts.forEach((optTxt, idx) => {
+const pct = Math.round((counts[idx] / sumC) * 100);
+const ob = mkBtn(`circle-poll-opt-btn${myVote === idx ? ' is-voted' : ''}`, '', () => {
+if (cs.votes[room.id] !== idx) {
+cs.votes[room.id] = idx;
+publishCircleEvent(topic, { id: uid('vt'), cid: cs.cid, kind: 'vote', mask: myMask, text: String(idx), ts: Date.now() });
+saveState(); renderCircleSection();
+}
+});
+ob.append(mk('span', '', optTxt));
+if (myVote !== undefined) ob.append(mk('span', 'circle-poll-pct', `${pct}%`));
+oWrap.appendChild(ob);
+});
+pBox.appendChild(oWrap);
+}
 const threadKey = `${cs.mode}:${room.id}`;
 const baseMsgs = isPair
 ? [{ id: `${room.id}_p1`, author: partnerMask, text: room.msgs[0].text, hugs: 1 }]
 : isBeacon
 ? [{ id: 'bc_welcome', author: t.circleModeratorTag, text: room.psychReply, hugs: 5, psych: true }]
-: room.msgs;
+: [...room.msgs, { id: `${room.id}_psy0`, author: t.circleModeratorTag, text: room.psychReply, hugs: 6, psych: true }];
 const remoteMsgs = isBeacon ? [] : (livePosts[topic] || []);
-const allMsgs = [...baseMsgs, ...remoteMsgs, ...(cs.posts[threadKey] || [])];
+const allMsgs = [...baseMsgs, ...remoteMsgs, ...(cs.posts[threadKey] || [])].filter((m) => !cs.hiddenMsgs[m.id]);
 const mWrap = $('circleMessagesList'); mWrap.replaceChildren();
-for (const m of allMsgs) {
+let lastPsychIdx = -1;
+allMsgs.forEach((m, idx) => { if (m.psych) lastPsychIdx = idx; });
+allMsgs.forEach((m, idx) => {
 const card = mk('article', `circle-msg-card${m.mine ? ' is-mine' : ''}${m.psych ? ' is-psych' : ''}`);
-const meta = mk('div', 'circle-msg-meta');
+const meta = mk('div', 'circle-msg-meta'), actGrp = mk('div', 'circle-msg-actions');
 const hugCount = (Number(m.hugs) || 0) + (cs.hugs[m.id] ? 1 : 0);
-const hugBtn = mkBtn('circle-hug-btn', `${t.circleHugBtn} · ${hugCount}`, () => {
+actGrp.appendChild(mkBtn('circle-hug-btn', `${t.circleHugBtn} · ${hugCount}`, () => {
 cs.hugs[m.id] = !cs.hugs[m.id]; saveState(); renderCircleSection();
-});
-meta.append(mk('span', 'circle-msg-author', m.psych ? t.circleModeratorTag : m.mine ? myMask : m.author), hugBtn);
-card.append(meta, mk('p', 'circle-msg-text', m.text));
-mWrap.appendChild(card);
+}));
+if (!m.mine && !m.psych) {
+actGrp.appendChild(mkBtn('circle-report-btn', t.circleReportBtn, () => {
+cs.hiddenMsgs[m.id] = true; saveState(); renderCircleSection(); announceStatus((tr) => tr.circleReportedNote);
+}));
 }
+meta.append(mk('span', 'circle-msg-author', m.psych ? t.circleModeratorTag : m.mine ? myMask : m.author), actGrp);
+card.append(meta, mk('p', 'circle-msg-text', m.text));
+if (m.psych && idx === lastPsychIdx) {
+const qRow = mk('div', 'psych-quick-chips');
+for (const qr of fd.quickReplies) qRow.appendChild(mkBtn('psych-chip-btn', qr, () => submitCircleText(qr)));
+card.appendChild(qRow);
+}
+mWrap.appendChild(card);
+});
 }
 function renderAll() {
 renderHeaderAndRadar(); renderDailyRitualSection(); renderCircleSection(); renderCapturePanel(); renderStrategySection();
@@ -1367,8 +1488,10 @@ $('onbNextBtn').hidden = onbStep === 3;
 $('onbSubmitBtn').hidden = onbStep !== 3;
 }
 function openOnboardingDialog() {
-const t = getT(), prof = activeProfile(), defC = COUNTRIES.includes(prof.country) ? prof.country : detectCountryFromTimezone();
-bindT(t, ['onbDialogTitle', 'onbDialogSub', 'onbThemeLegend', 'onbMoreSummary', 'onbNextBtn', 'onbBackBtn', 'onbEnableMysticLbl', 'onbZodiacLbl', 'onbSmartBioLbl', 'onbSmartBioHint', 'onbNameLabel', 'onbCountryLbl', 'onbAgeLbl', 'onbTraditionLbl', 'onbSupportLbl', 'onbFamilyLegend', 'onbHasPartnerLbl', 'onbHasKidsLbl', 'onbHasParentsLbl', 'onbTrackCycleLbl', 'onbFamilyHealthLbl', 'onbWorkLegend', 'onbPainLegend', 'onbRestoreLegend', 'onbSubmitBtn']);
+const t = getT(), fd = getFloUpgradeData(state.lang), prof = activeProfile(), defC = COUNTRIES.includes(prof.country) ? prof.country : detectCountryFromTimezone();
+bindT(t, ['onbDialogTitle', 'onbDialogSub', 'onbThemeLegend', 'onbMoreSummary', 'onbNextBtn', 'onbBackBtn', 'onbEnableMysticLbl', 'onbZodiacLbl', 'onbBodyStageLbl', 'onbLifeChapterLbl', 'onbSmartBioLbl', 'onbSmartBioHint', 'onbNameLabel', 'onbCountryLbl', 'onbAgeLbl', 'onbTraditionLbl', 'onbSupportLbl', 'onbFamilyLegend', 'onbHasPartnerLbl', 'onbHasKidsLbl', 'onbHasParentsLbl', 'onbTrackCycleLbl', 'onbFamilyHealthLbl', 'onbWorkLegend', 'onbPainLegend', 'onbRestoreLegend', 'onbSubmitBtn']);
+fillSel('onbBodyStageSelect', Object.fromEntries(fd.bodyStages.map((b) => [b.id, b.title])), BODY_STAGES.includes(prof.bodyStage) ? prof.bodyStage : 'cycle');
+fillSel('onbLifeChapterSelect', Object.fromEntries(fd.lifeChapters.map((c) => [c.id, c.title])), LIFE_CHAPTERS.includes(prof.lifeChapter) ? prof.lifeChapter : 'steady_life');
 setTexts({ cancelOnbBtn: state.onboardingDone ? t.cancelBtn : t.onbDemoSkipBtn });
 renderOnbThemeGrid();
 clearOnbSuggestions();
@@ -1552,6 +1675,7 @@ name: nm, country: $('onbCountrySelect').value, ageGroup: $('onbAgeSelect').valu
 tradition: $('onbTraditionSelect').value, supportMode: $('onbSupportSelect').value,
 hasPartner: $('onbHasPartner').checked, hasKids: $('onbHasKids').checked, hasParents: $('onbHasParents').checked,
 trackCycle: $('onbTrackCycle').checked, familyHealth: $('onbFamilyHealth').checked,
+bodyStage: $('onbBodyStageSelect').value, lifeChapter: $('onbLifeChapterSelect').value,
 enableMystic: $('onbEnableMystic').checked, zodiacSign: $('onbZodiacSelect').value,
 workMode: qVal('onb_work_mode', 'career'), pain: qVal('onb_pain', 'overload'), restorePref: qVal('onb_restore', 'tea')
 });
@@ -1746,9 +1870,8 @@ for (const [m, id] of [['rooms', 'circleModeRoomsBtn'], ['pair', 'circleModePair
 click(id, () => { const cs = ensureCircleState(); cs.mode = m; saveState(); renderCircleSection(); });
 }
 click('rematchPairBtn', () => { const cs = ensureCircleState(); cs.pairIdx = ((cs.pairIdx || 1) + 1) % 7 || 1; saveState(); renderCircleSection(); });
-$('circlePostForm').addEventListener('submit', (e) => {
-e.preventDefault();
-const txt = sanitizeAnonText($('circleMsgInput').value);
+function submitCircleText(rawTxt) {
+const txt = sanitizeAnonText(rawTxt);
 if (txt.length < 2) { $('circleMsgInput').focus(); return; }
 const cs = ensureCircleState(), cd = getCircleInitData(state.lang), room = cd.rooms.find((r) => r.id === cs.roomId) || cd.rooms[0];
 const myMask = cd.masks[cs.maskIdx % cd.masks.length] || cd.masks[0];
@@ -1768,7 +1891,8 @@ state.lang === 'en'
 : `Ты — бережный женский психолог в анонимном круге поддержки («${room.title}»). Ответь тепло и по-человечески в 2 коротких предложениях и задай 1 мягкий уточняющий вопрос на сообщение женщины: «${txt}».`,
 (aiTxt) => { psychMsg.text = aiTxt; saveState(); renderCircleSection(); }
 );
-});
+}
+$('circlePostForm').addEventListener('submit', (e) => { e.preventDefault(); submitCircleText($('circleMsgInput').value); });
 $('circleBeaconForm').addEventListener('submit', (e) => {
 e.preventDefault();
 const txt = sanitizeAnonText($('circleBeaconInput').value);
@@ -1787,9 +1911,227 @@ $('circleBeaconInput').value = '';
 saveState(); renderCircleSection();
 const ml = $('circleMessagesList'); if (ml) ml.scrollTop = ml.scrollHeight;
 });
+click('todayOpenWeekBtn', () => setMobView('week'));
+function openLifeStageDialog() {
+const t = getT(), fd = getFloUpgradeData(state.lang), prof = activeProfile();
+bindT(t, ['lifeDialogTitle', 'lifeDialogSub', 'lifeBodyLegend', 'lifeChapterLegend', 'lifeSaveBtn']);
+setTexts({ cancelLifeBtn: t.cancelBtn });
+renderChoiceList('lifeBodyContainer', 'diag-opt-row', 'radio', 'life_body', 'lb_rad', fd.bodyStages.map((b) => ({ val: b.id, label: `${b.title} — ${b.sub}` })), (v) => v === (prof.bodyStage || 'cycle'));
+renderChoiceList('lifeChapterContainer', 'diag-opt-row', 'radio', 'life_chapter', 'lc_rad', fd.lifeChapters.map((c) => ({ val: c.id, label: `${c.title} — ${c.sub}` })), (v) => v === (prof.lifeChapter || 'steady_life'));
+$('lifeStageDialog').showModal();
+}
+for (const id of ['openLifeStageBtn', 'menuLifeStageBtn']) click(id, openLifeStageDialog);
+click('cancelLifeBtn', () => $('lifeStageDialog').close());
+$('lifeStageForm').addEventListener('submit', (e) => {
+e.preventDefault();
+const prof = activeProfile(), bs = qVal('life_body', 'cycle'), lc = qVal('life_chapter', 'steady_life');
+prof.bodyStage = BODY_STAGES.includes(bs) ? bs : 'cycle';
+prof.lifeChapter = LIFE_CHAPTERS.includes(lc) ? lc : 'steady_life';
+prof.trackCycle = prof.bodyStage !== 'biorhythm';
+if (prof.bodyStage === 'midlife' && ['18_29', '30_39'].includes(prof.ageGroup)) prof.ageGroup = '40_49';
+if (prof.lifeChapter === 'fresh_divorce' || prof.lifeChapter === 'solo_mom') prof.hasPartner = false;
+if (prof.lifeChapter === 'grief_loss') prof.energy = 'low';
+const ch = getFloUpgradeData(state.lang).lifeChapters.find((c) => c.id === prof.lifeChapter);
+if (ch?.room) ensureCircleState().roomId = ch.room;
+lastCoachOverride = null; saveState(); $('lifeStageDialog').close(); renderAll();
+});
+
+let draftSyms = [], draftSleep = '7_8', draftWater = 5;
+function updateCheckinModalUi() {
+const fd = getFloUpgradeData(state.lang), prof = activeProfile();
+const grid = $('checkinSymptomsGrid'); grid.replaceChildren();
+const sorted = [...fd.symptoms].sort((a, b) => (a.stage === prof.bodyStage ? -1 : 0) - (b.stage === prof.bodyStage ? -1 : 0));
+for (const s of sorted) {
+const b = mkBtn('symptom-chip-btn', s.label, () => {
+draftSyms = draftSyms.includes(s.id) ? draftSyms.filter((x) => x !== s.id) : [...draftSyms, s.id];
+updateCheckinModalUi();
+});
+b.setAttribute('aria-pressed', String(draftSyms.includes(s.id)));
+grid.appendChild(b);
+}
+const sRow = $('checkinSleepRow'); sRow.replaceChildren();
+for (const sl of fd.sleepOpts) {
+const b = mkBtn('symptom-chip-btn', sl.label, () => { draftSleep = sl.id; updateCheckinModalUi(); });
+b.setAttribute('aria-pressed', String(draftSleep === sl.id));
+sRow.appendChild(b);
+}
+setTexts({ waterCountVal: `${draftWater} / 8` });
+const picked = fd.symptoms.filter((s) => draftSyms.includes(s.id));
+$('checkinInsightBox').textContent = picked.length ? picked.map((p) => `${p.label}: ${p.insight}`).slice(0, 2).join(' ') : fd.symptoms[0].insight;
+}
+function openCheckinDialog() {
+const t = getT(), prof = activeProfile(), ci = prof.checkin || {};
+bindT(t, ['checkinDialogTitle', 'checkinDialogSub', 'checkinSymLegend', 'checkinSleepLbl', 'checkinWaterLbl', 'checkinSaveBtn']);
+setTexts({ cancelCheckinBtn: t.cancelBtn });
+draftSyms = ci.date === todayIso() && Array.isArray(ci.symptoms) ? [...ci.symptoms] : [];
+draftSleep = ci.sleep || '7_8';
+draftWater = Number(ci.water ?? 5) || 5;
+updateCheckinModalUi();
+$('checkinDialog').showModal();
+}
+click('openCheckinBtn', openCheckinDialog);
+click('cancelCheckinBtn', () => $('checkinDialog').close());
+click('waterMinusBtn', () => { draftWater = Math.max(0, draftWater - 1); updateCheckinModalUi(); });
+click('waterPlusBtn', () => { draftWater = Math.min(14, draftWater + 1); updateCheckinModalUi(); });
+$('checkinForm').addEventListener('submit', (e) => {
+e.preventDefault();
+const prof = activeProfile(), d = todayIso();
+prof.checkin = { date: d, symptoms: draftSyms, sleep: draftSleep, water: draftWater };
+if (draftSyms.some((s) => ['nosleep', 'cramps', 'hotflash', 'sadness'].includes(s)) || draftSleep === 'lt6') prof.energy = 'low';
+else if (draftSyms.includes('spark')) prof.energy = 'high';
+recordGentleAction(prof, `checkin_${d}`);
+lastCoachOverride = null; saveState(); $('checkinDialog').close(); renderAll();
+});
+
+function partnerUrlOf(prof) {
+const e = ENERGIES.includes(prof.energy) ? prof.energy : 'steady';
+return `https://jupitergroop.github.io/lady-zi/?partner=1&e=${e}&l=${state.lang}`;
+}
+function openPartnerDialog(forcedE = '') {
+const t = getT(), fd = getFloUpgradeData(state.lang), prof = activeProfile();
+if (!profOpts(prof).hasPartner && !forcedE) {
+const c = getContextualViralCards(state.lang, profOpts(prof))[0];
+openShareModal({ ru: c.task, en: c.task, day: 'FLEX', start: '', end: '', delegate: 'partner' }, c.scenario, c.title);
+return;
+}
+const e = ENERGIES.includes(forcedE) ? forcedE : (ENERGIES.includes(prof.energy) ? prof.energy : 'steady');
+const tips = fd.partnerTips[e] || fd.partnerTips.steady;
+bindT(t, ['partnerDialogTitle', 'partnerDialogSub', 'partnerWaveHeading', 'partnerDoHeading', 'partnerAvoidHeading', 'partnerSendBtn', 'partnerCopyBtn']);
+setTexts({ partnerWaveText: tips.wave, partnerDoText: tips.doList, partnerAvoidText: tips.avoid });
+$('partnerDialog').showModal();
+}
+click('openPartnerBtn', () => openPartnerDialog(''));
+click('partnerCopyBtn', async () => {
+try { await navigator.clipboard.writeText(partnerUrlOf(activeProfile())); $('partnerCopyBtn').textContent = getT().copiedBtn; setTimeout(() => { $('partnerCopyBtn').textContent = getT().partnerCopyBtn; }, 1800); } catch (_) {}
+});
+click('partnerSendBtn', async () => {
+const prof = activeProfile(), url = partnerUrlOf(prof), tips = getFloUpgradeData(state.lang).partnerTips[prof.energy || 'steady'] || getFloUpgradeData(state.lang).partnerTips.steady;
+const msg = `${tips.wave}\n• ${tips.doList}\n${url}`;
+if (typeof navigator.share === 'function') { try { await navigator.share({ title: 'Lady Zi', text: msg, url }); return; } catch (_) {} }
+window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+});
+
+function renderStorySlide(idx) {
+const t = getT(), fd = getFloUpgradeData(state.lang), prof = activeProfile(), d = todayIso();
+activeStoryIdx = ((idx % fd.stories.length) + fd.stories.length) % fd.stories.length;
+const st = fd.stories[activeStoryIdx], pBars = $('storyProgressBars'), body = $('storyViewerBody');
+pBars.replaceChildren();
+fd.stories.forEach((_, i) => pBars.appendChild(mk('span', `story-prog-seg${i <= activeStoryIdx ? ' is-active' : ''}`)));
+$('closeStoryViewerBtn').setAttribute('aria-label', t.storyDialogCloseAria);
+body.replaceChildren();
+let ttl = st.label, actLbl = t.storyActionBtn, actFn = () => { $('storyViewerDialog').close(); };
+if (st.id === 'tarot') {
+const card = buildTarotCard(activeTarotIdx(prof), state.lang);
+ttl = card.title; actLbl = t.tarotSpinBtn;
+body.append(mk('p', '', card.meaning), mk('p', '', card.advice));
+actFn = () => { $('storyViewerDialog').close(); $('todayMoreDetails').open = true; prof.enableMystic = true; renderMysticSection(); $('spinTarotBtn').click(); };
+} else if (st.id === 'horo') {
+const h = buildDailyHoroscope(prof.zodiacSign, d, state.lang);
+ttl = `${t.horoscopeHeading} · ${h.signLabel.split(' ')[0]}`;
+body.append(mk('p', '', h.intuition), mk('p', '', h.love), mk('p', '', h.luck));
+actFn = () => { $('storyViewerDialog').close(); $('todayMoreDetails').open = true; prof.enableMystic = true; renderMysticSection(); $('mysticPanel').scrollIntoView({ behavior: 'smooth' }); };
+} else if (st.id === 'spark') {
+const sp = getConnectionSparks(state.lang, state.sparkIndex, profOpts(prof)).primary;
+ttl = sp.badge; actLbl = sp.btn;
+body.append(mk('p', '', `«${sp.text}»`));
+actFn = () => { $('storyViewerDialog').close(); openShareModal({ ru: sp.text, en: sp.text, day: 'FLEX', start: '', end: '', delegate: sp.delegate }, sp.scenario, `«${sp.text}»`); };
+} else if (st.id === 'partner') {
+const hasP = profOpts(prof).hasPartner, tips = fd.partnerTips[prof.energy || 'steady'] || fd.partnerTips.steady;
+ttl = hasP ? t.partnerDialogTitle : t.openSupportLbl;
+actLbl = hasP ? t.partnerSendBtn : t.storyActionBtn;
+body.append(mk('p', '', tips.wave), mk('p', '', tips.doList));
+actFn = () => { $('storyViewerDialog').close(); openPartnerDialog(''); };
+} else {
+const hc = buildFamilyHealthCards(prof, state.lang)[0];
+ttl = hc ? hc.title : t.healthShieldTitle; actLbl = t.doctorOpenBtn;
+body.append(mk('p', '', hc ? hc.freeText : t.healthShieldSub));
+actFn = () => { $('storyViewerDialog').close(); openDoctorDialog(); };
+}
+setTexts({ storyViewerKicker: t.todayStoriesAria, storyViewerTitle: ttl, storyActionTriggerBtn: actLbl });
+$('storyActionTriggerBtn').onclick = actFn;
+}
+function openStoryViewer(idx = 0) { renderStorySlide(idx); $('storyViewerDialog').showModal(); }
+click('storyPrevBtn', () => renderStorySlide(activeStoryIdx - 1));
+click('storyNextBtn', () => renderStorySlide(activeStoryIdx + 1));
+
+function buildDoctorSummaryLines() {
+const t = getT(), fd = getFloUpgradeData(state.lang), prof = activeProfile();
+const bs = fd.bodyStages.find((b) => b.id === prof.bodyStage) || fd.bodyStages[0];
+const ci = prof.checkin || {}, syms = fd.symptoms.filter((s) => (ci.symptoms || []).includes(s.id)).map((s) => s.label);
+const sl = fd.sleepOpts.find((s) => s.id === ci.sleep)?.label || '7–8 ч';
+const cards = buildFamilyHealthCards(prof, state.lang);
+return [
+[`${t.onbAgeLbl}: ${t.ageGroups[prof.ageGroup] || prof.ageGroup}`, `${bs.title} · ${t.countries[prof.country] || prof.country}`],
+[t.checkinSymLegend, `${syms.length ? syms.join(', ') : '—'} · ${t.checkinSleepLbl} ${sl} · ${t.checkinWaterLbl} ${ci.water ?? 5}/8`],
+[t.healthShieldTitle, cards.map((c) => `${c.done ? '✓' : '•'} ${c.title}: ${c.freeText}`).join('\n')],
+['3 ?', fd.doctorQs.map((q, i) => `${i + 1}. ${q}`).join('\n')]
+];
+}
+function openDoctorDialog() {
+const t = getT(), box = $('doctorReportBody');
+bindT(t, ['doctorDialogTitle', 'doctorDialogSub', 'doctorCopyBtn', 'doctorPrintBtn']);
+box.replaceChildren();
+for (const [hd, txt] of buildDoctorSummaryLines()) {
+const sec = mk('div', 'doctor-sec-card');
+sec.append(mk('strong', 'pillar-kicker', hd), mk('p', 'partner-tip-text', txt));
+box.appendChild(sec);
+}
+$('doctorDialog').showModal();
+}
+click('openDoctorReportBtn', openDoctorDialog);
+click('doctorCopyBtn', async () => {
+const plain = buildDoctorSummaryLines().map(([h, b]) => `${h}\n${b}`).join('\n\n');
+try { await navigator.clipboard.writeText(plain); $('doctorCopyBtn').textContent = getT().copiedBtn; setTimeout(() => { $('doctorCopyBtn').textContent = getT().doctorCopyBtn; }, 1800); } catch (_) {}
+});
+click('doctorPrintBtn', () => { $('doctorDialog').close(); window.print(); });
+
+let pinMode = 'setup';
+const readPin = () => { try { return localStorage.getItem(PIN_KEY) || ''; } catch (_) { return ''; } };
+function openPinDialog(mode = 'setup') {
+const t = getT(), dlg = $('pinDialog'), hasPin = Boolean(readPin());
+pinMode = mode;
+const isUnlock = mode === 'unlock';
+dlg.setAttribute('closedby', isUnlock ? 'none' : 'any');
+$('pinCloseForm').hidden = isUnlock;
+$('pinDisableBtn').hidden = isUnlock || !hasPin;
+$('pinResetBtn').hidden = !isUnlock;
+$('pinErrorText').hidden = true;
+$('pinCodeInput').value = '';
+bindT(t, ['pinDialogSub', 'pinInputLbl', 'pinDisableBtn', 'pinResetBtn']);
+setTexts({
+pinDialogTitle: isUnlock ? t.pinDialogUnlockTitle : t.pinDialogSetupTitle,
+pinSubmitBtn: isUnlock ? t.pinUnlockBtn : t.pinSaveBtn
+});
+if (!dlg.open) dlg.showModal();
+}
+$('pinDialog').addEventListener('cancel', (e) => { if (pinMode === 'unlock') e.preventDefault(); });
+click('openPinBtn', () => openPinDialog('setup'));
+click('pinDisableBtn', () => { try { localStorage.removeItem(PIN_KEY); } catch (_) {} $('pinDialog').close(); });
+click('pinResetBtn', () => { try { localStorage.removeItem(PIN_KEY); } catch (_) {} pinMode = 'setup'; $('pinDialog').setAttribute('closedby', 'any'); $('pinDialog').close(); });
+$('pinForm').addEventListener('submit', (e) => {
+e.preventDefault();
+const code = $('pinCodeInput').value.trim(), saved = readPin();
+if (!/^\d{4}$/.test(code)) { $('pinCodeInput').reportValidity(); return; }
+if (pinMode === 'unlock') {
+if (code === saved) { pinMode = 'setup'; $('pinDialog').setAttribute('closedby', 'any'); $('pinDialog').close(); }
+else { $('pinErrorText').hidden = false; $('pinErrorText').textContent = getT().pinWrongMsg; $('pinCodeInput').value = ''; }
+return;
+}
+try { localStorage.setItem(PIN_KEY, code); } catch (_) {}
+$('pinDialog').close();
+});
+
 if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=10.0').then((r) => r.update()).catch(() => {}); });
+window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=11.0').then((r) => r.update()).catch(() => {}); });
 }
 renderAll();
-if (!state.onboardingDone && !window.location.search.includes('demo=1')) openOnboardingDialog();
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get('partner') === '1') {
+if (urlParams.get('l') === 'en' || urlParams.get('l') === 'ru') { state.lang = urlParams.get('l'); renderAll(); }
+openPartnerDialog(urlParams.get('e') || 'steady');
+} else if (readPin() && !urlParams.has('demo')) {
+openPinDialog('unlock');
+} else if (!state.onboardingDone && !urlParams.has('demo')) {
+openOnboardingDialog();
+}
 })();
