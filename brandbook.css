@@ -1,73 +1,57 @@
 @font-face {
-  font-family: 'Lora';
-  font-style: italic;
-  font-weight: 400 600;
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400 700;
   font-display: swap;
-  src: url(./fonts/lora-italic-cyrillic.woff2) format('woff2');
+  src: url(./fonts/nunito-cyrillic.woff2) format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 @font-face {
-  font-family: 'Lora';
-  font-style: italic;
-  font-weight: 400 600;
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400 700;
   font-display: swap;
-  src: url(./fonts/lora-italic-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2122;
+  src: url(./fonts/nunito-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'Lora';
+  font-family: 'Manrope';
   font-style: normal;
-  font-weight: 500 700;
+  font-weight: 400 700;
   font-display: swap;
-  src: url(./fonts/lora-cyrillic.woff2) format('woff2');
+  src: url(./fonts/manrope-cyrillic.woff2) format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 @font-face {
-  font-family: 'Lora';
+  font-family: 'Manrope';
   font-style: normal;
-  font-weight: 500 700;
+  font-weight: 400 700;
   font-display: swap;
-  src: url(./fonts/lora-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2122;
-}
-@font-face {
-  font-family: 'Onest';
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url(./fonts/onest-cyrillic.woff2) format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-  font-family: 'Onest';
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url(./fonts/onest-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2122;
+  src: url(./fonts/manrope-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 :root {
-  --font-display: 'Lora', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
-  --bg: #f3e7ec;
+  --font-display: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --bg: #fff9f5;
   --surface: #ffffff;
-  --fg: #241726;
-  --muted: #5b485e;
-  --border: #dec8d3;
-  --peony: #9e2f5b;
-  --peony-deep: #741d41;
-  --peony-soft: #fadce6;
-  --sage: #1e6b54;
-  --sage-soft: #dff2ea;
-  --apricot: #a64b2a;
-  --apricot-soft: #fce8da;
-  --lavender: #5c398a;
-  --lavender-soft: #ebe3fa;
-  --iris: #2b5486;
-  --iris-soft: #e3eefb;
-  --gold: #b87d2b;
-  --night: #161120;
+  --fg: #231f20;
+  --muted: #6b5c55;
+  --border: #ede0d6;
+  --peony: #c84b39;
+  --peony-deep: #a93b2b;
+  --peony-soft: #fde9e3;
+  --sage: #357555;
+  --sage-soft: #e6f3ec;
+  --apricot: #b34332;
+  --apricot-soft: #fdf0eb;
+  --lavender: #2f4a73;
+  --lavender-soft: #e5ecf5;
+  --iris: #8a5a1e;
+  --iris-soft: #fbf4e4;
+  --gold: #c9963b;
+  --night: #181412;
 }
 
 *, *::before, *::after {
@@ -77,7 +61,7 @@
 body {
   margin: 0;
   font-family: var(--font-sans);
-  background: linear-gradient(160deg, #f5e6ed 0%, #f4ece7 48%, #e6f2ed 100%);
+  background: var(--bg);
   color: var(--fg);
   line-height: 1.58;
   -webkit-font-smoothing: antialiased;
@@ -93,11 +77,11 @@ body {
 }
 
 .bb-hero {
-  background: linear-gradient(135deg, #4b132d 0%, #7d2248 48%, #284b43 100%);
-  color: #fff9fb;
-  border-radius: 1.6rem;
+  background: #231f20;
+  color: #fff9f5;
+  border-radius: 1.25rem;
   padding: 2.2rem 2.4rem;
-  box-shadow: 0 20px 48px rgb(75 19 45 / 0.24);
+  box-shadow: 0 12px 32px rgb(35 31 32 / 0.12);
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -206,18 +190,18 @@ body {
   font-size: 0.82rem;
 }
 
-.sw-peony-canvas { background: #f3e7ec; color: #241726; }
-.sw-peony-main { background: #9e2f5b; color: #ffffff; }
-.sw-peony-blush { background: #fadce6; color: #741d41; }
-.sw-sage-main { background: #1e6b54; color: #ffffff; }
-.sw-sage-soft { background: #dff2ea; color: #144f3d; }
-.sw-apricot-main { background: #a64b2a; color: #ffffff; }
-.sw-apricot-soft { background: #fce8da; color: #6e2d15; }
-.sw-lavender-main { background: #5c398a; color: #ffffff; }
-.sw-lavender-soft { background: #ebe3fa; color: #3d2163; }
-.sw-iris-main { background: #2b5486; color: #ffffff; }
-.sw-ink-plum { background: #241726; color: #faf6f7; }
-.sw-night-velvet { background: #161120; color: #f39ab7; }
+.sw-peony-canvas { background: #fff9f5; color: #231f20; }
+.sw-peony-main { background: #c84b39; color: #ffffff; }
+.sw-peony-blush { background: #fde9e3; color: #8f3528; }
+.sw-sage-main { background: #357555; color: #ffffff; }
+.sw-sage-soft { background: #faf6ee; color: #332b25; }
+.sw-apricot-main { background: #b34332; color: #ffffff; }
+.sw-apricot-soft { background: #fdf0eb; color: #6e2d15; }
+.sw-lavender-main { background: #2f4a73; color: #ffffff; }
+.sw-lavender-soft { background: #f7f1e8; color: #151619; }
+.sw-iris-main { background: #8a5a1e; color: #ffffff; }
+.sw-ink-plum { background: #231f20; color: #fff9f5; }
+.sw-night-velvet { background: #181412; color: #f28b7b; }
 
 .swatch-meta {
   padding: 0.8rem 1rem;

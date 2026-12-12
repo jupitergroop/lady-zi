@@ -1,11 +1,11 @@
 {
-  "name": "Lady Zi — ИИ-система женщины (AI Co-Pilot for Women)",
+  "name": "Lady Zi — Бережный баланс женщины и семьи",
   "short_name": "Lady Zi",
-  "description": "Unified Living Canvas & Live Highlighting Radar: Family Strategy ('We' Core) + 3 Contours (Me · Family · Business/Career) + 7-Day Schedule with transparent clash, synergy, and attention-traffic-light highlighting. Created by Dr. Zinaida Jupiter, DBA.",
+  "description": "Бережная ИИ-помощница женщины и семьи: 60-секундная разгрузка, культурный ритм 10 стран БРИКС+, семейный щит здоровья (ОМС и чекапы) и живая неделя. Автор системы: Зинаида Юпитер, DBA.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#faf6f7",
-  "theme_color": "#9e2f5b",
+  "background_color": "#fff9f5",
+  "theme_color": "#c84b39",
   "orientation": "portrait-primary",
   "icons": [
     {

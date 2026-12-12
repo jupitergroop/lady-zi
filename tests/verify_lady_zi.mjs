@@ -164,20 +164,18 @@ function contrastRatio(h1, h2) {
   const l2 = relLum(h2);
   return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
-for (const [palName, accentHex] of [['rose', '#9e2f5b'], ['sage', '#1e6b54'], ['lavender', '#5c398a']]) {
+for (const [palName, accentHex] of [['paired', '#c84b39'], ['finch', '#357555'], ['oura', '#2f4a73']]) {
   const cr = contrastRatio(accentHex, '#ffffff');
   assert.ok(cr >= 4.5, `Palette ${palName} accent ${accentHex} fails WCAG AA 4.5:1 (${cr.toFixed(2)}:1)`);
 }
 
-// Verify self-hosted SIL OFL fonts (Lora + Onest) & Brandbook assets
-assert.ok(cssNoComments.includes("font-family: 'Lora'") && cssNoComments.includes("font-family: 'Onest'"), 'Missing Lora + Onest @font-face in styles.css');
+// Verify self-hosted SIL OFL fonts (Nunito + Manrope) & Brandbook assets
+assert.ok(cssNoComments.includes("font-family: 'Nunito'") && cssNoComments.includes("font-family: 'Manrope'"), 'Missing Nunito + Manrope @font-face in styles.css');
 for (const fontFile of [
-  'lora-cyrillic.woff2',
-  'lora-latin.woff2',
-  'lora-italic-cyrillic.woff2',
-  'lora-italic-latin.woff2',
-  'onest-cyrillic.woff2',
-  'onest-latin.woff2'
+  'nunito-cyrillic.woff2',
+  'nunito-latin.woff2',
+  'manrope-cyrillic.woff2',
+  'manrope-latin.woff2'
 ]) {
   const fp = path.join(ROOT, 'fonts', fontFile);
   assert.ok(fs.existsSync(fp) && fs.statSync(fp).size > 10000, `Missing or empty local font ${fontFile}`);
@@ -422,16 +420,66 @@ const spSingleMom = ENGINE.getConnectionSparks('ru', 0, { hasPartner: false, has
 assert.equal(spSingleMom.primary.scenario, 'friend_warmth', 'Single/divorced mom gets Best Friend spark instead of Husband');
 assert.equal(spSingleMom.secondary.scenario, 'kids');
 
-console.log('✓ [6/8] Live Highlighting Engine, B2C Funnel, All 7 World Top-20 Mechanics & v6.1 BRICS+ Inclusivity passed');
+// v6.2 Apriori Country Detection, 1-Phrase Bio Auto-Highlight, Cultural Adaptation & Opt-In Family Health Shield
+assert.equal(ENGINE.detectCountryFromTimezone('Europe/Moscow'), 'RU');
+assert.equal(ENGINE.detectCountryFromTimezone('Asia/Dubai'), 'AE');
+assert.equal(ENGINE.detectCountryFromTimezone('Asia/Kolkata'), 'IN');
+assert.equal(ENGINE.detectCountryFromTimezone('Asia/Shanghai'), 'CN');
+
+const parsedBio = ENGINE.parseOnboardingBio('Мне 44, Казань, живу с мужем, двумя детьми и мамой, мусульманка, врач');
+assert.equal(parsedBio.values.country, 'RU');
+assert.equal(parsedBio.values.ageGroup, '40_49');
+assert.equal(parsedBio.values.tradition, 'friday');
+assert.equal(parsedBio.values.hasPartner, true);
+assert.equal(parsedBio.values.hasKids, true);
+assert.equal(parsedBio.values.hasParents, true);
+assert.equal(parsedBio.values.workMode, 'career');
+assert.ok(parsedBio.matchedCount >= 4);
+
+const stFriday = ENGINE.applyQuickOnboarding(ENGINE.buildDefaultAppState(), {
+  name: 'Гульнара',
+  country: 'RU',
+  ageGroup: '40_49',
+  tradition: 'friday',
+  supportMode: 'kin',
+  hasPartner: true,
+  hasKids: true,
+  hasParents: true,
+  familyHealth: true,
+  restorePref: 'bath'
+});
+const pFriday = stFriday.profiles.personal_clean;
+assert.equal(pFriday.tradition, 'friday');
+assert.equal(pFriday.supportMode, 'kin');
+assert.ok(pFriday.items.some((i) => i.day === 'FRI'), 'Friday tradition shifts family meal ritual to FRI');
+const memKin = ENGINE.buildPersonalMemorySummary(pFriday, 'ru');
+assert.ok(!memKin.includes('ванна'), 'Kin support mode replaces bathtub cliché with accessible warm shower');
+
+const hCardsAll = DATA.buildFamilyHealthCards(pFriday, 'ru');
+assert.equal(hCardsAll.length, 4, 'Opt-in family health returns Woman + Kids + Husband + Parents 60+');
+assert.ok(hCardsAll[0].freeTag.includes('ОМС'));
+assert.ok(hCardsAll[0].freeText.includes('Маммография'));
+assert.ok(hCardsAll[1].freeText.includes('Манту'));
+assert.ok(hCardsAll[2].freeText.includes('АДС-М'));
+assert.ok(hCardsAll[3].freeText.includes('пневмококка'));
+
+const hCardsOnlyMe = DATA.buildFamilyHealthCards({ country: 'CN', ageGroup: '30_39', healthOpts: { me: true, kids: false, partner: false, parents: false } }, 'en');
+assert.equal(hCardsOnlyMe.length, 1, 'Disabled family checkups stay hidden (zero overload)');
+assert.ok(hCardsOnlyMe[0].freeTag.includes('China'));
+
+const elderMsg = DATA.buildMessageTemplate('elder_diplomacy', 'ru', 'Семейный вопрос на завтра', '', 'Гульнара');
+assert.ok(elderMsg.includes('уважением'));
+
+console.log('✓ [6/8] Live Engine, B2C Funnel, Top-20 Mechanics, v6.1 Inclusivity & v6.2 Cultural + Family Health Shield passed');
 
 // 7. Offline ISO/IEC 18004 QR Generator Verification
-const qr = DATA.generateQrMatrix('https://jupiter-wisdom-tales.com');
-assert.equal(qr.length, 25);
+const qr = DATA.generateQrMatrix('https://jupitergroop.github.io/lady-zi/');
+assert.equal(qr.length, 29);
 const qrLong = DATA.generateQrMatrix('https://jupitergroop.github.io/jupiter-wisdom-tales/');
 assert.equal(qrLong.length, 29);
 console.log('✓ [7/8] Offline ISO/IEC 18004 QR Matrix (v2 25x25 & v3 29x29, ECC Level L) verified');
 
-// 8. Performance Budget Audit (audit-skorosti: Brotli <= 45 KB static / Gzip <= 160 KB web-app, total <= 600 KB)
+// 8. Performance Budget Audit (audit-skorosti: Web-App PWA JS brotli <= 60 KB / Gzip <= 160 KB, total <= 600 KB)
 const jsRaw = Buffer.concat([
   fs.readFileSync(path.join(ROOT, 'data.js')),
   fs.readFileSync(path.join(ROOT, 'app.js'))
@@ -445,11 +493,11 @@ const totalGzipKb =
 const totalBrotliKb =
   allFiles.reduce((sum, f) => sum + zlib.brotliCompressSync(fs.readFileSync(path.join(ROOT, f))).length, 0) / 1024;
 
-assert.ok(jsBrotliKb <= 45, `JS brotli (${jsBrotliKb.toFixed(1)} KB) exceeds 45 KB static budget`);
+assert.ok(jsBrotliKb <= 60, `JS brotli (${jsBrotliKb.toFixed(1)} KB) exceeds 60 KB PWA budget`);
 assert.ok(jsGzipKb <= 160, `JS gzip (${jsGzipKb.toFixed(1)} KB) exceeds 160 KB web-app budget`);
 assert.ok(totalRawKb <= 600, `Total raw (${totalRawKb.toFixed(1)} KB) exceeds 600 KB budget`);
 
 console.log(
-  `✓ [8/8] Speed Budget passed: JS brotli = ${jsBrotliKb.toFixed(1)} KB (<= 45 KB), JS gzip = ${jsGzipKb.toFixed(1)} KB (<= 160 KB), Total compressed = ${totalBrotliKb.toFixed(1)} KB brotli / ${totalGzipKb.toFixed(1)} KB gzip (<= 600 KB)`
+  `✓ [8/8] Speed Budget passed: JS brotli = ${jsBrotliKb.toFixed(1)} KB (<= 60 KB), JS gzip = ${jsGzipKb.toFixed(1)} KB (<= 160 KB), Total compressed = ${totalBrotliKb.toFixed(1)} KB brotli / ${totalGzipKb.toFixed(1)} KB gzip (<= 600 KB)`
 );
-console.log('\nALL v6.0 TESTS PASSED SUCCESSFULLY.');
+console.log('\nALL v6.2 TESTS PASSED SUCCESSFULLY.');

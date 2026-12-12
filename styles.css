@@ -1,132 +1,117 @@
 /* ==========================================================================
-   Lady Zi v6.0 — World Top-20 Sanctuary Mechanics (Apple/Oura/Calm/Finch/Paired)
+   Lady Zi v6.2 — Paired (#4) + Finch (#6) Warm Humanist Design System
+   Zero AI Gradients · Self-Hosted Nunito + Manrope · WCAG AA Verified
    ========================================================================== */
 
 @font-face {
-  font-family: 'Lora';
-  font-style: italic;
-  font-weight: 400 600;
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400 700;
   font-display: swap;
-  src: url(./fonts/lora-italic-cyrillic.woff2) format('woff2');
+  src: url(./fonts/nunito-cyrillic.woff2) format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 @font-face {
-  font-family: 'Lora';
-  font-style: italic;
-  font-weight: 400 600;
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400 700;
   font-display: swap;
-  src: url(./fonts/lora-italic-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2122;
+  src: url(./fonts/nunito-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'Lora';
+  font-family: 'Manrope';
   font-style: normal;
-  font-weight: 500 700;
+  font-weight: 400 700;
   font-display: swap;
-  src: url(./fonts/lora-cyrillic.woff2) format('woff2');
+  src: url(./fonts/manrope-cyrillic.woff2) format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 @font-face {
-  font-family: 'Lora';
+  font-family: 'Manrope';
   font-style: normal;
-  font-weight: 500 700;
+  font-weight: 400 700;
   font-display: swap;
-  src: url(./fonts/lora-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2122;
-}
-@font-face {
-  font-family: 'Onest';
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url(./fonts/onest-cyrillic.woff2) format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-  font-family: 'Onest';
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url(./fonts/onest-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2122;
+  src: url(./fonts/manrope-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 :root {
-  --font-display: 'Lora', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  /* 60-30-10 Silk Blush Canvas & Velvet Plum Ink (WCAG AA/AAA Verified) */
-  --bg-light: #f3e7ec;
-  --bg-dark: #14101c;
+  /* Default Palette 1 ("rose" slot): Paired (#4) Creamy Silk & Warm Terracotta-Coral */
+  --bg-light: #fff9f5;
+  --bg-dark: #181412;
   --surface-light: #ffffff;
-  --surface-dark: #1e1829;
-  --surface-subtle-light: #efe0e7;
-  --surface-subtle-dark: #282136;
-  --fg-light: #241726;
-  --fg-dark: #f8f3f7;
-  --fg-muted-light: #5f4b63;
-  --fg-muted-dark: #c9bbd0;
-  --border-light: #e2cdd8;
-  --border-dark: #3a304c;
-  --border-strong-light: #9e768a;
-  --border-strong-dark: #9785ab;
+  --surface-dark: #221c19;
+  --surface-subtle-light: #f6ede6;
+  --surface-subtle-dark: #2c2420;
+  --fg-light: #231f20;
+  --fg-dark: #f7f2ed;
+  --fg-muted-light: #6b5c55;
+  --fg-muted-dark: #c8bbb2;
+  --border-light: #ede0d6;
+  --border-dark: #3a302b;
+  --border-strong-light: #ad9789;
+  --border-strong-dark: #8e7d73;
 
-  /* Default Palette 1 ("rose"): Noble Berry Peony */
-  --accent-light: #9e2f5b;
-  --accent-dark: #f39ab7;
-  --accent-strong-light: #741d41;
-  --accent-strong-dark: #f9b8cd;
+  --accent-light: #c84b39;
+  --accent-dark: #f28b7b;
+  --accent-strong-light: #a93b2b;
+  --accent-strong-dark: #f7a699;
   --accent-fg-light: #ffffff;
-  --accent-fg-dark: #1b1017;
-  --accent-soft-light: #fadce6;
-  --accent-soft-dark: #361d2b;
+  --accent-fg-dark: #1e1210;
+  --accent-soft-light: #fde9e3;
+  --accent-soft-dark: #3a221e;
 
-  /* 3 Contour signature palettes */
-  --self-tint-light: #e2f3ec;
-  --self-tint-dark: #142c24;
-  --self-accent-light: #1e6b54;
-  --self-accent-dark: #7ad6b8;
+  /* 3 Contour signature tones: Finch Meadow (#6) + Paired Terracotta (#4) + Warm Honey */
+  --self-tint-light: #ecf6f0;
+  --self-tint-dark: #162920;
+  --self-accent-light: #2d6e4e;
+  --self-accent-dark: #7cc9a0;
 
-  --family-tint-light: #fce9dc;
-  --family-tint-dark: #2f1f19;
-  --family-accent-light: #a64b2a;
-  --family-accent-dark: #f5b18d;
+  --family-tint-light: #fdf0eb;
+  --family-tint-dark: #2e1d18;
+  --family-accent-light: #b34332;
+  --family-accent-dark: #f4a393;
 
-  --work-tint-light: #e6effb;
-  --work-tint-dark: #17253a;
-  --work-accent-light: #2b5486;
-  --work-accent-dark: #94baf9;
+  --work-tint-light: #fbf4e4;
+  --work-tint-dark: #2a2214;
+  --work-accent-light: #8a5a1e;
+  --work-accent-dark: #ebbf7a;
 
-  --synergy-bg-light: #ede5fb;
-  --synergy-bg-dark: #271b3c;
-  --synergy-border-light: #946dd1;
-  --synergy-border-dark: #c4a7f8;
-  --synergy-fg-light: #532a80;
-  --synergy-fg-dark: #ede3fe;
+  /* Finch (#6) Warm Butter-Honey Highlight (replaces AI purple) */
+  --synergy-bg-light: #f9f0da;
+  --synergy-bg-dark: #2d2414;
+  --synergy-border-light: #c9963b;
+  --synergy-border-dark: #e5b968;
+  --synergy-fg-light: #6e4b12;
+  --synergy-fg-dark: #fae8c3;
 
-  --ok-bg-light: #e7f6ee;
-  --ok-bg-dark: #122a21;
-  --ok-border-light: #5ec290;
-  --ok-border-dark: #337d59;
-  --ok-fg-light: #175639;
-  --ok-fg-dark: #c4f5dc;
+  --ok-bg-light: #eaf5ee;
+  --ok-bg-dark: #152a20;
+  --ok-border-light: #5ba67d;
+  --ok-border-dark: #367d57;
+  --ok-fg-light: #1e5c3d;
+  --ok-fg-dark: #c4f2d8;
 
-  --warn-bg-light: #fdf4e7;
-  --warn-bg-dark: #2f2114;
-  --warn-border-light: #e09638;
-  --warn-border-dark: #cb832a;
-  --warn-fg-light: #7c3b12;
-  --warn-fg-dark: #fbe1b6;
+  --warn-bg-light: #fcf3e3;
+  --warn-bg-dark: #2d2113;
+  --warn-border-light: #d99236;
+  --warn-border-dark: #c9832a;
+  --warn-fg-light: #783c12;
+  --warn-fg-dark: #fae0b4;
 
-  --danger-bg-light: #fdeef2;
-  --danger-bg-dark: #351722;
-  --danger-border-light: #d6456b;
-  --danger-border-dark: #f47898;
-  --danger-fg-light: #981b3d;
-  --danger-fg-dark: #fdd3de;
+  --danger-bg-light: #fdedea;
+  --danger-bg-dark: #331917;
+  --danger-border-light: #cc4939;
+  --danger-border-dark: #ef7e70;
+  --danger-fg-light: #8f2418;
+  --danger-fg-dark: #fcd5cf;
 
-  --err-light: #b42348;
-  --err-dark: #fb7d9c;
+  --err-light: #b32d1f;
+  --err-dark: #f88577;
 
   --bg: var(--bg-light);
   --surface: var(--surface-light);
@@ -158,8 +143,8 @@
   --danger-border: var(--danger-border-light);
   --danger-fg: var(--danger-fg-light);
   --err: var(--err-light);
-  --shadow: 0 14px 38px rgb(76 22 48 / 0.06);
-  --shadow-card: 0 6px 22px rgb(76 22 48 / 0.045);
+  --shadow: 0 8px 26px rgb(38 28 22 / 0.045);
+  --shadow-card: 0 3px 14px rgb(38 28 22 / 0.035);
 
   color-scheme: light dark;
   accent-color: var(--accent);
@@ -267,8 +252,8 @@
     --danger-border: var(--danger-border-light);
     --danger-fg: var(--danger-fg-light);
     --err: var(--err-light);
-    --shadow: 0 14px 38px rgb(76 22 48 / 0.06);
-    --shadow-card: 0 6px 22px rgb(76 22 48 / 0.045);
+    --shadow: 0 8px 26px rgb(38 28 22 / 0.045);
+    --shadow-card: 0 3px 14px rgb(38 28 22 / 0.035);
   }
 
   @supports (color: light-dark(white, black)) {
@@ -305,44 +290,46 @@
   }
 }
 
+/* Palette 2 ("sage" slot): Finch (#6) Cozy Oat & Meadow Sage */
 :root[data-palette="sage"] {
-  --bg-light: #e3f0eb;
-  --bg-dark: #0f1916;
-  --surface-dark: #162420;
-  --surface-subtle-light: #d1e6de;
-  --surface-subtle-dark: #1f322d;
-  --fg-light: #162621;
-  --fg-muted-light: #435c54;
-  --border-light: #bfd8ce;
-  --border-dark: #2b443d;
-  --border-strong-light: #5d8275;
-  --accent-light: #1e6b54;
-  --accent-dark: #7ad6b8;
-  --accent-strong-light: #144f3d;
-  --accent-strong-dark: #9be4cc;
-  --accent-fg-dark: #0d1d18;
-  --accent-soft-light: #cfece0;
-  --accent-soft-dark: #19362d;
+  --bg-light: #faf6ee;
+  --bg-dark: #141916;
+  --surface-dark: #1c231f;
+  --surface-subtle-light: #f1eadf;
+  --surface-subtle-dark: #252e29;
+  --fg-light: #332b25;
+  --fg-muted-light: #695d54;
+  --border-light: #e5dccd;
+  --border-dark: #2f3c35;
+  --border-strong-light: #9e917f;
+  --accent-light: #357555;
+  --accent-dark: #78c69b;
+  --accent-strong-light: #275b41;
+  --accent-strong-dark: #97d7b4;
+  --accent-fg-dark: #0e1f16;
+  --accent-soft-light: #e6f3ec;
+  --accent-soft-dark: #1a3327;
 }
 
+/* Palette 3 ("lavender" slot): Oura (#2) Sandstone, Cream & Helsinki Blue */
 :root[data-palette="lavender"] {
-  --bg-light: #eae6f7;
-  --bg-dark: #11101c;
-  --surface-dark: #1a1729;
-  --surface-subtle-light: #ddd6f2;
-  --surface-subtle-dark: #26213b;
-  --fg-light: #1e182c;
-  --fg-muted-light: #52486b;
-  --border-light: #cbc2e8;
-  --border-dark: #383054;
-  --border-strong-light: #76689b;
-  --accent-light: #5c398a;
-  --accent-dark: #c7aef8;
-  --accent-strong-light: #43266b;
-  --accent-strong-dark: #dac8fb;
-  --accent-fg-dark: #161024;
-  --accent-soft-light: #dfd7f7;
-  --accent-soft-dark: #2a2042;
+  --bg-light: #f7f1e8;
+  --bg-dark: #151619;
+  --surface-dark: #1e2025;
+  --surface-subtle-light: #e6ded3;
+  --surface-subtle-dark: #282b32;
+  --fg-light: #151619;
+  --fg-muted-light: #4a4741;
+  --border-light: #d8cfc2;
+  --border-dark: #363a43;
+  --border-strong-light: #8a8175;
+  --accent-light: #2f4a73;
+  --accent-dark: #8fb3e8;
+  --accent-strong-light: #213656;
+  --accent-strong-dark: #b0ccf4;
+  --accent-fg-dark: #111822;
+  --accent-soft-light: #e5ecf5;
+  --accent-soft-dark: #1f2b3d;
 }
 
 @media (forced-colors: active) {
@@ -461,14 +448,14 @@ body {
 }
 
 .top-header {
-  background: color-mix(in oklab, var(--surface) 88%, transparent);
-  backdrop-filter: blur(14px);
-  border-radius: 1.5rem;
-  padding: 0.9rem 1.35rem;
-  box-shadow: var(--shadow);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 0.85rem 1.25rem;
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.6rem;
 }
 
 .header-main-row {
@@ -486,42 +473,38 @@ body {
 }
 
 .brand-monogram {
-  width: 2.9rem;
-  height: 2.9rem;
-  border-radius: 0.95rem;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
-  color: var(--accent-fg);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.7rem;
+  background: var(--accent-soft);
+  color: var(--accent);
   display: grid;
   place-items: center;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.35rem;
-  box-shadow: 0 6px 18px color-mix(in oklab, var(--accent) 28%, transparent);
+  font-size: 1.15rem;
   flex-shrink: 0;
 }
 
 .brand-title-line {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.55rem;
+  align-items: baseline;
+  gap: 0.5rem;
 }
 
 .brand-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.48rem;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  font-size: 1.42rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
 .brand-badge {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  padding: 0.2rem 0.7rem;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--fg-muted);
 }
 
 .brand-sub {
@@ -640,21 +623,21 @@ body {
 
 .btn {
   font: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  min-height: 46px;
-  padding: 0.5rem 1.05rem;
-  border-radius: 999px;
-  border: 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  min-height: 44px;
+  padding: 0.48rem 1rem;
+  border-radius: 0.72rem;
+  border: 1px solid var(--border);
   background: var(--surface);
   color: var(--fg);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.42rem;
+  gap: 0.4rem;
   text-decoration: none;
-  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
 }
 
 @media (pointer: coarse) {
@@ -668,18 +651,20 @@ body {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+  background: var(--accent);
+  border-color: var(--accent);
   color: var(--accent-fg);
-  box-shadow: 0 6px 18px color-mix(in oklab, var(--accent) 26%, transparent);
+  font-weight: 600;
 }
 
 .btn-primary:hover {
   background: var(--accent-strong);
-  transform: translateY(-1px);
+  border-color: var(--accent-strong);
 }
 
 .btn-subtle {
   background: var(--surface-subtle);
+  border-color: transparent;
 }
 
 .btn-subtle:hover {
@@ -744,13 +729,14 @@ body {
 }
 
 .ritual-hero-panel {
-  background: linear-gradient(145deg, var(--accent-soft) 0%, var(--surface) 48%, var(--self-tint) 100%);
-  border-radius: 1.85rem;
-  padding: 1.85rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  padding: 1.65rem 1.35rem;
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
-  gap: 1.65rem;
+  gap: 1.5rem;
 }
 
 @media (min-width: 761px) {
@@ -822,21 +808,19 @@ body {
 
 .ritual-kicker-pill {
   font-size: 0.78rem;
-  font-weight: 650;
-  letter-spacing: 0.06em;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  padding: 0.28rem 0.9rem;
-  border-radius: 999px;
-  background: color-mix(in oklab, var(--surface) 82%, transparent);
   color: var(--accent);
 }
 
 .ritual-hero-title {
-  margin: 0.15rem 0 0;
+  margin: 0.1rem 0 0;
   font-family: var(--font-display);
-  font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
@@ -968,15 +952,16 @@ body {
 
 /* Living Breathing Voice Sphere Stage */
 .ritual-orb-stage {
-  background: color-mix(in oklab, var(--surface) 74%, transparent);
-  border-radius: 1.5rem;
-  padding: 1.65rem 1.35rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  padding: 1.5rem 1.25rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 0.95rem;
+  gap: 0.9rem;
 }
 
 .voice-orb-wrap {
@@ -1066,13 +1051,13 @@ body {
 .voice-orb-btn {
   position: relative;
   z-index: 2;
-  width: 7.75rem;
-  height: 7.75rem;
+  width: 7.5rem;
+  height: 7.5rem;
   border-radius: 999px;
   border: 0;
-  background: linear-gradient(145deg, var(--accent) 0%, var(--accent-strong) 100%);
+  background: var(--accent);
   color: var(--accent-fg);
-  box-shadow: 0 14px 32px color-mix(in oklab, var(--accent) 38%, transparent);
+  box-shadow: 0 10px 24px color-mix(in oklab, var(--accent) 22%, transparent);
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -1080,7 +1065,7 @@ body {
   justify-content: center;
   gap: 0.35rem;
   padding: 0.65rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .voice-orb-btn:hover {
@@ -1171,13 +1156,13 @@ body {
 
 /* Porcelain Editorial AI Letter Card */
 .ritual-coach-card {
-  background: var(--surface);
-  border-radius: 1.5rem;
-  padding: 1.65rem;
-  box-shadow: var(--shadow-card);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.95rem;
 }
 
 .ritual-coach-card[data-energy-state="low"] {
@@ -1732,21 +1717,23 @@ body {
 }
 
 .contour-column {
-  border-radius: 1.45rem;
-  padding: 1.25rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  padding: 1.15rem;
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
+  gap: 0.9rem;
 }
 
 .contour-col-self {
-  background: color-mix(in oklab, var(--self-tint) 68%, var(--surface));
+  border-block-start: 3px solid var(--self-accent);
 }
 .contour-col-family {
-  background: color-mix(in oklab, var(--family-tint) 68%, var(--surface));
+  border-block-start: 3px solid var(--family-accent);
 }
 .contour-col-work {
-  background: color-mix(in oklab, var(--work-tint) 68%, var(--surface));
+  border-block-start: 3px solid var(--work-accent);
 }
 
 .contour-col-head {
@@ -2833,6 +2820,142 @@ dialog::backdrop {
 .mob-nav-plus {
   background: var(--accent-soft);
   color: var(--accent);
+}
+
+/* ==========================================================================
+   v6.2 Smart Auto-Highlight Onboarding & Opt-In Family Preventive Health Shield
+   ========================================================================== */
+
+.smart-bio-box {
+  background: var(--synergy-bg);
+  border: 1px solid var(--synergy-border);
+  border-radius: 0.9rem;
+  padding: 0.85rem 1rem;
+  margin-block-end: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.smart-bio-hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--synergy-fg);
+}
+
+.is-suggested {
+  box-shadow: 0 0 0 2px var(--synergy-border);
+  background: color-mix(in oklab, var(--synergy-bg) 45%, var(--bg));
+}
+
+.health-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.95rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  margin-block-end: 1rem;
+}
+
+.health-toggles-row,
+.health-meta-selects {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+}
+
+.health-mini-select {
+  font: inherit;
+  font-size: 0.85rem;
+  min-height: 38px;
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--fg);
+}
+
+.health-shield-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.95rem;
+}
+
+@media (min-width: 780px) {
+  .health-shield-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.health-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.health-card.is-checked-year {
+  border-color: var(--ok-border);
+}
+
+.health-cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+
+@media (min-width: 520px) {
+  .health-cols {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.health-col {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  padding: 0.75rem 0.85rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.health-col-tag {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.health-col-free .health-col-tag {
+  color: var(--self-accent);
+}
+
+.health-col-plus .health-col-tag {
+  color: var(--work-accent);
+}
+
+.health-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.health-disclaimer {
+  margin: 0.85rem 0 0;
+  font-size: 0.8rem;
+  color: var(--fg-muted);
 }
 
 .print-only-sheet { display: none; }

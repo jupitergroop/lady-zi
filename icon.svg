@@ -1,22 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2a1829"/>
-      <stop offset="52%" stop-color="#1c1526"/>
-      <stop offset="100%" stop-color="#162925"/>
-    </linearGradient>
-    <linearGradient id="roseSilk" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fbcfe0"/>
-      <stop offset="50%" stop-color="#f39ab7"/>
-      <stop offset="100%" stop-color="#89d9bd"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
-  <circle cx="256" cy="256" r="196" fill="none" stroke="url(#roseSilk)" stroke-width="5" stroke-opacity="0.42"/>
-  <circle cx="256" cy="60" r="8" fill="#f39ab7"/>
-  <circle cx="256" cy="452" r="8" fill="#89d9bd"/>
-  <circle cx="60" cy="256" r="8" fill="#c7aef8"/>
-  <circle cx="452" cy="256" r="8" fill="#f4ae8a"/>
-  <text x="256" y="294" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="168" fill="url(#roseSilk)" letter-spacing="-4">Zi</text>
-  <text x="256" y="366" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="34" fill="#faf6f7" letter-spacing="8">LADY ZI</text>
+  <rect width="512" height="512" rx="112" fill="#fff9f5"/>
+  <rect x="28" y="28" width="456" height="456" rx="92" fill="#ffffff" stroke="#ede0d6" stroke-width="6"/>
+  <circle cx="256" cy="222" r="106" fill="#fde9e3"/>
+  <circle cx="256" cy="222" r="76" fill="#c84b39"/>
+  <circle cx="332" cy="146" r="22" fill="#5fa882"/>
+  <text x="256" y="246" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="74" fill="#ffffff">Zi</text>
+  <text x="256" y="398" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="44" fill="#231f20" letter-spacing="2">Lady Zi</text>
 </svg>

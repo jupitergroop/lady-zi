@@ -4,7 +4,7 @@ const DATA = typeof window !== 'undefined' && window.LADY_ZI_DATA
 ? window.LADY_ZI_DATA
 : typeof require === 'function' ? require('./data.js') : null;
 if (!DATA) throw new Error('LADY_ZI_DATA missing');
-const { PILLAR_KEYS, DAYS, SUBSCRIPTION_PLANS, I18N, buildOpportunities, buildProfilePresets, buildMessageTemplate, generateQrMatrix } = DATA;
+const { PILLAR_KEYS, DAYS, SUBSCRIPTION_PLANS, COUNTRY_DEFAULTS, I18N, buildFamilyHealthCards, buildOpportunities, buildProfilePresets, buildMessageTemplate, generateQrMatrix } = DATA;
 const STORAGE_KEY = 'lady_zi_state_v5';
 const LEGACY_KEY = 'lady_zi_state_v4';
 const GEMINI_KEY = 'lady_zi_gemini_key';
@@ -18,12 +18,52 @@ const PALETTES = ['rose', 'sage', 'lavender'];
 const WORK_MODES = ['business', 'career', 'home'];
 const CYCLES = ['rise', 'peak', 'sensitive', 'rest'];
 const RESTORES = ['tea', 'walk', 'bath', 'book'];
+const COUNTRIES = ['RU', 'BR', 'IN', 'CN', 'ZA', 'EG', 'ET', 'IR', 'AE', 'ID'];
+const AGE_GROUPS = ['18_29', '30_39', '40_49', '50_plus'];
+const TRADITIONS = ['secular', 'sunday', 'friday', 'eastern', 'dharma'];
+const SUPPORTS = ['kin', 'helpers'];
 const QUIZ_KEYS = ['q_ai', 'q_strategy', 'q_soul', 'q_care', 'q_income'];
 const STORY_THEMES = {
-rose: ['#f6eaef', '#fadce6', '#241726', '#5f4b63', '#9e2f5b', '#f9e3eb', '#741d41'],
-sage: ['#e7f3ee', '#cfece0', '#162621', '#435c54', '#1e6b54', '#dcf0e8', '#144f3d'],
-lavender: ['#eeeaf9', '#dfd7f7', '#1e182c', '#52486b', '#5c398a', '#e8e2fa', '#43266b']
+rose: ['#fff9f5', '#fde9e3', '#231f20', '#6b5c55', '#c84b39', '#fde9e3', '#9e3526'],
+sage: ['#faf6ee', '#e6f3ec', '#332b25', '#695d54', '#357555', '#e6f3ec', '#25573e'],
+lavender: ['#f7f1e8', '#e6ded3', '#151619', '#4a4741', '#2f4a73', '#e5ecf5', '#213656']
 };
+function detectCountryFromTimezone(tz = '') {
+const z = String(tz || (typeof Intl !== 'undefined' ? Intl.DateTimeFormat().resolvedOptions().timeZone : '') || '').toLowerCase();
+for (const [c, rx] of [['BR', /sao_paulo|fortaleza|recife|manaus|belem|cuiaba|bahia/], ['IN', /kolkata|calcutta/], ['CN', /shanghai|chongqing|harbin|urumqi|hong_kong/], ['ZA', /johannesburg/], ['EG', /cairo/], ['ET', /addis_ababa/], ['IR', /tehran/], ['AE', /dubai|muscat/], ['ID', /jakarta|makassar|jayapura|pontianak/]]) if (rx.test(z)) return c;
+return 'RU';
+}
+function parseOnboardingBio(raw = '') {
+const s = String(raw || '').trim(), low = s.toLowerCase(), v = {}, f = new Set();
+if (!s) return { matchedCount: 0, fields: [], values: v };
+const am = low.match(/\b(1[89]|[2-7]\d|8[0-5])\b/);
+if (am) { const a = Number(am[1]); v.ageGroup = a < 30 ? '18_29' : a < 40 ? '30_39' : a < 50 ? '40_49' : '50_plus'; f.add('onbFieldAge'); }
+for (const [c, tr, rx] of [
+['RU', 'friday', /казан|уф[ае]|махачкал|грозн|татар|башкир|дагест|kazan|ufa/],
+['RU', null, /москв|питер|спб|росси|тул|екатерин|новосиб|краснодар|сочи|moscow|russia/],
+['AE', 'friday', /дуба[йе]|абу-даби|шардж|оаэ|dubai|abu dhabi|sharjah|\buae\b/],
+['IN', 'dharma', /инди|мумба|дели|бангалор|india|mumbai|delhi|jaipur|bengaluru/],
+['CN', 'eastern', /кита|пекин|шанха|шэньчжэн|china|beijing|shanghai|shenzhen/],
+['EG', 'friday', /каир|егип|александр|cairo|egypt/],
+['IR', 'friday', /тегеран|иран|исфахан|tehran|iran/],
+['ID', 'friday', /джакарт|бали|индонез|jakarta|bali|indonesia/],
+['BR', 'sunday', /бразил|сан-паул|рио|brazil|sao paulo|rio/],
+['ZA', 'sunday', /юар|кейптаун|йоханнес|south africa|cape town/],
+['ET', 'sunday', /эфиоп|аддис|ethiopia|addis/]
+]) if (rx.test(low)) { v.country = c; f.add('onbFieldCountry'); if (tr) { v.tradition = tr; f.add('onbFieldTradition'); } break; }
+for (const [tr, rx] of [['friday', /мусульман|ислам|пятниц|намаз|рамадан|muslim|islam|friday|ramadan/], ['sunday', /православ|христиан|храм|церков|воскресн|orthodox|christian|church/], ['dharma', /индуиз|пудж|дхарм|аюрвед|hindu|puja|dharma/], ['eastern', /яншэн|цигун|конфуц|4-2-1|yangsheng/], ['secular', /светск|агностик|без религ|secular/]]) if (rx.test(low)) { v.tradition = tr; f.add('onbFieldTradition'); break; }
+if (/не замуж|одна|развод|развед|вдов|single|divorc|widow|unmarried/.test(low)) { v.hasPartner = false; f.add('onbFsFamily'); }
+else if (/муж|замуж|супруг|married|husband|spouse/.test(low)) { v.hasPartner = true; f.add('onbFsFamily'); }
+if (/без дет|нет дет|no kids|childfree/.test(low)) { v.hasKids = false; f.add('onbFsFamily'); }
+else if (/дет|ребен|ребён|сын|доч|малыш|двое|трое|декрет|kid|child|son|daughter|toddler/.test(low)) { v.hasKids = true; f.add('onbFsFamily'); }
+if (/мам|пап|родител|свекров|бабуш|старш|parent|mother|father|in-law|elder/.test(low)) { v.hasParents = true; f.add('onbFsFamily'); }
+if (/нян|сиделк|домработн|помощниц|nanny|caregiver|helper|maid/.test(low)) { v.supportMode = 'helpers'; f.add('onbFieldSupport'); }
+else if (/сама|своими сил|скромн|без нян|соседк|общин|modest|no nanny|kin/.test(low)) { v.supportMode = 'kin'; f.add('onbFieldSupport'); }
+if (/студент|вуз|декрет|домохоз|не работа|пенси|student|homemaker|retired|maternity/.test(low)) { v.workMode = 'home'; f.add('onbFsWork'); }
+else if (/бизнес|своё дело|стартап|ип|основател|founder|business|startup/.test(low)) { v.workMode = 'business'; f.add('onbFsWork'); }
+else if (/врач|учител|работ|офис|найм|менедж|инженер|doctor|teacher|manager|engineer/.test(low)) { v.workMode = 'career'; f.add('onbFsWork'); }
+return { matchedCount: f.size, fields: [...f], values: v };
+}
 const parseMinutes = (s) => {
 if (typeof s !== 'string' || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(s)) return null;
 const [h, m] = s.split(':').map(Number);
@@ -75,12 +115,13 @@ const t = I18N[lang] || I18N.ru, [sosH, frW, kidW, frG] = t.viralCards, alt = t.
 const hasP = opts.hasPartner !== false, hasK = opts.hasKids !== false;
 return hasP ? [sosH, frW, hasK ? kidW : alt.weekendPartner, frG] : [frW, hasK ? kidW : alt.kinCare, alt.politeBoundary, frG];
 }
+const restoreTextOf = (t, rk, supportMode) => (rk === 'bath' && supportMode === 'kin' ? t.kinBathAnchor : t.restoreAnchors[rk]);
 function buildPersonalMemorySummary(prof, lang = 'ru') {
 const t = I18N[lang] || I18N.ru;
 const tm = (prof && prof.team && prof.team[lang]) || t.delegatesDefault;
 const rk = RESTORES.includes(prof && prof.restorePref) ? prof.restorePref : 'tea';
 const parts = [prof?.hasPartner === false ? null : tm.partner, prof?.hasKids === false ? null : tm.kids].filter(Boolean);
-return t.memoryLine(parts.length ? parts.join(' · ') : tm.me, t.restoreAnchors[rk]);
+return t.memoryLine(parts.length ? parts.join(' · ') : tm.me, restoreTextOf(t, rk, prof?.supportMode));
 }
 function detectTimeOverlaps(items) {
 const byDay = new Map();
@@ -293,7 +334,7 @@ const ritualMode = opts.ritualMode === 'evening' ? 'evening' : 'morning';
 const isSoft = cyclePhase === 'sensitive' || cyclePhase === 'rest';
 const isEn = lang === 'en';
 const t = I18N[lang] || I18N.ru;
-const anchor = t.restoreAnchors[restorePref];
+const anchor = restoreTextOf(t, restorePref, opts.supportMode);
 const { conflicts } = detectTimeOverlaps(existingItems);
 const trimmed = String(rawText || '').trim();
 const selfTxt = (fb) => (!opts.restorePref ? fb : isEn
@@ -363,10 +404,21 @@ const restorePref = RESTORES.includes(opts.restorePref) ? opts.restorePref : 'te
 const hasPartner = opts.hasPartner !== false;
 const hasKids = opts.hasKids !== false;
 const trackCycle = opts.trackCycle !== false;
+const country = COUNTRIES.includes(opts.country) ? opts.country : detectCountryFromTimezone();
+const ageGroup = AGE_GROUPS.includes(opts.ageGroup) ? opts.ageGroup : '30_39';
+const tradition = TRADITIONS.includes(opts.tradition) ? opts.tradition : COUNTRY_DEFAULTS[country] || 'secular';
+const supportMode = SUPPORTS.includes(opts.supportMode) ? opts.supportMode : 'kin';
 const workMode = WORK_MODES.includes(opts.workMode) ? opts.workMode : opts.isBusiness ? 'business' : opts.isWorking === false ? 'home' : 'career';
-Object.assign(b, { ownerRu: name, ownerEn: name, workMode, hasPartner, hasKids, trackCycle, pain, restorePref, energy: pain === 'overload' || pain === 'noself' ? 'low' : 'steady' });
+const famH = opts.familyHealth !== false;
+const healthOpts = { me: true, kids: Boolean(famH && hasKids), partner: Boolean(famH && hasPartner), parents: Boolean(famH && opts.hasParents) };
+Object.assign(b, { ownerRu: name, ownerEn: name, workMode, hasPartner, hasKids, trackCycle, country, ageGroup, tradition, supportMode, healthOpts, pain, restorePref, energy: pain === 'overload' || pain === 'noself' ? 'low' : 'steady' });
 b.team.ru.partner = hasPartner ? 'Муж и семья' : 'Подруга и близкие';
 b.team.en.partner = hasPartner ? 'Husband & Family' : 'Best Friend & Kin';
+if (supportMode === 'kin') { b.team.ru.caregiver = I18N.ru.kinHelperLabel; b.team.en.caregiver = I18N.en.kinHelperLabel; }
+if (tradition === 'friday') {
+const trIt = b.items.find((i) => i.id === 'c2');
+if (trIt) Object.assign(trIt, { day: 'FRI', ru: 'Благословенная пятница: семейный обед и тепло близких', en: 'Blessed Friday family meal & closeness' });
+}
 if (!hasPartner) b.items = b.items.filter((i) => i.id !== 'c3');
 if (hasKids) b.items.push(makeStep({ id: 'onb_kids', pillar: 'family.kids', synergyPillars: ['self.soul'], day: 'WED', start: '20:00', end: '20:40', goal: 'mind', recurring: true, protected: true, ru: 'Тёплый вечерний разговор или чтение с детьми', en: 'Warm evening story & talk with kids', delegate: 'me' }));
 if (opts.hasParents) b.items.push(makeStep({ id: 'onb_parents', pillar: 'family.parents', day: 'THU', start: '11:00', end: '12:00', goal: 'body', recurring: true, protected: true, ru: 'Звонок заботы старшим родителям', en: 'Warm check-in call with aging parents', delegate: 'caregiver' }));
@@ -438,6 +490,9 @@ if (!s) return structuredClone(fbg);
 return { id: gid, soul: gid === 'soul', kickerRu: String(s.kickerRu || fbg.kickerRu).slice(0, 90), kickerEn: String(s.kickerEn || fbg.kickerEn).slice(0, 90), membersRu: String(s.membersRu || fbg.membersRu).slice(0, 160), membersEn: String(s.membersEn || fbg.membersEn).slice(0, 160), titleRu: String(s.titleRu || fbg.titleRu).slice(0, 140), titleEn: String(s.titleEn || fbg.titleEn).slice(0, 140), horizonRu: String(s.horizonRu || fbg.horizonRu).slice(0, 460), horizonEn: String(s.horizonEn || fbg.horizonEn).slice(0, 460) };
 });
 const cpT = (l) => { const s = (raw.team && raw.team[l]) || fb.team[l], out = {}; for (const k of DELEGATES) out[k] = String(s[k] || fb.team[l][k]).slice(0, 70); return out; };
+const defCountry = COUNTRIES.includes(raw.country) ? raw.country : fb.country || detectCountryFromTimezone();
+const hoRaw = raw.healthOpts && typeof raw.healthOpts === 'object' ? raw.healthOpts : {};
+const hdRaw = raw.healthDone && typeof raw.healthDone === 'object' ? raw.healthDone : {};
 return {
 id: fb.id, labelRu: fb.labelRu, labelEn: fb.labelEn,
 ownerRu: String(raw.ownerRu || fb.ownerRu).slice(0, 90), ownerEn: String(raw.ownerEn || fb.ownerEn).slice(0, 90),
@@ -445,6 +500,12 @@ workMode: WORK_MODES.includes(raw.workMode) ? raw.workMode : fb.workMode || 'bus
 hasPartner: raw.hasPartner !== undefined ? Boolean(raw.hasPartner) : fb.hasPartner !== false,
 hasKids: raw.hasKids !== undefined ? Boolean(raw.hasKids) : fb.hasKids !== false,
 trackCycle: raw.trackCycle !== undefined ? Boolean(raw.trackCycle) : fb.trackCycle !== false,
+country: defCountry,
+ageGroup: AGE_GROUPS.includes(raw.ageGroup) ? raw.ageGroup : fb.ageGroup || '40_49',
+tradition: TRADITIONS.includes(raw.tradition) ? raw.tradition : fb.tradition || COUNTRY_DEFAULTS[defCountry] || 'secular',
+supportMode: SUPPORTS.includes(raw.supportMode) ? raw.supportMode : fb.supportMode || 'helpers',
+healthOpts: { me: hoRaw.me !== false, kids: Boolean(hoRaw.kids), partner: Boolean(hoRaw.partner), parents: Boolean(hoRaw.parents) },
+healthDone: { me: Boolean(hdRaw.me), kids: Boolean(hdRaw.kids), partner: Boolean(hdRaw.partner), parents: Boolean(hdRaw.parents) },
 energy: ENERGIES.includes(raw.energy) ? raw.energy : fb.energy || 'steady',
 cyclePhase: CYCLES.includes(raw.cyclePhase) ? raw.cyclePhase : fb.cyclePhase || 'rise',
 restorePref: RESTORES.includes(raw.restorePref) ? raw.restorePref : fb.restorePref || 'tea',
@@ -478,7 +539,7 @@ if (raw.profiles && typeof raw.profiles === 'object') { for (const k of Object.k
 if (Array.isArray(raw.items)) { b.profiles[b.activeProfileId] = sanitizeProfileData(raw, presets[b.activeProfileId]); return b; }
 return null;
 }
-const ENGINE = { parseMinutes, formatMinutes, normalizeInterval, detectCircadianMode, recordGentleAction, getConnectionSparks, getContextualViralCards, buildPersonalMemorySummary, buildStoryCardSpec, detectTimeOverlaps, computePillarTrafficLights, getItemSynergies, evaluateCanvasSpotlight, findFreeSlotForWork, resolveFirstOverlap, resolveAllOverlaps, computeReclaimedHours, computeHarmonyScore, parseChaosText, extractFirstName, buildDailyCoachResponse, applyQuickOnboarding, activateTrialSubscription, rolloverWeekItems, generateIcsContent, validateImportedState, buildDefaultAppState };
+const ENGINE = { parseMinutes, formatMinutes, normalizeInterval, detectCircadianMode, detectCountryFromTimezone, parseOnboardingBio, buildFamilyHealthCards, recordGentleAction, getConnectionSparks, getContextualViralCards, buildPersonalMemorySummary, buildStoryCardSpec, detectTimeOverlaps, computePillarTrafficLights, getItemSynergies, evaluateCanvasSpotlight, findFreeSlotForWork, resolveFirstOverlap, resolveAllOverlaps, computeReclaimedHours, computeHarmonyScore, parseChaosText, extractFirstName, buildDailyCoachResponse, applyQuickOnboarding, activateTrialSubscription, rolloverWeekItems, generateIcsContent, validateImportedState, buildDefaultAppState };
 if (typeof window !== 'undefined') window.LADY_ZI_ENGINE = ENGINE;
 if (typeof module !== 'undefined' && module.exports) module.exports = ENGINE;
 if (typeof document === 'undefined') return;
@@ -511,16 +572,25 @@ try { tgWebApp?.ready(); tgWebApp?.expand(); } catch (_) {}
 const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} };
 const activeProfile = () => state.profiles[state.activeProfileId] || state.profiles.brics_zinaida;
 const getT = () => I18N[state.lang] || I18N.ru;
-const getTeam = () => activeProfile().team?.[state.lang] || getT().delegatesDefault;
+const getTeam = () => {
+const p = activeProfile(), t = getT(), base = p.team?.[state.lang] || t.delegatesDefault;
+return p.supportMode === 'kin' ? { ...base, caregiver: t.kinHelperLabel } : base;
+};
 const profOpts = (p = activeProfile()) => ({ hasPartner: p.hasPartner !== false, hasKids: p.hasKids !== false });
 const qVal = (n, fb = '') => document.querySelector(`input[name="${n}"]:checked`)?.value || fb;
+const fillSel = (id, obj, val) => { const s = $(id); s.replaceChildren(); for (const [k, l] of Object.entries(obj)) { const o = mk('option', '', l); o.value = k; s.appendChild(o); } if (val) s.value = val; return s; };
 const getRitualMode = () => (state.ritualMode === 'morning' || state.ritualMode === 'evening' ? state.ritualMode : detectCircadianMode());
 const titleOf = (it) => (state.lang === 'en' ? it.en : it.ru);
 const noteOf = (it) => (state.lang === 'en' ? it.noteEn || it.noteRu || '' : it.noteRu || it.noteEn || '');
 const ownerOf = (p = activeProfile()) => (state.lang === 'en' ? p.ownerEn : p.ownerRu);
 const getPillarMeta = (pk) => {
-const raw = getT().pillars[pk];
-return !raw ? { kicker: pk, name: pk, desc: '', soul: false } : pk.startsWith('work.') ? raw[activeProfile().workMode] || raw.business : raw;
+const t = getT(), raw = t.pillars[pk], prof = activeProfile();
+if (!raw) return { kicker: pk, name: pk, desc: '', soul: false };
+if (pk.startsWith('work.')) return raw[prof.workMode] || raw.business;
+const tm = t.traditionMeta?.[prof.tradition];
+if (tm && pk === 'self.soul') return { ...raw, name: tm.soulName, desc: tm.soulDesc };
+if (tm && pk === 'family.traditions') return { ...raw, name: tm.famName, desc: tm.famDesc };
+return raw;
 };
 const formatSlotBadge = (it) => {
 const d = getT().daysShort[it.day] || it.day;
@@ -587,11 +657,11 @@ ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
 ctx.save(); ctx.shadowColor = 'rgba(36,23,38,0.09)'; ctx.shadowBlur = 46; ctx.shadowOffsetY = 16;
 rr(76, 86, w - 152, h - 172, 54); ctx.fillStyle = c.card; ctx.fill(); ctx.restore();
 rr(w / 2 - 56, 154, 112, 112, 34); ctx.fillStyle = c.accent; ctx.fill();
-ctx.fillStyle = '#ffffff'; ctx.font = '700 48px Lora, Georgia, serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+ctx.fillStyle = '#ffffff'; ctx.font = '700 48px Nunito, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
 ctx.fillText('Zi', w / 2, 212);
 rr(w / 2 - 220, 304, 440, 56, 28); ctx.fillStyle = c.soft; ctx.fill();
-ctx.fillStyle = c.accent; ctx.font = '600 23px Onest, sans-serif'; ctx.fillText(spec.kicker, w / 2, 333);
-ctx.fillStyle = c.ink; ctx.font = 'italic 500 46px Lora, Georgia, serif';
+ctx.fillStyle = c.accent; ctx.font = '600 23px Manrope, sans-serif'; ctx.fillText(spec.kicker, w / 2, 333);
+ctx.fillStyle = c.ink; ctx.font = '600 44px Nunito, sans-serif';
 const lines = []; let cur = '';
 for (const word of spec.quote.replace(/\s+/g, ' ').split(' ')) {
 const test = cur ? `${cur} ${word}` : word;
@@ -602,14 +672,14 @@ const shown = lines.slice(0, 7);
 let y = 635 - ((shown.length - 1) * 66) / 2;
 for (const ln of shown) { ctx.fillText(ln, w / 2, y); y += 66; }
 const pill = (py, txt) => {
-ctx.font = '600 26px Onest, sans-serif';
+ctx.font = '600 26px Manrope, sans-serif';
 const pw = Math.min(w - 230, Math.max(360, ctx.measureText(txt).width + 86));
 rr(w / 2 - pw / 2, py, pw, 64, 32); ctx.fillStyle = c.soft; ctx.fill();
 ctx.fillStyle = c.pillInk; ctx.fillText(txt, w / 2, py + 33);
 };
 pill(936, spec.rhythmPill);
 pill(1016, `${spec.gentlePill}  ·  ${spec.harmonyPill}`);
-ctx.fillStyle = c.muted; ctx.font = '500 23px Onest, sans-serif'; ctx.fillText(spec.footer, w / 2, 1188);
+ctx.fillStyle = c.muted; ctx.font = '500 23px Manrope, sans-serif'; ctx.fillText(spec.footer, w / 2, 1188);
 }
 async function shareOrDownloadStoryCard(customQuote = '') {
 const canvas = $('storyCanvas');
@@ -679,7 +749,7 @@ for (const [v, id] of [['rise', 'cycleBtnRise'], ['peak', 'cycleBtnPeak'], ['sen
 const trigWrap = $('ritualTriggersWrap'); trigWrap.replaceChildren();
 for (const tr of t.ritualTriggers) trigWrap.appendChild(mkBtn('btn btn-compact btn-subtle ritual-trigger-chip', tr.label, () => { $('ritualInput').value = tr.text; handleRitualDumpSubmit(tr.text); }));
 $('ritualInput').placeholder = t.ritualPlaceholder;
-const coach = lastCoachOverride && lastCoachOverride.lang === state.lang ? lastCoachOverride.data : buildDailyCoachResponse('', energy, state.lang, fn, prof.items, { cyclePhase: cycle, restorePref: prof.restorePref, ritualMode: mode, hasPartner: hasP });
+const coach = lastCoachOverride && lastCoachOverride.lang === state.lang ? lastCoachOverride.data : buildDailyCoachResponse('', energy, state.lang, fn, prof.items, { cyclePhase: cycle, restorePref: prof.restorePref, ritualMode: mode, hasPartner: hasP, supportMode: prof.supportMode });
 $('ritualCoachCard').setAttribute('data-energy-state', coach.energy);
 $('ritualProtectLoadBtn').hidden = !coach.protectLoad;
 $('closeDayBtn').hidden = !isEve;
@@ -722,7 +792,7 @@ setTexts({
 onbHeaderBtnLabel: t.onbHeaderBtn, paywallBtnLabel: isPlus ? t.paywallBtnActive : t.paywallBtnFree,
 footerPlusBtn: isPlus ? t.paywallBtnActive : t.mobNavPlusFree, profileBtnLabel: `${t.profileBtnPrefix} ${owner}`,
 paletteBtnLabel: t.palettes[curPal], langBtn: t.langSwitchTo, themeDarkLabel: t.themeSwitchDark, themeLightLabel: t.themeSwitchLight,
-jumpRitualLink: t.jumpRitual, jumpRadarLink: t.jumpRadar, jumpStrategyLink: t.jumpStrategy, jumpWeekLink: t.jumpWeek, jumpContoursLink: t.jumpContours, jumpGrantsLink: t.jumpGrants, jumpIndexLink: t.jumpIndex,
+jumpRitualLink: t.jumpRitual, jumpRadarLink: t.jumpRadar, jumpStrategyLink: t.jumpStrategy, jumpWeekLink: t.jumpWeek, jumpContoursLink: t.jumpContours, jumpHealthLink: t.jumpHealth, jumpGrantsLink: t.jumpGrants, jumpIndexLink: t.jumpIndex,
 mobNavRitualLbl: t.mobNavRitual, mobNavWeekLbl: t.mobNavWeek, mobNavContoursLbl: t.mobNavContours, mobNavPlusLbl: isPlus ? t.mobNavPlusActive : t.mobNavPlusFree,
 sigConflictsBadge: conflicts.length > 0 ? String(conflicts.length) : '✓',
 sigConflictsVal: conflicts.length > 0 ? t.sigConflictsActive(conflicts.length) : t.sigConflictsClear,
@@ -900,6 +970,42 @@ saveState(); renderAll();
 og.appendChild(card);
 }
 }
+function renderHealthShieldSection() {
+const t = getT(), prof = activeProfile(), ho = prof.healthOpts || { me: true };
+bindT(t, ['healthShieldTitle', 'healthShieldSub', 'hlthOptMeLbl', 'hlthOptKidsLbl', 'hlthOptPartnerLbl', 'hlthOptParentsLbl', 'hlthCountryLbl', 'hlthAgeLbl', 'healthDisclaimer']);
+$('hlthOptMe').checked = ho.me !== false;
+$('hlthOptKids').checked = Boolean(ho.kids);
+$('hlthOptPartner').checked = Boolean(ho.partner);
+$('hlthOptParents').checked = Boolean(ho.parents);
+fillSel('hlthCountrySelect', t.countries, COUNTRIES.includes(prof.country) ? prof.country : 'RU');
+fillSel('hlthAgeSelect', t.ageGroups, AGE_GROUPS.includes(prof.ageGroup) ? prof.ageGroup : '40_49');
+const grid = $('healthCardsGrid'); grid.replaceChildren();
+for (const c of buildFamilyHealthCards(prof, state.lang)) {
+const card = mk('article', `health-card${c.done ? ' is-checked-year' : ''}`);
+const cols = mk('div', 'health-cols'), cFree = mk('div', 'health-col health-col-free'), cPlus = mk('div', 'health-col health-col-plus');
+cFree.append(mk('span', 'health-col-tag', c.freeTag), mk('span', '', c.freeText));
+cPlus.append(mk('span', 'health-col-tag', c.plusTag), mk('span', '', c.plusText));
+cols.append(cFree, cPlus);
+const acts = mk('div', 'health-actions-row');
+acts.append(
+mkBtn('btn btn-compact btn-primary', t.healthBookBtn, () => {
+const slot = findFreeSlotForWork(prof.items, new Set(), 90);
+prof.items.unshift(makeStep({ id: uid('hlth'), pillar: c.pillar, synergyPillars: ['self.body'], ...slot, goal: 'body', protected: true, ru: c.task, en: c.task, delegate: c.key === 'parents' ? 'caregiver' : c.key === 'partner' ? 'partner' : 'me' }));
+saveState(); renderAll(); announceStatus((tr) => tr.healthBookedBanner);
+}),
+mkBtn('btn btn-compact btn-subtle', c.done ? t.healthMarkedDoneBtn : t.healthDoneBtn, () => {
+prof.healthDone = prof.healthDone || {};
+const next = !prof.healthDone[c.key];
+prof.healthDone[c.key] = next;
+if (next) { const r = recordGentleAction(prof, `hlth_${c.key}`); if (r.incremented) announceStatus((tr) => tr.gentleDayAddedBanner(r.count)); }
+saveState(); renderAll();
+}),
+mkBtn('btn btn-compact btn-subtle', t.healthShareBtn, () => openShareModal({ ru: c.task, en: c.task, day: 'WED', start: '09:30', end: '11:00', delegate: 'partner' }, c.scenario, c.title))
+);
+const top = mk('div'); top.append(mk('h3', 'pillar-name', c.title), cols);
+card.append(top, acts); grid.appendChild(card);
+}
+}
 function renderRadarSvg(scores, axes) {
 const svg = $('radarSvg'); svg.replaceChildren();
 svg.appendChild(svgEl('title', { id: 'radarChartTitle' }, state.lang === 'en' ? '5-Axis BRICS Women’s Harmony Radar' : 'Пятилучевая диаграмма Индекса женщины-лидера БРИКС'));
@@ -953,7 +1059,7 @@ tb.appendChild(tr);
 }
 const bio = $('bricsBioBox'); bio.replaceChildren();
 for (const ln of t.bricsBio) bio.appendChild(mk('p', '', ln));
-const url = window.location.protocol.startsWith('http') && window.location.href.length <= 52 ? window.location.href : 'https://jupiter-wisdom-tales.com';
+const url = window.location.protocol.startsWith('http') && !/localhost|127\.0\.0\.1/.test(window.location.hostname) && window.location.href.length <= 52 ? window.location.href : 'https://jupitergroop.github.io/lady-zi/';
 const mat = generateQrMatrix(url), n = mat.length, tot = n + 4, svg = svgEl('svg', { viewBox: `0 0 ${tot} ${tot}`, 'aria-hidden': 'true' });
 svg.appendChild(svgEl('rect', { width: tot, height: tot, fill: '#ffffff' }));
 for (let y = 0; y < n; y += 1) for (let x = 0; x < n; x += 1) if (mat[y][x]) svg.appendChild(svgEl('rect', { x: x + 2, y: y + 2, width: 1, height: 1, fill: '#0f172a' }));
@@ -979,18 +1085,29 @@ else { b.hidden = true; b.textContent = ''; }
 }
 function renderAll() {
 renderHeaderAndRadar(); renderDailyRitualSection(); renderCapturePanel(); renderStrategySection();
-renderWeekSection(); renderContoursAndGrants(); renderIndexAndAdvisor(); renderBricsModalContent();
+renderWeekSection(); renderContoursAndGrants(); renderHealthShieldSection(); renderIndexAndAdvisor(); renderBricsModalContent();
 renderPaywallContent(); applySpotlightClasses();
 }
+const ONB_HL_IDS = ['onbFieldCountry', 'onbFieldAge', 'onbFieldTradition', 'onbFieldSupport', 'onbFsFamily', 'onbFsWork'];
+function clearOnbSuggestions() { for (const id of ONB_HL_IDS) $(id)?.classList.remove('is-suggested'); }
 function openOnboardingDialog() {
-const t = getT(), prof = activeProfile();
-bindT(t, ['onbDialogTitle', 'onbDialogSub', 'onbNameLabel', 'onbFamilyLegend', 'onbHasPartnerLbl', 'onbHasKidsLbl', 'onbHasParentsLbl', 'onbTrackCycleLbl', 'onbWorkLegend', 'onbPainLegend', 'onbRestoreLegend', 'onbSubmitBtn']);
+const t = getT(), prof = activeProfile(), defC = COUNTRIES.includes(prof.country) ? prof.country : detectCountryFromTimezone();
+bindT(t, ['onbDialogTitle', 'onbDialogSub', 'onbSmartBioLbl', 'onbSmartBioHint', 'onbNameLabel', 'onbCountryLbl', 'onbAgeLbl', 'onbTraditionLbl', 'onbSupportLbl', 'onbFamilyLegend', 'onbHasPartnerLbl', 'onbHasKidsLbl', 'onbHasParentsLbl', 'onbTrackCycleLbl', 'onbFamilyHealthLbl', 'onbWorkLegend', 'onbPainLegend', 'onbRestoreLegend', 'onbSubmitBtn']);
 setTexts({ cancelOnbBtn: t.cancelBtn });
+clearOnbSuggestions();
+$('onbSmartBioInput').value = '';
+$('onbSmartBioInput').placeholder = t.onbSmartBioPlaceholder;
 $('onbNameInput').placeholder = t.onbNamePlaceholder;
 $('onbNameInput').value = tgWebApp?.initDataUnsafe?.user?.first_name || (state.activeProfileId === 'personal_clean' ? extractFirstName(ownerOf(prof)) : '') || '';
+fillSel('onbCountrySelect', t.countries, defC);
+fillSel('onbAgeSelect', t.ageGroups, AGE_GROUPS.includes(prof.ageGroup) ? prof.ageGroup : '30_39');
+fillSel('onbTraditionSelect', t.traditions, TRADITIONS.includes(prof.tradition) ? prof.tradition : COUNTRY_DEFAULTS[defC] || 'secular');
+fillSel('onbSupportSelect', t.supportModes, SUPPORTS.includes(prof.supportMode) ? prof.supportMode : 'kin');
+$('onbFieldCountry').classList.add('is-suggested');
 $('onbHasPartner').checked = prof.hasPartner !== false;
 $('onbHasKids').checked = prof.hasKids !== false;
 $('onbTrackCycle').checked = prof.trackCycle !== false;
+$('onbFamilyHealth').checked = true;
 renderChoiceList('onbWorkContainer', 'diag-opt-row', 'radio', 'onb_work_mode', 'onb_wm', t.onbWorkModes, (v) => v === (WORK_MODES.includes(prof.workMode) ? prof.workMode : 'career'));
 renderChoiceList('onbPainContainer', 'diag-opt-row', 'radio', 'onb_pain', 'onb_pain', t.onbPains, (v) => v === (prof.pain || 'overload'));
 renderChoiceList('onbRestoreContainer', 'diag-opt-row', 'radio', 'onb_restore', 'onb_res', t.onbRestores, (v) => v === (RESTORES.includes(prof.restorePref) ? prof.restorePref : 'tea'));
@@ -1001,7 +1118,7 @@ function handleRitualDumpSubmit(raw) {
 const clean = String(raw || '').trim();
 if (!clean) { $('ritualInput').focus(); return; }
 const prof = activeProfile();
-const resp = buildDailyCoachResponse(clean, prof.energy || 'steady', state.lang, extractFirstName(ownerOf(prof)), prof.items, { cyclePhase: prof.cyclePhase, restorePref: prof.restorePref, ritualMode: getRitualMode(), hasPartner: prof.hasPartner !== false });
+const resp = buildDailyCoachResponse(clean, prof.energy || 'steady', state.lang, extractFirstName(ownerOf(prof)), prof.items, { cyclePhase: prof.cyclePhase, restorePref: prof.restorePref, ritualMode: getRitualMode(), hasPartner: prof.hasPartner !== false, supportMode: prof.supportMode });
 prof.energy = resp.energy;
 if (resp.added.length) { prof.items.unshift(...resp.added); lastParsedBatch = resp.added; }
 lastCoachOverride = { lang: state.lang, data: resp };
@@ -1108,12 +1225,39 @@ openShareModal({ ru: c.task, en: c.task, day: 'FLEX', start: '', end: '', delega
 });
 for (const id of ['ritualPersonalizeBtn', 'openOnboardingBtn']) click(id, openOnboardingDialog);
 for (const [b, d] of [['cancelOnbBtn', 'onboardingDialog'], ['cancelPaywallBtn', 'paywallDialog'], ['cancelItemBtn', 'itemDialog'], ['cancelStrategyBtn', 'strategyDialog'], ['cancelProfileBtn', 'profileDialog']]) click(b, () => $(d).close());
+$('onbCountrySelect').addEventListener('change', (e) => {
+const c = e.target.value;
+if (COUNTRY_DEFAULTS[c]) { $('onbTraditionSelect').value = COUNTRY_DEFAULTS[c]; $('onbFieldTradition').classList.add('is-suggested'); }
+});
+$('onbSmartBioInput').addEventListener('input', (e) => {
+clearOnbSuggestions();
+const res = parseOnboardingBio(e.target.value), v = res.values, t = getT();
+if (v.country) $('onbCountrySelect').value = v.country;
+if (v.ageGroup) $('onbAgeSelect').value = v.ageGroup;
+if (v.tradition) $('onbTraditionSelect').value = v.tradition;
+else if (v.country && COUNTRY_DEFAULTS[v.country]) $('onbTraditionSelect').value = COUNTRY_DEFAULTS[v.country];
+if (v.supportMode) $('onbSupportSelect').value = v.supportMode;
+if (v.hasPartner !== undefined) $('onbHasPartner').checked = v.hasPartner;
+if (v.hasKids !== undefined) $('onbHasKids').checked = v.hasKids;
+if (v.hasParents !== undefined) $('onbHasParents').checked = v.hasParents;
+if (v.workMode) { const r = document.querySelector(`input[name="onb_work_mode"][value="${v.workMode}"]`); if (r) r.checked = true; }
+for (const fid of res.fields) $(fid)?.classList.add('is-suggested');
+$('onbSmartBioHint').textContent = res.matchedCount ? t.onbSmartMatchedHint(res.matchedCount) : t.onbSmartBioHint;
+});
+for (const [id, k] of [['hlthOptMe', 'me'], ['hlthOptKids', 'kids'], ['hlthOptPartner', 'partner'], ['hlthOptParents', 'parents']]) {
+$(id).addEventListener('change', (e) => { const p = activeProfile(); p.healthOpts = p.healthOpts || { me: true }; p.healthOpts[k] = e.target.checked; saveState(); renderHealthShieldSection(); });
+}
+$('hlthCountrySelect').addEventListener('change', (e) => { const p = activeProfile(); p.country = e.target.value; saveState(); renderHealthShieldSection(); });
+$('hlthAgeSelect').addEventListener('change', (e) => { const p = activeProfile(); p.ageGroup = e.target.value; saveState(); renderHealthShieldSection(); });
 $('onboardingForm').addEventListener('submit', (e) => {
 e.preventDefault();
 const nm = $('onbNameInput').value.trim();
 if (nm.length < 2) return;
 applyQuickOnboarding(state, {
-name: nm, hasPartner: $('onbHasPartner').checked, hasKids: $('onbHasKids').checked, hasParents: $('onbHasParents').checked, trackCycle: $('onbTrackCycle').checked,
+name: nm, country: $('onbCountrySelect').value, ageGroup: $('onbAgeSelect').value,
+tradition: $('onbTraditionSelect').value, supportMode: $('onbSupportSelect').value,
+hasPartner: $('onbHasPartner').checked, hasKids: $('onbHasKids').checked, hasParents: $('onbHasParents').checked,
+trackCycle: $('onbTrackCycle').checked, familyHealth: $('onbFamilyHealth').checked,
 workMode: qVal('onb_work_mode', 'career'), pain: qVal('onb_pain', 'overload'), restorePref: qVal('onb_restore', 'tea')
 });
 activeLens = 'all'; lastCoachOverride = null; saveState(); $('onboardingDialog').close(); renderAll(); announceStatus((tr) => tr.onbDoneBanner(nm));
@@ -1241,7 +1385,7 @@ document.addEventListener('click', (e) => { if (menu?.open && !menu.contains(e.t
 for (const b of menu.querySelectorAll('button, a')) b.addEventListener('click', () => { if (!['paletteBtn', 'langBtn', 'themeBtn'].includes(b.id)) menu.open = false; });
 for (const [lk, dr] of [['jumpStrategyLink', 'strategyDrawer'], ['jumpRadarLink', 'strategyDrawer'], ['jumpIndexLink', 'bricsDrawer'], ['jumpGrantsLink', 'bricsDrawer'], ['jumpAdvisorBtn', 'bricsDrawer']]) click(lk, () => { $(dr).open = true; });
 if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=6.1').then((r) => r.update()).catch(() => {}); });
+window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=6.2').then((r) => r.update()).catch(() => {}); });
 }
 renderAll();
 })();

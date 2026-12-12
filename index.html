@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
   <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch(_){}</script>
-  <meta name="theme-color" content="#9e2f5b" />
-  <meta name="description" content="Lady Zi — бережная ИИ-помощница женского баланса и семьи: 60-секундная голосовая разгрузка, тёплые карточки близким и живая карта недели. Автор системы: Зинаида Юпитер, DBA." />
+  <meta name="theme-color" content="#c84b39" />
+  <meta name="description" content="Lady Zi — бережная ИИ-помощница женского баланса и семьи: 60-секундная голосовая разгрузка, культурные уклады 10 стран БРИКС+, семейный щит здоровья (ОМС и чекапы) и живая неделя. Автор системы: Зинаида Юпитер, DBA." />
   <title>Lady Zi — Бережный баланс женщины и семьи</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=6.1" />
-  <script src="./data.js?v=6.1" defer></script>
-  <script src="./app.js?v=6.1" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=6.2" />
+  <script src="./data.js?v=6.2" defer></script>
+  <script src="./app.js?v=6.2" defer></script>
 </head>
 <body>
   <a href="#mainCanvas" class="skip-link visually-hidden">Перейти к пространству</a>
@@ -60,7 +60,7 @@
                 <span id="profileBtnLabel">Профиль: Зинаида Юпитер, DBA</span>
               </button>
               <button type="button" id="paletteBtn" class="menu-item-btn">
-                <span id="paletteBtnLabel">Палитра: Пион</span>
+                <span id="paletteBtnLabel">Палитра: Paired</span>
               </button>
               <div class="menu-inline-pair">
                 <button type="button" id="langBtn" class="menu-item-btn" aria-label="Switch language / Переключить язык">English</button>
@@ -70,7 +70,7 @@
                 </button>
               </div>
               <hr class="menu-divider" />
-              <a href="./brandbook.html?v=6.1" id="brandbookLink" class="menu-item-btn">
+              <a href="./brandbook.html?v=6.2" id="brandbookLink" class="menu-item-btn">
                 <span id="brandbookBtnLabel">Брендбук</span>
               </a>
               <button type="button" id="openBricsBtn" class="menu-item-btn">
@@ -88,6 +88,7 @@
         <a href="#dailyRitualSection" id="jumpRitualLink" class="jump-link">Сегодня</a>
         <a href="#weekSection" id="jumpWeekLink" class="jump-link">Неделя</a>
         <a href="#contoursSection" id="jumpContoursLink" class="jump-link">Три сферы</a>
+        <a href="#healthShieldSection" id="jumpHealthLink" class="jump-link">Щит здоровья</a>
         <a href="#strategySection" id="jumpStrategyLink" class="jump-link">Стратегия «Мы»</a>
         <a href="#radarSection" id="jumpRadarLink" class="jump-link">Подсветка связей</a>
         <a href="#bricsIndexSection" id="jumpIndexLink" class="jump-link">Индекс гармонии</a>
@@ -339,6 +340,47 @@
             <div id="gridWork" class="contour-pillars-stack"></div>
           </div>
         </div>
+      </section>
+
+      <!-- SECTION 2.5: Opt-In Family Preventive Health & Cancer Screening Shield (Free OMS vs Recommended) -->
+      <section id="healthShieldSection" class="canvas-block">
+        <div class="section-head">
+          <div>
+            <h2 id="healthShieldTitle" class="section-title">Семейный щит здоровья и онкоскрининга</h2>
+            <p id="healthShieldSub" class="section-sub">Включи тех, о ком хочешь помнить: что положено бесплатно по ОМС / госпрограмме страны, а что желательно дополнительно.</p>
+          </div>
+        </div>
+
+        <div class="health-controls-bar">
+          <div class="health-toggles-row" role="group" aria-labelledby="healthShieldTitle">
+            <div class="checkbox-inline-row">
+              <input type="checkbox" id="hlthOptMe" value="1" checked />
+              <label id="hlthOptMeLbl" for="hlthOptMe">Моё здоровье</label>
+            </div>
+            <div class="checkbox-inline-row">
+              <input type="checkbox" id="hlthOptKids" value="1" />
+              <label id="hlthOptKidsLbl" for="hlthOptKids">Дети по графику</label>
+            </div>
+            <div class="checkbox-inline-row">
+              <input type="checkbox" id="hlthOptPartner" value="1" />
+              <label id="hlthOptPartnerLbl" for="hlthOptPartner">Муж (чекап и прививки)</label>
+            </div>
+            <div class="checkbox-inline-row">
+              <input type="checkbox" id="hlthOptParents" value="1" />
+              <label id="hlthOptParentsLbl" for="hlthOptParents">Родители 60+ (прививки)</label>
+            </div>
+          </div>
+
+          <div class="health-meta-selects">
+            <label id="hlthCountryLbl" for="hlthCountrySelect" class="visually-hidden">Страна госпрограммы</label>
+            <select id="hlthCountrySelect" class="health-mini-select"></select>
+            <label id="hlthAgeLbl" for="hlthAgeSelect" class="visually-hidden">Возрастная группа</label>
+            <select id="hlthAgeSelect" class="health-mini-select"></select>
+          </div>
+        </div>
+
+        <div id="healthCardsGrid" class="health-shield-grid"></div>
+        <p id="healthDisclaimer" class="health-disclaimer">Информационно-профилактический календарь на основе открытых национальных стандартов; индивидуальный план обследований и вакцинации назначает врач.</p>
       </section>
 
       <!-- CALM EXPANDABLE LAYER A: Family Strategy "We" (1–3–5 Years), Connection Radar & Chat Triage -->
@@ -900,12 +942,40 @@
       </p>
 
       <form id="onboardingForm" action="#dailyRitualSection" method="post" aria-labelledby="onbDialogTitle">
+        <div class="smart-bio-box" id="smartBioBox">
+          <label id="onbSmartBioLbl" for="onbSmartBioInput">Опиши себя одной фразой (по желанию — анкета подсветится сама):</label>
+          <input type="text" id="onbSmartBioInput" name="smart_bio" class="form-input" maxlength="220" placeholder="Например: Казань, 44 года, муж и двое детей, пятница наш день, родители…" />
+          <p id="onbSmartBioHint" class="smart-bio-hint">Страна и программа здоровья выставлены априори по региону устройства — можно изменить любой пункт.</p>
+        </div>
+
         <div class="form-field">
           <label id="onbNameLabel" for="onbNameInput">1. Как к тебе обращаться по-тёплому? *</label>
           <input type="text" id="onbNameInput" name="first_name" class="form-input" required minlength="2" maxlength="60" autocomplete="given-name" placeholder="Например: Анна" autofocus />
         </div>
 
-        <fieldset class="radio-fieldset">
+        <div class="form-row-2col">
+          <div class="form-field" id="onbFieldCountry">
+            <label id="onbCountryLbl" for="onbCountrySelect">Страна (определена априори)</label>
+            <select id="onbCountrySelect" name="country" class="form-select"></select>
+          </div>
+          <div class="form-field" id="onbFieldAge">
+            <label id="onbAgeLbl" for="onbAgeSelect">Возрастное окно (для скринингов)</label>
+            <select id="onbAgeSelect" name="age_group" class="form-select"></select>
+          </div>
+        </div>
+
+        <div class="form-row-2col">
+          <div class="form-field" id="onbFieldTradition">
+            <label id="onbTraditionLbl" for="onbTraditionSelect">Традиция тишины и дня семьи</label>
+            <select id="onbTraditionSelect" name="tradition" class="form-select"></select>
+          </div>
+          <div class="form-field" id="onbFieldSupport">
+            <label id="onbSupportLbl" for="onbSupportSelect">На кого опираешься в быту</label>
+            <select id="onbSupportSelect" name="support_mode" class="form-select"></select>
+          </div>
+        </div>
+
+        <fieldset class="radio-fieldset" id="onbFsFamily">
           <legend id="onbFamilyLegend" class="radio-group-legend">2. Кто в твоей главной команде жизни?</legend>
           <div class="radio-grid">
             <div class="checkbox-inline-row">
@@ -922,12 +992,16 @@
             </div>
             <div class="checkbox-inline-row">
               <input type="checkbox" id="onbTrackCycle" name="track_cycle" value="1" checked />
-              <label id="onbTrackCycleLbl" for="onbTrackCycle">Учитывать фазы цикла (или биоритм без цикла)</label>
+              <label id="onbTrackCycleLbl" for="onbTrackCycle">Фазы женского цикла (или биоритм без цикла)</label>
             </div>
+          </div>
+          <div class="checkbox-inline-row">
+            <input type="checkbox" id="onbFamilyHealth" name="family_health" value="1" checked />
+            <label id="onbFamilyHealthLbl" for="onbFamilyHealth">Включить график чекапов и прививок близких (ОМС и желательно)</label>
           </div>
         </fieldset>
 
-        <fieldset class="radio-fieldset">
+        <fieldset class="radio-fieldset" id="onbFsWork">
           <legend id="onbWorkLegend" class="radio-group-legend">3. Твой ритм занятости сейчас:</legend>
           <div id="onbWorkContainer" class="diag-options-list"></div>
         </fieldset>
