@@ -6,14 +6,14 @@
 <meta name="color-scheme" content="light dark" />
   <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch(_){}</script>
 <meta name="theme-color" content="#cf2d68" />
-<meta name="description" content="Lady Zi — бережная ИИ-помощница женского баланса и семьи: 60-секундная голосовая разгрузка, культурные уклады 10 стран БРИКС+, семейный щит здоровья (ОМС и чекапы) и живая неделя. Автор системы: Зинаида Юпитер, DBA." />
+<meta name="description" content="Lady Zi — бережная ИИ-помощница женского баланса и семьи: 60-секундная голосовая разгрузка, этапы жизни, календарь возрастных чекапов здоровья и живая неделя. Автор системы: Зинаида Юпитер, DBA." />
 <title>Lady Zi — Бережный баланс женщины и семьи</title>
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="icon" href="./icon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="./icon.svg" />
-<link rel="stylesheet" href="./styles.css?v=11.8" />
-<script src="./data.js?v=11.8" defer></script>
-<script src="./app.js?v=11.8" defer></script>
+<link rel="stylesheet" href="./styles.css?v=11.9" />
+<script src="./data.js?v=11.9" defer></script>
+<script src="./app.js?v=11.9" defer></script>
 </head>
 <body>
 <a href="#mainCanvas" class="skip-link visually-hidden">Перейти к пространству</a>
@@ -560,8 +560,8 @@ placeholder="Напиши всё, что крутится в голове: ус�
 <section id="healthShieldSection" class="canvas-block">
 <div class="section-head">
 <div>
-<h2 id="healthShieldTitle" class="section-title">Семейный щит здоровья и онкоскрининга</h2>
-<p id="healthShieldSub" class="section-sub">Включи тех, о ком хочешь помнить: что положено бесплатно по ОМС / госпрограмме страны, а что желательно дополнительно.</p>
+<h2 id="healthShieldTitle" class="section-title">Календарь здоровья и профилактических обследований</h2>
+<p id="healthShieldSub" class="section-sub">Включи близких, о ком хочешь помнить: проверенные медицинские стандарты и возрастные нормативы обследований (страна определяется автоматически).</p>
 </div>
 </div>
 <div class="health-controls-bar">
@@ -572,7 +572,7 @@ placeholder="Напиши всё, что крутится в голове: ус�
 </div>
 <div class="checkbox-inline-row">
 <input type="checkbox" id="hlthOptKids" value="1" />
-<label id="hlthOptKidsLbl" for="hlthOptKids">Дети по графику</label>
+<label id="hlthOptKidsLbl" for="hlthOptKids">Дети (0–17 лет)</label>
 </div>
 <div class="checkbox-inline-row">
 <input type="checkbox" id="hlthOptPartner" value="1" />
@@ -580,13 +580,12 @@ placeholder="Напиши всё, что крутится в голове: ус�
 </div>
 <div class="checkbox-inline-row">
 <input type="checkbox" id="hlthOptParents" value="1" />
-<label id="hlthOptParentsLbl" for="hlthOptParents">Родители 60+ (прививки)</label>
+<label id="hlthOptParentsLbl" for="hlthOptParents">Старшие родители 60+</label>
 </div>
 </div>
 <div class="health-meta-selects">
-<label id="hlthCountryLbl" for="hlthCountrySelect" class="visually-hidden">Страна госпрограммы</label>
-<select id="hlthCountrySelect" class="health-mini-select"></select>
-<label id="hlthAgeLbl" for="hlthAgeSelect" class="visually-hidden">Возрастная группа</label>
+<span id="hlthAutoLocBadge" class="gentle-days-pill">Медицинский стандарт: Россия</span>
+<label id="hlthAgeLbl" for="hlthAgeSelect" class="visually-hidden">Возрастное окно</label>
 <select id="hlthAgeSelect" class="health-mini-select"></select>
 <button type="button" id="openDoctorReportBtn" class="btn btn-compact btn-primary">
 <span id="doctorOpenBtn">Памятка к врачу (1 стр.)</span>
@@ -594,7 +593,7 @@ placeholder="Напиши всё, что крутится в голове: ус�
 </div>
 </div>
 <div id="healthCardsGrid" class="health-shield-grid"></div>
-<p id="healthDisclaimer" class="health-disclaimer">Информационно-профилактический календарь на основе открытых национальных стандартов; индивидуальный план обследований и вакцинации назначает врач.</p>
+<p id="healthDisclaimer" class="health-disclaimer">Общие медицинские рекомендации по возрасту на основе национальных клинических нормативов (индивидуальные назначения делает врач).</p>
 </section>
 <details id="strategyDrawer" class="sanctuary-drawer">
 <summary class="sanctuary-drawer-summary">
@@ -1118,6 +1117,7 @@ placeholder="Например: В школьном чате олимпиада �
 <label id="onbBirthLbl" for="onbBirthInput">Дата рождения (по желанию — сами определим знак Зодиака и чекапы по возрасту):</label>
 <input type="date" id="onbBirthInput" name="birth_date" class="form-input" autocomplete="bday" min="1925-01-01" max="2015-12-31" aria-describedby="onbBirthDetectedHint" />
 <p id="onbBirthDetectedHint" class="bday-detected-pill" aria-live="polite" hidden></p>
+<p id="onbAutoLocPill" class="bday-detected-pill" aria-live="polite">Местоположение определено автоматически: Россия</p>
 </div>
 </div>
 <div class="onb-step-pane" data-step-pane="2">
@@ -1148,7 +1148,7 @@ placeholder="Например: В школьном чате олимпиада �
 </div>
 <div class="checkbox-inline-row">
 <input type="checkbox" id="onbFamilyHealth" name="family_health" value="1" checked />
-<label id="onbFamilyHealthLbl" for="onbFamilyHealth">Чекапы семьи (ОМС)</label>
+<label id="onbFamilyHealthLbl" for="onbFamilyHealth">Календарь чекапов и прививок</label>
 </div>
 <div class="checkbox-inline-row">
 <input type="checkbox" id="onbEnableMystic" name="enable_mystic" value="1" checked />
@@ -1172,7 +1172,7 @@ placeholder="Например: В школьном чате олимпиада �
 </details>
 </fieldset>
 <details class="onb-more-details">
-<summary id="onbMoreSummary" class="onb-more-summary">Страна, ОМС и знак Зодиака</summary>
+<summary id="onbMoreSummary" class="onb-more-summary">Местоположение, уклад семьи и знак Зодиака</summary>
 <div class="onb-more-body">
 <div class="smart-bio-box" id="smartBioBox">
 <label id="onbSmartBioLbl" for="onbSmartBioInput">Опиши себя одной фразой (по желанию):</label>
@@ -1461,7 +1461,7 @@ placeholder="Например: В школьном чате олимпиада �
 <button type="submit" value="close" class="icon-btn" aria-label="Закрыть">✕</button>
 </form>
 </div>
-<p id="doctorDialogSub" class="pillar-desc">Готовая сводка твоего этапа, отмеченных симптомов, сна и чекапов ОМС — чтобы на приёме за 10 минут ничего не забыть.</p>
+<p id="doctorDialogSub" class="pillar-desc">Готовая сводка твоего возраста, этапа, симптомов, сна и рекомендуемых обследований — чтобы на приёме за 10 минут ничего не забыть.</p>
 <div id="doctorReportBody" class="doctor-report-box"></div>
 <div class="dialog-footer">
 <button type="button" id="doctorCopyBtn" class="btn btn-subtle">Скопировать текст</button>

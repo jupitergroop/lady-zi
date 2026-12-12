@@ -96,9 +96,11 @@ sand: ['#f7f2ea', '#e8eef7', '#161920', '#5c6270', '#2f4a73', '#e6ecf5', '#21365
 lavender: ['#f5f4fd', '#e6e2ff', '#1a182b', '#5f5b78', '#5544c4', '#edeaff', '#4132a0'],
 paper: ['#f5f6fa', '#e6ebf5', '#161821', '#5e6373', '#243b6b', '#eaeff8', '#192a4f']
 };
-function detectCountryFromTimezone(tz = '') {
+function detectCountryFromTimezone(tz = '', langHint = '') {
 const z = String(tz || (typeof Intl !== 'undefined' ? Intl.DateTimeFormat().resolvedOptions().timeZone : '') || '').toLowerCase();
-for (const [c, rx] of [['BR', /sao_paulo|fortaleza|recife|manaus|belem|cuiaba|bahia/], ['IN', /kolkata|calcutta/], ['CN', /shanghai|chongqing|harbin|urumqi|hong_kong/], ['ZA', /johannesburg/], ['EG', /cairo/], ['ET', /addis_ababa/], ['IR', /tehran/], ['AE', /dubai|muscat/], ['ID', /jakarta|makassar|jayapura|pontianak/]]) if (rx.test(z)) return c;
+for (const [c, rx] of [['RU', /moscow|kaliningrad|samara|volgograd|saratov|astrakhan|ulyanovsk|kirov|yekaterinburg|omsk|novosibirsk|barnaul|tomsk|novokuznetsk|krasnoyarsk|irkutsk|chita|yakutsk|khandyga|vladivostok|ust-nera|magadan|sakhalin|srednekolymsk|kamchatka|anadyr|simferopol/], ['BR', /sao_paulo|fortaleza|recife|manaus|belem|cuiaba|bahia/], ['IN', /kolkata|calcutta/], ['CN', /shanghai|chongqing|harbin|urumqi|hong_kong/], ['ZA', /johannesburg/], ['EG', /cairo/], ['ET', /addis_ababa/], ['IR', /tehran/], ['AE', /dubai|muscat/], ['ID', /jakarta|makassar|jayapura|pontianak/]]) if (rx.test(z)) return c;
+const lg = String(langHint || (typeof navigator !== 'undefined' ? navigator.language : '') || '').toLowerCase();
+for (const [c, rx] of [['RU', /^ru/], ['BR', /pt-br/], ['CN', /^zh/], ['IN', /^hi|-in$/], ['ID', /^id/], ['IR', /^fa/], ['AE', /-ae$/], ['EG', /-eg$/], ['ZA', /-za$/], ['ET', /^am|-et$/]]) if (rx.test(lg)) return c;
 return 'RU';
 }
 function parseBirthParts(raw = '') {
@@ -1507,12 +1509,15 @@ og.appendChild(card);
 }
 function renderHealthShieldSection() {
 const t = getT(), prof = activeProfile(), ho = prof.healthOpts || { me: true };
-bindT(t, ['healthShieldTitle', 'healthShieldSub', 'hlthOptMeLbl', 'hlthOptKidsLbl', 'hlthOptPartnerLbl', 'hlthOptParentsLbl', 'hlthCountryLbl', 'hlthAgeLbl', 'doctorOpenBtn', 'healthDisclaimer']);
+if (!COUNTRIES.includes(prof.country)) prof.country = detectCountryFromTimezone();
+const bAg = ageGroupFromBirthDate(prof.birthDate, todayIso());
+if (bAg) prof.ageGroup = bAg;
+bindT(t, ['healthShieldTitle', 'healthShieldSub', 'hlthOptMeLbl', 'hlthOptKidsLbl', 'hlthOptPartnerLbl', 'hlthOptParentsLbl', 'hlthAgeLbl', 'doctorOpenBtn', 'healthDisclaimer']);
+setTexts({ hlthAutoLocBadge: `${t.hlthStdPrefix} ${t.countries[prof.country] || prof.country}` });
 $('hlthOptMe').checked = ho.me !== false;
 $('hlthOptKids').checked = Boolean(ho.kids);
 $('hlthOptPartner').checked = Boolean(ho.partner);
 $('hlthOptParents').checked = Boolean(ho.parents);
-fillSel('hlthCountrySelect', t.countries, COUNTRIES.includes(prof.country) ? prof.country : 'RU');
 fillSel('hlthAgeSelect', t.ageGroups, AGE_GROUPS.includes(prof.ageGroup) ? prof.ageGroup : '40_49');
 const grid = $('healthCardsGrid'); grid.replaceChildren();
 for (const c of buildFamilyHealthCards(prof, state.lang)) {
@@ -1942,6 +1947,7 @@ $('onbNameInput').placeholder = t.onbNamePlaceholder;
 $('onbNameInput').value = tgWebApp?.initDataUnsafe?.user?.first_name || (state.activeProfileId === 'personal_clean' ? extractFirstName(ownerOf(prof)) : '') || '';
 $('onbBirthInput').value = prof.birthDate && /^\d{4}-/.test(prof.birthDate) ? prof.birthDate : '';
 fillSel('onbCountrySelect', t.countries, defC);
+setTexts({ onbAutoLocPill: `${t.autoLocPrefix} ${t.countries[defC] || defC}` });
 fillSel('onbAgeSelect', t.ageGroups, AGE_GROUPS.includes(prof.ageGroup) ? prof.ageGroup : '30_39');
 fillSel('onbTraditionSelect', t.traditions, TRADITIONS.includes(prof.tradition) ? prof.tradition : COUNTRY_DEFAULTS[defC] || 'secular');
 fillSel('onbSupportSelect', t.supportModes, SUPPORTS.includes(prof.supportMode) ? prof.supportMode : 'kin');
@@ -2082,7 +2088,8 @@ for (const id of ['ritualPersonalizeBtn', 'openOnboardingBtn', 'mobNavSettingsBt
 click('cancelOnbBtn', () => { if (!state.onboardingDone) { state.onboardingDone = true; saveState(); } $('onboardingDialog').close(); });
 for (const [b, d] of [['cancelPaywallBtn', 'paywallDialog'], ['cancelItemBtn', 'itemDialog'], ['cancelStrategyBtn', 'strategyDialog'], ['cancelProfileBtn', 'profileDialog']]) click(b, () => $(d).close());
 $('onbCountrySelect').addEventListener('change', (e) => {
-const c = e.target.value;
+const c = e.target.value, t = getT();
+setTexts({ onbAutoLocPill: `${t.autoLocPrefix} ${t.countries[c] || c}` });
 if (COUNTRY_DEFAULTS[c]) { $('onbTraditionSelect').value = COUNTRY_DEFAULTS[c]; $('onbFieldTradition').classList.add('is-suggested'); }
 });
 $('onbBirthInput').addEventListener('input', syncOnbBirthUi);
@@ -2113,7 +2120,6 @@ $('onbSmartBioHint').textContent = res.matchedCount ? t.onbSmartMatchedHint(res.
 for (const [id, k] of [['hlthOptMe', 'me'], ['hlthOptKids', 'kids'], ['hlthOptPartner', 'partner'], ['hlthOptParents', 'parents']]) {
 $(id).addEventListener('change', (e) => { const p = activeProfile(); p.healthOpts = p.healthOpts || { me: true }; p.healthOpts[k] = e.target.checked; saveState(); renderHealthShieldSection(); });
 }
-$('hlthCountrySelect').addEventListener('change', (e) => { const p = activeProfile(); p.country = e.target.value; saveState(); renderHealthShieldSection(); });
 $('hlthAgeSelect').addEventListener('change', (e) => { const p = activeProfile(); p.ageGroup = e.target.value; saveState(); renderHealthShieldSection(); });
 $('onboardingForm').addEventListener('submit', (e) => {
 e.preventDefault();
@@ -2969,7 +2975,7 @@ click('calGooglePullBtn', () => syncWithGoogleApi('pull'));
 click('calGooglePushBtn', () => syncWithGoogleApi('push'));
 
 if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=11.8').then((r) => r.update()).catch(() => {}); });
+window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=11.9').then((r) => r.update()).catch(() => {}); });
 }
 renderAll();
 const urlParams = new URLSearchParams(window.location.search);
