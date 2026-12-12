@@ -4668,6 +4668,73 @@ dialog::backdrop {
   gap: 0.26rem;
 }
 
+.story-ring-btn.is-drop-target .story-ring-circle {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 3px var(--accent);
+}
+
+.story-cfg-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.52rem 0.72rem;
+  border-radius: 0.95rem;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.story-cfg-row:has(input:checked) {
+  border-color: var(--accent);
+  background: color-mix(in oklab, var(--accent-soft) 38%, var(--surface));
+}
+
+.story-cfg-row.is-drop-target {
+  box-shadow: 0 0 0 2px var(--work-accent);
+}
+
+.story-cfg-check-part {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.83rem;
+  line-height: 1.35;
+}
+
+.story-cfg-check-part label {
+  cursor: pointer;
+}
+
+.story-cfg-order-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.story-move-btn {
+  font: inherit;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--work-accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.story-move-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
 .story-ring-btn.is-cfg-ring .story-ring-circle {
   background: var(--border-strong);
   padding: 1.5px;
@@ -5137,6 +5204,43 @@ dialog::backdrop {
   font-size: 0.81rem;
   line-height: 1.32;
   align-items: flex-start;
+}
+
+.life-custom-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.55rem;
+  margin-block-end: 0.65rem;
+}
+
+.life-custom-top-row .life-custom-field {
+  flex: 1 1 18rem;
+  margin: 0;
+}
+
+.life-blocks-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.life-block-group {
+  background: var(--surface-subtle);
+  border-radius: 1.1rem;
+  padding: 0.68rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.life-block-heading {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--work-accent);
 }
 
 .life-custom-field {

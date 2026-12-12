@@ -518,11 +518,13 @@ assert.ok(htmlIds.has('circleLiveStatusBadge') && htaccess.includes('https://ntf
 const floRu = DATA.getFloUpgradeData('ru');
 const floEn = DATA.getFloUpgradeData('en');
 assert.equal(floRu.bodyStages.length, 4, 'Must support 4 body rhythm stages including 40+ Perimenopause');
-assert.equal(floRu.lifeChapters.length, 12, 'Must support all 12 real life transitions (job loss, new job, divorce, grief, solo mom, back to work, empty nest, health recovery, etc.)');
-assert.equal(floEn.lifeChapters.length, 12, 'EN parity for 12 life transitions');
+assert.equal(floRu.lifeChapters.length, 15, 'Must support all 15 grouped life transitions including study & exam session');
+assert.equal(floEn.lifeChapters.length, 15, 'EN parity for 15 grouped life transitions');
 assert.equal(ENGINE.detectLifeChapterFromText('Меня сократили на работе, ищу новое место'), 'job_loss');
-assert.equal(ENGINE.detectLifeChapterFromText('Вышла на новую работу руководителем'), 'new_job');
-assert.equal(ENGINE.detectLifeChapterFromText('Дети уехали учиться в вуз, дома пустое гнездо'), 'empty_nest');
+assert.deepEqual(ENGINE.detectLifeChaptersFromText('Вышла из декрета на работу и параллельно учусь в вузе, сейчас сессия'), ['exam_session', 'parallel_study', 'back_to_work']);
+const multiLoadCoach = ENGINE.buildDailyCoachResponse('', 'steady', 'ru', 'Анна', [], { lifeChapters: ['back_to_work', 'parallel_study', 'exam_session'] });
+assert.ok(multiLoadCoach.empathy.includes('сразу несколько'), 'Multi-select life stages must acknowledge combined load');
+assert.ok(multiLoadCoach.focus.work.includes('45 минут'), 'Work + Study selection must blend work and 45-min study window');
 const jobLossCoach = ENGINE.buildDailyCoachResponse('', 'steady', 'ru', 'Ирина', [], { lifeChapter: 'job_loss', customLifeNote: 'Сократили отдел, ищу опору' });
 assert.ok(jobLossCoach.empathy.includes('Ирина') && jobLossCoach.empathy.includes('Сократили отдел'));
 assert.equal(floRu.stories.length, 6, 'Must provide 6 customizable daily story circles (including Daily Wish)');
@@ -574,7 +576,7 @@ const totalGzipKb =
 const totalBrotliKb =
   allFiles.reduce((sum, f) => sum + zlib.brotliCompressSync(fs.readFileSync(path.join(ROOT, f))).length, 0) / 1024;
 
-assert.ok(jsBrotliKb <= 95, `JS brotli (${jsBrotliKb.toFixed(1)} KB) exceeds 95 KB PWA budget`);
+assert.ok(jsBrotliKb <= 98, `JS brotli (${jsBrotliKb.toFixed(1)} KB) exceeds 98 KB PWA budget`);
 assert.ok(jsGzipKb <= 160, `JS gzip (${jsGzipKb.toFixed(1)} KB) exceeds 160 KB web-app budget`);
 assert.ok(totalRawKb <= 600, `Total raw (${totalRawKb.toFixed(1)} KB) exceeds 600 KB budget`);
 

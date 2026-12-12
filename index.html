@@ -11,9 +11,9 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=11.3" />
-  <script src="./data.js?v=11.3" defer></script>
-  <script src="./app.js?v=11.3" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=11.4" />
+  <script src="./data.js?v=11.4" defer></script>
+  <script src="./app.js?v=11.4" defer></script>
 </head>
 <body>
   <a href="#mainCanvas" class="skip-link visually-hidden">Перейти к пространству</a>
@@ -1484,12 +1484,15 @@
           <div id="lifeBodyContainer" class="diag-options-list life-grid-2col"></div>
         </fieldset>
         <fieldset class="radio-fieldset onb-clean-fieldset">
-          <legend id="lifeChapterLegend" class="radio-group-legend">2. Переход или ситуация жизни сейчас</legend>
-          <div class="form-field life-custom-field">
-            <label id="lifeCustomLbl" for="lifeCustomInput">Или опиши свой переход одной фразой (по желанию):</label>
-            <input type="text" id="lifeCustomInput" class="form-input" maxlength="160" placeholder="Например: сократили на работе, меняю профессию в 42 года…" />
+          <legend id="lifeChapterLegend" class="radio-group-legend">2. Что сейчас идёт параллельно в твоей жизни (отметь одно или несколько по блокам):</legend>
+          <div class="life-custom-top-row">
+            <div class="form-field life-custom-field">
+              <label id="lifeCustomLbl" for="lifeCustomInput">Или опиши свой переход одной фразой (по желанию):</label>
+              <input type="text" id="lifeCustomInput" class="form-input" maxlength="160" placeholder="Например: вышла на работу и параллельно учусь, сейчас сессия…" />
+            </div>
+            <button type="button" id="lifeResetSteadyBtn" class="btn btn-compact btn-subtle">Сбросить в обычный спокойный ритм</button>
           </div>
-          <div id="lifeChapterContainer" class="diag-options-list life-grid-2col"></div>
+          <div id="lifeChapterContainer" class="life-blocks-stack"></div>
         </fieldset>
         <div class="dialog-footer">
           <button type="button" id="cancelLifeBtn" class="btn btn-subtle">Отмена</button>
