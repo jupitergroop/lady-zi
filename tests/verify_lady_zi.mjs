@@ -147,11 +147,14 @@ assert.ok(cssNoComments.includes(':user-invalid'), 'styles.css must style :user-
 assert.equal(/(?<![a-z-]):invalid\b/.test(cssNoComments), false, 'styles.css must not use raw :invalid');
 assert.ok(cssNoComments.includes('@media (forced-colors: active)'), 'styles.css must support Forced Colors Mode');
 assert.equal(cssNoComments.includes('color-mix(in oklch'), false, 'Avoid color-mix(in oklch) neutral bug per Modern Web Guidance');
-for (const pal of ['sage', 'lavender']) {
-  assert.ok(cssNoComments.includes(`[data-palette="${pal}"]`), `Missing neuro-palette [data-palette="${pal}"]`);
+for (const pal of ['sage', 'sky', 'sand', 'lavender', 'paper']) {
+  assert.ok(cssNoComments.includes(`[data-palette="${pal}"]`), `Missing TG backdrop [data-palette="${pal}"]`);
 }
 
-// Verify WCAG AA >= 4.5:1 contrast on all 3 neuro-palettes primary accents vs white button foreground
+// Verify zero price tags on persistent header/mobile/footer nav buttons
+assert.equal(/₽|\$/.test(DATA.I18N.ru.paywallBtnFree + DATA.I18N.ru.mobNavPlusFree + DATA.I18N.en.paywallBtnFree + DATA.I18N.en.mobNavPlusFree), false, 'Persistent header/nav Plus labels must not show prices');
+
+// Verify WCAG AA >= 4.5:1 contrast on all 6 backdrop primary accents vs white button foreground
 function relLum(hex) {
   const rgb = hex.replace('#', '').match(/.{2}/g).map((x) => {
     const c = parseInt(x, 16) / 255;
@@ -164,7 +167,7 @@ function contrastRatio(h1, h2) {
   const l2 = relLum(h2);
   return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
-for (const [palName, accentHex] of [['paired', '#c84b39'], ['finch', '#357555'], ['oura', '#2f4a73']]) {
+for (const [palName, accentHex] of [['rose', '#c84b39'], ['sage', '#2f6f52'], ['sky', '#2463a6'], ['sand', '#6b4f35'], ['lavender', '#4f427a'], ['paper', '#2f4a73']]) {
   const cr = contrastRatio(accentHex, '#ffffff');
   assert.ok(cr >= 4.5, `Palette ${palName} accent ${accentHex} fails WCAG AA 4.5:1 (${cr.toFixed(2)}:1)`);
 }

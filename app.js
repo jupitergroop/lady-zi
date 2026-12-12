@@ -14,7 +14,7 @@ const DELEGATES = ['me', 'partner', 'kids', 'caregiver', 'ai'];
 const GOALS = ['soul', 'mind', 'body', 'path'];
 const ENERGIES = ['low', 'steady', 'high'];
 const PAINS = ['overload', 'noself', 'clashes', 'couple'];
-const PALETTES = ['rose', 'sage', 'lavender'];
+const PALETTES = ['rose', 'sage', 'sky', 'sand', 'lavender', 'paper'];
 const WORK_MODES = ['business', 'career', 'home'];
 const CYCLES = ['rise', 'peak', 'sensitive', 'rest'];
 const RESTORES = ['tea', 'walk', 'bath', 'book'];
@@ -25,8 +25,11 @@ const SUPPORTS = ['kin', 'helpers'];
 const QUIZ_KEYS = ['q_ai', 'q_strategy', 'q_soul', 'q_care', 'q_income'];
 const STORY_THEMES = {
 rose: ['#fff9f5', '#fde9e3', '#231f20', '#6b5c55', '#c84b39', '#fde9e3', '#9e3526'],
-sage: ['#faf6ee', '#e6f3ec', '#332b25', '#695d54', '#357555', '#e6f3ec', '#25573e'],
-lavender: ['#f7f1e8', '#e6ded3', '#151619', '#4a4741', '#2f4a73', '#e5ecf5', '#213656']
+sage: ['#eef5f0', '#dcebe2', '#222b25', '#5c6860', '#2f6f52', '#eaf3ee', '#23573f'],
+sky: ['#eef4fb', '#dce8f8', '#1b2430', '#596575', '#2463a6', '#e9f1fa', '#1b4d82'],
+sand: ['#f6f1ea', '#ebe2d4', '#241f1a', '#665d53', '#6b4f35', '#f2ece4', '#523b26'],
+lavender: ['#f2f0f8', '#e3dff3', '#1e1b29', '#5d586e', '#4f427a', '#eeecf7', '#3b305e'],
+paper: ['#f7f7f5', '#ecece8', '#18181b', '#5e5e66', '#2f4a73', '#edf1f6', '#213656']
 };
 function detectCountryFromTimezone(tz = '') {
 const z = String(tz || (typeof Intl !== 'undefined' ? Intl.DateTimeFormat().resolvedOptions().timeZone : '') || '').toLowerCase();
@@ -777,6 +780,12 @@ const isPlus = Boolean(state.subscription?.trialActive);
 const curPal = PALETTES.includes(state.palette) ? state.palette : 'rose';
 document.documentElement.lang = state.lang;
 document.documentElement.dataset.palette = curPal;
+for (const sw of document.querySelectorAll('[data-set-palette]')) {
+const pk = sw.getAttribute('data-set-palette');
+sw.setAttribute('aria-pressed', String(pk === curPal));
+sw.setAttribute('aria-label', t.palettes[pk] || pk);
+sw.title = t.palettes[pk] || pk;
+}
 const { conflicts, conflictIds } = detectTimeOverlaps(prof.items);
 const { redCount, yellowCount, greenCount } = computePillarTrafficLights(prof.items, conflictIds);
 const sPct = pctOf('self.'), fPct = pctOf('family.'), wPct = pctOf('work.'), rec = computeReclaimedHours(prof.items, prof.bonusHours);
@@ -787,7 +796,7 @@ $('openPaywallBtn').classList.toggle('is-plus-active', isPlus);
 $('canvasJumpNav').setAttribute('aria-label', t.jumpNavLabel);
 $('mobileBottomNav').setAttribute('aria-label', t.mobNavAria);
 $('searchInput').placeholder = t.searchPlaceholder;
-bindT(t, ['headerBadge', 'headerSubtitle', 'menuBtnLabel', 'addBtnLabel', 'advisorBtnLabel', 'bricsBtnLabel', 'brandbookBtnLabel', 'drawerStrategySummary', 'drawerStrategyHint', 'drawerBricsSummary', 'drawerBricsHint', 'radarTitle', 'radarSub', 'lensResetBtn', 'sigConflictsTitle', 'sigBlindspotsTitle', 'sigBlindspotsHint', 'sigSynergyTitle', 'sigSynergyHint', 'sigBalanceTitle', 'searchLabel', 'footerFormula']);
+bindT(t, ['tgBackdropAria', 'headerBadge', 'headerSubtitle', 'menuBtnLabel', 'addBtnLabel', 'advisorBtnLabel', 'bricsBtnLabel', 'brandbookBtnLabel', 'drawerStrategySummary', 'drawerStrategyHint', 'drawerBricsSummary', 'drawerBricsHint', 'radarTitle', 'radarSub', 'lensResetBtn', 'sigConflictsTitle', 'sigBlindspotsTitle', 'sigBlindspotsHint', 'sigSynergyTitle', 'sigSynergyHint', 'sigBalanceTitle', 'searchLabel', 'footerFormula']);
 setTexts({
 onbHeaderBtnLabel: t.onbHeaderBtn, paywallBtnLabel: isPlus ? t.paywallBtnActive : t.paywallBtnFree,
 footerPlusBtn: isPlus ? t.paywallBtnActive : t.mobNavPlusFree, profileBtnLabel: `${t.profileBtnPrefix} ${owner}`,
@@ -1266,6 +1275,7 @@ for (const id of ['openPaywallBtn', 'footerPlusBtn', 'mobNavPlusBtn']) click(id,
 $('paywallForm').addEventListener('submit', (e) => { e.preventDefault(); activateTrialSubscription(state, qVal('sub_plan', 'yearly')); saveState(); renderAll(); });
 for (const b of document.querySelectorAll('[data-lens]')) b.addEventListener('click', () => setLens(b.getAttribute('data-lens')));
 click('lensResetBtn', () => { activeLens = 'all'; hoverTrace = null; applySpotlightClasses(); });
+for (const sw of document.querySelectorAll('[data-set-palette]')) sw.addEventListener('click', () => { state.palette = sw.getAttribute('data-set-palette'); saveState(); renderHeaderAndRadar(); });
 click('paletteBtn', () => { state.palette = PALETTES[(PALETTES.indexOf(state.palette || 'rose') + 1) % PALETTES.length]; saveState(); renderHeaderAndRadar(); });
 click('langBtn', () => { state.lang = state.lang === 'ru' ? 'en' : 'ru'; lastCoachOverride = null; saveState(); renderAll(); });
 click('openAddModalBtn', () => openItemDialog('self.mind', null));
@@ -1385,7 +1395,7 @@ document.addEventListener('click', (e) => { if (menu?.open && !menu.contains(e.t
 for (const b of menu.querySelectorAll('button, a')) b.addEventListener('click', () => { if (!['paletteBtn', 'langBtn', 'themeBtn'].includes(b.id)) menu.open = false; });
 for (const [lk, dr] of [['jumpStrategyLink', 'strategyDrawer'], ['jumpRadarLink', 'strategyDrawer'], ['jumpIndexLink', 'bricsDrawer'], ['jumpGrantsLink', 'bricsDrawer'], ['jumpAdvisorBtn', 'bricsDrawer']]) click(lk, () => { $(dr).open = true; });
 if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=6.2').then((r) => r.update()).catch(() => {}); });
+window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=6.3').then((r) => r.update()).catch(() => {}); });
 }
 renderAll();
 })();

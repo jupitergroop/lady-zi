@@ -11,9 +11,9 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=6.2" />
-  <script src="./data.js?v=6.2" defer></script>
-  <script src="./app.js?v=6.2" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=6.3" />
+  <script src="./data.js?v=6.3" defer></script>
+  <script src="./app.js?v=6.3" defer></script>
 </head>
 <body>
   <a href="#mainCanvas" class="skip-link visually-hidden">Перейти к пространству</a>
@@ -36,10 +36,15 @@
         </div>
 
         <div class="header-actions">
-          <button type="button" id="openPaywallBtn" class="btn btn-trial-pill btn-compact">
-            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l3.5 5.5L21 12l-5.5 3.5L12 21l-3.5-5.5L3 12l5.5-3.5L12 3z"/></svg>
-            <span id="paywallBtnLabel">Plus · 7 дней 0 ₽</span>
-          </button>
+          <div id="tgBackdropBar" class="tg-backdrop-bar" role="group" aria-labelledby="tgBackdropAria">
+            <span id="tgBackdropAria" class="visually-hidden">Подложка фона</span>
+            <button type="button" class="tg-swatch tg-sw-rose" data-set-palette="rose" aria-label="Тёплый персик" aria-pressed="true"></button>
+            <button type="button" class="tg-swatch tg-sw-sage" data-set-palette="sage" aria-label="Шалфей Telegram" aria-pressed="false"></button>
+            <button type="button" class="tg-swatch tg-sw-sky" data-set-palette="sky" aria-label="Небо Telegram" aria-pressed="false"></button>
+            <button type="button" class="tg-swatch tg-sw-sand" data-set-palette="sand" aria-label="Тёплый песок" aria-pressed="false"></button>
+            <button type="button" class="tg-swatch tg-sw-lavender" data-set-palette="lavender" aria-label="Вечерняя дымка" aria-pressed="false"></button>
+            <button type="button" class="tg-swatch tg-sw-paper" data-set-palette="paper" aria-label="Чистый лист" aria-pressed="false"></button>
+          </div>
 
           <button type="button" id="openAddModalBtn" class="btn btn-primary btn-compact">
             <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -60,7 +65,7 @@
                 <span id="profileBtnLabel">Профиль: Зинаида Юпитер, DBA</span>
               </button>
               <button type="button" id="paletteBtn" class="menu-item-btn">
-                <span id="paletteBtnLabel">Палитра: Paired</span>
+                <span id="paletteBtnLabel">Подложка: Персик</span>
               </button>
               <div class="menu-inline-pair">
                 <button type="button" id="langBtn" class="menu-item-btn" aria-label="Switch language / Переключить язык">English</button>
@@ -70,7 +75,10 @@
                 </button>
               </div>
               <hr class="menu-divider" />
-              <a href="./brandbook.html?v=6.2" id="brandbookLink" class="menu-item-btn">
+              <button type="button" id="openPaywallBtn" class="menu-item-btn">
+                <span id="paywallBtnLabel">Lady Zi Plus</span>
+              </button>
+              <a href="./brandbook.html?v=6.3" id="brandbookLink" class="menu-item-btn">
                 <span id="brandbookBtnLabel">Брендбук</span>
               </a>
               <button type="button" id="openBricsBtn" class="menu-item-btn">
@@ -205,7 +213,7 @@
             </div>
             <p id="ritualMemoryText" class="ritual-memory-line"></p>
             <div class="ritual-coach-actions">
-              <button type="button" id="ritualSosBtn" class="btn btn-primary btn-compact">Тёплая весточка мужу</button>
+              <button type="button" id="ritualSosBtn" class="btn btn-subtle btn-compact">Тёплая весточка мужу</button>
               <button type="button" id="ritualProtectLoadBtn" class="btn btn-subtle btn-compact" hidden>Разгрузить накладку бережно</button>
               <button type="button" id="closeDayBtn" class="btn btn-subtle btn-compact" hidden>Отпустить день до утра (+1 в копилку)</button>
               <button type="button" id="ritualPersonalizeBtn" class="btn btn-subtle btn-compact">Настроить под мою семью</button>
@@ -649,7 +657,7 @@
     <footer class="app-footer">
       <span id="footerFormula">Lady Zi · Бережная ИИ-помощница женщины и семьи · Автор системы: Зинаида Юпитер, DBA</span>
       <div class="footer-links">
-        <button type="button" id="footerPlusBtn" class="btn btn-compact btn-trial-pill">Plus · 149 ₽</button>
+        <button type="button" id="footerPlusBtn" class="btn btn-compact btn-subtle">Lady Zi Plus</button>
         <button type="button" id="footerBricsLink" class="btn btn-compact btn-subtle">Паспорт и QR</button>
         <button type="button" id="footerExportIcsBtn" class="btn btn-compact btn-subtle">Календарь (.ics)</button>
         <button type="button" id="footerPrintBtn" class="btn btn-compact btn-subtle">Печать А4</button>
@@ -671,9 +679,9 @@
       <svg class="mob-nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><circle cx="8" cy="15" r="4"/><circle cx="16" cy="15" r="4"/></svg>
       <span id="mobNavContoursLbl">Баланс</span>
     </a>
-    <button type="button" id="mobNavPlusBtn" class="mob-nav-item mob-nav-plus">
+    <button type="button" id="mobNavPlusBtn" class="mob-nav-item">
       <svg class="mob-nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l3.5 5.5L21 12l-5.5 3.5L12 21l-3.5-5.5L3 12l5.5-3.5L12 3z"/></svg>
-      <span id="mobNavPlusLbl">Plus · 149 ₽</span>
+      <span id="mobNavPlusLbl">Plus</span>
     </button>
   </nav>
 
