@@ -1,81 +1,133 @@
 /* ==========================================================================
-   Lady Zi v4.0 — Unified Living Canvas & Live Highlighting Stylesheet
+   Lady Zi v5.2 — Brandbook Edition: Lora + Onest & 60-30-10 Neuro-Biophilic UI
    ========================================================================== */
 
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(./fonts/lora-italic-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(./fonts/lora-italic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2122;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(./fonts/lora-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(./fonts/lora-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2122;
+}
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(./fonts/onest-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(./fonts/onest-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2122;
+}
+
 :root {
-  /* Raw light & dark palette tokens (WCAG AA contrast verified) */
-  --bg-light: #f8f6f2;
-  --bg-dark: #0d131f;
+  --font-display: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* 60-30-10 Visible Silk Canvas & Velvet Plum Ink (WCAG AA/AAA Verified) */
+  --bg-light: #f3e7ec;
+  --bg-dark: #14101c;
   --surface-light: #ffffff;
-  --surface-dark: #151e2e;
-  --surface-subtle-light: #f1ede5;
-  --surface-subtle-dark: #1d293e;
-  --fg-light: #161f2e;
-  --fg-dark: #f3f6fa;
-  --fg-muted-light: #4a5568;
-  --fg-muted-dark: #b3bed0;
-  --border-light: #d5cec2;
-  --border-dark: #2c3a52;
-  --border-strong-light: #6d665b;
-  --border-strong-dark: #8897b0;
+  --surface-dark: #1e1829;
+  --surface-subtle-light: #ead7e0;
+  --surface-subtle-dark: #2a2238;
+  --fg-light: #241726;
+  --fg-dark: #f8f3f7;
+  --fg-muted-light: #5b485e;
+  --fg-muted-dark: #cabcd0;
+  --border-light: #d9bfcc;
+  --border-dark: #3d324f;
+  --border-strong-light: #9e7589;
+  --border-strong-dark: #9785ab;
 
-  --accent-light: #8f500b;
-  --accent-dark: #f4b853;
-  --accent-strong-light: #733e06;
-  --accent-strong-dark: #fad082;
+  /* Default Palette 1 ("rose"): Noble Berry Peony */
+  --accent-light: #9e2f5b;
+  --accent-dark: #f39ab7;
+  --accent-strong-light: #741d41;
+  --accent-strong-dark: #f9b8cd;
   --accent-fg-light: #ffffff;
-  --accent-fg-dark: #111827;
-  --accent-soft-light: #fef3df;
-  --accent-soft-dark: #2d2416;
+  --accent-fg-dark: #1b1017;
+  --accent-soft-light: #fadce6;
+  --accent-soft-dark: #381e2d;
 
-  /* 3 Contour signature palettes */
-  --self-tint-light: #ecf8f2;
-  --self-tint-dark: #122822;
-  --self-accent-light: #156647;
-  --self-accent-dark: #5ee2ad;
+  /* 3 Contour signature palettes (visibly rich 30% pastel veils) */
+  --self-tint-light: #dff2ea;
+  --self-tint-dark: #142c24;
+  --self-accent-light: #1e6b54;
+  --self-accent-dark: #7ad6b8;
 
-  --family-tint-light: #fef4e8;
-  --family-tint-dark: #2b2016;
-  --family-accent-light: #9a4a10;
-  --family-accent-dark: #f9b070;
+  --family-tint-light: #fce8da;
+  --family-tint-dark: #2f1f19;
+  --family-accent-light: #a64b2a;
+  --family-accent-dark: #f5b18d;
 
-  --work-tint-light: #edf3fc;
-  --work-tint-dark: #15233a;
-  --work-accent-light: #1d498c;
-  --work-accent-dark: #84b1fb;
+  --work-tint-light: #e3eefb;
+  --work-tint-dark: #17253a;
+  --work-accent-light: #2b5486;
+  --work-accent-dark: #94baf9;
 
-  /* Synergy & Soul palette */
-  --synergy-bg-light: #f6effe;
-  --synergy-bg-dark: #241a36;
-  --synergy-border-light: #a87be0;
-  --synergy-border-dark: #b794f4;
-  --synergy-fg-light: #582892;
-  --synergy-fg-dark: #e9d8fd;
+  --synergy-bg-light: #ebe3fa;
+  --synergy-bg-dark: #281c3d;
+  --synergy-border-light: #946dd1;
+  --synergy-border-dark: #c4a7f8;
+  --synergy-fg-light: #532a80;
+  --synergy-fg-dark: #ede3fe;
 
-  /* Traffic light: Green / Amber / Red Clash */
-  --ok-bg-light: #eafaf0;
-  --ok-bg-dark: #112a1f;
-  --ok-border-light: #65d694;
-  --ok-border-dark: #2f7a54;
-  --ok-fg-light: #14532d;
-  --ok-fg-dark: #bbf7d0;
+  /* Gentle Non-Alarmist Traffic Lights (zero cortisol red shock) */
+  --ok-bg-light: #ebf8f1;
+  --ok-bg-dark: #122a21;
+  --ok-border-light: #62c796;
+  --ok-border-dark: #337d59;
+  --ok-fg-light: #175639;
+  --ok-fg-dark: #c4f5dc;
 
-  --warn-bg-light: #fff6e8;
-  --warn-bg-dark: #322011;
-  --warn-border-light: #f59e0b;
-  --warn-border-dark: #d97706;
-  --warn-fg-light: #7c2d12;
-  --warn-fg-dark: #fde68a;
+  --warn-bg-light: #fef6ea;
+  --warn-bg-dark: #2f2114;
+  --warn-border-light: #e49b3e;
+  --warn-border-dark: #cb832a;
+  --warn-fg-light: #7c3b12;
+  --warn-fg-dark: #fbe1b6;
 
-  --danger-bg-light: #fef1f1;
-  --danger-bg-dark: #35161b;
-  --danger-border-light: #e11d48;
-  --danger-border-dark: #fb7185;
-  --danger-fg-light: #9f1239;
-  --danger-fg-dark: #fecdd3;
+  --danger-bg-light: #fdf0f3;
+  --danger-bg-dark: #351722;
+  --danger-border-light: #d6456b;
+  --danger-border-dark: #f47898;
+  --danger-fg-light: #981b3d;
+  --danger-fg-dark: #fdd3de;
 
-  --err-light: #b91c1c;
-  --err-dark: #f87171;
+  --err-light: #b42348;
+  --err-dark: #fb7d9c;
 
   /* Default fallback tokens (light) */
   --bg: var(--bg-light);
@@ -108,7 +160,7 @@
   --danger-border: var(--danger-border-light);
   --danger-fg: var(--danger-fg-light);
   --err: var(--err-light);
-  --shadow: 0 6px 24px rgb(22 31 46 / 0.06);
+  --shadow: 0 8px 28px rgb(54 28 44 / 0.06);
 
   /* Viewport-wide color-scheme with <meta name="color-scheme"> override mapping */
   color-scheme: light dark;
@@ -252,6 +304,61 @@
   }
 }
 
+/* Research Palette 2: Biophilic Botanical Sage (Ulrich/Kaplan Attention Restoration & Cortisol Drop) */
+:root[data-palette="sage"] {
+  --bg-light: #e3f0eb;
+  --bg-dark: #0f1916;
+  --surface-dark: #162420;
+  --surface-subtle-light: #cfe5dc;
+  --surface-subtle-dark: #1f322d;
+  --fg-light: #162621;
+  --fg-muted-light: #435c54;
+  --border-light: #b8d3c8;
+  --border-dark: #2b443d;
+  --border-strong-light: #5d8275;
+  --accent-light: #1e6b54;
+  --accent-dark: #7ad6b8;
+  --accent-strong-light: #144f3d;
+  --accent-strong-dark: #9be4cc;
+  --accent-fg-dark: #0d1d18;
+  --accent-soft-light: #cfece0;
+  --accent-soft-dark: #19362d;
+}
+
+/* Research Palette 3: Circadian Evening Lavender (Alpha-Wave Calm & Pre-Sleep Tranquility) */
+:root[data-palette="lavender"] {
+  --bg-light: #eae6f7;
+  --bg-dark: #11101c;
+  --surface-dark: #1a1729;
+  --surface-subtle-light: #dcd5f2;
+  --surface-subtle-dark: #26213b;
+  --fg-light: #1e182c;
+  --fg-muted-light: #52486b;
+  --border-light: #c8bfe6;
+  --border-dark: #383054;
+  --border-strong-light: #76689b;
+  --accent-light: #5c398a;
+  --accent-dark: #c7aef8;
+  --accent-strong-light: #43266b;
+  --accent-strong-dark: #dac8fb;
+  --accent-fg-dark: #161024;
+  --accent-soft-light: #dfd7f7;
+  --accent-soft-dark: #2a2042;
+}
+
+@media (forced-colors: active) {
+  .top-header,
+  .ritual-hero-panel,
+  .canvas-block,
+  .radar-panel,
+  .pillar-card,
+  .strategy-card,
+  .signal-card,
+  dialog {
+    border: 2px solid CanvasText;
+  }
+}
+
 *,
 *::before,
 *::after {
@@ -274,8 +381,8 @@ html {
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  line-height: 1.5;
+  font-family: var(--font-sans);
+  line-height: 1.52;
   background-color: var(--bg);
   color: var(--fg);
   -webkit-font-smoothing: antialiased;
@@ -344,18 +451,25 @@ body {
 .app-shell {
   max-width: 92rem;
   margin-inline: auto;
-  padding: 0.9rem 1rem 2.5rem;
+  padding: 0.9rem 1rem 5.4rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
+@media (min-width: 761px) {
+  .app-shell {
+    padding-block-end: 2.5rem;
+  }
+}
+
 .top-header {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 1.2rem;
-  padding: 0.95rem 1.2rem;
-  box-shadow: var(--shadow);
+  border-block-start: 4px solid var(--accent);
+  border-radius: 1.25rem;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 10px 30px rgb(92 28 58 / 0.08);
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -376,17 +490,18 @@ body {
 }
 
 .brand-monogram {
-  width: 3rem;
-  height: 3rem;
-  border-radius: 0.85rem;
-  background: var(--accent-soft);
-  border: 2px solid var(--accent);
-  color: var(--accent);
+  width: 3.15rem;
+  height: 3.15rem;
+  border-radius: 0.95rem;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+  border: 0;
+  color: var(--accent-fg);
   display: grid;
   place-items: center;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.35rem;
+  font-size: 1.45rem;
+  box-shadow: 0 6px 16px rgb(158 47 91 / 0.25);
   flex-shrink: 0;
 }
 
@@ -399,9 +514,10 @@ body {
 
 .brand-title {
   margin: 0;
-  font-size: 1.35rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .brand-badge {
@@ -575,8 +691,9 @@ body {
 
 .section-title {
   margin: 0;
-  font-size: 1.15rem;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 650;
   letter-spacing: -0.01em;
 }
 
@@ -1438,17 +1555,17 @@ body {
 }
 
 .contour-col-self {
-  background: color-mix(in srgb, var(--self-tint) 45%, var(--bg));
+  background: color-mix(in oklab, var(--self-tint) 55%, var(--surface));
   border-block-start: 4px solid var(--self-accent);
 }
 
 .contour-col-family {
-  background: color-mix(in srgb, var(--family-tint) 45%, var(--bg));
+  background: color-mix(in oklab, var(--family-tint) 55%, var(--surface));
   border-block-start: 4px solid var(--family-accent);
 }
 
 .contour-col-work {
-  background: color-mix(in srgb, var(--work-tint) 45%, var(--bg));
+  background: color-mix(in oklab, var(--work-tint) 55%, var(--surface));
   border-block-start: 4px solid var(--work-accent);
 }
 
@@ -1462,8 +1579,9 @@ body {
 
 .contour-col-title {
   margin: 0;
-  font-size: 1.05rem;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: 1.16rem;
+  font-weight: 650;
 }
 
 .contour-col-sub {
@@ -2029,8 +2147,9 @@ dialog::backdrop {
 
 .dialog-title {
   margin: 0;
-  font-size: 1.1rem;
-  font-weight: 750;
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 650;
 }
 
 .form-row-2col {
@@ -2252,6 +2371,414 @@ dialog::backdrop {
 }
 
 /* ==========================================================================
+   Lady Zi v5.0 Startup — 60-Sec Daily Ritual, Viral Family Cards & Paywall
+   ========================================================================== */
+
+.btn-trial-pill {
+  background: var(--synergy-bg);
+  color: var(--synergy-fg);
+  border: 1.5px solid var(--synergy-border);
+  font-weight: 700;
+}
+
+.btn-trial-pill.is-plus-active {
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+  border-color: var(--ok-border);
+}
+
+.ritual-hero-panel {
+  background: linear-gradient(135deg, var(--accent-soft) 0%, var(--family-tint) 52%, var(--self-tint) 100%);
+  border: 2px solid var(--accent);
+  border-radius: 1.35rem;
+  padding: 1.25rem 1.35rem;
+  box-shadow: 0 14px 36px rgb(120 35 72 / 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.radar-data-poly {
+  fill: color-mix(in oklab, var(--accent) 26%, transparent);
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+.palette-cycle-btn {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.ritual-hero-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.ritual-kicker-pill {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  margin-block-end: 0.4rem;
+}
+
+.ritual-hero-title {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.32rem, 2.5vw, 1.75rem);
+  font-weight: 650;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+.energy-bar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.energy-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.energy-pill {
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 650;
+  min-height: 44px;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--fg);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.energy-pill[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-fg);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.12);
+}
+
+.ritual-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.95rem;
+}
+
+@media (min-width: 900px) {
+  .ritual-hero-grid {
+    grid-template-columns: 1.05fr 1fr;
+  }
+}
+
+.ritual-dump-card,
+.ritual-coach-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.ritual-coach-card[data-energy-state="low"] {
+  border-color: var(--synergy-border);
+  background: var(--synergy-bg);
+}
+
+.ritual-triggers-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ritual-triggers-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.ritual-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.ritual-textarea {
+  min-height: 4.8rem;
+}
+
+.ritual-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.btn-voice-hero {
+  background: var(--self-tint);
+  color: var(--self-accent);
+  border: 1.5px solid var(--self-accent);
+  font-weight: 700;
+  min-height: 46px;
+}
+
+.btn-voice-hero[aria-pressed="true"] {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+  border-color: var(--danger-border);
+}
+
+.ritual-empathy-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.55;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+.ritual-focus-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.45rem;
+}
+
+@media (min-width: 560px) {
+  .ritual-focus-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.ritual-focus-item {
+  border-radius: 0.75rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  font-size: 0.79rem;
+  line-height: 1.38;
+}
+
+.ritual-focus-item.focus-self {
+  background: var(--self-tint);
+}
+
+.ritual-focus-item.focus-family {
+  background: var(--family-tint);
+}
+
+.ritual-focus-item.focus-work {
+  background: var(--work-tint);
+}
+
+.ritual-coach-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-block-start: auto;
+}
+
+.viral-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.viral-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+
+@media (min-width: 580px) {
+  .viral-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1060px) {
+  .viral-cards-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.viral-card-btn {
+  font: inherit;
+  text-align: start;
+  background: var(--surface);
+  color: var(--fg);
+  border: 1px solid var(--border-strong);
+  border-radius: 0.85rem;
+  padding: 0.62rem 0.78rem;
+  min-height: 52px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.viral-card-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.viral-card-badge {
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.viral-card-title {
+  font-size: 0.82rem;
+  line-height: 1.32;
+}
+
+/* Paywall Dialog Styles */
+.paywall-plans-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+  margin-block-start: 0.45rem;
+}
+
+@media (min-width: 540px) {
+  .paywall-plans-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.paywall-plan-card {
+  border: 1.5px solid var(--border-strong);
+  border-radius: 0.95rem;
+  padding: 0.85rem;
+  background: var(--bg);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.paywall-plan-featured {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.paywall-plan-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.paywall-best-badge {
+  font-size: 0.72rem;
+  font-weight: 750;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.paywall-plan-title {
+  font-size: 0.88rem;
+}
+
+.paywall-plan-price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.paywall-plan-sub {
+  font-size: 0.77rem;
+  color: var(--fg-muted);
+}
+
+.paywall-features-box {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  padding: 0.8rem 0.95rem;
+}
+
+.paywall-features-list {
+  margin: 0.4rem 0 0;
+  padding-inline-start: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.83rem;
+}
+
+.paywall-legal-note {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--fg-muted);
+}
+
+/* Mobile Thumb Sticky Bottom Bar */
+.mobile-bottom-nav {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 60;
+  background: var(--surface);
+  border-block-start: 1px solid var(--border-strong);
+  padding: 0.35rem 0.5rem max(0.45rem, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.3rem;
+  box-shadow: 0 -4px 18px rgb(0 0 0 / 0.1);
+}
+
+@media (min-width: 761px) {
+  .mobile-bottom-nav {
+    display: none;
+  }
+}
+
+.mob-nav-item {
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  min-height: 46px;
+  border-radius: 0.7rem;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  cursor: pointer;
+}
+
+.mob-nav-plus {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+/* ==========================================================================
    1-Page A4 Executive Print Stylesheet (@media print)
    ========================================================================== */
 
@@ -2275,6 +2802,8 @@ dialog::backdrop {
 
   .header-actions,
   .jump-nav,
+  .ritual-hero-panel,
+  .mobile-bottom-nav,
   .radar-panel,
   .capture-panel,
   .timeline-controls,

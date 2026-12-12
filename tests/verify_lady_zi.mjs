@@ -9,7 +9,7 @@ import zlib from 'node:zlib';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..');
 
-console.log('=== Lady Zi v4.0 — Unified Living Canvas & Live Highlighting Verification ===\n');
+console.log('=== Lady Zi v5.0 — Women AI Startup & Unified Living Canvas Verification ===\n');
 
 // 1. Syntax check via node --check
 for (const rel of ['data.js', 'app.js', 'sw.js']) {
@@ -60,6 +60,11 @@ for (const [name, content] of [
 assert.equal(html.includes('role="tablist"'), false, 'index.html must be a Unified Living Canvas, not hidden tabs');
 for (const requiredId of [
   'mainCanvas',
+  'dailyRitualSection',
+  'ritualForm',
+  'viralCardsContainer',
+  'onboardingDialog',
+  'paywallDialog',
   'radarSection',
   'sigBtnConflicts',
   'sigBtnBlindspots',
@@ -84,8 +89,13 @@ for (const m of html.matchAll(/\bid="([^"]+)"/g)) {
 }
 
 const jsGetIds = [...appJs.matchAll(/getElementById\('([^']+)'\)/g)].map((m) => m[1]);
+for (const block of appJs.matchAll(/setTexts\(\{([\s\S]*?)\}\)/g)) {
+  for (const km of block[1].matchAll(/^\s*([a-zA-Z0-9_]+)\s*:/gm)) {
+    jsGetIds.push(km[1]);
+  }
+}
 for (const id of jsGetIds) {
-  assert.ok(htmlIds.has(id), `Missing HTML element for getElementById('${id}')`);
+  assert.ok(htmlIds.has(id), `Missing HTML element for JS DOM ID '${id}'`);
 }
 
 assert.equal(/\bstyle\s*=/i.test(html), false, 'index.html must have zero inline style= attributes');
@@ -118,6 +128,46 @@ const cssNoComments = css.replace(/\/\*[\s\S]*?\*\//g, '');
 assert.ok(cssNoComments.includes('[hidden]'), 'styles.css must guard [hidden] against author display rules');
 assert.ok(cssNoComments.includes(':user-invalid'), 'styles.css must style :user-invalid');
 assert.equal(/(?<![a-z-]):invalid\b/.test(cssNoComments), false, 'styles.css must not use raw :invalid');
+assert.ok(cssNoComments.includes('@media (forced-colors: active)'), 'styles.css must support Forced Colors Mode');
+assert.equal(cssNoComments.includes('color-mix(in oklch'), false, 'Avoid color-mix(in oklch) neutral bug per Modern Web Guidance');
+for (const pal of ['sage', 'lavender']) {
+  assert.ok(cssNoComments.includes(`[data-palette="${pal}"]`), `Missing neuro-palette [data-palette="${pal}"]`);
+}
+
+// Verify WCAG AA >= 4.5:1 contrast on all 3 neuro-palettes primary accents vs white button foreground
+function relLum(hex) {
+  const rgb = hex.replace('#', '').match(/.{2}/g).map((x) => {
+    const c = parseInt(x, 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+}
+function contrastRatio(h1, h2) {
+  const l1 = relLum(h1);
+  const l2 = relLum(h2);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+for (const [palName, accentHex] of [['rose', '#9e2f5b'], ['sage', '#1e6b54'], ['lavender', '#5c398a']]) {
+  const cr = contrastRatio(accentHex, '#ffffff');
+  assert.ok(cr >= 4.5, `Palette ${palName} accent ${accentHex} fails WCAG AA 4.5:1 (${cr.toFixed(2)}:1)`);
+}
+
+// Verify self-hosted SIL OFL fonts (Lora + Onest) & Brandbook assets
+assert.ok(cssNoComments.includes("font-family: 'Lora'") && cssNoComments.includes("font-family: 'Onest'"), 'Missing Lora + Onest @font-face in styles.css');
+for (const fontFile of [
+  'lora-cyrillic.woff2',
+  'lora-latin.woff2',
+  'lora-italic-cyrillic.woff2',
+  'lora-italic-latin.woff2',
+  'onest-cyrillic.woff2',
+  'onest-latin.woff2'
+]) {
+  const fp = path.join(ROOT, 'fonts', fontFile);
+  assert.ok(fs.existsSync(fp) && fs.statSync(fp).size > 10000, `Missing or empty local font ${fontFile}`);
+}
+const bbHtml = fs.readFileSync(path.join(ROOT, 'brandbook.html'), 'utf8');
+assert.equal(/\bstyle\s*=/i.test(bbHtml), false, 'brandbook.html must have zero inline style= attributes');
+assert.ok(fs.existsSync(path.join(ROOT, 'brand', 'tokens.css')), 'Missing brand/tokens.css');
 
 const inlineMatch = html.match(/<script>([\s\S]*?)<\/script>/);
 assert.ok(inlineMatch, 'Missing FOUC inline script');
@@ -126,9 +176,9 @@ assert.ok(htaccess.includes(sha256), `.htaccess CSP missing exact hash ${sha256}
 console.log(`✓ [4/8] DOM IDs (${htmlIds.size} unique), a11y rules & strict CSP (${sha256}) verified`);
 
 // 5. Public Positioning & Nominative Case Rules (RULE[user_global])
-const textFiles = ['index.html', 'data.js', 'app.js', 'README.md'];
+const textFiles = ['index.html', 'brandbook.html', 'brand/brendbuk.md', 'brand/prava.md', 'data.js', 'app.js', 'README.md'];
 const declinedNameRegex = /Зинаид(?:ы|е|у|ой|ою)\s+Юпитер|Зинаида\s+Юпитера/i;
-const forbiddenRegex = /\b(?:Брайт|ВТБ|НПФ\s*ВТБ|Ылдам|Бакай)\b|11\s*млн|умн[а-я]*\s+браслет/i;
+const forbiddenRegex = /\b(?:Брайт|ВТБ|НПФ\s*ВТБ|Ылдам|Бакай)\b|11\s*млн|103\s*млн|103M\s*RUB|умн[а-я]*\s+браслет/i;
 
 for (const f of textFiles) {
   const txt = fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -224,7 +274,44 @@ assert.ok(ics.endsWith('END:VCALENDAR\r\n'));
 assert.equal(ENGINE.validateImportedState(null), null);
 const validImport = ENGINE.validateImportedState(appState);
 assert.equal(validImport.activeProfileId, 'brics_zinaida');
-console.log('✓ [6/8] Live Highlighting Engine (clashes, traffic lights, synergies, spotlight, NLU, .ics) passed');
+
+// Startup Stage 1 Engine Checks: 60-sec Empathetic Coach, Onboarding Personalization, Viral Cards & 7-Day Trial
+const coachLow = ENGINE.buildDailyCoachResponse(
+  'Устала держать всё в голове одна: ужин, школа детей и рабочие чаты',
+  'low',
+  'ru',
+  'Анна',
+  []
+);
+assert.equal(coachLow.energy, 'low');
+assert.equal(coachLow.suggestedScenario, 'sos_husband');
+assert.ok(coachLow.empathy.includes('Анна'), 'Empathetic AI reply must address woman by name');
+assert.ok(coachLow.focus.self.length > 10 && coachLow.focus.family.length > 10 && coachLow.focus.work.length > 10);
+
+const onbState = ENGINE.applyQuickOnboarding(ENGINE.buildDefaultAppState(), {
+  name: 'Елена',
+  hasPartner: true,
+  hasKids: true,
+  hasParents: true,
+  isBusiness: true,
+  pain: 'overload'
+});
+assert.equal(onbState.activeProfileId, 'personal_clean');
+assert.equal(onbState.onboardingDone, true);
+assert.equal(onbState.profiles.personal_clean.ownerRu, 'Елена');
+assert.equal(onbState.profiles.personal_clean.energy, 'low');
+
+const subState = ENGINE.activateTrialSubscription(onbState, 'yearly');
+assert.equal(subState.subscription.trialActive, true);
+assert.equal(subState.subscription.plan, 'yearly');
+assert.equal(DATA.SUBSCRIPTION_PLANS.monthly.priceRu, '149 ₽ / мес');
+assert.equal(DATA.SUBSCRIPTION_PLANS.yearly.priceRu, '1 290 ₽ / год');
+assert.equal(DATA.SUBSCRIPTION_PLANS.monthly.priceEn, '$1.99 / month');
+
+const sosMsg = DATA.buildMessageTemplate('sos_husband', 'ru', 'Подхватить сегодня ужин', '', 'Елена');
+assert.ok(sosMsg.includes('Lady Zi'), 'Viral husband SOS card must carry organic Lady Zi attribution');
+
+console.log('✓ [6/8] Live Highlighting Engine & Stage 1 B2C Startup Funnel (60s coach, onboarding, viral cards, 149 ₽ trial) passed');
 
 // 7. Offline ISO/IEC 18004 QR Generator Verification
 const qr = DATA.generateQrMatrix('https://jupiter-wisdom-tales.com');
@@ -254,4 +341,4 @@ assert.ok(totalRawKb <= 600, `Total raw (${totalRawKb.toFixed(1)} KB) exceeds 60
 console.log(
   `✓ [8/8] Speed Budget passed: JS brotli = ${jsBrotliKb.toFixed(1)} KB (<= 45 KB), JS gzip = ${jsGzipKb.toFixed(1)} KB (<= 160 KB), Total compressed = ${totalBrotliKb.toFixed(1)} KB brotli / ${totalGzipKb.toFixed(1)} KB gzip (<= 600 KB)`
 );
-console.log('\nALL v4.0 TESTS PASSED SUCCESSFULLY.');
+console.log('\nALL v5.0 TESTS PASSED SUCCESSFULLY.');

@@ -1,10 +1,12 @@
-const CACHE_NAME = 'lady-zi-v4.1';
+const CACHE_NAME = 'lady-zi-v5.2';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css',
-  './data.js',
-  './app.js',
+  './styles.css?v=5.2',
+  './data.js?v=5.2',
+  './app.js?v=5.2',
+  './brandbook.html',
+  './brandbook.css?v=5.2',
   './manifest.webmanifest',
   './icon.svg'
 ];
@@ -24,14 +26,13 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Network-first with offline cache fallback so updates appear immediately while offline mode stays 100% resilient
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const reqUrl = new URL(event.request.url);
   if (reqUrl.origin !== self.location.origin) return;
 
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-cache' })
       .then((resp) => {
         if (resp && resp.status === 200 && resp.type === 'basic') {
           const clone = resp.clone();
