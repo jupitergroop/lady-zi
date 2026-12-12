@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
   <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch(_){}</script>
-  <meta name="theme-color" content="#d9325e" />
+  <meta name="theme-color" content="#cf2d68" />
   <meta name="description" content="Lady Zi — бережная ИИ-помощница женского баланса и семьи: 60-секундная голосовая разгрузка, культурные уклады 10 стран БРИКС+, семейный щит здоровья (ОМС и чекапы) и живая неделя. Автор системы: Зинаида Юпитер, DBA." />
   <title>Lady Zi — Бережный баланс женщины и семьи</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=7.1" />
-  <script src="./data.js?v=7.1" defer></script>
-  <script src="./app.js?v=7.1" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=7.2" />
+  <script src="./data.js?v=7.2" defer></script>
+  <script src="./app.js?v=7.2" defer></script>
 </head>
 <body>
   <a href="#mainCanvas" class="skip-link visually-hidden">Перейти к пространству</a>
@@ -289,6 +289,75 @@
 
           <span id="viralBarTitle" class="micro-kicker">Тёплые карточки близким и подруге в одно касание</span>
           <div id="viralCardsContainer" class="viral-cards-grid"></div>
+        </div>
+
+        <!-- Opt-In Daily Women's Horoscope & Spinning Tarot Card of the Day Drum -->
+        <div id="mysticEnableBar" class="mystic-enable-bar" hidden>
+          <button type="button" id="showMysticBtn" class="btn btn-subtle btn-compact">+ Включить Гороскоп и Карту дня Таро (по желанию)</button>
+        </div>
+
+        <div id="mysticPanel" class="mystic-panel">
+          <div class="mystic-head">
+            <div class="mystic-title-wrap">
+              <h3 id="mysticTitle" class="mystic-title">Знак дня: Гороскоп и Карта Таро</h3>
+              <span id="mysticSub" class="pillar-desc">По желанию: тёплое послание звёзд или крути барабан и останови на своей карте сегодняшнего дня.</span>
+            </div>
+            <button type="button" id="hideMysticBtn" class="btn btn-compact btn-subtle">Скрыть блок</button>
+          </div>
+
+          <div class="mystic-grid">
+            <!-- Left: Gentle Daily Women's Horoscope (12 Zodiac Signs) -->
+            <div class="horoscope-card">
+              <div class="horoscope-top">
+                <strong id="horoscopeHeading" class="pillar-name">Бережный гороскоп на сегодня</strong>
+                <label id="horoscopeSignAria" for="zodiacSelect" class="visually-hidden">Твой знак Зодиака</label>
+                <select id="zodiacSelect" class="health-mini-select"></select>
+              </div>
+              <div class="horoscope-lines">
+                <div class="horoscope-line hl-intuition">
+                  <strong id="horoscopeIntuitionLbl">Настрой и интуиция</strong>
+                  <span id="horoscopeIntuitionText"></span>
+                </div>
+                <div class="horoscope-line hl-love">
+                  <strong id="horoscopeLoveLbl">Любовь и тепло дома</strong>
+                  <span id="horoscopeLoveText"></span>
+                </div>
+                <div class="horoscope-line hl-luck">
+                  <strong id="horoscopeLuckLbl">Дело и шаг удачи</strong>
+                  <span id="horoscopeLuckText"></span>
+                </div>
+              </div>
+              <p id="horoscopeAnchorText" class="horoscope-lucky-pill"></p>
+            </div>
+
+            <!-- Right: Spinning Tarot Card of the Day Drum (Spin & Stop OR Auto Morning Card) -->
+            <div class="tarot-stage-card">
+              <div class="tarot-top">
+                <strong id="tarotHeading" class="pillar-name">Карта сегодняшнего дня (Таро)</strong>
+                <div class="circadian-switch" role="group" aria-labelledby="tarotHeading">
+                  <button type="button" id="tarotModeDrumBtn" class="circadian-pill" aria-pressed="true">Крутить барабан</button>
+                  <button type="button" id="tarotModeDailyBtn" class="circadian-pill" aria-pressed="false">Сама каждое утро</button>
+                </div>
+              </div>
+
+              <div id="tarotDrumViewport" class="tarot-drum-viewport">
+                <span class="tarot-drum-pointer" aria-hidden="true"></span>
+                <div id="tarotDrumTrack" class="tarot-drum-track"></div>
+              </div>
+
+              <div class="tarot-controls-row">
+                <button type="button" id="spinTarotBtn" class="btn btn-primary btn-compact" aria-pressed="false">Крутить барабан</button>
+                <button type="button" id="shareTarotBtn" class="btn btn-subtle btn-compact">Поделиться Картой дня</button>
+              </div>
+
+              <div id="tarotRevealBox" class="tarot-reveal-box" aria-live="polite">
+                <span id="tarotRevealBadge" class="tarot-reveal-kicker">Утренняя карта дня</span>
+                <strong id="tarotRevealTitle" class="tarot-reveal-title"></strong>
+                <p id="tarotRevealMeaning" class="tarot-reveal-meaning"></p>
+                <p id="tarotRevealAdvice" class="tarot-reveal-advice"></p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1034,6 +1103,10 @@
             <input type="checkbox" id="onbFamilyHealth" name="family_health" value="1" checked />
             <label id="onbFamilyHealthLbl" for="onbFamilyHealth">Включить график чекапов и прививок близких (ОМС и желательно)</label>
           </div>
+          <div class="checkbox-inline-row">
+            <input type="checkbox" id="onbEnableMystic" name="enable_mystic" value="1" checked />
+            <label id="onbEnableMysticLbl" for="onbEnableMystic">Включить ежедневный Гороскоп и Карту дня Таро (по желанию)</label>
+          </div>
         </fieldset>
 
         <fieldset class="radio-fieldset" id="onbFsWork">
@@ -1069,6 +1142,13 @@
               <div class="form-field" id="onbFieldSupport">
                 <label id="onbSupportLbl" for="onbSupportSelect">На кого опираешься в быту</label>
                 <select id="onbSupportSelect" name="support_mode" class="form-select"></select>
+              </div>
+            </div>
+
+            <div class="form-row-2col">
+              <div class="form-field">
+                <label id="onbZodiacLbl" for="onbZodiacSelect">Знак Зодиака (по желанию)</label>
+                <select id="onbZodiacSelect" name="zodiac_sign" class="form-select"></select>
               </div>
             </div>
 

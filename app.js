@@ -4,7 +4,7 @@ const DATA = typeof window !== 'undefined' && window.LADY_ZI_DATA
 ? window.LADY_ZI_DATA
 : typeof require === 'function' ? require('./data.js') : null;
 if (!DATA) throw new Error('LADY_ZI_DATA missing');
-const { PILLAR_KEYS, DAYS, SUBSCRIPTION_PLANS, COUNTRY_DEFAULTS, I18N, buildFamilyHealthCards, buildOpportunities, buildProfilePresets, buildMessageTemplate, generateQrMatrix } = DATA;
+const { PILLAR_KEYS, DAYS, SUBSCRIPTION_PLANS, COUNTRY_DEFAULTS, I18N, buildFamilyHealthCards, buildDailyHoroscope, buildTarotCard, getTarotDeckMeta, pickDailyTarotIdx, buildOpportunities, buildProfilePresets, buildMessageTemplate, generateQrMatrix } = DATA;
 const STORAGE_KEY = 'lady_zi_state_v5';
 const LEGACY_KEY = 'lady_zi_state_v4';
 const GEMINI_KEY = 'lady_zi_gemini_key';
@@ -22,9 +22,10 @@ const COUNTRIES = ['RU', 'BR', 'IN', 'CN', 'ZA', 'EG', 'ET', 'IR', 'AE', 'ID'];
 const AGE_GROUPS = ['18_29', '30_39', '40_49', '50_plus'];
 const TRADITIONS = ['secular', 'sunday', 'friday', 'eastern', 'dharma'];
 const SUPPORTS = ['kin', 'helpers'];
+const ZODIAC_KEYS = ['aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo', 'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces'];
 const QUIZ_KEYS = ['q_ai', 'q_strategy', 'q_soul', 'q_care', 'q_income'];
 const STORY_THEMES = {
-rose: ['#fcf5f8', '#ffe6ef', '#181b26', '#636b7e', '#d9325e', '#ffeaf0', '#9e1c3f'],
+rose: ['#fcf6fb', '#ebe2ff', '#1b1626', '#645c7a', '#cf2d68', '#f2ebff', '#5b36b8'],
 paired: ['#fdf6f2', '#ffe7dc', '#211a18', '#6a5a54', '#c24130', '#fde8e3', '#9e3122'],
 finch: ['#faf6ee', '#e4f3eb', '#1a241e', '#5c6b61', '#2f6f52', '#e4f3eb', '#22543d'],
 sage: ['#f0faf6', '#d8f5ea', '#14221e', '#556b64', '#147a63', '#e2f7f1', '#0e5e4c'],
@@ -415,8 +416,10 @@ const tradition = TRADITIONS.includes(opts.tradition) ? opts.tradition : COUNTRY
 const supportMode = SUPPORTS.includes(opts.supportMode) ? opts.supportMode : 'kin';
 const workMode = WORK_MODES.includes(opts.workMode) ? opts.workMode : opts.isBusiness ? 'business' : opts.isWorking === false ? 'home' : 'career';
 const famH = opts.familyHealth !== false;
+const enableMystic = opts.enableMystic !== undefined ? Boolean(opts.enableMystic) : tradition !== 'friday';
+const zodiacSign = ZODIAC_KEYS.includes(opts.zodiacSign) ? opts.zodiacSign : 'libra';
 const healthOpts = { me: true, kids: Boolean(famH && hasKids), partner: Boolean(famH && hasPartner), parents: Boolean(famH && opts.hasParents) };
-Object.assign(b, { ownerRu: name, ownerEn: name, workMode, hasPartner, hasKids, trackCycle, country, ageGroup, tradition, supportMode, healthOpts, pain, restorePref, energy: pain === 'overload' || pain === 'noself' ? 'low' : 'steady' });
+Object.assign(b, { ownerRu: name, ownerEn: name, workMode, hasPartner, hasKids, trackCycle, country, ageGroup, tradition, supportMode, enableMystic, zodiacSign, healthOpts, pain, restorePref, energy: pain === 'overload' || pain === 'noself' ? 'low' : 'steady' });
 b.team.ru.partner = hasPartner ? 'Муж и семья' : 'Подруга и близкие';
 b.team.en.partner = hasPartner ? 'Husband & Family' : 'Best Friend & Kin';
 if (supportMode === 'kin') { b.team.ru.caregiver = I18N.ru.kinHelperLabel; b.team.en.caregiver = I18N.en.kinHelperLabel; }
@@ -509,6 +512,11 @@ country: defCountry,
 ageGroup: AGE_GROUPS.includes(raw.ageGroup) ? raw.ageGroup : fb.ageGroup || '40_49',
 tradition: TRADITIONS.includes(raw.tradition) ? raw.tradition : fb.tradition || COUNTRY_DEFAULTS[defCountry] || 'secular',
 supportMode: SUPPORTS.includes(raw.supportMode) ? raw.supportMode : fb.supportMode || 'helpers',
+enableMystic: raw.enableMystic !== undefined ? Boolean(raw.enableMystic) : fb.enableMystic !== false,
+zodiacSign: ZODIAC_KEYS.includes(raw.zodiacSign) ? raw.zodiacSign : fb.zodiacSign || 'libra',
+tarotMode: raw.tarotMode === 'daily' ? 'daily' : 'drum',
+tarotCardIdx: Number.isInteger(raw.tarotCardIdx) && raw.tarotCardIdx >= 0 && raw.tarotCardIdx < 22 ? raw.tarotCardIdx : -1,
+tarotDate: String(raw.tarotDate || '').slice(0, 16),
 healthOpts: { me: hoRaw.me !== false, kids: Boolean(hoRaw.kids), partner: Boolean(hoRaw.partner), parents: Boolean(hoRaw.parents) },
 healthDone: { me: Boolean(hdRaw.me), kids: Boolean(hdRaw.kids), partner: Boolean(hdRaw.partner), parents: Boolean(hdRaw.parents) },
 energy: ENERGIES.includes(raw.energy) ? raw.energy : fb.energy || 'steady',
@@ -544,7 +552,7 @@ if (raw.profiles && typeof raw.profiles === 'object') { for (const k of Object.k
 if (Array.isArray(raw.items)) { b.profiles[b.activeProfileId] = sanitizeProfileData(raw, presets[b.activeProfileId]); return b; }
 return null;
 }
-const ENGINE = { parseMinutes, formatMinutes, normalizeInterval, detectCircadianMode, detectCountryFromTimezone, parseOnboardingBio, buildFamilyHealthCards, recordGentleAction, getConnectionSparks, getContextualViralCards, buildPersonalMemorySummary, buildStoryCardSpec, detectTimeOverlaps, computePillarTrafficLights, getItemSynergies, evaluateCanvasSpotlight, findFreeSlotForWork, resolveFirstOverlap, resolveAllOverlaps, computeReclaimedHours, computeHarmonyScore, parseChaosText, extractFirstName, buildDailyCoachResponse, applyQuickOnboarding, activateTrialSubscription, rolloverWeekItems, generateIcsContent, validateImportedState, buildDefaultAppState };
+const ENGINE = { parseMinutes, formatMinutes, normalizeInterval, detectCircadianMode, detectCountryFromTimezone, parseOnboardingBio, buildFamilyHealthCards, buildDailyHoroscope, buildTarotCard, getTarotDeckMeta, pickDailyTarotIdx, recordGentleAction, getConnectionSparks, getContextualViralCards, buildPersonalMemorySummary, buildStoryCardSpec, detectTimeOverlaps, computePillarTrafficLights, getItemSynergies, evaluateCanvasSpotlight, findFreeSlotForWork, resolveFirstOverlap, resolveAllOverlaps, computeReclaimedHours, computeHarmonyScore, parseChaosText, extractFirstName, buildDailyCoachResponse, applyQuickOnboarding, activateTrialSubscription, rolloverWeekItems, generateIcsContent, validateImportedState, buildDefaultAppState };
 if (typeof window !== 'undefined') window.LADY_ZI_ENGINE = ENGINE;
 if (typeof module !== 'undefined' && module.exports) module.exports = ENGINE;
 if (typeof document === 'undefined') return;
@@ -570,7 +578,7 @@ let state = (() => {
 try { const r = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY); if (r) return validateImportedState(JSON.parse(r)) || buildDefaultAppState(); } catch (_) {}
 return buildDefaultAppState();
 })();
-let activeLens = 'all', hoverTrace = null, searchQuery = '', statusFilter = 'all', lastParsedBatch = null, lastStatusBuilder = null, lastCoachOverride = null, breathTimer = null;
+let activeLens = 'all', hoverTrace = null, searchQuery = '', statusFilter = 'all', lastParsedBatch = null, lastStatusBuilder = null, lastCoachOverride = null, breathTimer = null, tarotSpinTimer = null, isTarotSpinning = false;
 let currentShareContext = { taskText: '', slotLabel: '', scenario: 'sos_husband', customQuote: '' };
 const tgWebApp = window.Telegram?.WebApp || null;
 try { tgWebApp?.ready(); tgWebApp?.expand(); } catch (_) {}
@@ -788,6 +796,57 @@ const setRing = (id, r, pct) => { const c = 2 * Math.PI * r, f = Math.max(0.32, 
 setRing('ringArcFamily', 98, pctOf('family.'));
 setRing('ringArcSelf', 85, pctOf('self.'));
 setRing('ringArcWork', 72, pctOf('work.'));
+renderMysticSection();
+}
+const TAROT_GLYPHS = {
+star: 'M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4L12 3z',
+spark: 'M12 2v6M12 16v6M4.9 4.9l4.2 4.2M14.9 14.9l4.2 4.2M2 12h6M16 12h6',
+moon: 'M18.5 14.5A7.5 7.5 0 0 1 9.5 5.5a7.5 7.5 0 1 0 9 9z',
+heart: 'M12 20s-6.8-4.2-7.3-9.5C4.3 7.3 6.5 5.3 9 5.6c1.4.2 2.5 1 3 2 .5-1 1.6-1.8 3-2 2.5-.3 4.7 1.7 4.3 4.9C18.8 15.8 12 20 12 20z',
+crown: 'M4 18h16M4 15l3-7 5 4 5-4 3 7',
+lotus: 'M12 5c2.6 3.2 3.8 6.4 2.5 9.6-1.2-1.8-2.5-2.6-2.5-2.6s-1.3.8-2.5 2.6C8.2 11.4 9.4 8.2 12 5zM5 18c4-1.4 10-1.4 14 0',
+sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21'
+};
+function activeTarotIdx(prof = activeProfile()) {
+const d = todayIso();
+if (prof.tarotMode !== 'daily' && prof.tarotDate === d && prof.tarotCardIdx >= 0) return prof.tarotCardIdx;
+return pickDailyTarotIdx(`${ownerOf(prof)}:${prof.zodiacSign || 'libra'}`, d);
+}
+function renderMysticSection() {
+const t = getT(), prof = activeProfile(), show = prof.enableMystic !== false, d = todayIso();
+$('mysticPanel').hidden = !show;
+$('mysticEnableBar').hidden = show;
+setTexts({ showMysticBtn: t.mysticShowBtn, hideMysticBtn: t.mysticHideBtn });
+if (!show) return;
+bindT(t, ['mysticTitle', 'mysticSub', 'horoscopeHeading', 'horoscopeSignAria', 'horoscopeIntuitionLbl', 'horoscopeLoveLbl', 'horoscopeLuckLbl', 'tarotHeading']);
+fillSel('zodiacSelect', t.zodiacSigns, ZODIAC_KEYS.includes(prof.zodiacSign) ? prof.zodiacSign : 'libra');
+const horo = buildDailyHoroscope(prof.zodiacSign, d, state.lang);
+setTexts({ horoscopeIntuitionText: horo.intuition, horoscopeLoveText: horo.love, horoscopeLuckText: horo.luck, horoscopeAnchorText: horo.anchor, shareTarotBtn: t.tarotShareBtn });
+const isDaily = prof.tarotMode === 'daily';
+$('tarotModeDrumBtn').setAttribute('aria-pressed', String(!isDaily));
+$('tarotModeDailyBtn').setAttribute('aria-pressed', String(isDaily));
+$('spinTarotBtn').setAttribute('aria-pressed', String(isTarotSpinning));
+setTexts({ tarotModeDrumBtn: t.tarotModeDrum, tarotModeDailyBtn: t.tarotModeDaily, spinTarotBtn: isTarotSpinning ? t.tarotStopBtn : t.tarotSpinBtn });
+const deck = getTarotDeckMeta(state.lang), cIdx = activeTarotIdx(prof), card = buildTarotCard(cIdx, state.lang);
+const track = $('tarotDrumTrack'); track.replaceChildren();
+track.classList.toggle('is-spinning', isTarotSpinning);
+const indices = isTarotSpinning
+? [0, 3, 6, 9, 12, 15, 17, 19, 21, 0, 3, 6, 9, 12, 15, 17, 19, 21]
+: [-2, -1, 0, 1, 2].map((off) => ((cIdx + off) % 22 + 22) % 22);
+for (let i = 0; i < indices.length; i += 1) {
+const m = deck[indices[i]], mc = mk('div', `tarot-mini-card${!isTarotSpinning && i === 2 ? ' is-selected' : ''}`);
+const sv = svgEl('svg', { class: 'tarot-mini-svg', viewBox: '0 0 24 24', 'aria-hidden': 'true' });
+sv.appendChild(svgEl('path', { d: TAROT_GLYPHS[m.glyph] || TAROT_GLYPHS.star }));
+mc.append(mk('span', 'tarot-mini-num', m.num), sv, mk('span', 'tarot-mini-name', m.short));
+track.appendChild(mc);
+}
+const drawnToday = !isDaily && prof.tarotDate === d && prof.tarotCardIdx >= 0;
+setTexts({
+tarotRevealBadge: drawnToday ? t.tarotDrawnBadge : t.tarotDailyBadge,
+tarotRevealTitle: card.title,
+tarotRevealMeaning: card.meaning,
+tarotRevealAdvice: card.advice
+});
 }
 function renderHeaderAndRadar() {
 const t = getT(), prof = activeProfile(), owner = ownerOf(prof);
@@ -1127,7 +1186,7 @@ wrap.appendChild(btn);
 }
 function openOnboardingDialog() {
 const t = getT(), prof = activeProfile(), defC = COUNTRIES.includes(prof.country) ? prof.country : detectCountryFromTimezone();
-bindT(t, ['onbDialogTitle', 'onbDialogSub', 'onbThemeLegend', 'onbMoreSummary', 'onbSmartBioLbl', 'onbSmartBioHint', 'onbNameLabel', 'onbCountryLbl', 'onbAgeLbl', 'onbTraditionLbl', 'onbSupportLbl', 'onbFamilyLegend', 'onbHasPartnerLbl', 'onbHasKidsLbl', 'onbHasParentsLbl', 'onbTrackCycleLbl', 'onbFamilyHealthLbl', 'onbWorkLegend', 'onbPainLegend', 'onbRestoreLegend', 'onbSubmitBtn']);
+bindT(t, ['onbDialogTitle', 'onbDialogSub', 'onbThemeLegend', 'onbMoreSummary', 'onbEnableMysticLbl', 'onbZodiacLbl', 'onbSmartBioLbl', 'onbSmartBioHint', 'onbNameLabel', 'onbCountryLbl', 'onbAgeLbl', 'onbTraditionLbl', 'onbSupportLbl', 'onbFamilyLegend', 'onbHasPartnerLbl', 'onbHasKidsLbl', 'onbHasParentsLbl', 'onbTrackCycleLbl', 'onbFamilyHealthLbl', 'onbWorkLegend', 'onbPainLegend', 'onbRestoreLegend', 'onbSubmitBtn']);
 setTexts({ cancelOnbBtn: state.onboardingDone ? t.cancelBtn : t.onbDemoSkipBtn });
 renderOnbThemeGrid();
 clearOnbSuggestions();
@@ -1139,11 +1198,13 @@ fillSel('onbCountrySelect', t.countries, defC);
 fillSel('onbAgeSelect', t.ageGroups, AGE_GROUPS.includes(prof.ageGroup) ? prof.ageGroup : '30_39');
 fillSel('onbTraditionSelect', t.traditions, TRADITIONS.includes(prof.tradition) ? prof.tradition : COUNTRY_DEFAULTS[defC] || 'secular');
 fillSel('onbSupportSelect', t.supportModes, SUPPORTS.includes(prof.supportMode) ? prof.supportMode : 'kin');
+fillSel('onbZodiacSelect', t.zodiacSigns, ZODIAC_KEYS.includes(prof.zodiacSign) ? prof.zodiacSign : 'libra');
 $('onbFieldCountry').classList.add('is-suggested');
 $('onbHasPartner').checked = prof.hasPartner !== false;
 $('onbHasKids').checked = prof.hasKids !== false;
 $('onbTrackCycle').checked = prof.trackCycle !== false;
 $('onbFamilyHealth').checked = true;
+$('onbEnableMystic').checked = prof.enableMystic !== false;
 renderChoiceList('onbWorkContainer', 'diag-opt-row', 'radio', 'onb_work_mode', 'onb_wm', t.onbWorkModes, (v) => v === (WORK_MODES.includes(prof.workMode) ? prof.workMode : 'career'));
 renderChoiceList('onbPainContainer', 'diag-opt-row', 'radio', 'onb_pain', 'onb_pain', t.onbPains, (v) => v === (prof.pain || 'overload'));
 renderChoiceList('onbRestoreContainer', 'diag-opt-row', 'radio', 'onb_restore', 'onb_res', t.onbRestores, (v) => v === (RESTORES.includes(prof.restorePref) ? prof.restorePref : 'tea'));
@@ -1295,6 +1356,7 @@ name: nm, country: $('onbCountrySelect').value, ageGroup: $('onbAgeSelect').valu
 tradition: $('onbTraditionSelect').value, supportMode: $('onbSupportSelect').value,
 hasPartner: $('onbHasPartner').checked, hasKids: $('onbHasKids').checked, hasParents: $('onbHasParents').checked,
 trackCycle: $('onbTrackCycle').checked, familyHealth: $('onbFamilyHealth').checked,
+enableMystic: $('onbEnableMystic').checked, zodiacSign: $('onbZodiacSelect').value,
 workMode: qVal('onb_work_mode', 'career'), pain: qVal('onb_pain', 'overload'), restorePref: qVal('onb_restore', 'tea')
 });
 activeLens = 'all'; lastCoachOverride = null; saveState(); $('onboardingDialog').close(); setMobView('today'); renderAll(); announceStatus((tr) => tr.onbDoneBanner(nm));
@@ -1450,8 +1512,36 @@ click('inviteCopyBtn', async () => {
 const t = getT();
 try { await navigator.clipboard.writeText('https://jupitergroop.github.io/lady-zi/'); $('inviteCopyBtn').textContent = t.copiedBtn; setTimeout(() => { $('inviteCopyBtn').textContent = getT().inviteCopyBtn; }, 1800); announceStatus((tr) => tr.inviteCopiedBanner); } catch (_) {}
 });
+click('hideMysticBtn', () => { activeProfile().enableMystic = false; saveState(); renderMysticSection(); });
+click('showMysticBtn', () => { activeProfile().enableMystic = true; saveState(); renderMysticSection(); });
+$('zodiacSelect').addEventListener('change', (e) => { activeProfile().zodiacSign = e.target.value; saveState(); renderMysticSection(); });
+const stopTarotDrum = () => {
+if (tarotSpinTimer) { clearTimeout(tarotSpinTimer); tarotSpinTimer = null; }
+isTarotSpinning = false;
+const p = activeProfile(), d = todayIso();
+p.tarotMode = 'drum';
+p.tarotCardIdx = (Date.now() + Math.floor(Math.random() * 22)) % 22;
+p.tarotDate = d;
+recordGentleAction(p, `tarot_${d}`);
+try { navigator.vibrate?.([20, 40, 25]); } catch (_) {}
+saveState(); renderDailyRitualSection();
+};
+click('spinTarotBtn', () => {
+if (isTarotSpinning) { stopTarotDrum(); return; }
+isTarotSpinning = true;
+activeProfile().tarotMode = 'drum';
+try { navigator.vibrate?.(15); } catch (_) {}
+renderMysticSection();
+tarotSpinTimer = setTimeout(stopTarotDrum, 3600);
+});
+click('tarotModeDrumBtn', () => { activeProfile().tarotMode = 'drum'; saveState(); renderMysticSection(); });
+click('tarotModeDailyBtn', () => { if (isTarotSpinning) { clearTimeout(tarotSpinTimer); isTarotSpinning = false; } activeProfile().tarotMode = 'daily'; saveState(); renderMysticSection(); });
+click('shareTarotBtn', () => {
+const card = buildTarotCard(activeTarotIdx(), state.lang), msg = `${card.title} — ${card.meaning} ${card.advice}`;
+openShareModal({ ru: msg, en: msg, day: 'FLEX', start: '', end: '', delegate: 'partner' }, 'friend_warmth', card.title);
+});
 if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=7.1').then((r) => r.update()).catch(() => {}); });
+window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=7.2').then((r) => r.update()).catch(() => {}); });
 }
 renderAll();
 if (!state.onboardingDone && !window.location.search.includes('demo=1')) openOnboardingDialog();
