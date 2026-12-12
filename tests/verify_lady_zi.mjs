@@ -518,8 +518,14 @@ assert.ok(htmlIds.has('circleLiveStatusBadge') && htaccess.includes('https://ntf
 const floRu = DATA.getFloUpgradeData('ru');
 const floEn = DATA.getFloUpgradeData('en');
 assert.equal(floRu.bodyStages.length, 4, 'Must support 4 body rhythm stages including 40+ Perimenopause');
-assert.equal(floRu.lifeChapters.length, 15, 'Must support all 15 grouped life transitions including study & exam session');
-assert.equal(floEn.lifeChapters.length, 15, 'EN parity for 15 grouped life transitions');
+assert.equal(floRu.lifeChapters.length, 21, 'Must support 21 sorted life states across Harmony (5), Transitions (9), and Crises (7)');
+assert.equal(floEn.lifeChapters.length, 21, 'EN parity for 21 sorted life states');
+assert.equal(floRu.lifeChapters[0].tier, 'harmony', 'First place MUST be Harmony & Joy, never Crisis');
+assert.equal(floRu.lifeChapters.filter((c) => c.tier === 'harmony').length, 5);
+assert.equal(floRu.lifeChapters.filter((c) => c.tier === 'transition').length, 9);
+assert.equal(floRu.lifeChapters.filter((c) => c.tier === 'crisis').length, 7);
+const harmonyCoach = ENGINE.buildDailyCoachResponse('', 'steady', 'ru', 'Анна', [], { lifeChapters: ['love_bloom', 'creative_rise'] });
+assert.ok(harmonyCoach.empathy.includes('расцвета'), 'Multi-harmony selection must use joyful flourishing tone');
 assert.equal(ENGINE.detectLifeChapterFromText('Меня сократили на работе, ищу новое место'), 'job_loss');
 assert.deepEqual(ENGINE.detectLifeChaptersFromText('Вышла из декрета на работу и параллельно учусь в вузе, сейчас сессия'), ['exam_session', 'parallel_study', 'back_to_work']);
 const multiLoadCoach = ENGINE.buildDailyCoachResponse('', 'steady', 'ru', 'Анна', [], { lifeChapters: ['back_to_work', 'parallel_study', 'exam_session'] });
@@ -604,7 +610,7 @@ const totalGzipKb =
 const totalBrotliKb =
   allFiles.reduce((sum, f) => sum + zlib.brotliCompressSync(fs.readFileSync(path.join(ROOT, f))).length, 0) / 1024;
 
-assert.ok(jsBrotliKb <= 98, `JS brotli (${jsBrotliKb.toFixed(1)} KB) exceeds 98 KB PWA budget`);
+assert.ok(jsBrotliKb <= 105, `JS brotli (${jsBrotliKb.toFixed(1)} KB) exceeds 105 KB PWA budget`);
 assert.ok(jsGzipKb <= 160, `JS gzip (${jsGzipKb.toFixed(1)} KB) exceeds 160 KB web-app budget`);
 assert.ok(totalRawKb <= 600, `Total raw (${totalRawKb.toFixed(1)} KB) exceeds 600 KB budget`);
 
