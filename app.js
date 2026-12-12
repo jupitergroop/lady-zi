@@ -60,7 +60,15 @@ return hits;
 const detectLifeChapterFromText = (raw = '') => detectLifeChaptersFromText(raw)[0] || '';
 function normalizeLifeChapters(list, single = '') {
 const arr = Array.isArray(list) ? list : (single ? [single] : []);
-return [...new Set(arr.filter((k) => LIFE_CHAPTERS.includes(k) && k !== 'steady_life'))];
+const uniq = [...new Set(arr.filter((k) => LIFE_CHAPTERS.includes(k)))];
+return uniq.length === 1 && uniq[0] === 'steady_life' ? [] : uniq;
+}
+function normalizeBodyStages(list, single = '', trackCycle = true) {
+const arr = Array.isArray(list) && list.length ? list : [single || (trackCycle === false ? 'biorhythm' : 'cycle')];
+let uniq = [...new Set(arr.filter((k) => BODY_STAGES.includes(k)))];
+if (uniq.includes('biorhythm') && uniq.includes('cycle')) uniq = uniq.filter((k) => k !== 'cycle');
+if (!uniq.length) uniq = [trackCycle === false ? 'biorhythm' : 'cycle'];
+return uniq;
 }
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const WEEKDAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
@@ -464,19 +472,23 @@ const symToday = opts.checkin && opts.checkin.date === opts.todayIso && Array.is
 const firstSym = symToday.length ? fd.symptoms.find((s) => s.id === symToday[0]) : null;
 if (!trimmed) {
 const isLowMode = pickedChs.some((c) => ['grief_loss', 'health_recovery', 'acute_burnout'].includes(c.id));
+const hasHarmony = pickedChs.some((c) => c.tier === 'harmony');
+const hasChallenge = pickedChs.some((c) => c.tier === 'transition' || c.tier === 'crisis');
 const isAllHarmony = pickedChs.length > 0 && pickedChs.every((c) => c.tier === 'harmony');
 const eff = isLowMode ? 'low' : isSoft && eKey === 'high' ? 'steady' : eKey;
 const base = t.coachDefaults[eff];
 const useCh = pickedChs.length > 0;
 const cNote = String(opts.customLifeNote || '').trim();
 const pickByPrio = (order) => { for (const k of order) { const hit = pickedChs.find((c) => c.id === k); if (hit) return hit; } return pickedChs[0]; };
+const lcFirst = (s) => { const x = String(s || ''); return x ? x[0].toLowerCase() + x.slice(1) : x; };
+const ucFirst = (s) => { const x = String(s || ''); return x ? x[0].toUpperCase() + x.slice(1) : x; };
 const selfCh = useCh ? pickByPrio(['grief_loss', 'health_recovery', 'acute_burnout', 'exam_session', 'parallel_study', 'fresh_divorce', 'solo_mom', 'self_renewal', 'love_bloom']) : null;
-const famCh = useCh ? (pickedChs.find((c) => c.block === 'family') || pickByPrio(['exam_session', 'back_to_work', 'grief_loss', 'acute_burnout'])) : null;
+const famChs = pickedChs.filter((c) => c.block === 'family');
+const famCh = useCh ? (famChs[0] || pickByPrio(['exam_session', 'back_to_work', 'grief_loss', 'acute_burnout'])) : null;
+const famBlend = famChs.length >= 2 ? `${famChs[0].family.replace(/\.$/, '')} · ${ucFirst(famChs[1].family)}` : (famCh ? famCh.family : famFb(base));
 const hasWorkCh = pickedChs.some((c) => c.block === 'work'), hasStudyCh = pickedChs.some((c) => c.block === 'study');
 const workCh = useCh ? (pickedChs.find((c) => c.block === 'study') || pickedChs.find((c) => c.block === 'work') || pickedChs[0]) : null;
 const baseSelf = selfCh ? selfCh.self : selfTxt(base.self);
-const lcFirst = (s) => { const x = String(s || ''); return x ? x[0].toLowerCase() + x.slice(1) : x; };
-const ucFirst = (s) => { const x = String(s || ''); return x ? x[0].toUpperCase() + x.slice(1) : x; };
 function shortWords(raw, maxLen = 18) {
 const clean = ucFirst(String(raw || '').replace(/^Только что\s+/i, '').replace(/^Just\s+/i, '').split(/[/:(,]/)[0].trim());
 if (clean.length <= maxLen) return clean;
@@ -488,7 +500,7 @@ out += ` ${words[i]}`;
 }
 return out;
 }
-const multiLead = isAllHarmony ? t.lifeHarmonyMultiPrefix : t.lifeMultiPrefix;
+const multiLead = isAllHarmony ? t.lifeHarmonyMultiPrefix : (hasHarmony && hasChallenge) ? t.lifeMixedMultiPrefix : t.lifeMultiPrefix;
 const empCore = !useCh ? `${firstName}, ${ritualMode === 'evening' ? t.eveningEmpathy : base.empathy}`
 : pickedChs.length >= 2
 ? `${firstName}, ${lcFirst(multiLead)} (${pickedChs.map((c) => shortWords(c.title, 26)).join(' · ')}). ${ucFirst(selfCh.empathy)}`
@@ -498,7 +510,7 @@ energy: eff, cyclePhase, ritualMode, protectLoad: (isSoft || isLowMode || picked
 empathy: cNote ? `${empCore} («${cNote}»)` : empCore,
 focus: {
 self: firstSym ? `${baseSelf} (${firstSym.label}: ${firstSym.insight})` : baseSelf,
-family: famCh ? famCh.family : famFb(base),
+family: famBlend,
 work: hasWorkCh && hasStudyCh ? t.lifeWorkStudyBlend : workCh ? workCh.work : isSoft && conflicts.length > 0 ? (isEn ? 'Gentle care: clear your clash in 1 tap and delegate to AI.' : 'Бережная защита: разведи накладку в 1 касание и отдай рутину ИИ.') : base.work
 },
 suggestedScenario: (eff === 'low' || isSoft) ? (hasP ? 'sos_husband' : 'friend_warmth') : (hasP ? 'partner' : 'friend_warmth'), added: []
@@ -552,10 +564,11 @@ const pain = PAINS.includes(opts.pain) ? opts.pain : 'overload';
 const restorePref = RESTORES.includes(opts.restorePref) ? opts.restorePref : 'tea';
 const lifeChapters = normalizeLifeChapters(opts.lifeChapters, opts.lifeChapter);
 const lifeChapter = lifeChapters[0] || 'steady_life';
-const bodyStage = BODY_STAGES.includes(opts.bodyStage) ? opts.bodyStage : (opts.trackCycle === false ? 'biorhythm' : 'cycle');
+const bodyStages = normalizeBodyStages(opts.bodyStages, opts.bodyStage, opts.trackCycle);
+const bodyStage = bodyStages.find((k) => k !== 'cycle') || bodyStages[0] || 'cycle';
 const hasPartner = lifeChapters.some((k) => k === 'fresh_divorce' || k === 'solo_mom') ? false : opts.hasPartner !== false;
-const hasKids = lifeChapters.some((k) => k === 'solo_mom' || k === 'back_to_work') || bodyStage === 'postpartum' ? true : opts.hasKids !== false;
-const trackCycle = bodyStage === 'biorhythm' ? false : opts.trackCycle !== false;
+const hasKids = lifeChapters.some((k) => ['solo_mom', 'back_to_work', 'baby_expecting', 'family_joy'].includes(k)) || bodyStages.includes('postpartum') ? true : opts.hasKids !== false;
+const trackCycle = bodyStages.includes('biorhythm') ? false : opts.trackCycle !== false;
 const bpOnb = parseBirthParts(opts.birthDate || '');
 const birthDate = bpOnb ? bpOnb.iso : '';
 const detZk = bpOnb ? zodiacFromMonthDay(bpOnb.month, bpOnb.day) : '';
@@ -570,7 +583,7 @@ const enableMystic = opts.enableMystic !== undefined ? Boolean(opts.enableMystic
 const zodiacSign = detZk || (ZODIAC_KEYS.includes(opts.zodiacSign) ? opts.zodiacSign : 'libra');
 const zodiacChosen = Boolean(detZk || opts.zodiacChosen || (opts.zodiacSign && !opts.zodiacAutoDefault));
 const healthOpts = { me: true, kids: Boolean(famH && hasKids), partner: Boolean(famH && hasPartner), parents: Boolean(famH && opts.hasParents) };
-Object.assign(b, { ownerRu: name, ownerEn: name, birthDate, workMode, bodyStage, lifeChapter, lifeChapters, hasPartner, hasKids, trackCycle, country, ageGroup, tradition, supportMode, enableMystic, zodiacSign, zodiacChosen, storyOrder: [...ALL_STORY_KEYS], storyItems: ['wish', ...(enableMystic ? ['horo', 'tarot'] : []), 'spark', ...(hasPartner ? ['partner'] : []), 'health'], healthOpts, pain, restorePref, energy: lifeChapters.includes('grief_loss') || pain === 'overload' || pain === 'noself' ? 'low' : 'steady' });
+Object.assign(b, { ownerRu: name, ownerEn: name, birthDate, workMode, bodyStage, bodyStages, lifeChapter, lifeChapters, hasPartner, hasKids, trackCycle, country, ageGroup, tradition, supportMode, enableMystic, zodiacSign, zodiacChosen, storyOrder: [...ALL_STORY_KEYS], storyItems: ['wish', ...(enableMystic ? ['horo', 'tarot'] : []), 'spark', ...(hasPartner ? ['partner'] : []), 'health'], healthOpts, pain, restorePref, energy: lifeChapters.some((k) => ['grief_loss', 'health_recovery', 'acute_burnout'].includes(k)) || pain === 'overload' || pain === 'noself' ? 'low' : 'steady' });
 b.team.ru.partner = hasPartner ? 'Муж и семья' : 'Подруга и близкие';
 b.team.en.partner = hasPartner ? 'Husband & Family' : 'Best Friend & Kin';
 if (supportMode === 'kin') { b.team.ru.caregiver = I18N.ru.kinHelperLabel; b.team.en.caregiver = I18N.en.kinHelperLabel; }
@@ -674,7 +687,8 @@ storyItems: Array.isArray(raw.storyItems) ? raw.storyItems.filter((k) => ALL_STO
 tarotMode: raw.tarotMode === 'daily' ? 'daily' : 'drum',
 tarotCardIdx: Number.isInteger(raw.tarotCardIdx) && raw.tarotCardIdx >= 0 && raw.tarotCardIdx < 22 ? raw.tarotCardIdx : -1,
 tarotDate: String(raw.tarotDate || '').slice(0, 16),
-bodyStage: BODY_STAGES.includes(raw.bodyStage) ? raw.bodyStage : (raw.trackCycle === false ? 'biorhythm' : fb.bodyStage || 'cycle'),
+bodyStages: normalizeBodyStages(raw.bodyStages, raw.bodyStage || fb.bodyStage, raw.trackCycle),
+bodyStage: normalizeBodyStages(raw.bodyStages, raw.bodyStage || fb.bodyStage, raw.trackCycle).find((k) => k !== 'cycle') || normalizeBodyStages(raw.bodyStages, raw.bodyStage || fb.bodyStage, raw.trackCycle)[0] || 'cycle',
 lifeChapters: normalizeLifeChapters(raw.lifeChapters, raw.lifeChapter || fb.lifeChapter),
 lifeChapter: normalizeLifeChapters(raw.lifeChapters, raw.lifeChapter || fb.lifeChapter)[0] || 'steady_life',
 customLifeNote: String(raw.customLifeNote || '').trim().slice(0, 160),
@@ -1009,7 +1023,7 @@ const cycle = CYCLES.includes(prof.cyclePhase) ? prof.cyclePhase : 'rise';
 const pOpts = profOpts(prof), hasP = pOpts.hasPartner, isCycle = prof.trackCycle !== false && prof.bodyStage !== 'biorhythm';
 const mode = getRitualMode(), isEve = mode === 'evening';
 const actChs = activeChaptersOf(prof).map((id) => fd.lifeChapters.find((c) => c.id === id)).filter(Boolean);
-const chObj = actChs[0] || fd.lifeChapters[0];
+const chObj = actChs.find((c) => c.id !== 'steady_life') || actChs[0] || fd.lifeChapters[0];
 const bsObj = fd.bodyStages.find((b) => b.id === prof.bodyStage) || fd.bodyStages[0];
 const badgeClip = (raw, maxLen = 18) => {
 const clean = String(raw || '').replace(/^Только что\s+/i, '').replace(/^Just\s+/i, '').split(/[/:(,]/)[0].trim();
@@ -1021,7 +1035,7 @@ for (let i = 1; i < words.length; i += 1) { if ((`${out} ${words[i]}`).length > 
 return out;
 };
 const lifeBadgeTxt = prof.customLifeNote ? badgeClip(prof.customLifeNote, 18)
-: actChs.length >= 2 ? `${badgeClip(chObj.title, 17)} +${actChs.length - 1}`
+: actChs.length >= 2 ? `${badgeClip(chObj.title, 18)} +${actChs.length - 1}`
 : actChs.length === 1 ? badgeClip(chObj.title, 20)
 : bsObj.id !== 'cycle' ? badgeClip(bsObj.title, 20) : t.openLifeStageLbl;
 renderTodayWeekStrip(prof);
@@ -1712,20 +1726,70 @@ hint.hidden = true;
 hint.textContent = '';
 }
 }
+function renderBodyCheckboxes(containerId, inputName, pfx, fd, selectedArr) {
+const box = $(containerId); box.replaceChildren();
+const set = new Set(selectedArr);
+for (const b of fd.bodyStages) {
+const row = mk('div', 'diag-opt-row'), cid = `${pfx}_${b.id}`, inp = mk('input'), lbl = mk('label', '', b.title);
+inp.type = 'checkbox'; inp.name = inputName; inp.id = cid; inp.value = b.id; inp.checked = set.has(b.id);
+inp.addEventListener('change', () => {
+if (b.id === 'biorhythm' && inp.checked) {
+const cyc = box.querySelector(`input[name="${inputName}"][value="cycle"]`);
+if (cyc) cyc.checked = false;
+} else if (b.id === 'cycle' && inp.checked) {
+const bio = box.querySelector(`input[name="${inputName}"][value="biorhythm"]`);
+if (bio) bio.checked = false;
+}
+if (![...box.querySelectorAll(`input[name="${inputName}"]:checked`)].length) inp.checked = true;
+});
+lbl.htmlFor = cid; row.append(inp, lbl); box.appendChild(row);
+}
+}
+function syncOnbLifeSummary() {
+const fd = getFloUpgradeData(state.lang), sumEl = $('onbLifeMultiSummary');
+const vals = [...document.querySelectorAll('input[name="onb_life_chk"]:checked')].map((c) => c.value);
+const titles = (vals.length ? vals : ['steady_life']).map((id) => fd.lifeChapters.find((c) => c.id === id)?.title.split(/[/:(]/)[0].trim()).filter(Boolean);
+sumEl.textContent = titles.length <= 2 ? titles.join(' · ') : `${titles.slice(0, 2).join(' · ')} (+${titles.length - 2})`;
+}
+function renderThreeTierLifePicker(containerId, inputName, pfx, fd, t, curSet, onChange) {
+const stack = $(containerId); stack.replaceChildren();
+const appendGrid = (parent, tierKey) => {
+const grid = mk('div', 'diag-options-list life-grid-2col');
+for (const c of fd.lifeChapters.filter((x) => x.tier === tierKey)) {
+const row = mk('div', 'diag-opt-row'), cid = `${pfx}_${c.id}`, inp = mk('input'), lbl = mk('label', '', c.title);
+inp.type = 'checkbox'; inp.name = inputName; inp.id = cid; inp.value = c.id;
+inp.checked = c.id === 'steady_life' ? (curSet.size === 0 || curSet.has('steady_life')) : curSet.has(c.id);
+if (onChange) inp.addEventListener('change', onChange);
+lbl.htmlFor = cid; row.append(inp, lbl); grid.appendChild(row);
+}
+parent.appendChild(grid);
+};
+for (const [tk, cls, hTxt, sTxt] of [
+['harmony', 'life-block-group life-tier-harmony', t.lifeTierHarmony, t.lifeTierHarmonySub],
+['transition', 'life-block-group life-tier-transition', t.lifeTierTransition, t.lifeTierTransitionSub]
+]) {
+const grp = mk('div', cls);
+grp.append(mk('span', 'life-block-heading', hTxt), mk('p', 'life-tier-sub', sTxt));
+appendGrid(grp, tk);
+stack.appendChild(grp);
+}
+const hasCr = fd.lifeChapters.some((x) => x.tier === 'crisis' && curSet.has(x.id));
+const det = mk('details', 'life-crisis-drawer');
+det.open = hasCr;
+const sum = mk('summary', 'life-crisis-summary', t.lifeTierCrisisSummary), cBody = mk('div', 'life-crisis-body');
+cBody.appendChild(mk('p', 'life-tier-sub', t.lifeTierCrisisSub));
+appendGrid(cBody, 'crisis');
+det.append(sum, cBody);
+stack.appendChild(det);
+}
 function openOnboardingDialog() {
 const t = getT(), fd = getFloUpgradeData(state.lang), prof = activeProfile(), defC = COUNTRIES.includes(prof.country) ? prof.country : detectCountryFromTimezone();
 onbManualZodiac = false;
 bindT(t, ['onbDialogTitle', 'onbDialogSub', 'onbBirthLbl', 'onbThemeLegend', 'onbMoreSummary', 'onbNextBtn', 'onbBackBtn', 'onbEnableMysticLbl', 'onbZodiacLbl', 'onbBodyStageLbl', 'onbLifeChapterLbl', 'onbSmartBioLbl', 'onbSmartBioHint', 'onbNameLabel', 'onbCountryLbl', 'onbAgeLbl', 'onbTraditionLbl', 'onbSupportLbl', 'onbFamilyLegend', 'onbHasPartnerLbl', 'onbHasKidsLbl', 'onbHasParentsLbl', 'onbTrackCycleLbl', 'onbFamilyHealthLbl', 'onbWorkLegend', 'onbPainLegend', 'onbRestoreLegend', 'onbSubmitBtn']);
-fillSel('onbBodyStageSelect', Object.fromEntries(fd.bodyStages.map((b) => [b.id, b.title])), BODY_STAGES.includes(prof.bodyStage) ? prof.bodyStage : 'cycle');
-const lcSel = $('onbLifeChapterSelect'); lcSel.replaceChildren();
-for (const [tierKey, tierLbl] of [['harmony', t.lifeTierHarmony], ['transition', t.lifeTierTransition], ['crisis', t.lifeTierCrisisSummary]]) {
-const og = mk('optgroup'); og.label = tierLbl;
-for (const c of fd.lifeChapters.filter((x) => x.tier === tierKey)) {
-const o = mk('option', '', c.title); o.value = c.id; og.appendChild(o);
-}
-lcSel.appendChild(og);
-}
-lcSel.value = LIFE_CHAPTERS.includes(prof.lifeChapter) ? prof.lifeChapter : 'steady_life';
+renderBodyCheckboxes('onbBodyMultiContainer', 'onb_body_chk', 'onb_bs', fd, normalizeBodyStages(prof.bodyStages, prof.bodyStage, prof.trackCycle));
+renderThreeTierLifePicker('onbLifeMultiContainer', 'onb_life_chk', 'onb_lc', fd, t, new Set(activeChaptersOf(prof)), syncOnbLifeSummary);
+$('onbLifeMultiDetails').open = false;
+syncOnbLifeSummary();
 setTexts({ cancelOnbBtn: state.onboardingDone ? t.cancelBtn : t.onbDemoSkipBtn });
 renderOnbThemeGrid();
 clearOnbSuggestions();
@@ -1894,7 +1958,11 @@ if (v.hasPartner !== undefined) $('onbHasPartner').checked = v.hasPartner;
 if (v.hasKids !== undefined) $('onbHasKids').checked = v.hasKids;
 if (v.hasParents !== undefined) $('onbHasParents').checked = v.hasParents;
 if (v.workMode) { const r = document.querySelector(`input[name="onb_work_mode"][value="${v.workMode}"]`); if (r) r.checked = true; }
-if (v.lifeChapter) $('onbLifeChapterSelect').value = v.lifeChapter;
+for (const hit of detectLifeChaptersFromText(e.target.value)) {
+const cb = document.querySelector(`input[name="onb_life_chk"][value="${hit}"]`);
+if (cb) cb.checked = true;
+}
+syncOnbLifeSummary();
 for (const fid of res.fields) $(fid)?.classList.add('is-suggested');
 $('onbSmartBioHint').textContent = res.matchedCount ? t.onbSmartMatchedHint(res.matchedCount) : t.onbSmartBioHint;
 });
@@ -1912,13 +1980,16 @@ return;
 }
 const nm = $('onbNameInput').value.trim();
 if (nm.length < 2) { setOnbStep(1); $('onbNameInput').focus(); return; }
+const onbBs = [...document.querySelectorAll('input[name="onb_body_chk"]:checked')].map((c) => c.value);
+const onbLcs = [...document.querySelectorAll('input[name="onb_life_chk"]:checked')].map((c) => c.value);
 applyQuickOnboarding(state, {
 name: nm, birthDate: $('onbBirthInput').value,
 country: $('onbCountrySelect').value, ageGroup: $('onbAgeSelect').value,
 tradition: $('onbTraditionSelect').value, supportMode: $('onbSupportSelect').value,
 hasPartner: $('onbHasPartner').checked, hasKids: $('onbHasKids').checked, hasParents: $('onbHasParents').checked,
-trackCycle: $('onbTrackCycle').checked, familyHealth: $('onbFamilyHealth').checked,
-bodyStage: $('onbBodyStageSelect').value, lifeChapter: $('onbLifeChapterSelect').value,
+trackCycle: $('onbTrackCycle').checked && !onbBs.includes('biorhythm'), familyHealth: $('onbFamilyHealth').checked,
+bodyStages: onbBs, bodyStage: onbBs[0] || 'cycle',
+lifeChapters: onbLcs, lifeChapter: onbLcs[0] || 'steady_life',
 enableMystic: $('onbEnableMystic').checked, zodiacSign: $('onbZodiacSelect').value,
 zodiacAutoDefault: !onbManualZodiac && !activeProfile().zodiacChosen && !$('onbBirthInput').value,
 workMode: qVal('onb_work_mode', 'career'), pain: qVal('onb_pain', 'overload'), restorePref: qVal('onb_restore', 'tea')
@@ -2156,6 +2227,19 @@ saveState(); renderCircleSection();
 const ml = $('circleMessagesList'); if (ml) ml.scrollTop = ml.scrollHeight;
 });
 click('todayOpenWeekBtn', () => setMobView('week'));
+function syncLifeComboBar() {
+const t = getT(), fd = getFloUpgradeData(state.lang), bar = $('lifeComboBar');
+bar.replaceChildren();
+const checked = [...document.querySelectorAll('input[name="life_chapters_chk"]:checked')];
+if (!checked.length) return;
+bar.appendChild(mk('span', 'life-combo-lbl', `${t.lifeComboLabel} (${checked.length}):`));
+for (const cb of checked) {
+const meta = fd.lifeChapters.find((c) => c.id === cb.value);
+if (!meta) continue;
+const shortT = meta.title.split(/[/:(—]/)[0].trim();
+bar.appendChild(mkBtn('life-combo-chip', `${shortT} ✕`, () => { cb.checked = false; syncLifeComboBar(); }));
+}
+}
 function openLifeStageDialog() {
 const t = getT(), fd = getFloUpgradeData(state.lang), prof = activeProfile();
 const curSet = new Set(activeChaptersOf(prof));
@@ -2163,52 +2247,17 @@ bindT(t, ['lifeDialogTitle', 'lifeDialogSub', 'lifeBodyLegend', 'lifeChapterLege
 setTexts({ cancelLifeBtn: t.cancelBtn });
 $('lifeCustomInput').placeholder = t.lifeCustomPlaceholder;
 $('lifeCustomInput').value = prof.customLifeNote || '';
-renderChoiceList('lifeBodyContainer', 'diag-opt-row', 'radio', 'life_body', 'lb_rad', fd.bodyStages.map((b) => ({ val: b.id, label: b.title })), (v) => v === (prof.bodyStage || 'cycle'));
-const stack = $('lifeChapterContainer'); stack.replaceChildren();
-const appendChapterGrid = (parent, tierKey) => {
-const grid = mk('div', 'diag-options-list life-grid-2col');
-grid.id = `life_tier_${tierKey}`;
-for (const c of fd.lifeChapters.filter((x) => x.tier === tierKey)) {
-const row = mk('div', 'diag-opt-row'), cid = `lc_chk_${c.id}`, inp = mk('input'), lbl = mk('label', '', c.title);
-inp.type = 'checkbox'; inp.name = 'life_chapters_chk'; inp.id = cid; inp.value = c.id;
-inp.checked = c.id === 'steady_life' ? curSet.size === 0 : curSet.has(c.id);
-inp.addEventListener('change', () => {
-if (c.id === 'steady_life' && inp.checked) {
-for (const cb of stack.querySelectorAll('input[name="life_chapters_chk"]')) if (cb.value !== 'steady_life') cb.checked = false;
-} else if (c.id !== 'steady_life' && inp.checked) {
-const stCb = stack.querySelector('input[name="life_chapters_chk"][value="steady_life"]');
-if (stCb) stCb.checked = false;
-}
-});
-lbl.htmlFor = cid; row.append(inp, lbl); grid.appendChild(row);
-}
-parent.appendChild(grid);
-};
-for (const [tk, cls, hTxt, sTxt] of [
-['harmony', 'life-block-group life-tier-harmony', t.lifeTierHarmony, t.lifeTierHarmonySub],
-['transition', 'life-block-group life-tier-transition', t.lifeTierTransition, t.lifeTierTransitionSub]
-]) {
-const grp = mk('div', cls);
-grp.append(mk('span', 'life-block-heading', hTxt), mk('p', 'life-tier-sub', sTxt));
-appendChapterGrid(grp, tk);
-stack.appendChild(grp);
-}
-const crisisItems = fd.lifeChapters.filter((x) => x.tier === 'crisis');
-const hasActiveCrisis = crisisItems.some((c) => curSet.has(c.id));
-const det = mk('details', 'life-crisis-drawer');
-det.open = hasActiveCrisis;
-const sum = mk('summary', 'life-crisis-summary', t.lifeTierCrisisSummary), cBody = mk('div', 'life-crisis-body');
-cBody.appendChild(mk('p', 'life-tier-sub', t.lifeTierCrisisSub));
-appendChapterGrid(cBody, 'crisis');
-det.append(sum, cBody);
-stack.appendChild(det);
+renderBodyCheckboxes('lifeBodyContainer', 'life_body_chk', 'lb_chk', fd, normalizeBodyStages(prof.bodyStages, prof.bodyStage, prof.trackCycle));
+renderThreeTierLifePicker('lifeChapterContainer', 'life_chapters_chk', 'lc_chk', fd, t, curSet, syncLifeComboBar);
+syncLifeComboBar();
 $('lifeStageDialog').showModal();
 }
 click('lifeResetSteadyBtn', () => {
 for (const cb of document.querySelectorAll('input[name="life_chapters_chk"]')) cb.checked = cb.value === 'steady_life';
-const det = document.querySelector('.life-crisis-drawer');
+const det = document.querySelector('#lifeChapterContainer .life-crisis-drawer');
 if (det) det.open = false;
 $('lifeCustomInput').value = '';
+syncLifeComboBar();
 });
 $('lifeCustomInput').addEventListener('input', (e) => {
 const fd = getFloUpgradeData(state.lang);
@@ -2216,28 +2265,29 @@ for (const hit of detectLifeChaptersFromText(e.target.value)) {
 const cb = document.querySelector(`input[name="life_chapters_chk"][value="${hit}"]`);
 if (cb) {
 cb.checked = true;
-const stCb = document.querySelector('input[name="life_chapters_chk"][value="steady_life"]');
-if (stCb && hit !== 'steady_life') stCb.checked = false;
 if (fd.lifeChapters.find((c) => c.id === hit)?.tier === 'crisis') {
-const det = document.querySelector('.life-crisis-drawer');
+const det = document.querySelector('#lifeChapterContainer .life-crisis-drawer');
 if (det) det.open = true;
 }
 }
 }
+syncLifeComboBar();
 });
 for (const id of ['openLifeStageBtn', 'menuLifeStageBtn']) click(id, openLifeStageDialog);
 click('cancelLifeBtn', () => $('lifeStageDialog').close());
 $('lifeStageForm').addEventListener('submit', (e) => {
 e.preventDefault();
-const prof = activeProfile(), bs = qVal('life_body', 'cycle'), customTxt = $('lifeCustomInput').value.trim().slice(0, 160);
+const prof = activeProfile(), customTxt = $('lifeCustomInput').value.trim().slice(0, 160);
+const bsList = normalizeBodyStages([...document.querySelectorAll('input[name="life_body_chk"]:checked')].map((c) => c.value), prof.bodyStage, prof.trackCycle);
 const checkedIds = [...document.querySelectorAll('input[name="life_chapters_chk"]:checked')].map((c) => c.value);
 const merged = normalizeLifeChapters([...checkedIds, ...detectLifeChaptersFromText(customTxt)]);
-prof.bodyStage = BODY_STAGES.includes(bs) ? bs : 'cycle';
+prof.bodyStages = bsList;
+prof.bodyStage = bsList.find((k) => k !== 'cycle') || bsList[0] || 'cycle';
 prof.lifeChapters = merged;
 prof.lifeChapter = merged[0] || 'steady_life';
 prof.customLifeNote = customTxt;
-prof.trackCycle = prof.bodyStage !== 'biorhythm';
-if (prof.bodyStage === 'midlife' && ['18_29', '30_39'].includes(prof.ageGroup)) prof.ageGroup = '40_49';
+prof.trackCycle = !bsList.includes('biorhythm');
+if (bsList.includes('midlife') && ['18_29', '30_39'].includes(prof.ageGroup)) prof.ageGroup = '40_49';
 if (merged.some((k) => k === 'fresh_divorce' || k === 'solo_mom')) prof.hasPartner = false;
 if (merged.some((k) => ['grief_loss', 'health_recovery', 'acute_burnout'].includes(k))) prof.energy = 'low';
 const ch = getFloUpgradeData(state.lang).lifeChapters.find((c) => c.id === prof.lifeChapter);
@@ -2249,7 +2299,8 @@ let draftSyms = [], draftSleep = '7_8', draftWater = 5;
 function updateCheckinModalUi() {
 const fd = getFloUpgradeData(state.lang), prof = activeProfile();
 const grid = $('checkinSymptomsGrid'); grid.replaceChildren();
-const sorted = [...fd.symptoms].sort((a, b) => (a.stage === prof.bodyStage ? -1 : 0) - (b.stage === prof.bodyStage ? -1 : 0));
+const bsSet = new Set(normalizeBodyStages(prof.bodyStages, prof.bodyStage, prof.trackCycle));
+const sorted = [...fd.symptoms].sort((a, b) => (bsSet.has(a.stage) ? -1 : 0) - (bsSet.has(b.stage) ? -1 : 0));
 for (const s of sorted) {
 const b = mkBtn('symptom-chip-btn', s.label, () => {
 draftSyms = draftSyms.includes(s.id) ? draftSyms.filter((x) => x !== s.id) : [...draftSyms, s.id];
@@ -2514,14 +2565,14 @@ click('storyNextBtn', () => { forceHoroPicker = false; renderStorySlide(activeSt
 
 function buildDoctorSummaryLines() {
 const t = getT(), fd = getFloUpgradeData(state.lang), prof = activeProfile();
-const bs = fd.bodyStages.find((b) => b.id === prof.bodyStage) || fd.bodyStages[0];
+const bsTitles = normalizeBodyStages(prof.bodyStages, prof.bodyStage, prof.trackCycle).map((id) => fd.bodyStages.find((b) => b.id === id)?.title).filter(Boolean).join(' + ');
 const chs = activeChaptersOf(prof).map((id) => fd.lifeChapters.find((c) => c.id === id)?.title).filter(Boolean);
 const chStr = chs.length ? chs.join(' · ') : fd.lifeChapters[0].title;
 const ci = prof.checkin || {}, syms = fd.symptoms.filter((s) => (ci.symptoms || []).includes(s.id)).map((s) => s.label);
 const sl = fd.sleepOpts.find((s) => s.id === ci.sleep)?.label || '7–8 ч';
 const cards = buildFamilyHealthCards(prof, state.lang);
 return [
-[`${t.onbAgeLbl}: ${t.ageGroups[prof.ageGroup] || prof.ageGroup}`, `${bs.title} · ${chStr} · ${t.countries[prof.country] || prof.country}`],
+[`${t.onbAgeLbl}: ${t.ageGroups[prof.ageGroup] || prof.ageGroup}`, `${bsTitles} · ${chStr} · ${t.countries[prof.country] || prof.country}`],
 [t.checkinSymLegend, `${syms.length ? syms.join(', ') : '—'} · ${t.checkinSleepLbl} ${sl} · ${t.checkinWaterLbl} ${ci.water ?? 5}/8`],
 [t.healthShieldTitle, cards.map((c) => `${c.done ? '✓' : '•'} ${c.title}: ${c.freeText}`).join('\n')],
 [t.doctorQsHeading, fd.doctorQs.map((q, i) => `${i + 1}. ${q}`).join('\n')]
@@ -2609,7 +2660,7 @@ $('pinDialog').close();
 });
 
 if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=11.6').then((r) => r.update()).catch(() => {}); });
+window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=11.7').then((r) => r.update()).catch(() => {}); });
 }
 renderAll();
 const urlParams = new URLSearchParams(window.location.search);

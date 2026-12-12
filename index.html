@@ -11,9 +11,9 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=11.6" />
-  <script src="./data.js?v=11.6" defer></script>
-  <script src="./app.js?v=11.6" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=11.7" />
+  <script src="./data.js?v=11.7" defer></script>
+  <script src="./app.js?v=11.7" defer></script>
 </head>
 <body>
   <a href="#mainCanvas" class="skip-link visually-hidden">Перейти к пространству</a>
@@ -1275,16 +1275,18 @@
             <div id="onbWorkContainer" class="onb-work-tiles"></div>
           </fieldset>
 
-          <div class="form-row-2col onb-life-row">
-            <div class="form-field">
-              <label id="onbBodyStageLbl" for="onbBodyStageSelect">Телесный ритм</label>
-              <select id="onbBodyStageSelect" name="body_stage" class="form-select"></select>
-            </div>
-            <div class="form-field">
-              <label id="onbLifeChapterLbl" for="onbLifeChapterSelect">Жизненная ситуация сейчас</label>
-              <select id="onbLifeChapterSelect" name="life_chapter" class="form-select"></select>
-            </div>
-          </div>
+          <fieldset class="radio-fieldset onb-clean-fieldset">
+            <legend id="onbBodyStageLbl" class="radio-group-legend">Телесный ритм (можно сочетать):</legend>
+            <div id="onbBodyMultiContainer" class="diag-options-list life-grid-2col"></div>
+          </fieldset>
+
+          <fieldset class="radio-fieldset onb-clean-fieldset">
+            <legend id="onbLifeChapterLbl" class="radio-group-legend">Жизненные ситуации сейчас (любое сочетание):</legend>
+            <details id="onbLifeMultiDetails" class="life-crisis-drawer onb-life-picker-drawer">
+              <summary id="onbLifeMultiSummary" class="life-crisis-summary">Спокойная гармония: дом, близкие и любимый ритм</summary>
+              <div id="onbLifeMultiContainer" class="life-blocks-stack onb-life-blocks"></div>
+            </details>
+          </fieldset>
 
           <details class="onb-more-details">
             <summary id="onbMoreSummary" class="onb-more-summary">Страна, ОМС и знак Зодиака</summary>
@@ -1489,7 +1491,8 @@
           <div id="lifeBodyContainer" class="diag-options-list life-grid-2col"></div>
         </fieldset>
         <fieldset class="radio-fieldset onb-clean-fieldset">
-          <legend id="lifeChapterLegend" class="radio-group-legend">2. Как сейчас устроена твоя жизнь (можно отметить одно или несколько):</legend>
+          <legend id="lifeChapterLegend" class="radio-group-legend">2. Жизненные ситуации (выбери любое сочетание из любых блоков):</legend>
+          <div id="lifeComboBar" class="life-combo-bar" aria-live="polite"></div>
           <div id="lifeChapterContainer" class="life-blocks-stack"></div>
           <div class="life-custom-top-row">
             <div class="form-field life-custom-field">

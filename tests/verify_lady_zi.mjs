@@ -526,6 +526,18 @@ assert.equal(floRu.lifeChapters.filter((c) => c.tier === 'transition').length, 9
 assert.equal(floRu.lifeChapters.filter((c) => c.tier === 'crisis').length, 7);
 const harmonyCoach = ENGINE.buildDailyCoachResponse('', 'steady', 'ru', 'Анна', [], { lifeChapters: ['love_bloom', 'creative_rise'] });
 assert.ok(harmonyCoach.empathy.includes('расцвета'), 'Multi-harmony selection must use joyful flourishing tone');
+const mixedComboCoach = ENGINE.buildDailyCoachResponse('', 'steady', 'ru', 'Зинаида', [], {
+  lifeChapters: ['steady_life', 'creative_rise', 'parallel_study', 'elder_care']
+});
+assert.ok(mixedComboCoach.empathy.includes('переплелись'), 'Mixed Harmony + Transition + Crisis combination must weave bright joys and tasks together');
+assert.ok(mixedComboCoach.focus.work.includes('45 минут'), 'Mixed Work + Study combination must blend work and 45-min study window');
+const comboOnbSt = ENGINE.applyQuickOnboarding(ENGINE.buildDefaultAppState(), {
+  name: 'Мария',
+  bodyStages: ['cycle', 'postpartum', 'midlife'],
+  lifeChapters: ['steady_life', 'family_joy', 'parallel_study', 'fresh_divorce']
+});
+assert.deepEqual(comboOnbSt.profiles.personal_clean.bodyStages, ['cycle', 'postpartum', 'midlife'], 'Must support combining Cycle + Baby + 40+');
+assert.deepEqual(comboOnbSt.profiles.personal_clean.lifeChapters, ['steady_life', 'family_joy', 'parallel_study', 'fresh_divorce'], 'Must preserve ANY combination of situations including steady_life');
 assert.equal(ENGINE.detectLifeChapterFromText('Меня сократили на работе, ищу новое место'), 'job_loss');
 assert.deepEqual(ENGINE.detectLifeChaptersFromText('Вышла из декрета на работу и параллельно учусь в вузе, сейчас сессия'), ['exam_session', 'parallel_study', 'back_to_work']);
 const multiLoadCoach = ENGINE.buildDailyCoachResponse('', 'steady', 'ru', 'Анна', [], { lifeChapters: ['back_to_work', 'parallel_study', 'exam_session'] });
