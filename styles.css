@@ -290,7 +290,51 @@
   }
 }
 
-/* Backdrop 2 ("sage"): Botanical Spa Aqua-Mint */
+/* Backdrop 2 ("paired"): Paired #4 Warm Peach & Terracotta */
+:root[data-palette="paired"] {
+  --bg-light: #fdf6f2;
+  --tg-mesh-light: radial-gradient(at 15% 12%, #ffe7dc 0%, transparent 50%), radial-gradient(at 86% 18%, #fff1e6 0%, transparent 50%), radial-gradient(at 50% 90%, #fdebe2 0%, transparent 58%), #fdf6f2;
+  --bg-dark: #181312;
+  --surface-dark: #231c1a;
+  --surface-subtle-light: #f8eee8;
+  --surface-subtle-dark: #2f2522;
+  --fg-light: #211a18;
+  --fg-muted-light: #6a5a54;
+  --border-light: #f1e3dc;
+  --border-dark: #3d302c;
+  --border-strong-light: #b59d93;
+  --accent-light: #c24130;
+  --accent-dark: #ff9482;
+  --accent-strong-light: #9e3122;
+  --accent-strong-dark: #ffb2a6;
+  --accent-fg-dark: #1f0d0a;
+  --accent-soft-light: #fde8e3;
+  --accent-soft-dark: #3b1d18;
+}
+
+/* Backdrop 3 ("finch"): Finch #6 Botanical Sage & Honey */
+:root[data-palette="finch"] {
+  --bg-light: #faf6ee;
+  --tg-mesh-light: radial-gradient(at 14% 14%, #e2f2e8 0%, transparent 50%), radial-gradient(at 86% 18%, #fbf0d9 0%, transparent 52%), radial-gradient(at 50% 90%, #e7f4ec 0%, transparent 58%), #faf6ee;
+  --bg-dark: #121815;
+  --surface-dark: #1a231e;
+  --surface-subtle-light: #f2ede3;
+  --surface-subtle-dark: #243029;
+  --fg-light: #1a241e;
+  --fg-muted-light: #5c6b61;
+  --border-light: #e6e2d6;
+  --border-dark: #2f3d35;
+  --border-strong-light: #9da89f;
+  --accent-light: #2f6f52;
+  --accent-dark: #74d9a9;
+  --accent-strong-light: #22543d;
+  --accent-strong-dark: #a2ebc7;
+  --accent-fg-dark: #0b1f16;
+  --accent-soft-light: #e4f3eb;
+  --accent-soft-dark: #193629;
+}
+
+/* Backdrop 4 ("sage"): Botanical Spa Aqua-Mint */
 :root[data-palette="sage"] {
   --bg-light: #f0faf6;
   --tg-mesh-light: radial-gradient(at 14% 14%, #d6f5ea 0%, transparent 50%), radial-gradient(at 86% 18%, #e6f4fd 0%, transparent 50%), radial-gradient(at 50% 90%, #dff5ec 0%, transparent 58%), #f0faf6;
@@ -334,26 +378,26 @@
   --accent-soft-dark: #1a2c4a;
 }
 
-/* Backdrop 4 ("sand"): Rose Champagne Skincare (Zero Brown Dirt!) */
+/* Backdrop 6 ("sand"): Oura #2 Warm Cream & Helsinki Blue */
 :root[data-palette="sand"] {
-  --bg-light: #fdf6f7;
-  --tg-mesh-light: radial-gradient(at 16% 16%, #fde4ea 0%, transparent 52%), radial-gradient(at 84% 18%, #fff1e8 0%, transparent 52%), radial-gradient(at 50% 90%, #fce8ef 0%, transparent 58%), #fdf6f7;
-  --bg-dark: #171216;
-  --surface-dark: #221a20;
-  --surface-subtle-light: #f8eff1;
-  --surface-subtle-dark: #2d232a;
-  --fg-light: #221820;
-  --fg-muted-light: #6e5c67;
-  --border-light: #f2e4e8;
-  --border-dark: #3b2e37;
-  --border-strong-light: #b39aa4;
-  --accent-light: #a84458;
-  --accent-dark: #f598ab;
-  --accent-strong-light: #873243;
-  --accent-strong-dark: #fab6c4;
-  --accent-fg-dark: #1f0e13;
-  --accent-soft-light: #fce8ec;
-  --accent-soft-dark: #381c24;
+  --bg-light: #f7f2ea;
+  --tg-mesh-light: radial-gradient(at 16% 16%, #efe7db 0%, transparent 52%), radial-gradient(at 84% 18%, #e6edf7 0%, transparent 52%), radial-gradient(at 50% 90%, #f2ece2 0%, transparent 58%), #f7f2ea;
+  --bg-dark: #13161c;
+  --surface-dark: #1b2029;
+  --surface-subtle-light: #efe9df;
+  --surface-subtle-dark: #252b37;
+  --fg-light: #161920;
+  --fg-muted-light: #5c6270;
+  --border-light: #e5dfd5;
+  --border-dark: #303746;
+  --border-strong-light: #9ea4b0;
+  --accent-light: #2f4a73;
+  --accent-dark: #93b4e8;
+  --accent-strong-light: #213657;
+  --accent-strong-dark: #b6cef2;
+  --accent-fg-dark: #0d1624;
+  --accent-soft-light: #e6ecf5;
+  --accent-soft-dark: #1d2a40;
 }
 
 /* Backdrop 5 ("lavender"): Silk Periwinkle Cloud */
@@ -623,9 +667,9 @@ body {
   }
   .header-actions {
     width: 100%;
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    gap: 0.35rem;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.4rem;
   }
   .tg-backdrop-bar {
     gap: 0.24rem;
@@ -676,9 +720,11 @@ body {
 }
 
 .tg-sw-rose { background: linear-gradient(135deg, #ff85a3, #ffdde7); }
+.tg-sw-paired { background: linear-gradient(135deg, #d95b48, #ffe5dc); }
+.tg-sw-finch { background: linear-gradient(135deg, #3b8563, #f7ecd2); }
 .tg-sw-sage { background: linear-gradient(135deg, #34d399, #d7f7ec); }
 .tg-sw-sky { background: linear-gradient(135deg, #60a5fa, #dbeafe); }
-.tg-sw-sand { background: linear-gradient(135deg, #e88ca0, #fde8ec); }
+.tg-sw-sand { background: linear-gradient(135deg, #3e6094, #f3ebdf); }
 .tg-sw-lavender { background: linear-gradient(135deg, #8b7cf8, #e6e2ff); }
 .tg-sw-paper { background: linear-gradient(135deg, #cbd5e1, #f8fafc); }
 
@@ -3048,30 +3094,31 @@ dialog::backdrop {
   margin-block-start: 0.5rem;
 }
 
-/* Mobile Sticky Thumb Bar */
+/* Mobile Sticky Thumb Bar (5 Focused App Tabs) */
 .mobile-bottom-nav {
   position: fixed;
   inset: auto 0 0 0;
   z-index: 60;
   background: color-mix(in oklab, var(--surface) 92%, transparent);
-  backdrop-filter: blur(14px);
-  padding: 0.4rem 0.6rem max(0.5rem, env(safe-area-inset-bottom));
+  backdrop-filter: blur(16px);
+  padding: 0.36rem 0.45rem max(0.45rem, env(safe-area-inset-bottom));
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.35rem;
-  box-shadow: 0 -8px 26px rgb(48 16 32 / 0.1);
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.25rem;
+  box-shadow: 0 -8px 26px rgb(22 28 52 / 0.08);
 }
 
 @media (min-width: 761px) {
   .mobile-bottom-nav { display: none; }
+  .mob-view-all-bar { display: none; }
 }
 
 .mob-nav-item {
   font: inherit;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 600;
   min-height: 48px;
-  border-radius: 0.9rem;
+  border-radius: 0.85rem;
   border: 0;
   background: transparent;
   color: var(--fg-muted);
@@ -3080,8 +3127,148 @@ dialog::backdrop {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.18rem;
+  gap: 0.16rem;
   cursor: pointer;
+}
+
+.mob-nav-item[aria-current="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Focused Single-Screen App Flow on Mobile ("Open & Start Using" like Flo / Finch) */
+@media (max-width: 760px) {
+  .canvas-main[data-mob-view="today"] > :not(#dailyRitualSection):not(#mobViewAllBar):not(#liveStatus) {
+    display: none;
+  }
+  .canvas-main[data-mob-view="week"] > :not(#weekSection):not(#mobViewAllBar):not(#liveStatus) {
+    display: none;
+  }
+  .canvas-main[data-mob-view="balance"] > :not(#contoursSection):not(#strategyDrawer):not(#bricsDrawer):not(#mobViewAllBar):not(#liveStatus) {
+    display: none;
+  }
+  .canvas-main[data-mob-view="health"] > :not(#healthShieldSection):not(#mobViewAllBar):not(#liveStatus) {
+    display: none;
+  }
+  .canvas-main[data-mob-view="all"] > #mobViewAllBar {
+    display: none;
+  }
+}
+
+.mob-view-all-bar {
+  text-align: center;
+  padding-block: 0.2rem;
+}
+
+/* Theme Picker at Start & in Settings Only */
+.settings-theme-box {
+  padding: 0.5rem 0.75rem 0.6rem;
+  border-radius: 0.9rem;
+  background: var(--surface-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-block: 0.15rem;
+}
+
+.settings-theme-label {
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: var(--fg-muted);
+}
+
+.settings-theme-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.onb-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-block-start: 0.35rem;
+}
+
+@media (min-width: 560px) {
+  .onb-theme-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.theme-pick-card {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: start;
+  min-height: 46px;
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.9rem;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.theme-pick-card[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1.5px var(--accent);
+}
+
+.onb-more-details {
+  background: var(--surface-subtle);
+  border-radius: 1.05rem;
+  padding: 0.75rem 0.95rem;
+  margin-block-end: 0.65rem;
+}
+
+.onb-more-summary {
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--accent);
+  padding-block: 0.2rem;
+}
+
+.onb-more-body {
+  margin-block-start: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Install on Phone & Invite Girlfriend Sheet */
+.install-steps-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 580px) {
+  .install-steps-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.install-os-card,
+.install-invite-card {
+  background: var(--surface-subtle);
+  border-radius: 1.15rem;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.install-step-line {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--fg);
 }
 
 .mob-nav-svg {

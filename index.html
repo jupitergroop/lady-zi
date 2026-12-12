@@ -11,9 +11,9 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=7.0" />
-  <script src="./data.js?v=7.0" defer></script>
-  <script src="./app.js?v=7.0" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=7.1" />
+  <script src="./data.js?v=7.1" defer></script>
+  <script src="./app.js?v=7.1" defer></script>
 </head>
 <body>
   <a href="#mainCanvas" class="skip-link visually-hidden">Перейти к пространству</a>
@@ -41,15 +41,10 @@
         </div>
 
         <div class="header-actions">
-          <div id="tgBackdropBar" class="tg-backdrop-bar" role="group" aria-labelledby="tgBackdropAria">
-            <span id="tgBackdropAria" class="visually-hidden">Подложка фона</span>
-            <button type="button" class="tg-swatch tg-sw-rose" data-set-palette="rose" aria-label="Подложка: Цветение Flo" aria-pressed="true"></button>
-            <button type="button" class="tg-swatch tg-sw-sage" data-set-palette="sage" aria-label="Подложка: Аква-Спа" aria-pressed="false"></button>
-            <button type="button" class="tg-swatch tg-sw-sky" data-set-palette="sky" aria-label="Подложка: Утреннее небо" aria-pressed="false"></button>
-            <button type="button" class="tg-swatch tg-sw-sand" data-set-palette="sand" aria-label="Подложка: Розовое шампанское" aria-pressed="false"></button>
-            <button type="button" class="tg-swatch tg-sw-lavender" data-set-palette="lavender" aria-label="Подложка: Шёлковый ирис" aria-pressed="false"></button>
-            <button type="button" class="tg-swatch tg-sw-paper" data-set-palette="paper" aria-label="Подложка: Чистый снег" aria-pressed="false"></button>
-          </div>
+          <button type="button" id="openInstallBtn" class="btn btn-subtle btn-compact">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4M12 7v6M9.5 10.5L12 13l2.5-2.5"/></svg>
+            <span id="installHeaderBtn">На телефон</span>
+          </button>
 
           <button type="button" id="openAddModalBtn" class="btn btn-primary btn-compact">
             <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -59,7 +54,7 @@
           <details id="studioMenuDetails" class="studio-menu">
             <summary class="btn btn-subtle btn-compact studio-menu-trigger">
               <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-              <span id="menuBtnLabel">Меню</span>
+              <span id="menuBtnLabel">Настройки</span>
             </summary>
 
             <div class="studio-menu-popover">
@@ -69,9 +64,25 @@
               <button type="button" id="openProfileBtn" class="menu-item-btn">
                 <span id="profileBtnLabel">Профиль: Зинаида Юпитер, DBA</span>
               </button>
-              <button type="button" id="paletteBtn" class="menu-item-btn">
-                <span id="paletteBtnLabel">Подложка: Цветение Flo</span>
-              </button>
+
+              <div class="settings-theme-box">
+                <span id="menuThemeHeading" class="settings-theme-label">Тема оформления</span>
+                <div id="tgBackdropBar" class="settings-theme-swatches" role="group" aria-labelledby="tgBackdropAria">
+                  <span id="tgBackdropAria" class="visually-hidden">Выбор темы оформления</span>
+                  <button type="button" class="tg-swatch tg-sw-rose" data-set-palette="rose" aria-label="Нежный лепесток (Flo)" aria-pressed="true"></button>
+                  <button type="button" class="tg-swatch tg-sw-paired" data-set-palette="paired" aria-label="Тёплый терракот (Paired)" aria-pressed="false"></button>
+                  <button type="button" class="tg-swatch tg-sw-finch" data-set-palette="finch" aria-label="Шалфей и мёд (Finch)" aria-pressed="false"></button>
+                  <button type="button" class="tg-swatch tg-sw-sage" data-set-palette="sage" aria-label="Аква-Спа (Apple Health)" aria-pressed="false"></button>
+                  <button type="button" class="tg-swatch tg-sw-sky" data-set-palette="sky" aria-label="Утреннее небо" aria-pressed="false"></button>
+                  <button type="button" class="tg-swatch tg-sw-sand" data-set-palette="sand" aria-label="Тёплый крем (Oura)" aria-pressed="false"></button>
+                  <button type="button" class="tg-swatch tg-sw-lavender" data-set-palette="lavender" aria-label="Шёлковый ирис" aria-pressed="false"></button>
+                  <button type="button" class="tg-swatch tg-sw-paper" data-set-palette="paper" aria-label="Чистый снег iOS" aria-pressed="false"></button>
+                </div>
+                <button type="button" id="paletteBtn" class="menu-item-btn">
+                  <span id="paletteBtnLabel">Нежный лепесток (Flo)</span>
+                </button>
+              </div>
+
               <div class="menu-inline-pair">
                 <button type="button" id="langBtn" class="menu-item-btn" aria-label="Switch language / Переключить язык">English</button>
                 <button type="button" id="themeBtn" class="menu-item-btn theme-toggle-btn">
@@ -80,10 +91,13 @@
                 </button>
               </div>
               <hr class="menu-divider" />
+              <button type="button" id="menuInstallBtn" class="menu-item-btn">
+                <span id="menuInstallLbl">Установить на телефон и подруге</span>
+              </button>
               <button type="button" id="openPaywallBtn" class="menu-item-btn">
                 <span id="paywallBtnLabel">Lady Zi Plus</span>
               </button>
-              <a href="./brandbook.html?v=7.0" id="brandbookLink" class="menu-item-btn">
+              <a href="./brandbook.html?v=7.1" id="brandbookLink" class="menu-item-btn">
                 <span id="brandbookBtnLabel">Брендбук</span>
               </a>
               <button type="button" id="openBricsBtn" class="menu-item-btn">
@@ -109,7 +123,7 @@
       </nav>
     </header>
 
-    <main id="mainCanvas" class="canvas-main" tabindex="-1">
+    <main id="mainCanvas" class="canvas-main" data-mob-view="today" tabindex="-1">
       <!-- SECTION 0: Serene 60-Second Sanctuary With Living Breathing Voice Sphere -->
       <section id="dailyRitualSection" class="ritual-hero-panel">
         <div class="ritual-top-meta">
@@ -673,6 +687,10 @@
         </div>
       </details>
 
+      <div id="mobViewAllBar" class="mob-view-all-bar">
+        <button type="button" id="mobShowAllBtn" class="btn btn-subtle btn-compact">Показать все разделы одним полотном</button>
+      </div>
+
       <div id="liveStatus" class="sr-status" role="status" aria-live="polite"></div>
     </main>
 
@@ -693,23 +711,27 @@
     </footer>
   </div>
 
-  <!-- Mobile Thumb-Reachable Sticky Bottom Bar (Clean Thin-Stroke Vector Icons) -->
+    <!-- Mobile Thumb-Reachable Sticky Bottom Bar (5 Native App Tabs: Today · Week · Spheres · Health · Settings) -->
   <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Быстрый доступ">
-    <a href="#dailyRitualSection" id="mobNavRitualLink" class="mob-nav-item">
+    <a href="#dailyRitualSection" id="mobNavRitualLink" class="mob-nav-item" data-mob-tab="today" aria-current="true">
       <svg class="mob-nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3"/></svg>
       <span id="mobNavRitualLbl">Сегодня</span>
     </a>
-    <a href="#weekSection" id="mobNavWeekLink" class="mob-nav-item">
+    <a href="#weekSection" id="mobNavWeekLink" class="mob-nav-item" data-mob-tab="week">
       <svg class="mob-nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
       <span id="mobNavWeekLbl">Неделя</span>
     </a>
-    <a href="#contoursSection" id="mobNavContoursLink" class="mob-nav-item">
+    <a href="#contoursSection" id="mobNavContoursLink" class="mob-nav-item" data-mob-tab="balance">
       <svg class="mob-nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><circle cx="8" cy="15" r="4"/><circle cx="16" cy="15" r="4"/></svg>
       <span id="mobNavContoursLbl">Баланс</span>
     </a>
-    <button type="button" id="mobNavPlusBtn" class="mob-nav-item">
-      <svg class="mob-nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l3.5 5.5L21 12l-5.5 3.5L12 21l-3.5-5.5L3 12l5.5-3.5L12 3z"/></svg>
-      <span id="mobNavPlusLbl">Plus</span>
+    <a href="#healthShieldSection" id="mobNavHealthLink" class="mob-nav-item" data-mob-tab="health">
+      <svg class="mob-nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10.2A4.3 4.3 0 0 1 9.3 6.5c1.5 0 2.7.9 2.7.9s1.2-.9 2.7-.9A4.3 4.3 0 0 1 19 10.8C19 16.6 12 21 12 21z"/><path d="M12 11v4M10 13h4"/></svg>
+      <span id="mobNavHealthLbl">Здоровье</span>
+    </a>
+    <button type="button" id="mobNavSettingsBtn" class="mob-nav-item">
+      <svg class="mob-nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg>
+      <span id="mobNavSettingsLbl">Настройки</span>
     </button>
   </nav>
 
@@ -978,41 +1000,18 @@
       </p>
 
       <form id="onboardingForm" action="#dailyRitualSection" method="post" aria-labelledby="onbDialogTitle">
-        <div class="smart-bio-box" id="smartBioBox">
-          <label id="onbSmartBioLbl" for="onbSmartBioInput">Опиши себя одной фразой (по желанию — анкета подсветится сама):</label>
-          <input type="text" id="onbSmartBioInput" name="smart_bio" class="form-input" maxlength="220" placeholder="Например: Казань, 44 года, муж и двое детей, пятница наш день, родители…" />
-          <p id="onbSmartBioHint" class="smart-bio-hint">Страна и программа здоровья выставлены априори по региону устройства — можно изменить любой пункт.</p>
-        </div>
-
         <div class="form-field">
           <label id="onbNameLabel" for="onbNameInput">1. Как к тебе обращаться по-тёплому? *</label>
           <input type="text" id="onbNameInput" name="first_name" class="form-input" required minlength="2" maxlength="60" autocomplete="given-name" placeholder="Например: Анна" autofocus />
         </div>
 
-        <div class="form-row-2col">
-          <div class="form-field" id="onbFieldCountry">
-            <label id="onbCountryLbl" for="onbCountrySelect">Страна (определена априори)</label>
-            <select id="onbCountrySelect" name="country" class="form-select"></select>
-          </div>
-          <div class="form-field" id="onbFieldAge">
-            <label id="onbAgeLbl" for="onbAgeSelect">Возрастное окно (для скринингов)</label>
-            <select id="onbAgeSelect" name="age_group" class="form-select"></select>
-          </div>
-        </div>
-
-        <div class="form-row-2col">
-          <div class="form-field" id="onbFieldTradition">
-            <label id="onbTraditionLbl" for="onbTraditionSelect">Традиция тишины и дня семьи</label>
-            <select id="onbTraditionSelect" name="tradition" class="form-select"></select>
-          </div>
-          <div class="form-field" id="onbFieldSupport">
-            <label id="onbSupportLbl" for="onbSupportSelect">На кого опираешься в быту</label>
-            <select id="onbSupportSelect" name="support_mode" class="form-select"></select>
-          </div>
-        </div>
+        <fieldset class="radio-fieldset">
+          <legend id="onbThemeLegend" class="radio-group-legend">2. Выбери атмосферу пространства (потом можно сменить в Настройках):</legend>
+          <div id="onbThemeGrid" class="onb-theme-grid"></div>
+        </fieldset>
 
         <fieldset class="radio-fieldset" id="onbFsFamily">
-          <legend id="onbFamilyLegend" class="radio-group-legend">2. Кто в твоей главной команде жизни?</legend>
+          <legend id="onbFamilyLegend" class="radio-group-legend">3. Кто в твоей главной команде жизни?</legend>
           <div class="radio-grid">
             <div class="checkbox-inline-row">
               <input type="checkbox" id="onbHasPartner" name="has_partner" value="1" checked />
@@ -1038,22 +1037,55 @@
         </fieldset>
 
         <fieldset class="radio-fieldset" id="onbFsWork">
-          <legend id="onbWorkLegend" class="radio-group-legend">3. Твой ритм занятости сейчас:</legend>
+          <legend id="onbWorkLegend" class="radio-group-legend">4. Твой ритм занятости сейчас:</legend>
           <div id="onbWorkContainer" class="diag-options-list"></div>
         </fieldset>
 
-        <fieldset class="radio-fieldset">
-          <legend id="onbPainLegend" class="radio-group-legend">4. Что сейчас сильнее всего забирает силы?</legend>
-          <div id="onbPainContainer" class="diag-options-list"></div>
-        </fieldset>
+        <details class="onb-more-details">
+          <summary id="onbMoreSummary" class="onb-more-summary">Точнее: страна, чекапы ОМС, традиция и что забирает силы</summary>
+          <div class="onb-more-body">
+            <div class="smart-bio-box" id="smartBioBox">
+              <label id="onbSmartBioLbl" for="onbSmartBioInput">Опиши себя одной фразой (по желанию — анкета подсветится сама):</label>
+              <input type="text" id="onbSmartBioInput" name="smart_bio" class="form-input" maxlength="220" placeholder="Например: Казань, 44 года, муж и двое детей, пятница наш день, родители…" />
+              <p id="onbSmartBioHint" class="smart-bio-hint">Страна и программа здоровья выставлены априори по региону устройства — можно изменить любой пункт.</p>
+            </div>
 
-        <fieldset class="radio-fieldset">
-          <legend id="onbRestoreLegend" class="radio-group-legend">5. Что возвращает тебе силы за 15 минут?</legend>
-          <div id="onbRestoreContainer" class="diag-options-list"></div>
-        </fieldset>
+            <div class="form-row-2col">
+              <div class="form-field" id="onbFieldCountry">
+                <label id="onbCountryLbl" for="onbCountrySelect">Страна (определена априори)</label>
+                <select id="onbCountrySelect" name="country" class="form-select"></select>
+              </div>
+              <div class="form-field" id="onbFieldAge">
+                <label id="onbAgeLbl" for="onbAgeSelect">Возрастное окно (для скринингов)</label>
+                <select id="onbAgeSelect" name="age_group" class="form-select"></select>
+              </div>
+            </div>
 
-        <div class="dialog-footer">
-          <button type="button" id="cancelOnbBtn" class="btn btn-subtle">Отмена</button>
+            <div class="form-row-2col">
+              <div class="form-field" id="onbFieldTradition">
+                <label id="onbTraditionLbl" for="onbTraditionSelect">Традиция тишины и дня семьи</label>
+                <select id="onbTraditionSelect" name="tradition" class="form-select"></select>
+              </div>
+              <div class="form-field" id="onbFieldSupport">
+                <label id="onbSupportLbl" for="onbSupportSelect">На кого опираешься в быту</label>
+                <select id="onbSupportSelect" name="support_mode" class="form-select"></select>
+              </div>
+            </div>
+
+            <fieldset class="radio-fieldset">
+              <legend id="onbPainLegend" class="radio-group-legend">Что сейчас сильнее всего забирает силы?</legend>
+              <div id="onbPainContainer" class="diag-options-list"></div>
+            </fieldset>
+
+            <fieldset class="radio-fieldset">
+              <legend id="onbRestoreLegend" class="radio-group-legend">Что возвращает тебе силы за 15 минут?</legend>
+              <div id="onbRestoreContainer" class="diag-options-list"></div>
+            </fieldset>
+          </div>
+        </details>
+
+        <div class="dialog-footer dialog-footer-split">
+          <button type="button" id="cancelOnbBtn" class="btn btn-subtle">Посмотреть готовый пример</button>
           <button type="submit" id="onbSubmitBtn" class="btn btn-primary">Собрать моё пространство</button>
         </div>
       </form>
@@ -1115,6 +1147,50 @@
           <button type="submit" id="paywallActivateBtn" class="btn btn-primary">Включить 7 дней бесплатно (0 ₽ сегодня)</button>
         </div>
       </form>
+    </div>
+  </dialog>
+  <!-- Modal 8: Install on iPhone / Android & Invite Girlfriend -->
+  <dialog id="installDialog" closedby="any" aria-labelledby="installDialogTitle">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <h2 id="installDialogTitle" class="dialog-title">Установить Lady Zi на телефон и поделиться с подругой</h2>
+        <form method="dialog">
+          <button type="submit" value="close" class="icon-btn" aria-label="Закрыть окно">✕</button>
+        </form>
+      </div>
+
+      <p id="installDialogSub" class="pillar-desc">
+        Приложение работает прямо с экрана телефона без адресной строки браузера, а все твои записи хранятся приватно на твоём устройстве.
+      </p>
+
+      <div id="installStandaloneNote" class="active-lens-banner" role="status" hidden></div>
+
+      <button type="button" id="installNativeBtn" class="btn btn-primary" hidden>
+        Установить на телефон в 1 касание
+      </button>
+
+      <div class="install-steps-grid">
+        <div class="install-os-card">
+          <strong id="installIosTitle" class="pillar-name">На iPhone (через Safari — 10 секунд):</strong>
+          <p id="installIosStep1" class="install-step-line">1. Нажми значок «Поделиться» (квадрат со стрелкой вверх) внизу экрана Safari.</p>
+          <p id="installIosStep2" class="install-step-line">2. Прокрути вниз и выбери «На экран „Домой“» → «Добавить».</p>
+        </div>
+
+        <div class="install-os-card">
+          <strong id="installAndroidTitle" class="pillar-name">На Android (через Chrome):</strong>
+          <p id="installAndroidStep1" class="install-step-line">1. Нажми кнопку «Установить» выше или меню «⋮» в правом верхнем углу Chrome.</p>
+          <p id="installAndroidStep2" class="install-step-line">2. Выбери «Установить приложение» / «Добавить на главный экран».</p>
+        </div>
+      </div>
+
+      <div class="install-invite-card">
+        <strong id="inviteFriendTitle" class="pillar-name">Отправить подруге на закрытый тест</strong>
+        <p id="inviteFriendSub" class="pillar-desc">У каждой подруги на её телефоне сразу откроется её собственное чистое пространство с выбором имени и темы.</p>
+        <div class="data-tools-bar">
+          <button type="button" id="inviteShareBtn" class="btn btn-primary btn-compact">Отправить подруге (WhatsApp / Telegram)</button>
+          <button type="button" id="inviteCopyBtn" class="btn btn-subtle btn-compact">Скопировать ссылку</button>
+        </div>
+      </div>
     </div>
   </dialog>
 </body>

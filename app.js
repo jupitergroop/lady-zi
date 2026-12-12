@@ -14,7 +14,7 @@ const DELEGATES = ['me', 'partner', 'kids', 'caregiver', 'ai'];
 const GOALS = ['soul', 'mind', 'body', 'path'];
 const ENERGIES = ['low', 'steady', 'high'];
 const PAINS = ['overload', 'noself', 'clashes', 'couple'];
-const PALETTES = ['rose', 'sage', 'sky', 'sand', 'lavender', 'paper'];
+const PALETTES = ['rose', 'paired', 'finch', 'sage', 'sky', 'sand', 'lavender', 'paper'];
 const WORK_MODES = ['business', 'career', 'home'];
 const CYCLES = ['rise', 'peak', 'sensitive', 'rest'];
 const RESTORES = ['tea', 'walk', 'bath', 'book'];
@@ -25,9 +25,11 @@ const SUPPORTS = ['kin', 'helpers'];
 const QUIZ_KEYS = ['q_ai', 'q_strategy', 'q_soul', 'q_care', 'q_income'];
 const STORY_THEMES = {
 rose: ['#fcf5f8', '#ffe6ef', '#181b26', '#636b7e', '#d9325e', '#ffeaf0', '#9e1c3f'],
+paired: ['#fdf6f2', '#ffe7dc', '#211a18', '#6a5a54', '#c24130', '#fde8e3', '#9e3122'],
+finch: ['#faf6ee', '#e4f3eb', '#1a241e', '#5c6b61', '#2f6f52', '#e4f3eb', '#22543d'],
 sage: ['#f0faf6', '#d8f5ea', '#14221e', '#556b64', '#147a63', '#e2f7f1', '#0e5e4c'],
 sky: ['#f1f6fd', '#dcebff', '#161e2e', '#58657a', '#245ee6', '#e8f0ff', '#1b49b8'],
-sand: ['#fdf6f7', '#fce4ea', '#221820', '#6e5c67', '#a84458', '#fce8ec', '#873243'],
+sand: ['#f7f2ea', '#e8eef7', '#161920', '#5c6270', '#2f4a73', '#e6ecf5', '#213657'],
 lavender: ['#f5f4fd', '#e6e2ff', '#1a182b', '#5f5b78', '#5544c4', '#edeaff', '#4132a0'],
 paper: ['#f5f6fa', '#e6ebf5', '#161821', '#5e6373', '#243b6b', '#eaeff8', '#192a4f']
 };
@@ -809,13 +811,13 @@ $('openPaywallBtn').classList.toggle('is-plus-active', isPlus);
 $('canvasJumpNav').setAttribute('aria-label', t.jumpNavLabel);
 $('mobileBottomNav').setAttribute('aria-label', t.mobNavAria);
 $('searchInput').placeholder = t.searchPlaceholder;
-bindT(t, ['tgBackdropAria', 'headerBadge', 'headerSubtitle', 'menuBtnLabel', 'addBtnLabel', 'advisorBtnLabel', 'bricsBtnLabel', 'brandbookBtnLabel', 'drawerStrategySummary', 'drawerStrategyHint', 'drawerBricsSummary', 'drawerBricsHint', 'radarTitle', 'radarSub', 'lensResetBtn', 'sigConflictsTitle', 'sigBlindspotsTitle', 'sigBlindspotsHint', 'sigSynergyTitle', 'sigSynergyHint', 'sigBalanceTitle', 'searchLabel', 'footerFormula']);
+bindT(t, ['tgBackdropAria', 'menuThemeHeading', 'menuInstallLbl', 'installHeaderBtn', 'headerBadge', 'headerSubtitle', 'menuBtnLabel', 'addBtnLabel', 'advisorBtnLabel', 'bricsBtnLabel', 'brandbookBtnLabel', 'drawerStrategySummary', 'drawerStrategyHint', 'drawerBricsSummary', 'drawerBricsHint', 'radarTitle', 'radarSub', 'lensResetBtn', 'sigConflictsTitle', 'sigBlindspotsTitle', 'sigBlindspotsHint', 'sigSynergyTitle', 'sigSynergyHint', 'sigBalanceTitle', 'searchLabel', 'footerFormula']);
 setTexts({
 onbHeaderBtnLabel: t.onbHeaderBtn, paywallBtnLabel: isPlus ? t.paywallBtnActive : t.paywallBtnFree,
 footerPlusBtn: isPlus ? t.paywallBtnActive : t.mobNavPlusFree, profileBtnLabel: `${t.profileBtnPrefix} ${owner}`,
 paletteBtnLabel: t.palettes[curPal], langBtn: t.langSwitchTo, themeDarkLabel: t.themeSwitchDark, themeLightLabel: t.themeSwitchLight,
 jumpRitualLink: t.jumpRitual, jumpRadarLink: t.jumpRadar, jumpStrategyLink: t.jumpStrategy, jumpWeekLink: t.jumpWeek, jumpContoursLink: t.jumpContours, jumpHealthLink: t.jumpHealth, jumpGrantsLink: t.jumpGrants, jumpIndexLink: t.jumpIndex,
-mobNavRitualLbl: t.mobNavRitual, mobNavWeekLbl: t.mobNavWeek, mobNavContoursLbl: t.mobNavContours, mobNavPlusLbl: isPlus ? t.mobNavPlusActive : t.mobNavPlusFree,
+mobNavRitualLbl: t.mobNavRitual, mobNavWeekLbl: t.mobNavWeek, mobNavContoursLbl: t.mobNavContours, mobNavHealthLbl: t.mobNavHealth, mobNavSettingsLbl: t.mobNavSettings, mobShowAllBtn: t.mobViewAllBtn,
 sigConflictsBadge: conflicts.length > 0 ? String(conflicts.length) : '✓',
 sigConflictsVal: conflicts.length > 0 ? t.sigConflictsActive(conflicts.length) : t.sigConflictsClear,
 sigConflictsHint: conflicts.length > 0 ? t.sigConflictsHintActive : t.sigConflictsHintClear,
@@ -1112,10 +1114,22 @@ renderPaywallContent(); applySpotlightClasses();
 }
 const ONB_HL_IDS = ['onbFieldCountry', 'onbFieldAge', 'onbFieldTradition', 'onbFieldSupport', 'onbFsFamily', 'onbFsWork'];
 function clearOnbSuggestions() { for (const id of ONB_HL_IDS) $(id)?.classList.remove('is-suggested'); }
+function renderOnbThemeGrid() {
+const t = getT(), wrap = $('onbThemeGrid'), cur = PALETTES.includes(state.palette) ? state.palette : 'rose';
+wrap.replaceChildren();
+for (const pk of PALETTES) {
+const btn = mkBtn('theme-pick-card', '', () => { state.palette = pk; saveState(); renderHeaderAndRadar(); renderOnbThemeGrid(); });
+btn.setAttribute('aria-pressed', String(pk === cur));
+const dot = mk('span', `tg-swatch tg-sw-${pk}`); dot.setAttribute('aria-hidden', 'true');
+btn.append(dot, mk('span', '', t.palettes[pk] || pk));
+wrap.appendChild(btn);
+}
+}
 function openOnboardingDialog() {
 const t = getT(), prof = activeProfile(), defC = COUNTRIES.includes(prof.country) ? prof.country : detectCountryFromTimezone();
-bindT(t, ['onbDialogTitle', 'onbDialogSub', 'onbSmartBioLbl', 'onbSmartBioHint', 'onbNameLabel', 'onbCountryLbl', 'onbAgeLbl', 'onbTraditionLbl', 'onbSupportLbl', 'onbFamilyLegend', 'onbHasPartnerLbl', 'onbHasKidsLbl', 'onbHasParentsLbl', 'onbTrackCycleLbl', 'onbFamilyHealthLbl', 'onbWorkLegend', 'onbPainLegend', 'onbRestoreLegend', 'onbSubmitBtn']);
-setTexts({ cancelOnbBtn: t.cancelBtn });
+bindT(t, ['onbDialogTitle', 'onbDialogSub', 'onbThemeLegend', 'onbMoreSummary', 'onbSmartBioLbl', 'onbSmartBioHint', 'onbNameLabel', 'onbCountryLbl', 'onbAgeLbl', 'onbTraditionLbl', 'onbSupportLbl', 'onbFamilyLegend', 'onbHasPartnerLbl', 'onbHasKidsLbl', 'onbHasParentsLbl', 'onbTrackCycleLbl', 'onbFamilyHealthLbl', 'onbWorkLegend', 'onbPainLegend', 'onbRestoreLegend', 'onbSubmitBtn']);
+setTexts({ cancelOnbBtn: state.onboardingDone ? t.cancelBtn : t.onbDemoSkipBtn });
+renderOnbThemeGrid();
 clearOnbSuggestions();
 $('onbSmartBioInput').value = '';
 $('onbSmartBioInput').placeholder = t.onbSmartBioPlaceholder;
@@ -1245,8 +1259,9 @@ click('ritualSosBtn', () => {
 const c = getContextualViralCards(state.lang, profOpts())[0];
 openShareModal({ ru: c.task, en: c.task, day: 'FLEX', start: '', end: '', delegate: 'partner' }, c.scenario, c.title);
 });
-for (const id of ['ritualPersonalizeBtn', 'openOnboardingBtn']) click(id, openOnboardingDialog);
-for (const [b, d] of [['cancelOnbBtn', 'onboardingDialog'], ['cancelPaywallBtn', 'paywallDialog'], ['cancelItemBtn', 'itemDialog'], ['cancelStrategyBtn', 'strategyDialog'], ['cancelProfileBtn', 'profileDialog']]) click(b, () => $(d).close());
+for (const id of ['ritualPersonalizeBtn', 'openOnboardingBtn', 'mobNavSettingsBtn']) click(id, openOnboardingDialog);
+click('cancelOnbBtn', () => { if (!state.onboardingDone) { state.onboardingDone = true; saveState(); } $('onboardingDialog').close(); });
+for (const [b, d] of [['cancelPaywallBtn', 'paywallDialog'], ['cancelItemBtn', 'itemDialog'], ['cancelStrategyBtn', 'strategyDialog'], ['cancelProfileBtn', 'profileDialog']]) click(b, () => $(d).close());
 $('onbCountrySelect').addEventListener('change', (e) => {
 const c = e.target.value;
 if (COUNTRY_DEFAULTS[c]) { $('onbTraditionSelect').value = COUNTRY_DEFAULTS[c]; $('onbFieldTradition').classList.add('is-suggested'); }
@@ -1282,9 +1297,9 @@ hasPartner: $('onbHasPartner').checked, hasKids: $('onbHasKids').checked, hasPar
 trackCycle: $('onbTrackCycle').checked, familyHealth: $('onbFamilyHealth').checked,
 workMode: qVal('onb_work_mode', 'career'), pain: qVal('onb_pain', 'overload'), restorePref: qVal('onb_restore', 'tea')
 });
-activeLens = 'all'; lastCoachOverride = null; saveState(); $('onboardingDialog').close(); renderAll(); announceStatus((tr) => tr.onbDoneBanner(nm));
+activeLens = 'all'; lastCoachOverride = null; saveState(); $('onboardingDialog').close(); setMobView('today'); renderAll(); announceStatus((tr) => tr.onbDoneBanner(nm));
 });
-for (const id of ['openPaywallBtn', 'footerPlusBtn', 'mobNavPlusBtn']) click(id, openPaywallDialog);
+for (const id of ['openPaywallBtn', 'footerPlusBtn']) click(id, openPaywallDialog);
 $('paywallForm').addEventListener('submit', (e) => { e.preventDefault(); activateTrialSubscription(state, qVal('sub_plan', 'yearly')); saveState(); renderAll(); });
 for (const b of document.querySelectorAll('[data-lens]')) b.addEventListener('click', () => setLens(b.getAttribute('data-lens')));
 click('lensResetBtn', () => { activeLens = 'all'; hoverTrace = null; applySpotlightClasses(); });
@@ -1405,10 +1420,39 @@ else if (e.key === 'Escape' && activeLens !== 'all') { activeLens = 'all'; apply
 });
 const menu = $('studioMenuDetails');
 document.addEventListener('click', (e) => { if (menu?.open && !menu.contains(e.target)) menu.open = false; });
-for (const b of menu.querySelectorAll('button, a')) b.addEventListener('click', () => { if (!['paletteBtn', 'langBtn', 'themeBtn'].includes(b.id)) menu.open = false; });
-for (const [lk, dr] of [['jumpStrategyLink', 'strategyDrawer'], ['jumpRadarLink', 'strategyDrawer'], ['jumpIndexLink', 'bricsDrawer'], ['jumpGrantsLink', 'bricsDrawer'], ['jumpAdvisorBtn', 'bricsDrawer']]) click(lk, () => { $(dr).open = true; });
+for (const b of menu.querySelectorAll('button, a')) b.addEventListener('click', () => { if (!['paletteBtn', 'langBtn', 'themeBtn'].includes(b.id) && !b.hasAttribute('data-set-palette')) menu.open = false; });
+for (const [lk, dr] of [['jumpStrategyLink', 'strategyDrawer'], ['jumpRadarLink', 'strategyDrawer'], ['jumpIndexLink', 'bricsDrawer'], ['jumpGrantsLink', 'bricsDrawer'], ['jumpAdvisorBtn', 'bricsDrawer']]) click(lk, () => { $('mainCanvas').setAttribute('data-mob-view', 'all'); $(dr).open = true; });
+const setMobView = (v) => {
+$('mainCanvas').setAttribute('data-mob-view', v);
+for (const el of document.querySelectorAll('[data-mob-tab]')) el.setAttribute('aria-current', String(el.getAttribute('data-mob-tab') === v));
+};
+for (const el of document.querySelectorAll('[data-mob-tab]')) el.addEventListener('click', (e) => { e.preventDefault(); setMobView(el.getAttribute('data-mob-tab')); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+click('mobShowAllBtn', () => setMobView('all'));
+for (const lk of document.querySelectorAll('#canvasJumpNav a')) lk.addEventListener('click', () => setMobView('all'));
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; if ($('installDialog').open) $('installNativeBtn').hidden = false; });
+function openInstallDialog() {
+const t = getT(), isStandalone = window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true;
+bindT(t, ['installDialogTitle', 'installDialogSub', 'installNativeBtn', 'installIosTitle', 'installIosStep1', 'installIosStep2', 'installAndroidTitle', 'installAndroidStep1', 'installAndroidStep2', 'inviteFriendTitle', 'inviteFriendSub', 'inviteShareBtn', 'inviteCopyBtn']);
+const note = $('installStandaloneNote');
+note.hidden = !isStandalone; note.textContent = isStandalone ? t.installInstalledNote : '';
+$('installNativeBtn').hidden = !deferredPrompt || isStandalone;
+$('installDialog').showModal();
+}
+for (const id of ['openInstallBtn', 'menuInstallBtn']) click(id, openInstallDialog);
+click('installNativeBtn', async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); try { await deferredPrompt.userChoice; } catch (_) {} deferredPrompt = null; $('installNativeBtn').hidden = true; });
+click('inviteShareBtn', async () => {
+const t = getT(), url = 'https://jupitergroop.github.io/lady-zi/';
+if (typeof navigator.share === 'function') { try { await navigator.share({ title: 'Lady Zi', text: t.inviteShareText, url }); return; } catch (_) {} }
+window.open(`https://wa.me/?text=${encodeURIComponent(t.inviteShareText)}`, '_blank', 'noopener,noreferrer');
+});
+click('inviteCopyBtn', async () => {
+const t = getT();
+try { await navigator.clipboard.writeText('https://jupitergroop.github.io/lady-zi/'); $('inviteCopyBtn').textContent = t.copiedBtn; setTimeout(() => { $('inviteCopyBtn').textContent = getT().inviteCopyBtn; }, 1800); announceStatus((tr) => tr.inviteCopiedBanner); } catch (_) {}
+});
 if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=7.0').then((r) => r.update()).catch(() => {}); });
+window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=7.1').then((r) => r.update()).catch(() => {}); });
 }
 renderAll();
+if (!state.onboardingDone && !window.location.search.includes('demo=1')) openOnboardingDialog();
 })();

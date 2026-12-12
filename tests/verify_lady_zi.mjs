@@ -147,9 +147,14 @@ assert.ok(cssNoComments.includes(':user-invalid'), 'styles.css must style :user-
 assert.equal(/(?<![a-z-]):invalid\b/.test(cssNoComments), false, 'styles.css must not use raw :invalid');
 assert.ok(cssNoComments.includes('@media (forced-colors: active)'), 'styles.css must support Forced Colors Mode');
 assert.equal(cssNoComments.includes('color-mix(in oklch'), false, 'Avoid color-mix(in oklch) neutral bug per Modern Web Guidance');
-for (const pal of ['sage', 'sky', 'sand', 'lavender', 'paper']) {
-  assert.ok(cssNoComments.includes(`[data-palette="${pal}"]`), `Missing TG backdrop [data-palette="${pal}"]`);
+for (const pal of ['paired', 'finch', 'sage', 'sky', 'sand', 'lavender', 'paper']) {
+  assert.ok(cssNoComments.includes(`[data-palette="${pal}"]`), `Missing theme palette [data-palette="${pal}"]`);
 }
+
+// Verify theme picker is NOT inside persistent top header main row, and lives in Onboarding (#onbThemeGrid) + Settings (#studioMenuDetails)
+const headerBeforeMenu = html.split('<details id="studioMenuDetails"')[0];
+assert.equal(headerBeforeMenu.includes('id="tgBackdropBar"'), false, 'Theme swatches must NOT sit permanently in the top header');
+assert.ok(htmlIds.has('onbThemeGrid') && htmlIds.has('installDialog') && htmlIds.has('openInstallBtn'), 'Missing start theme picker or phone install sheet');
 
 // Verify zero price tags on persistent header/mobile/footer nav buttons
 assert.equal(/₽|\$/.test(DATA.I18N.ru.paywallBtnFree + DATA.I18N.ru.mobNavPlusFree + DATA.I18N.en.paywallBtnFree + DATA.I18N.en.mobNavPlusFree), false, 'Persistent header/nav Plus labels must not show prices');
@@ -167,7 +172,16 @@ function contrastRatio(h1, h2) {
   const l2 = relLum(h2);
   return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
-for (const [palName, accentHex] of [['rose', '#d9325e'], ['sage', '#147a63'], ['sky', '#245ee6'], ['sand', '#a84458'], ['lavender', '#5544c4'], ['paper', '#243b6b']]) {
+for (const [palName, accentHex] of [
+  ['rose', '#d9325e'],
+  ['paired', '#c24130'],
+  ['finch', '#2f6f52'],
+  ['sage', '#147a63'],
+  ['sky', '#245ee6'],
+  ['sand', '#2f4a73'],
+  ['lavender', '#5544c4'],
+  ['paper', '#243b6b']
+]) {
   const cr = contrastRatio(accentHex, '#ffffff');
   assert.ok(cr >= 4.5, `Palette ${palName} accent ${accentHex} fails WCAG AA 4.5:1 (${cr.toFixed(2)}:1)`);
 }
