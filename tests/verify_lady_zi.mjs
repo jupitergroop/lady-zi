@@ -9,7 +9,7 @@ import zlib from 'node:zlib';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..');
 
-console.log('=== Lady Zi v5.0 — Women AI Startup & Unified Living Canvas Verification ===\n');
+console.log('=== Lady Zi v6.0 — World Top-20 Sanctuary Mechanics & Living Canvas Verification ===\n');
 
 // 1. Syntax check via node --check
 for (const rel of ['data.js', 'app.js', 'sw.js']) {
@@ -88,14 +88,31 @@ for (const m of html.matchAll(/\bid="([^"]+)"/g)) {
   htmlIds.add(m[1]);
 }
 
-const jsGetIds = [...appJs.matchAll(/getElementById\('([^']+)'\)/g)].map((m) => m[1]);
+const jsGetIds = [
+  ...[...appJs.matchAll(/getElementById\('([^']+)'\)/g)].map((m) => m[1]),
+  ...[...appJs.matchAll(/\$\('([^']+)'\)/g)].map((m) => m[1]),
+  ...[...appJs.matchAll(/\bclick\('([^']+)'/g)].map((m) => m[1]),
+  ...[...appJs.matchAll(/\brenderChoiceList\('([^']+)'/g)].map((m) => m[1]),
+  ...[...appJs.matchAll(/\brenderPillarStack\('([^']+)'/g)].map((m) => m[1])
+];
+for (const block of appJs.matchAll(/bindT\(\w+,\s*\[([\s\S]*?)\]\)/g)) {
+  for (const km of block[1].matchAll(/'([a-zA-Z0-9_]+)'/g)) {
+    jsGetIds.push(km[1]);
+  }
+}
 for (const block of appJs.matchAll(/setTexts\(\{([\s\S]*?)\}\)/g)) {
-  for (const km of block[1].matchAll(/^\s*([a-zA-Z0-9_]+)\s*:/gm)) {
+  for (const km of block[1].matchAll(/(?:^|[,{])\s*([a-zA-Z0-9_]+)\s*:/gm)) {
     jsGetIds.push(km[1]);
   }
 }
 for (const id of jsGetIds) {
   assert.ok(htmlIds.has(id), `Missing HTML element for JS DOM ID '${id}'`);
+}
+
+// Verify zero 3D cartoon system emojis across UI files (Sanctuary minimalist standard)
+const cartoonEmojiRegex = /[\u{1F300}-\u{1FAFF}]/u;
+for (const [name, content] of [['index.html', html], ['data.js', dataJsRaw], ['app.js', appJs]]) {
+  assert.equal(cartoonEmojiRegex.test(content), false, `3D cartoon emoji found in ${name}`);
 }
 
 assert.equal(/\bstyle\s*=/i.test(html), false, 'index.html must have zero inline style= attributes');
@@ -311,7 +328,72 @@ assert.equal(DATA.SUBSCRIPTION_PLANS.monthly.priceEn, '$1.99 / month');
 const sosMsg = DATA.buildMessageTemplate('sos_husband', 'ru', 'Подхватить сегодня ужин', '', 'Елена');
 assert.ok(sosMsg.includes('Lady Zi'), 'Viral husband SOS card must carry organic Lady Zi attribution');
 
-console.log('✓ [6/8] Live Highlighting Engine & Stage 1 B2C Startup Funnel (60s coach, onboarding, viral cards, 149 ₽ trial) passed');
+// v6.0 World Top-20 Mechanics Checks (All 7 Mechanics)
+// #1 Circadian Morning / Evening Auto-Shift
+assert.equal(ENGINE.detectCircadianMode(9), 'morning');
+assert.equal(ENGINE.detectCircadianMode(17), 'morning');
+assert.equal(ENGINE.detectCircadianMode(19), 'evening');
+assert.equal(ENGINE.detectCircadianMode(2), 'evening');
+const eveCoach = ENGINE.buildDailyCoachResponse('', 'steady', 'ru', 'Анна', [], { ritualMode: 'evening', restorePref: 'bath' });
+assert.equal(eveCoach.ritualMode, 'evening');
+assert.ok(eveCoach.empathy.includes('день завершён'));
+
+// #2 30-Sec Breathing Sphere DOM & CSS hooks
+assert.ok(htmlIds.has('voiceOrbWrap') && htmlIds.has('startBreathBtn'), 'Missing 30s breathing sphere controls');
+assert.ok(cssNoComments.includes('data-breath="inhale"') && cssNoComments.includes('data-breath="exhale"'));
+
+// #3 4-Phase Woman's Cycle Wave Load Protection
+const cycleCoach = ENGINE.buildDailyCoachResponse('', 'high', 'ru', 'Зинаида', zProfile.items, {
+  cyclePhase: 'sensitive',
+  restorePref: 'book'
+});
+assert.equal(cycleCoach.protectLoad, true, 'Sensitive cycle phase with Thursday clash must activate load protection');
+assert.equal(cycleCoach.energy, 'steady', 'Sensitive cycle phase softens high overdrive into steady protection');
+
+// #4 Daily Evening Connection Spark (Husband & Child)
+const sp0 = ENGINE.getConnectionSparks('ru', 0);
+const sp1 = ENGINE.getConnectionSparks('ru', 1);
+const spEn = ENGINE.getConnectionSparks('en', 0);
+assert.notEqual(sp0.partner, sp1.partner, 'Next spark index must rotate husband question');
+assert.notEqual(sp0.kids, sp1.kids, 'Next spark index must rotate child question');
+assert.ok(spEn.partner.length > 20 && spEn.kids.length > 20);
+
+// #5 Guilt-Free Self-Care Days Counter (never resets to 0, deduplicates identical token)
+const gentleProf = structuredClone(onbState.profiles.personal_clean);
+const startGentle = gentleProf.gentleDays;
+const g1 = ENGINE.recordGentleAction(gentleProf, 'evening_2026-12-12');
+assert.equal(g1.incremented, true);
+assert.equal(g1.count, startGentle + 1);
+const gDup = ENGINE.recordGentleAction(gentleProf, 'evening_2026-12-12');
+assert.equal(gDup.incremented, false);
+assert.equal(gDup.count, startGentle + 1);
+const g2 = ENGINE.recordGentleAction(gentleProf, 'breath_1');
+assert.equal(g2.count, startGentle + 2);
+
+// #6 Editorial 1080x1350 PNG Story Card Spec across all 3 neuro-palettes
+for (const pal of ['rose', 'sage', 'lavender']) {
+  const spec = ENGINE.buildStoryCardSpec(zProfile, pal, 'ru', '');
+  assert.equal(spec.width, 1080);
+  assert.equal(spec.height, 1350);
+  assert.equal(spec.palette, pal);
+  assert.ok(spec.gentlePill.includes('14'));
+}
+assert.ok(htmlIds.has('storyCanvas') && htmlIds.has('storyCardBtn'));
+
+// #7 Visible Personal Memory woven into onboarding & daily coach
+const onbMemState = ENGINE.applyQuickOnboarding(ENGINE.buildDefaultAppState(), {
+  name: 'Мария',
+  hasPartner: true,
+  hasKids: true,
+  restorePref: 'walk'
+});
+assert.equal(onbMemState.profiles.personal_clean.restorePref, 'walk');
+const memLine = ENGINE.buildPersonalMemorySummary(onbMemState.profiles.personal_clean, 'ru');
+assert.ok(memLine.includes('прогулк'), 'Personal memory line must reflect chosen 15-min walk anchor');
+const memCoach = ENGINE.buildDailyCoachResponse('', 'steady', 'ru', 'Мария', [], { restorePref: 'walk' });
+assert.ok(memCoach.focus.self.includes('прогулк'), 'Coach focus.self must weave chosen 15-min restoration anchor');
+
+console.log('✓ [6/8] Live Highlighting Engine, B2C Funnel & All 7 World Top-20 Mechanics (v6.0) passed');
 
 // 7. Offline ISO/IEC 18004 QR Generator Verification
 const qr = DATA.generateQrMatrix('https://jupiter-wisdom-tales.com');
@@ -341,4 +423,4 @@ assert.ok(totalRawKb <= 600, `Total raw (${totalRawKb.toFixed(1)} KB) exceeds 60
 console.log(
   `✓ [8/8] Speed Budget passed: JS brotli = ${jsBrotliKb.toFixed(1)} KB (<= 45 KB), JS gzip = ${jsGzipKb.toFixed(1)} KB (<= 160 KB), Total compressed = ${totalBrotliKb.toFixed(1)} KB brotli / ${totalGzipKb.toFixed(1)} KB gzip (<= 600 KB)`
 );
-console.log('\nALL v5.0 TESTS PASSED SUCCESSFULLY.');
+console.log('\nALL v6.0 TESTS PASSED SUCCESSFULLY.');

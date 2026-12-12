@@ -11,9 +11,9 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=5.3" />
-  <script src="./data.js?v=5.3" defer></script>
-  <script src="./app.js?v=5.3" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=6.0" />
+  <script src="./data.js?v=6.0" defer></script>
+  <script src="./app.js?v=6.0" defer></script>
 </head>
 <body>
   <a href="#mainCanvas" class="skip-link visually-hidden">Перейти к пространству</a>
@@ -70,7 +70,7 @@
                 </button>
               </div>
               <hr class="menu-divider" />
-              <a href="./brandbook.html?v=5.3" id="brandbookLink" class="menu-item-btn">
+              <a href="./brandbook.html?v=6.0" id="brandbookLink" class="menu-item-btn">
                 <span id="brandbookBtnLabel">Брендбук</span>
               </a>
               <button type="button" id="openBricsBtn" class="menu-item-btn">
@@ -98,10 +98,21 @@
     <main id="mainCanvas" class="canvas-main" tabindex="-1">
       <!-- SECTION 0: Serene 60-Second Sanctuary With Living Breathing Voice Sphere -->
       <section id="dailyRitualSection" class="ritual-hero-panel">
+        <div class="ritual-top-meta">
+          <div class="circadian-switch" role="group" aria-labelledby="ritualKicker">
+            <button type="button" id="ritualModeMorningBtn" class="circadian-pill" aria-pressed="true">Утро · настрой</button>
+            <button type="button" id="ritualModeEveningBtn" class="circadian-pill" aria-pressed="false">Вечер · выдох</button>
+          </div>
+          <span id="gentleDaysBadge" class="gentle-days-pill">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7-4.4-7-10.2A4.3 4.3 0 0 1 9.3 6c1.5 0 2.7.8 2.7.8S13.2 6 14.7 6A4.3 4.3 0 0 1 19 10.3c0 5.8-7 10.2-7 10.2z"/></svg>
+            <span id="gentleDaysText">Бережных дней: 14</span>
+          </span>
+        </div>
+
         <div class="ritual-hero-center">
-          <span id="ritualKicker" class="ritual-kicker-pill">Ежедневный ритуал · 60 секунд тишины и ясности</span>
+          <span id="ritualKicker" class="ritual-kicker-pill">Утренний настрой · 60 секунд тишины и ясности</span>
           <h2 id="ritualTitle" class="ritual-hero-title">Зинаида, как ты чувствуешь себя сегодня?</h2>
-          <p id="ritualSub" class="ritual-hero-sub">Отметь свой ритм и коснись живой сферы голоса — я сниму лишнее напряжение и соберу три спокойные опоры дня.</p>
+          <p id="ritualSub" class="ritual-hero-sub">Отметь свой ритм и волну цикла, коснись живой сферы — я сниму лишнее напряжение и соберу три спокойные опоры дня.</p>
 
           <div class="energy-bar-group" role="group" aria-labelledby="energyLegend">
             <span id="energyLegend" class="visually-hidden">Твоё состояние:</span>
@@ -111,12 +122,22 @@
               <button type="button" id="energyBtnHigh" class="energy-pill energy-high" data-energy="high" aria-pressed="false">На подъёме · творю</button>
             </div>
           </div>
+
+          <div class="cycle-wave-bar" role="group" aria-labelledby="cycleLegend">
+            <span id="cycleLegend" class="cycle-wave-label">Волна цикла:</span>
+            <div class="cycle-pills-row">
+              <button type="button" id="cycleBtnRise" class="cycle-pill" data-cycle="rise" aria-pressed="true">Подъём</button>
+              <button type="button" id="cycleBtnPeak" class="cycle-pill" data-cycle="peak" aria-pressed="false">Расцвет</button>
+              <button type="button" id="cycleBtnSensitive" class="cycle-pill" data-cycle="sensitive" aria-pressed="false">Чуткость</button>
+              <button type="button" id="cycleBtnRest" class="cycle-pill" data-cycle="rest" aria-pressed="false">Дни тишины</button>
+            </div>
+          </div>
         </div>
 
         <div class="ritual-hero-grid">
-          <!-- Left Centerpiece: Living Breathing Voice Orb + Soft 1-Touch Thoughts -->
+          <!-- Left Centerpiece: Living Breathing Voice Orb + 30s Calm Exhale Pacer -->
           <div class="ritual-orb-stage">
-            <div class="voice-orb-wrap">
+            <div id="voiceOrbWrap" class="voice-orb-wrap">
               <span class="voice-orb-halo" aria-hidden="true"></span>
               <span class="voice-orb-ring" aria-hidden="true"></span>
               <button type="button" id="ritualVoiceBtn" class="voice-orb-btn" aria-pressed="false">
@@ -128,6 +149,10 @@
               </button>
             </div>
             <p id="ritualVoiceHint" class="voice-orb-hint">Коснись сферы и расскажи, что тревожит</p>
+            <button type="button" id="startBreathBtn" class="btn btn-compact btn-subtle breath-trigger-btn" aria-pressed="false">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c2.5-3 5-3 7.5 0s5 3 7.5 0 3-1.5 3-1.5"/></svg>
+              <span id="startBreathLabel">Экстренный выдох · 30 сек</span>
+            </button>
 
             <div class="ritual-triggers-bar">
               <span id="ritualTriggersLabel" class="micro-kicker">Или выбери готовую мысль в одно касание:</span>
@@ -159,6 +184,7 @@
           <article id="ritualCoachCard" class="ritual-coach-card" aria-live="polite">
             <div class="ritual-coach-top">
               <span id="ritualCoachBadge" class="section-pill">Спокойный устойчивый ритм</span>
+              <span id="ritualCycleNote" class="ritual-cycle-note"></span>
             </div>
             <p id="ritualCoachEmpathy" class="ritual-empathy-text"></p>
             <div class="ritual-focus-grid">
@@ -175,15 +201,40 @@
                 <span id="ritualFocusWorkText"></span>
               </div>
             </div>
+            <p id="ritualMemoryText" class="ritual-memory-line"></p>
             <div class="ritual-coach-actions">
               <button type="button" id="ritualSosBtn" class="btn btn-primary btn-compact">Тёплая весточка мужу</button>
+              <button type="button" id="ritualProtectLoadBtn" class="btn btn-subtle btn-compact" hidden>Разгрузить накладку бережно</button>
+              <button type="button" id="closeDayBtn" class="btn btn-subtle btn-compact" hidden>Отпустить день до утра (+1 в копилку)</button>
               <button type="button" id="ritualPersonalizeBtn" class="btn btn-subtle btn-compact">Настроить под мою семью</button>
             </div>
           </article>
         </div>
 
-        <!-- 1-Touch Warm Family & Friend Cards -->
+        <!-- Daily Evening Connection Spark (Husband & Child) + 1-Touch Warm Cards -->
         <div id="viralCardsBar" class="viral-bar">
+          <div id="sparksStrip" class="sparks-strip">
+            <div class="sparks-head">
+              <span id="sparksTitle" class="micro-kicker">Тёплый вопрос вечера · живая близость за 1 минуту</span>
+              <div class="sparks-head-actions">
+                <button type="button" id="nextSparkBtn" class="btn btn-compact btn-subtle">Другой вопрос</button>
+                <button type="button" id="openStoryCardBtn" class="btn btn-compact btn-subtle">Открытка ритма (.png)</button>
+              </div>
+            </div>
+            <div class="sparks-grid">
+              <div class="spark-card">
+                <span id="sparkPartnerBadge" class="viral-card-badge">Мужу · без быта</span>
+                <p id="sparkPartnerText" class="spark-quote"></p>
+                <button type="button" id="sendPartnerSparkBtn" class="btn btn-compact btn-subtle">Отправить мужу</button>
+              </div>
+              <div class="spark-card">
+                <span id="sparkKidsBadge" class="viral-card-badge">Ребёнку · по душам</span>
+                <p id="sparkKidsText" class="spark-quote"></p>
+                <button type="button" id="sendKidsSparkBtn" class="btn btn-compact btn-subtle">Отправить ребёнку</button>
+              </div>
+            </div>
+          </div>
+
           <span id="viralBarTitle" class="micro-kicker">Тёплые карточки близким и подруге в одно касание</span>
           <div id="viralCardsContainer" class="viral-cards-grid"></div>
         </div>
@@ -762,11 +813,13 @@
       </div>
 
       <div class="dialog-footer">
+        <button type="button" id="storyCardBtn" class="btn btn-subtle">Открытка сторис (.png)</button>
         <button type="button" id="nativeShareBtn" class="btn btn-primary" hidden>Отправить в 1 касание</button>
         <button type="button" id="copyShareBtn" class="btn btn-subtle">Скопировать</button>
         <a id="tgShareLink" href="https://t.me/" target="_blank" rel="noopener noreferrer" class="btn btn-subtle">Telegram</a>
         <a id="waShareLink" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">WhatsApp</a>
       </div>
+      <canvas id="storyCanvas" width="1080" height="1350" hidden></canvas>
     </div>
   </dialog>
 
@@ -874,6 +927,11 @@
         <fieldset class="radio-fieldset">
           <legend id="onbPainLegend" class="radio-group-legend">3. Что сейчас сильнее всего забирает силы?</legend>
           <div id="onbPainContainer" class="diag-options-list"></div>
+        </fieldset>
+
+        <fieldset class="radio-fieldset">
+          <legend id="onbRestoreLegend" class="radio-group-legend">4. Что лучше всего возвращает тебе силы за 15 минут?</legend>
+          <div id="onbRestoreContainer" class="diag-options-list"></div>
         </fieldset>
 
         <div class="dialog-footer">

@@ -1,10 +1,10 @@
-const CACHE_NAME = 'lady-zi-v5.3';
+const CACHE_NAME = 'lady-zi-v6.0';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=5.3',
-  './data.js?v=5.3',
-  './app.js?v=5.3',
+  './styles.css?v=6.0',
+  './data.js?v=6.0',
+  './app.js?v=6.0',
   './brandbook.html',
   './brandbook.css?v=5.2',
   './manifest.webmanifest',
