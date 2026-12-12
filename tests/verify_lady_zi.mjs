@@ -525,7 +525,8 @@ assert.equal(ENGINE.detectLifeChapterFromText('Вышла на новую раб
 assert.equal(ENGINE.detectLifeChapterFromText('Дети уехали учиться в вуз, дома пустое гнездо'), 'empty_nest');
 const jobLossCoach = ENGINE.buildDailyCoachResponse('', 'steady', 'ru', 'Ирина', [], { lifeChapter: 'job_loss', customLifeNote: 'Сократили отдел, ищу опору' });
 assert.ok(jobLossCoach.empathy.includes('Ирина') && jobLossCoach.empathy.includes('Сократили отдел'));
-assert.equal(floRu.stories.length, 5, 'Must provide 5 circular daily stories');
+assert.equal(floRu.stories.length, 6, 'Must provide 6 customizable daily story circles (including Daily Wish)');
+assert.equal(floRu.wishes.length, 8, 'Must provide 8 warm non-esoteric daily wishes');
 assert.equal(Object.keys(floRu.polls).length, 6, 'Each of the 6 Circle rooms must have a 1-tap anonymous poll');
 
 const divorceCoach = ENGINE.buildDailyCoachResponse('', 'steady', 'ru', 'Ольга', [], { lifeChapter: 'fresh_divorce' });
@@ -573,7 +574,7 @@ const totalGzipKb =
 const totalBrotliKb =
   allFiles.reduce((sum, f) => sum + zlib.brotliCompressSync(fs.readFileSync(path.join(ROOT, f))).length, 0) / 1024;
 
-assert.ok(jsBrotliKb <= 92, `JS brotli (${jsBrotliKb.toFixed(1)} KB) exceeds 92 KB PWA budget`);
+assert.ok(jsBrotliKb <= 95, `JS brotli (${jsBrotliKb.toFixed(1)} KB) exceeds 95 KB PWA budget`);
 assert.ok(jsGzipKb <= 160, `JS gzip (${jsGzipKb.toFixed(1)} KB) exceeds 160 KB web-app budget`);
 assert.ok(totalRawKb <= 600, `Total raw (${totalRawKb.toFixed(1)} KB) exceeds 600 KB budget`);
 

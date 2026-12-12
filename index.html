@@ -11,9 +11,9 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=11.2" />
-  <script src="./data.js?v=11.2" defer></script>
-  <script src="./app.js?v=11.2" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=11.3" />
+  <script src="./data.js?v=11.3" defer></script>
+  <script src="./app.js?v=11.3" defer></script>
 </head>
 <body>
   <a href="#mainCanvas" class="skip-link visually-hidden">Перейти к пространству</a>
@@ -1542,10 +1542,13 @@
     <div class="story-viewer-card">
       <div id="storyProgressBars" class="story-progress-bars" aria-hidden="true"></div>
       <div class="story-viewer-top">
-        <span id="storyViewerKicker" class="ritual-kicker-pill">Сторис дня</span>
-        <form method="dialog">
-          <button type="submit" id="closeStoryViewerBtn" value="close" class="icon-btn story-close-btn" aria-label="Закрыть сторис">✕</button>
-        </form>
+        <span id="storyViewerKicker" class="ritual-kicker-pill">Мои иконки дня</span>
+        <div class="story-top-actions">
+          <button type="button" id="storyHideCurrentBtn" class="story-hide-pill">Скрыть эту иконку</button>
+          <form method="dialog">
+            <button type="submit" id="closeStoryViewerBtn" value="close" class="icon-btn story-close-btn" aria-label="Закрыть сторис">✕</button>
+          </form>
+        </div>
       </div>
       <h2 id="storyViewerTitle" class="story-viewer-title">Знак дня</h2>
       <div id="storyViewerBody" class="story-viewer-body"></div>
@@ -1633,6 +1636,30 @@
           <button type="button" id="pinDisableBtn" class="btn btn-subtle" hidden>Отключить PIN</button>
           <button type="button" id="pinResetBtn" class="btn btn-subtle" hidden>Забыла код · сбросить замок</button>
           <button type="submit" id="pinSubmitBtn" class="btn btn-primary">Включить защиту PIN</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Modal 15: Personalize Daily Story Circles & Choose Zodiac Emblem -->
+  <dialog id="storiesConfigDialog" closedby="any" aria-labelledby="storiesCfgTitle">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <h2 id="storiesCfgTitle" class="dialog-title">Что важно видеть в твоих иконках дня?</h2>
+        <form method="dialog">
+          <button type="submit" value="close" class="icon-btn" aria-label="Закрыть">✕</button>
+        </form>
+      </div>
+      <p id="storiesCfgSub" class="pillar-desc">Оставь только то, что близко именно тебе — лишние иконки сразу скроются с главного экрана.</p>
+      <form id="storiesCfgForm" action="#dailyRitualSection" method="post" aria-labelledby="storiesCfgTitle">
+        <div id="storiesCfgList" class="diag-options-list"></div>
+        <div class="form-field life-custom-field">
+          <label id="storiesCfgZodiacLbl" for="storiesCfgZodiacSelect">Твой знак Зодиака (появится на иконке гороскопа):</label>
+          <select id="storiesCfgZodiacSelect" class="form-select"></select>
+        </div>
+        <div class="dialog-footer">
+          <button type="button" id="cancelStoriesCfgBtn" class="btn btn-subtle">Отмена</button>
+          <button type="submit" id="storiesCfgSaveBtn" class="btn btn-primary">Сохранить мои иконки</button>
         </div>
       </form>
     </div>

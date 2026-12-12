@@ -10,6 +10,21 @@ const LEGACY_KEY = 'lady_zi_state_v4';
 const GEMINI_KEY = 'lady_zi_gemini_key';
 const PIN_KEY = 'lady_zi_pin_v1';
 const BODY_STAGES = ['cycle', 'postpartum', 'midlife', 'biorhythm'];
+const ALL_STORY_KEYS = ['wish', 'tarot', 'horo', 'spark', 'partner', 'health'];
+const ZODIAC_SVG_PATHS = {
+aries: 'M12 20V9M12 9c0-3.2-2.5-5-4.5-4.2-1.6.6-2 2.6-.8 4M12 9c0-3.2 2.5-5 4.5-4.2 1.6.6 2 2.6.8 4',
+taurus: 'M12 11a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM6.5 5.5C7.2 8.8 9.4 11 12 11s4.8-2.2 5.5-5.5',
+gemini: 'M6 5c3.8 1.4 8.2 1.4 12 0M6 19c3.8-1.4 8.2-1.4 12 0M9.5 6v12M14.5 6v12',
+cancer: 'M8.5 9.5a3 3 0 1 0 0 .01M8.5 6.5c4.5-1 8.5.5 10 3M15.5 14.5a3 3 0 1 0 0 .01M15.5 17.5c-4.5 1-8.5-.5-10-3',
+leo: 'M8.5 15.5a3 3 0 1 1 2.6-4.5c1.1-3.5 4.8-5.5 6.9-3 1.5 1.8.2 5.2-1 7.8-.7 1.5.2 2.9 1.8 2.4',
+virgo: 'M5 7v9M5 9.5c0-2 2.8-2 2.8 0V16M7.8 9.5c0-2 2.8-2 2.8 0V16M10.6 9.5c0-2 3.2-2 3.2.5 0 3.5-1.5 6.5-3.3 8.5M13.8 11c2.4-1.5 4.6.8 3.2 3.6-1 2-3.4 3.4-5.5 4',
+libra: 'M4.5 18.5h15M4.5 14.5h4.2a3.8 3.8 0 1 1 6.6 0h4.2',
+scorpio: 'M4.5 7.5v8.5M4.5 9.8c0-2.2 3-2.2 3 0V16M7.5 9.8c0-2.2 3-2.2 3 0V16M10.5 9.8c0-2.2 3-2.2 3 0v5.2c0 2 2.4 2.8 4.5 1.2M16.2 14.2l2.3 1.8-1 2.5',
+sagittarius: 'M6 18L18 6M11.5 6H18v6.5M7.5 11.5l5 5',
+capricorn: 'M5.5 7.5l3.5 9 3.2-7c.8-1.8 3.3-1.5 3.3.8v4.2a3.2 3.2 0 1 0 3.2-3.2c-1.8 0-3.2 1.4-3.2 3.2 0 2.5-1.5 4.2-3.8 4.8',
+aquarius: 'M4 10l2.7-2.2L9.3 10 12 7.8 14.7 10l2.6-2.2L20 10M4 15.5l2.7-2.2 2.6 2.2 2.7-2.2 2.7 2.2 2.6-2.2 2.7 2.2',
+pisces: 'M7 4.5c3.2 4.2 3.2 10.8 0 15M17 4.5c-3.2 4.2-3.2 10.8 0 15M5 12h14'
+};
 const LIFE_CHAPTERS = ['steady_life', 'fresh_divorce', 'grief_loss', 'solo_mom', 'back_to_work', 'job_loss', 'new_job', 'crisis_couple', 'empty_nest', 'health_recovery', 'elder_care', 'new_start'];
 function detectLifeChapterFromText(raw = '') {
 const low = String(raw || '').toLowerCase();
@@ -453,7 +468,7 @@ const famH = opts.familyHealth !== false;
 const enableMystic = opts.enableMystic !== undefined ? Boolean(opts.enableMystic) : tradition !== 'friday';
 const zodiacSign = ZODIAC_KEYS.includes(opts.zodiacSign) ? opts.zodiacSign : 'libra';
 const healthOpts = { me: true, kids: Boolean(famH && hasKids), partner: Boolean(famH && hasPartner), parents: Boolean(famH && opts.hasParents) };
-Object.assign(b, { ownerRu: name, ownerEn: name, workMode, bodyStage, lifeChapter, hasPartner, hasKids, trackCycle, country, ageGroup, tradition, supportMode, enableMystic, zodiacSign, healthOpts, pain, restorePref, energy: lifeChapter === 'grief_loss' || pain === 'overload' || pain === 'noself' ? 'low' : 'steady' });
+Object.assign(b, { ownerRu: name, ownerEn: name, workMode, bodyStage, lifeChapter, hasPartner, hasKids, trackCycle, country, ageGroup, tradition, supportMode, enableMystic, zodiacSign, zodiacChosen: Boolean(opts.zodiacSign), storyItems: ['wish', ...(enableMystic ? ['horo', 'tarot'] : []), 'spark', ...(hasPartner ? ['partner'] : []), 'health'], healthOpts, pain, restorePref, energy: lifeChapter === 'grief_loss' || pain === 'overload' || pain === 'noself' ? 'low' : 'steady' });
 b.team.ru.partner = hasPartner ? 'Муж и семья' : 'Подруга и близкие';
 b.team.en.partner = hasPartner ? 'Husband & Family' : 'Best Friend & Kin';
 if (supportMode === 'kin') { b.team.ru.caregiver = I18N.ru.kinHelperLabel; b.team.en.caregiver = I18N.en.kinHelperLabel; }
@@ -548,6 +563,9 @@ tradition: TRADITIONS.includes(raw.tradition) ? raw.tradition : fb.tradition || 
 supportMode: SUPPORTS.includes(raw.supportMode) ? raw.supportMode : fb.supportMode || 'helpers',
 enableMystic: raw.enableMystic !== undefined ? Boolean(raw.enableMystic) : fb.enableMystic !== false,
 zodiacSign: ZODIAC_KEYS.includes(raw.zodiacSign) ? raw.zodiacSign : fb.zodiacSign || 'libra',
+zodiacChosen: Boolean(raw.zodiacChosen),
+wishIdx: Math.max(0, Math.trunc(Number(raw.wishIdx) || 0)),
+storyItems: Array.isArray(raw.storyItems) ? raw.storyItems.filter((k) => ALL_STORY_KEYS.includes(k)) : null,
 tarotMode: raw.tarotMode === 'daily' ? 'daily' : 'drum',
 tarotCardIdx: Number.isInteger(raw.tarotCardIdx) && raw.tarotCardIdx >= 0 && raw.tarotCardIdx < 22 ? raw.tarotCardIdx : -1,
 tarotDate: String(raw.tarotDate || '').slice(0, 16),
@@ -810,27 +828,49 @@ setTexts({ todayDayPreviewText: summary, todayOpenWeekBtn: t.todayOpenWeekBtn })
 } else prev.hidden = true;
 }
 const STORY_ICONS = {
+wish: 'M12 3v3M12 18v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M3 12h3M18 12h3M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z',
 tarot: 'M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4L12 3z',
 horo: 'M18.5 14.5A7.5 7.5 0 0 1 9.5 5.5a7.5 7.5 0 1 0 9 9z',
 spark: 'M12 20s-6.8-4.2-7.3-9.5C4.3 7.3 6.5 5.3 9 5.6c1.4.2 2.5 1 3 2 .5-1 1.6-1.8 3-2 2.5-.3 4.7 1.7 4.3 4.9C18.8 15.8 12 20 12 20z',
 partner: 'M16 11a4 4 0 1 0-4-4 4 4 0 0 0 4 4zM8 13a3 3 0 1 0-3-3 3 3 0 0 0 3 3zM3 20c0-2.5 2.2-4.5 5-4.5M10 20c0-3 2.7-5.5 6-5.5s6 2.5 6 5.5',
-health: 'M12 3l7 3v6c0 4.8-3 8.2-7 9.5-4-1.3-7-4.7-7-9.5V6l7-3zM9.5 12l1.8 1.8 3.5-3.6'
+health: 'M12 3l7 3v6c0 4.8-3 8.2-7 9.5-4-1.3-7-4.7-7-9.5V6l7-3zM9.5 12l1.8 1.8 3.5-3.6',
+cfg: 'M12 5v14M5 12h14'
 };
-let activeStoryIdx = 0;
+let activeStoryIdx = 0, forceHoroPicker = false;
+function defaultStoryKeysOf(prof) {
+const hasP = profOpts(prof).hasPartner, mys = prof.enableMystic !== false;
+return ['wish', ...(mys ? ['horo', 'tarot'] : []), 'spark', ...(hasP ? ['partner'] : []), 'health'];
+}
+function activeStoriesOf(prof) {
+const fd = getFloUpgradeData(state.lang), hasP = profOpts(prof).hasPartner;
+const rawKeys = Array.isArray(prof.storyItems) && prof.storyItems.length ? prof.storyItems : defaultStoryKeysOf(prof);
+const keys = rawKeys.filter((k) => ALL_STORY_KEYS.includes(k) && (k !== 'partner' || hasP || (Array.isArray(prof.storyItems) && prof.storyItems.includes('partner'))));
+return (keys.length ? keys : ['wish']).map((k) => fd.stories.find((s) => s.id === k)).filter(Boolean);
+}
+const shortZodiacName = (t, zk) => String(t.zodiacSigns[zk] || zk).split(' ')[0];
 function renderStoriesStrip(prof, hasP) {
-const fd = getFloUpgradeData(state.lang), t = getT(), track = $('storiesTrack');
+const t = getT(), track = $('storiesTrack'), list = activeStoriesOf(prof);
 bindT(t, ['todayStoriesAria', 'todayMoreSummary']);
 track.replaceChildren();
-fd.stories.forEach((st, idx) => {
-const lbl = st.id === 'partner' && !hasP ? t.openSupportLbl : st.label;
-const btn = mkBtn('story-ring-btn', '', () => openStoryViewer(idx));
+list.forEach((st, idx) => {
+const isChosenHoro = st.id === 'horo' && prof.zodiacChosen && ZODIAC_KEYS.includes(prof.zodiacSign);
+const lbl = isChosenHoro ? shortZodiacName(t, prof.zodiacSign) : st.id === 'partner' && !hasP ? t.openSupportLbl : st.label;
+const iconPath = isChosenHoro ? ZODIAC_SVG_PATHS[prof.zodiacSign] : (STORY_ICONS[st.id] || STORY_ICONS.wish);
+const btn = mkBtn('story-ring-btn', '', () => { forceHoroPicker = false; openStoryViewer(idx); });
 const ring = mk('span', 'story-ring-circle'), inn = mk('span', 'story-ring-inner');
 const sv = svgEl('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' });
-sv.appendChild(svgEl('path', { d: STORY_ICONS[st.id] || STORY_ICONS.tarot }));
+sv.appendChild(svgEl('path', { d: iconPath }));
 inn.appendChild(sv); ring.appendChild(inn);
 btn.append(ring, mk('span', 'story-ring-lbl', lbl));
 track.appendChild(btn);
 });
+const cfgBtn = mkBtn('story-ring-btn is-cfg-ring', '', openStoriesConfigDialog, t.storiesEditLbl);
+const cRing = mk('span', 'story-ring-circle'), cInn = mk('span', 'story-ring-inner');
+const cSv = svgEl('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' });
+cSv.appendChild(svgEl('path', { d: STORY_ICONS.cfg }));
+cInn.appendChild(cSv); cRing.appendChild(cInn);
+cfgBtn.append(cRing, mk('span', 'story-ring-lbl', t.storiesEditLbl));
+track.appendChild(cfgBtn);
 }
 function renderDailyRitualSection() {
 const t = getT(), fd = getFloUpgradeData(state.lang), prof = activeProfile(), fn = extractFirstName(ownerOf(prof));
@@ -1870,7 +1910,7 @@ try { await navigator.clipboard.writeText('https://jupitergroop.github.io/lady-z
 });
 click('hideMysticBtn', () => { activeProfile().enableMystic = false; saveState(); renderMysticSection(); });
 click('showMysticBtn', () => { activeProfile().enableMystic = true; saveState(); renderMysticSection(); });
-$('zodiacSelect').addEventListener('change', (e) => { activeProfile().zodiacSign = e.target.value; saveState(); renderMysticSection(); });
+$('zodiacSelect').addEventListener('change', (e) => { const p = activeProfile(); p.zodiacSign = e.target.value; p.zodiacChosen = true; saveState(); renderDailyRitualSection(); });
 const stopTarotDrum = () => {
 if (tarotSpinTimer) { clearTimeout(tarotSpinTimer); tarotSpinTimer = null; }
 isTarotSpinning = false;
@@ -2051,25 +2091,92 @@ if (typeof navigator.share === 'function') { try { await navigator.share({ title
 window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
 });
 
+function openStoriesConfigDialog() {
+const t = getT(), fd = getFloUpgradeData(state.lang), prof = activeProfile();
+const curKeys = activeStoriesOf(prof).map((s) => s.id);
+bindT(t, ['storiesCfgTitle', 'storiesCfgSub', 'storiesCfgZodiacLbl', 'storiesCfgSaveBtn']);
+setTexts({ cancelStoriesCfgBtn: t.cancelBtn });
+renderChoiceList('storiesCfgList', 'diag-opt-row', 'checkbox', 'story_item_chk', 'st_chk', fd.stories.map((s) => ({ val: s.id, label: `${s.label} — ${s.desc}` })), (v) => curKeys.includes(v));
+fillSel('storiesCfgZodiacSelect', t.zodiacSigns, ZODIAC_KEYS.includes(prof.zodiacSign) ? prof.zodiacSign : 'capricorn');
+$('storiesConfigDialog').showModal();
+}
+click('cancelStoriesCfgBtn', () => $('storiesConfigDialog').close());
+$('storiesCfgForm').addEventListener('submit', (e) => {
+e.preventDefault();
+const prof = activeProfile();
+const picked = [...document.querySelectorAll('input[name="story_item_chk"]:checked')].map((c) => c.value).filter((k) => ALL_STORY_KEYS.includes(k));
+prof.storyItems = picked.length ? picked : ['wish'];
+const zk = $('storiesCfgZodiacSelect').value;
+if (ZODIAC_KEYS.includes(zk)) { prof.zodiacSign = zk; prof.zodiacChosen = true; }
+prof.enableMystic = prof.storyItems.includes('tarot') || prof.storyItems.includes('horo');
+saveState(); $('storiesConfigDialog').close(); renderAll();
+});
+
 function renderStorySlide(idx) {
 const t = getT(), fd = getFloUpgradeData(state.lang), prof = activeProfile(), d = todayIso();
-activeStoryIdx = ((idx % fd.stories.length) + fd.stories.length) % fd.stories.length;
-const st = fd.stories[activeStoryIdx], pBars = $('storyProgressBars'), body = $('storyViewerBody');
+const list = activeStoriesOf(prof);
+activeStoryIdx = ((idx % list.length) + list.length) % list.length;
+const st = list[activeStoryIdx], pBars = $('storyProgressBars'), body = $('storyViewerBody');
 pBars.replaceChildren();
-fd.stories.forEach((_, i) => pBars.appendChild(mk('span', `story-prog-seg${i <= activeStoryIdx ? ' is-active' : ''}`)));
+pBars.style.gridTemplateColumns = `repeat(${list.length}, 1fr)`;
+list.forEach((_, i) => pBars.appendChild(mk('span', `story-prog-seg${i <= activeStoryIdx ? ' is-active' : ''}`)));
 $('closeStoryViewerBtn').setAttribute('aria-label', t.storyDialogCloseAria);
+$('storyHideCurrentBtn').hidden = list.length <= 1;
+setTexts({ storyHideCurrentBtn: t.storyHideThisBtn });
+$('storyHideCurrentBtn').onclick = () => {
+prof.storyItems = list.map((s) => s.id).filter((k) => k !== st.id);
+if (!prof.storyItems.includes('tarot') && !prof.storyItems.includes('horo')) prof.enableMystic = false;
+saveState(); renderDailyRitualSection();
+if (prof.storyItems.length) renderStorySlide(activeStoryIdx); else $('storyViewerDialog').close();
+};
 body.replaceChildren();
-let ttl = st.label, actLbl = t.storyActionBtn, actFn = () => { $('storyViewerDialog').close(); };
-if (st.id === 'tarot') {
+let ttl = st.label, kicker = t.todayStoriesAria, actLbl = t.storyActionBtn, actFn = () => { $('storyViewerDialog').close(); };
+if (st.id === 'wish') {
+kicker = t.wishKicker;
+const wIdx = ((prof.wishIdx || 0) + hashSeed(d)) % fd.wishes.length;
+const wTxt = fd.wishes[wIdx];
+ttl = st.label; actLbl = t.wishNextBtn;
+body.append(mk('p', '', wTxt), mkBtn('story-inline-link-btn', t.wishShareBtn, () => {
+$('storyViewerDialog').close();
+openShareModal({ ru: wTxt, en: wTxt, day: 'FLEX', start: '', end: '', delegate: 'partner' }, 'friend_warmth', wTxt);
+}));
+actFn = () => { prof.wishIdx = ((prof.wishIdx || 0) + 1) % fd.wishes.length; saveState(); renderStorySlide(activeStoryIdx); };
+} else if (st.id === 'tarot') {
 const card = buildTarotCard(activeTarotIdx(prof), state.lang);
-ttl = card.title; actLbl = t.tarotSpinBtn;
-body.append(mk('p', '', card.meaning), mk('p', '', card.advice));
-actFn = () => { $('storyViewerDialog').close(); $('todayMoreDetails').open = true; prof.enableMystic = true; renderMysticSection(); $('spinTarotBtn').click(); };
+const wishBody = card.advice.replace(/^[^:]+:\s*/, '');
+ttl = card.title; kicker = t.tarotWishPrefix; actLbl = t.tarotSpinBtn;
+body.append(mk('p', '', `${t.tarotWishPrefix} ${wishBody}`), mk('p', '', card.meaning));
+actFn = () => {
+prof.tarotMode = 'drum';
+prof.tarotCardIdx = ((prof.tarotCardIdx >= 0 ? prof.tarotCardIdx : activeTarotIdx(prof)) + 1 + Math.floor(Math.random() * 21)) % 22;
+prof.tarotDate = d;
+recordGentleAction(prof, `tarot_${d}`);
+saveState(); renderDailyRitualSection(); renderStorySlide(activeStoryIdx);
+};
 } else if (st.id === 'horo') {
+if (!prof.zodiacChosen || forceHoroPicker) {
+ttl = t.horoscopeHeading; actLbl = t.storiesEditLbl;
+body.appendChild(mk('p', '', t.horoPickPrompt));
+const zGrid = mk('div', 'story-zodiac-grid');
+for (const zk of ZODIAC_KEYS) {
+const zb = mkBtn(`story-zodiac-pick-btn${prof.zodiacChosen && prof.zodiacSign === zk ? ' is-current' : ''}`, '', () => {
+prof.zodiacSign = zk; prof.zodiacChosen = true; forceHoroPicker = false;
+saveState(); renderDailyRitualSection(); renderStorySlide(activeStoryIdx);
+});
+const zSv = svgEl('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' });
+zSv.appendChild(svgEl('path', { d: ZODIAC_SVG_PATHS[zk] }));
+zb.append(zSv, mk('span', '', shortZodiacName(t, zk)));
+zGrid.appendChild(zb);
+}
+body.appendChild(zGrid);
+actFn = () => { $('storyViewerDialog').close(); openStoriesConfigDialog(); };
+} else {
 const h = buildDailyHoroscope(prof.zodiacSign, d, state.lang);
-ttl = `${t.horoscopeHeading} · ${h.signLabel.split(' ')[0]}`;
+ttl = `${shortZodiacName(t, prof.zodiacSign)} · ${t.horoscopeHeading}`;
+actLbl = t.horoChangeSignBtn;
 body.append(mk('p', '', h.intuition), mk('p', '', h.love), mk('p', '', h.luck));
-actFn = () => { $('storyViewerDialog').close(); $('todayMoreDetails').open = true; prof.enableMystic = true; renderMysticSection(); $('mysticPanel').scrollIntoView({ behavior: 'smooth' }); };
+actFn = () => { forceHoroPicker = true; renderStorySlide(activeStoryIdx); };
+}
 } else if (st.id === 'spark') {
 const sp = getConnectionSparks(state.lang, state.sparkIndex, profOpts(prof)).primary;
 ttl = sp.badge; actLbl = sp.btn;
@@ -2087,12 +2194,12 @@ ttl = hc ? hc.title : t.healthShieldTitle; actLbl = t.doctorOpenBtn;
 body.append(mk('p', '', hc ? hc.freeText : t.healthShieldSub));
 actFn = () => { $('storyViewerDialog').close(); openDoctorDialog(); };
 }
-setTexts({ storyViewerKicker: t.todayStoriesAria, storyViewerTitle: ttl, storyActionTriggerBtn: actLbl });
+setTexts({ storyViewerKicker: kicker, storyViewerTitle: ttl, storyActionTriggerBtn: actLbl });
 $('storyActionTriggerBtn').onclick = actFn;
 }
 function openStoryViewer(idx = 0) { renderStorySlide(idx); $('storyViewerDialog').showModal(); }
-click('storyPrevBtn', () => renderStorySlide(activeStoryIdx - 1));
-click('storyNextBtn', () => renderStorySlide(activeStoryIdx + 1));
+click('storyPrevBtn', () => { forceHoroPicker = false; renderStorySlide(activeStoryIdx - 1); });
+click('storyNextBtn', () => { forceHoroPicker = false; renderStorySlide(activeStoryIdx + 1); });
 
 function buildDoctorSummaryLines() {
 const t = getT(), fd = getFloUpgradeData(state.lang), prof = activeProfile();
@@ -2190,7 +2297,7 @@ $('pinDialog').close();
 });
 
 if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=11.2').then((r) => r.update()).catch(() => {}); });
+window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=11.3').then((r) => r.update()).catch(() => {}); });
 }
 renderAll();
 const urlParams = new URLSearchParams(window.location.search);
