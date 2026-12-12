@@ -83,10 +83,62 @@ const z = String(tz || (typeof Intl !== 'undefined' ? Intl.DateTimeFormat().reso
 for (const [c, rx] of [['BR', /sao_paulo|fortaleza|recife|manaus|belem|cuiaba|bahia/], ['IN', /kolkata|calcutta/], ['CN', /shanghai|chongqing|harbin|urumqi|hong_kong/], ['ZA', /johannesburg/], ['EG', /cairo/], ['ET', /addis_ababa/], ['IR', /tehran/], ['AE', /dubai|muscat/], ['ID', /jakarta|makassar|jayapura|pontianak/]]) if (rx.test(z)) return c;
 return 'RU';
 }
+function parseBirthParts(raw = '') {
+const s = String(raw || '').trim();
+if (!s) return null;
+let y = null, m = 0, d = 0, mm = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+if (mm) { y = Number(mm[1]); m = Number(mm[2]); d = Number(mm[3]); }
+else if ((mm = s.match(/^--(\d{1,2})-(\d{1,2})$/))) { m = Number(mm[1]); d = Number(mm[2]); }
+else if ((mm = s.match(/\b(\d{1,2})[./-](\d{1,2})(?:[./-](\d{4}))?\b/))) { d = Number(mm[1]); m = Number(mm[2]); y = mm[3] ? Number(mm[3]) : null; }
+if (m < 1 || m > 12 || d < 1 || d > 31) return null;
+const maxD = [0, 31, (!y || (y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0))) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m];
+if (d > maxD || (y !== null && (y < 1920 || y > 2026))) return null;
+const pad = (n) => String(n).padStart(2, '0');
+return {
+year: y, month: m, day: d,
+iso: y ? `${y}-${pad(m)}-${pad(d)}` : `--${pad(m)}-${pad(d)}`,
+displayRu: y ? `${pad(d)}.${pad(m)}.${y}` : `${pad(d)}.${pad(m)}`,
+displayEn: y ? `${y}-${pad(m)}-${pad(d)}` : `${pad(m)}/${pad(d)}`
+};
+}
+function zodiacFromMonthDay(m, d) {
+if ((m === 3 && d >= 21) || (m === 4 && d <= 19)) return 'aries';
+if ((m === 4 && d >= 20) || (m === 5 && d <= 20)) return 'taurus';
+if ((m === 5 && d >= 21) || (m === 6 && d <= 20)) return 'gemini';
+if ((m === 6 && d >= 21) || (m === 7 && d <= 22)) return 'cancer';
+if ((m === 7 && d >= 23) || (m === 8 && d <= 22)) return 'leo';
+if ((m === 8 && d >= 23) || (m === 9 && d <= 22)) return 'virgo';
+if ((m === 9 && d >= 23) || (m === 10 && d <= 22)) return 'libra';
+if ((m === 10 && d >= 23) || (m === 11 && d <= 21)) return 'scorpio';
+if ((m === 11 && d >= 22) || (m === 12 && d <= 21)) return 'sagittarius';
+if ((m === 12 && d >= 22) || (m === 1 && d <= 19)) return 'capricorn';
+if ((m === 1 && d >= 20) || (m === 2 && d <= 18)) return 'aquarius';
+if ((m === 2 && d >= 19) || (m === 3 && d <= 20)) return 'pisces';
+return '';
+}
+function zodiacFromBirthDate(raw = '') {
+const p = parseBirthParts(raw);
+return p ? zodiacFromMonthDay(p.month, p.day) : '';
+}
+function ageGroupFromBirthDate(raw = '', refIso = '2026-12-12') {
+const p = parseBirthParts(raw), r = parseBirthParts(refIso);
+if (!p || !p.year) return '';
+const ry = r?.year || 2026, rm = r?.month || 12, rd = r?.day || 12;
+const age = ry - p.year - (rm < p.month || (rm === p.month && rd < p.day) ? 1 : 0);
+if (age < 14 || age > 105) return '';
+return age >= 50 ? '50_plus' : age >= 40 ? '40_49' : age >= 30 ? '30_39' : '18_29';
+}
 function parseOnboardingBio(raw = '') {
 const s = String(raw || '').trim(), low = s.toLowerCase(), v = {}, f = new Set();
 if (!s) return { matchedCount: 0, fields: [], values: v };
-const am = low.match(/\b(1[89]|[2-7]\d|8[0-5])\b/);
+const bpBio = parseBirthParts(s);
+if (bpBio) {
+v.birthDate = bpBio.iso;
+v.zodiacSign = zodiacFromMonthDay(bpBio.month, bpBio.day);
+const agB = ageGroupFromBirthDate(bpBio.iso);
+if (agB) { v.ageGroup = agB; f.add('onbFieldAge'); }
+}
+const am = !v.ageGroup && low.match(/\b(1[89]|[2-7]\d|8[0-5])\b/);
 if (am) { const a = Number(am[1]); v.ageGroup = a < 30 ? '18_29' : a < 40 ? '30_39' : a < 50 ? '40_49' : '50_plus'; f.add('onbFieldAge'); }
 for (const [c, tr, rx] of [
 ['RU', 'friday', /казан|уф[ае]|махачкал|грозн|татар|башкир|дагест|kazan|ufa/],
@@ -492,16 +544,21 @@ const bodyStage = BODY_STAGES.includes(opts.bodyStage) ? opts.bodyStage : (opts.
 const hasPartner = lifeChapters.some((k) => k === 'fresh_divorce' || k === 'solo_mom') ? false : opts.hasPartner !== false;
 const hasKids = lifeChapters.some((k) => k === 'solo_mom' || k === 'back_to_work') || bodyStage === 'postpartum' ? true : opts.hasKids !== false;
 const trackCycle = bodyStage === 'biorhythm' ? false : opts.trackCycle !== false;
+const bpOnb = parseBirthParts(opts.birthDate || '');
+const birthDate = bpOnb ? bpOnb.iso : '';
+const detZk = bpOnb ? zodiacFromMonthDay(bpOnb.month, bpOnb.day) : '';
+const detAg = bpOnb ? ageGroupFromBirthDate(bpOnb.iso) : '';
 const country = COUNTRIES.includes(opts.country) ? opts.country : detectCountryFromTimezone();
-const ageGroup = AGE_GROUPS.includes(opts.ageGroup) ? opts.ageGroup : '30_39';
+const ageGroup = detAg || (AGE_GROUPS.includes(opts.ageGroup) ? opts.ageGroup : '30_39');
 const tradition = TRADITIONS.includes(opts.tradition) ? opts.tradition : COUNTRY_DEFAULTS[country] || 'secular';
 const supportMode = SUPPORTS.includes(opts.supportMode) ? opts.supportMode : 'kin';
 const workMode = WORK_MODES.includes(opts.workMode) ? opts.workMode : opts.isBusiness ? 'business' : opts.isWorking === false ? 'home' : 'career';
 const famH = opts.familyHealth !== false;
 const enableMystic = opts.enableMystic !== undefined ? Boolean(opts.enableMystic) : tradition !== 'friday';
-const zodiacSign = ZODIAC_KEYS.includes(opts.zodiacSign) ? opts.zodiacSign : 'libra';
+const zodiacSign = detZk || (ZODIAC_KEYS.includes(opts.zodiacSign) ? opts.zodiacSign : 'libra');
+const zodiacChosen = Boolean(detZk || opts.zodiacChosen || (opts.zodiacSign && !opts.zodiacAutoDefault));
 const healthOpts = { me: true, kids: Boolean(famH && hasKids), partner: Boolean(famH && hasPartner), parents: Boolean(famH && opts.hasParents) };
-Object.assign(b, { ownerRu: name, ownerEn: name, workMode, bodyStage, lifeChapter, lifeChapters, hasPartner, hasKids, trackCycle, country, ageGroup, tradition, supportMode, enableMystic, zodiacSign, zodiacChosen: Boolean(opts.zodiacSign), storyOrder: [...ALL_STORY_KEYS], storyItems: ['wish', ...(enableMystic ? ['horo', 'tarot'] : []), 'spark', ...(hasPartner ? ['partner'] : []), 'health'], healthOpts, pain, restorePref, energy: lifeChapters.includes('grief_loss') || pain === 'overload' || pain === 'noself' ? 'low' : 'steady' });
+Object.assign(b, { ownerRu: name, ownerEn: name, birthDate, workMode, bodyStage, lifeChapter, lifeChapters, hasPartner, hasKids, trackCycle, country, ageGroup, tradition, supportMode, enableMystic, zodiacSign, zodiacChosen, storyOrder: [...ALL_STORY_KEYS], storyItems: ['wish', ...(enableMystic ? ['horo', 'tarot'] : []), 'spark', ...(hasPartner ? ['partner'] : []), 'health'], healthOpts, pain, restorePref, energy: lifeChapters.includes('grief_loss') || pain === 'overload' || pain === 'noself' ? 'low' : 'steady' });
 b.team.ru.partner = hasPartner ? 'Муж и семья' : 'Подруга и близкие';
 b.team.en.partner = hasPartner ? 'Husband & Family' : 'Best Friend & Kin';
 if (supportMode === 'kin') { b.team.ru.caregiver = I18N.ru.kinHelperLabel; b.team.en.caregiver = I18N.en.kinHelperLabel; }
@@ -583,6 +640,7 @@ const cpT = (l) => { const s = (raw.team && raw.team[l]) || fb.team[l], out = {}
 const defCountry = COUNTRIES.includes(raw.country) ? raw.country : fb.country || detectCountryFromTimezone();
 const hoRaw = raw.healthOpts && typeof raw.healthOpts === 'object' ? raw.healthOpts : {};
 const hdRaw = raw.healthDone && typeof raw.healthDone === 'object' ? raw.healthDone : {};
+const bpSan = parseBirthParts(raw.birthDate || fb.birthDate || '');
 return {
 id: fb.id, labelRu: fb.labelRu, labelEn: fb.labelEn,
 ownerRu: String(raw.ownerRu || fb.ownerRu).slice(0, 90), ownerEn: String(raw.ownerEn || fb.ownerEn).slice(0, 90),
@@ -595,8 +653,9 @@ ageGroup: AGE_GROUPS.includes(raw.ageGroup) ? raw.ageGroup : fb.ageGroup || '40_
 tradition: TRADITIONS.includes(raw.tradition) ? raw.tradition : fb.tradition || COUNTRY_DEFAULTS[defCountry] || 'secular',
 supportMode: SUPPORTS.includes(raw.supportMode) ? raw.supportMode : fb.supportMode || 'helpers',
 enableMystic: raw.enableMystic !== undefined ? Boolean(raw.enableMystic) : fb.enableMystic !== false,
-zodiacSign: ZODIAC_KEYS.includes(raw.zodiacSign) ? raw.zodiacSign : fb.zodiacSign || 'libra',
-zodiacChosen: Boolean(raw.zodiacChosen),
+birthDate: bpSan ? bpSan.iso : '',
+zodiacSign: bpSan ? zodiacFromMonthDay(bpSan.month, bpSan.day) : (ZODIAC_KEYS.includes(raw.zodiacSign) ? raw.zodiacSign : fb.zodiacSign || 'libra'),
+zodiacChosen: Boolean(bpSan || raw.zodiacChosen),
 wishIdx: Math.max(0, Math.trunc(Number(raw.wishIdx) || 0)),
 storyOrder: Array.isArray(raw.storyOrder) ? [...new Set([...raw.storyOrder.filter((k) => ALL_STORY_KEYS.includes(k)), ...ALL_STORY_KEYS])] : [...ALL_STORY_KEYS],
 storyItems: Array.isArray(raw.storyItems) ? raw.storyItems.filter((k) => ALL_STORY_KEYS.includes(k)) : null,
@@ -650,7 +709,7 @@ if (raw.profiles && typeof raw.profiles === 'object') { for (const k of Object.k
 if (Array.isArray(raw.items)) { b.profiles[b.activeProfileId] = sanitizeProfileData(raw, presets[b.activeProfileId]); return b; }
 return null;
 }
-const ENGINE = { parseMinutes, formatMinutes, normalizeInterval, detectCircadianMode, detectCountryFromTimezone, detectLifeChapterFromText, detectLifeChaptersFromText, parseOnboardingBio, buildFamilyHealthCards, buildDailyHoroscope, buildTarotCard, getTarotDeckMeta, pickDailyTarotIdx, getCircleInitData, recordGentleAction, getConnectionSparks, getContextualViralCards, buildPersonalMemorySummary, buildStoryCardSpec, detectTimeOverlaps, computePillarTrafficLights, getItemSynergies, evaluateCanvasSpotlight, findFreeSlotForWork, resolveFirstOverlap, resolveAllOverlaps, computeReclaimedHours, computeHarmonyScore, parseChaosText, extractFirstName, buildDailyCoachResponse, applyQuickOnboarding, activateTrialSubscription, rolloverWeekItems, generateIcsContent, validateImportedState, buildDefaultAppState };
+const ENGINE = { parseMinutes, formatMinutes, normalizeInterval, detectCircadianMode, detectCountryFromTimezone, detectLifeChapterFromText, detectLifeChaptersFromText, parseBirthParts, zodiacFromBirthDate, ageGroupFromBirthDate, parseOnboardingBio, buildFamilyHealthCards, buildDailyHoroscope, buildTarotCard, getTarotDeckMeta, pickDailyTarotIdx, getCircleInitData, recordGentleAction, getConnectionSparks, getContextualViralCards, buildPersonalMemorySummary, buildStoryCardSpec, detectTimeOverlaps, computePillarTrafficLights, getItemSynergies, evaluateCanvasSpotlight, findFreeSlotForWork, resolveFirstOverlap, resolveAllOverlaps, computeReclaimedHours, computeHarmonyScore, parseChaosText, extractFirstName, buildDailyCoachResponse, applyQuickOnboarding, activateTrialSubscription, rolloverWeekItems, generateIcsContent, validateImportedState, buildDefaultAppState };
 if (typeof window !== 'undefined') window.LADY_ZI_ENGINE = ENGINE;
 if (typeof module !== 'undefined' && module.exports) module.exports = ENGINE;
 if (typeof document === 'undefined') return;
@@ -1627,9 +1686,24 @@ $('onbBackBtn').hidden = onbStep === 1;
 $('onbNextBtn').hidden = onbStep === 3;
 $('onbSubmitBtn').hidden = onbStep !== 3;
 }
+let onbManualZodiac = false;
+function syncOnbBirthUi() {
+const t = getT(), raw = $('onbBirthInput').value, zk = zodiacFromBirthDate(raw), hint = $('onbBirthDetectedHint');
+if (zk && ZODIAC_KEYS.includes(zk)) {
+$('onbZodiacSelect').value = zk;
+const ag = ageGroupFromBirthDate(raw, todayIso());
+if (ag) $('onbAgeSelect').value = ag;
+hint.hidden = false;
+hint.textContent = `${t.horoDetectedPrefix} ${t.zodiacSigns[zk]}`;
+} else {
+hint.hidden = true;
+hint.textContent = '';
+}
+}
 function openOnboardingDialog() {
 const t = getT(), fd = getFloUpgradeData(state.lang), prof = activeProfile(), defC = COUNTRIES.includes(prof.country) ? prof.country : detectCountryFromTimezone();
-bindT(t, ['onbDialogTitle', 'onbDialogSub', 'onbThemeLegend', 'onbMoreSummary', 'onbNextBtn', 'onbBackBtn', 'onbEnableMysticLbl', 'onbZodiacLbl', 'onbBodyStageLbl', 'onbLifeChapterLbl', 'onbSmartBioLbl', 'onbSmartBioHint', 'onbNameLabel', 'onbCountryLbl', 'onbAgeLbl', 'onbTraditionLbl', 'onbSupportLbl', 'onbFamilyLegend', 'onbHasPartnerLbl', 'onbHasKidsLbl', 'onbHasParentsLbl', 'onbTrackCycleLbl', 'onbFamilyHealthLbl', 'onbWorkLegend', 'onbPainLegend', 'onbRestoreLegend', 'onbSubmitBtn']);
+onbManualZodiac = false;
+bindT(t, ['onbDialogTitle', 'onbDialogSub', 'onbBirthLbl', 'onbThemeLegend', 'onbMoreSummary', 'onbNextBtn', 'onbBackBtn', 'onbEnableMysticLbl', 'onbZodiacLbl', 'onbBodyStageLbl', 'onbLifeChapterLbl', 'onbSmartBioLbl', 'onbSmartBioHint', 'onbNameLabel', 'onbCountryLbl', 'onbAgeLbl', 'onbTraditionLbl', 'onbSupportLbl', 'onbFamilyLegend', 'onbHasPartnerLbl', 'onbHasKidsLbl', 'onbHasParentsLbl', 'onbTrackCycleLbl', 'onbFamilyHealthLbl', 'onbWorkLegend', 'onbPainLegend', 'onbRestoreLegend', 'onbSubmitBtn']);
 fillSel('onbBodyStageSelect', Object.fromEntries(fd.bodyStages.map((b) => [b.id, b.title])), BODY_STAGES.includes(prof.bodyStage) ? prof.bodyStage : 'cycle');
 fillSel('onbLifeChapterSelect', Object.fromEntries(fd.lifeChapters.map((c) => [c.id, c.title])), LIFE_CHAPTERS.includes(prof.lifeChapter) ? prof.lifeChapter : 'steady_life');
 setTexts({ cancelOnbBtn: state.onboardingDone ? t.cancelBtn : t.onbDemoSkipBtn });
@@ -1640,11 +1714,13 @@ $('onbSmartBioInput').value = '';
 $('onbSmartBioInput').placeholder = t.onbSmartBioPlaceholder;
 $('onbNameInput').placeholder = t.onbNamePlaceholder;
 $('onbNameInput').value = tgWebApp?.initDataUnsafe?.user?.first_name || (state.activeProfileId === 'personal_clean' ? extractFirstName(ownerOf(prof)) : '') || '';
+$('onbBirthInput').value = prof.birthDate && /^\d{4}-/.test(prof.birthDate) ? prof.birthDate : '';
 fillSel('onbCountrySelect', t.countries, defC);
 fillSel('onbAgeSelect', t.ageGroups, AGE_GROUPS.includes(prof.ageGroup) ? prof.ageGroup : '30_39');
 fillSel('onbTraditionSelect', t.traditions, TRADITIONS.includes(prof.tradition) ? prof.tradition : COUNTRY_DEFAULTS[defC] || 'secular');
 fillSel('onbSupportSelect', t.supportModes, SUPPORTS.includes(prof.supportMode) ? prof.supportMode : 'kin');
 fillSel('onbZodiacSelect', t.zodiacSigns, ZODIAC_KEYS.includes(prof.zodiacSign) ? prof.zodiacSign : 'libra');
+syncOnbBirthUi();
 $('onbFieldCountry').classList.add('is-suggested');
 $('onbHasPartner').checked = prof.hasPartner !== false;
 $('onbHasKids').checked = prof.hasKids !== false;
@@ -1781,9 +1857,14 @@ $('onbCountrySelect').addEventListener('change', (e) => {
 const c = e.target.value;
 if (COUNTRY_DEFAULTS[c]) { $('onbTraditionSelect').value = COUNTRY_DEFAULTS[c]; $('onbFieldTradition').classList.add('is-suggested'); }
 });
+$('onbBirthInput').addEventListener('input', syncOnbBirthUi);
+$('onbBirthInput').addEventListener('change', syncOnbBirthUi);
+$('onbZodiacSelect').addEventListener('change', () => { onbManualZodiac = true; });
 $('onbSmartBioInput').addEventListener('input', (e) => {
 clearOnbSuggestions();
 const res = parseOnboardingBio(e.target.value), v = res.values, t = getT();
+if (v.birthDate && /^\d{4}-/.test(v.birthDate)) { $('onbBirthInput').value = v.birthDate; syncOnbBirthUi(); }
+if (v.zodiacSign && ZODIAC_KEYS.includes(v.zodiacSign)) { $('onbZodiacSelect').value = v.zodiacSign; onbManualZodiac = true; }
 if (v.country) $('onbCountrySelect').value = v.country;
 if (v.ageGroup) $('onbAgeSelect').value = v.ageGroup;
 if (v.tradition) $('onbTraditionSelect').value = v.tradition;
@@ -1812,12 +1893,14 @@ return;
 const nm = $('onbNameInput').value.trim();
 if (nm.length < 2) { setOnbStep(1); $('onbNameInput').focus(); return; }
 applyQuickOnboarding(state, {
-name: nm, country: $('onbCountrySelect').value, ageGroup: $('onbAgeSelect').value,
+name: nm, birthDate: $('onbBirthInput').value,
+country: $('onbCountrySelect').value, ageGroup: $('onbAgeSelect').value,
 tradition: $('onbTraditionSelect').value, supportMode: $('onbSupportSelect').value,
 hasPartner: $('onbHasPartner').checked, hasKids: $('onbHasKids').checked, hasParents: $('onbHasParents').checked,
 trackCycle: $('onbTrackCycle').checked, familyHealth: $('onbFamilyHealth').checked,
 bodyStage: $('onbBodyStageSelect').value, lifeChapter: $('onbLifeChapterSelect').value,
 enableMystic: $('onbEnableMystic').checked, zodiacSign: $('onbZodiacSelect').value,
+zodiacAutoDefault: !onbManualZodiac && !activeProfile().zodiacChosen && !$('onbBirthInput').value,
 workMode: qVal('onb_work_mode', 'career'), pain: qVal('onb_pain', 'overload'), restorePref: qVal('onb_restore', 'tea')
 });
 activeLens = 'all'; lastCoachOverride = null; saveState(); $('onboardingDialog').close(); setMobView('today'); renderAll(); announceStatus((tr) => tr.onbDoneBanner(nm));
@@ -2227,12 +2310,25 @@ function openStoriesConfigDialog() {
 const t = getT(), prof = activeProfile();
 draftStoryOrder = storyOrderOf(prof);
 draftStoryChecked = new Set(activeStoriesOf(prof).map((s) => s.id));
-bindT(t, ['storiesCfgTitle', 'storiesCfgSub', 'storiesCfgZodiacLbl', 'storiesCfgSaveBtn']);
+bindT(t, ['storiesCfgTitle', 'storiesCfgSub', 'storiesCfgBirthLbl', 'storiesCfgZodiacLbl', 'storiesCfgSaveBtn']);
 setTexts({ cancelStoriesCfgBtn: t.cancelBtn });
 renderStoriesCfgRows();
+$('storiesCfgBirthInput').value = prof.birthDate && /^\d{4}-/.test(prof.birthDate) ? prof.birthDate : '';
 fillSel('storiesCfgZodiacSelect', t.zodiacSigns, ZODIAC_KEYS.includes(prof.zodiacSign) ? prof.zodiacSign : 'capricorn');
 $('storiesConfigDialog').showModal();
 }
+$('storiesCfgBirthInput').addEventListener('input', (e) => {
+const zk = zodiacFromBirthDate(e.target.value);
+if (zk && ZODIAC_KEYS.includes(zk)) $('storiesCfgZodiacSelect').value = zk;
+});
+$('storiesCfgBirthInput').addEventListener('change', (e) => {
+const zk = zodiacFromBirthDate(e.target.value);
+if (zk && ZODIAC_KEYS.includes(zk)) $('storiesCfgZodiacSelect').value = zk;
+});
+$('storiesCfgZodiacSelect').addEventListener('change', (e) => {
+const curB = zodiacFromBirthDate($('storiesCfgBirthInput').value);
+if (curB && curB !== e.target.value) $('storiesCfgBirthInput').value = '';
+});
 click('cancelStoriesCfgBtn', () => $('storiesConfigDialog').close());
 $('storiesCfgForm').addEventListener('submit', (e) => {
 e.preventDefault();
@@ -2240,8 +2336,18 @@ const prof = activeProfile();
 prof.storyOrder = [...draftStoryOrder];
 const picked = draftStoryOrder.filter((k) => draftStoryChecked.has(k));
 prof.storyItems = picked.length ? picked : ['wish'];
+const bpCfg = parseBirthParts($('storiesCfgBirthInput').value);
+if (bpCfg) {
+prof.birthDate = bpCfg.iso;
+prof.zodiacSign = zodiacFromMonthDay(bpCfg.month, bpCfg.day);
+prof.zodiacChosen = true;
+const agC = ageGroupFromBirthDate(bpCfg.iso, todayIso());
+if (agC) prof.ageGroup = agC;
+} else {
+prof.birthDate = '';
 const zk = $('storiesCfgZodiacSelect').value;
 if (ZODIAC_KEYS.includes(zk)) { prof.zodiacSign = zk; prof.zodiacChosen = true; }
+}
 prof.enableMystic = prof.storyItems.includes('tarot') || prof.storyItems.includes('horo');
 saveState(); $('storiesConfigDialog').close(); renderAll();
 });
@@ -2290,11 +2396,31 @@ saveState(); renderDailyRitualSection(); renderStorySlide(activeStoryIdx);
 } else if (st.id === 'horo') {
 if (!prof.zodiacChosen || forceHoroPicker) {
 ttl = t.horoscopeHeading; actLbl = t.storiesEditLbl;
-body.appendChild(mk('p', '', t.horoPickPrompt));
+const bBox = mk('div', 'story-bday-box'), bLbl = mk('label', 'story-bday-lbl', t.horoBirthPrompt), bRow = mk('div', 'story-bday-row'), bInp = mk('input', 'story-bday-input');
+bInp.type = 'date'; bInp.id = 'story_bday_dyn'; bInp.name = 'story_birth_date'; bInp.autocomplete = 'bday'; bInp.min = '1925-01-01'; bInp.max = '2015-12-31';
+bInp.value = prof.birthDate && /^\d{4}-/.test(prof.birthDate) ? prof.birthDate : '';
+bLbl.htmlFor = 'story_bday_dyn';
+const applyStoryBirth = (val) => {
+const bp = parseBirthParts(val);
+if (!bp) return;
+const zk = zodiacFromMonthDay(bp.month, bp.day);
+if (!zk) return;
+prof.birthDate = bp.iso; prof.zodiacSign = zk; prof.zodiacChosen = true;
+const ag = ageGroupFromBirthDate(bp.iso, d);
+if (ag) prof.ageGroup = ag;
+forceHoroPicker = false;
+saveState(); renderAll(); renderStorySlide(activeStoryIdx);
+};
+bInp.addEventListener('change', () => applyStoryBirth(bInp.value));
+const bBtn = mkBtn('btn btn-compact btn-primary', t.horoBirthApplyBtn, () => applyStoryBirth(bInp.value));
+bRow.append(bInp, bBtn); bBox.append(bLbl, bRow);
+body.append(bBox, mk('p', 'story-manual-caption', t.horoOrPickManual));
 const zGrid = mk('div', 'story-zodiac-grid');
 for (const zk of ZODIAC_KEYS) {
 const zb = mkBtn(`story-zodiac-pick-btn${prof.zodiacChosen && prof.zodiacSign === zk ? ' is-current' : ''}`, '', () => {
-prof.zodiacSign = zk; prof.zodiacChosen = true; forceHoroPicker = false;
+prof.zodiacSign = zk; prof.zodiacChosen = true;
+if (zodiacFromBirthDate(prof.birthDate) !== zk) prof.birthDate = '';
+forceHoroPicker = false;
 saveState(); renderDailyRitualSection(); renderStorySlide(activeStoryIdx);
 });
 const zSv = svgEl('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' });
@@ -2305,9 +2431,10 @@ zGrid.appendChild(zb);
 body.appendChild(zGrid);
 actFn = () => { $('storyViewerDialog').close(); openStoriesConfigDialog(); };
 } else {
-const h = buildDailyHoroscope(prof.zodiacSign, d, state.lang);
+const h = buildDailyHoroscope(prof.zodiacSign, d, state.lang), bpH = parseBirthParts(prof.birthDate);
 ttl = `${shortZodiacName(t, prof.zodiacSign)} · ${t.horoscopeHeading}`;
 actLbl = t.horoChangeSignBtn;
+if (bpH) body.appendChild(mk('span', 'story-bday-badge', `${t.horoDetectedPrefix} ${state.lang === 'en' ? bpH.displayEn : bpH.displayRu} · ${shortZodiacName(t, prof.zodiacSign)}`));
 body.append(mk('p', '', h.intuition), mk('p', '', h.love), mk('p', '', h.luck));
 actFn = () => { forceHoroPicker = true; renderStorySlide(activeStoryIdx); };
 }
@@ -2432,7 +2559,7 @@ $('pinDialog').close();
 });
 
 if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=11.4').then((r) => r.update()).catch(() => {}); });
+window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=11.5').then((r) => r.update()).catch(() => {}); });
 }
 renderAll();
 const urlParams = new URLSearchParams(window.location.search);

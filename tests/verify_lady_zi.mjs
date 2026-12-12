@@ -549,6 +549,34 @@ assert.equal(soloMomSt.profiles.personal_clean.hasPartner, false, 'Solo mom tran
 assert.equal(soloMomSt.profiles.personal_clean.bodyStage, 'midlife');
 assert.equal(soloMomSt.profiles.personal_clean.lifeChapter, 'solo_mom');
 
+// v11.5 Birth Date -> Automatic Zodiac Sign & Age Group Verification (Location-Agnostic Plain Calendar Dates)
+for (const [bday, expectedZk] of [
+  ['1985-01-12', 'capricorn'],
+  ['22.12.1982', 'capricorn'],
+  ['19.01', 'capricorn'],
+  ['1990-01-20', 'aquarius'],
+  ['1992-02-29', 'pisces'],
+  ['1987-03-21', 'aries'],
+  ['1991-04-25', 'taurus'],
+  ['1995-06-05', 'gemini'],
+  ['1983-07-10', 'cancer'],
+  ['1980-08-14', 'leo'],
+  ['1988-09-05', 'virgo'],
+  ['1986-10-10', 'libra'],
+  ['1993-11-08', 'scorpio'],
+  ['1989-12-03', 'sagittarius']
+]) {
+  assert.equal(ENGINE.zodiacFromBirthDate(bday), expectedZk, `zodiacFromBirthDate(${bday}) must equal ${expectedZk}`);
+}
+assert.equal(ENGINE.ageGroupFromBirthDate('1982-09-05', '2026-12-12'), '40_49');
+const virgoBdaySt = ENGINE.applyQuickOnboarding(ENGINE.buildDefaultAppState(), {
+  name: 'Елена',
+  birthDate: '1982-09-05'
+});
+assert.equal(virgoBdaySt.profiles.personal_clean.zodiacSign, 'virgo', 'Birth date 05.09.1982 must auto-detect Virgo');
+assert.equal(virgoBdaySt.profiles.personal_clean.zodiacChosen, true, 'Birth date must mark zodiacChosen=true so Today ring displays Virgo emblem');
+assert.equal(virgoBdaySt.profiles.personal_clean.ageGroup, '40_49', 'Birth date 1982 must auto-detect 40_49 age group for OMS checkups');
+
 for (const id11 of ['todayWeekStrip', 'storiesStrip', 'lifeStageDialog', 'checkinDialog', 'storyViewerDialog', 'partnerDialog', 'doctorDialog', 'pinDialog', 'circlePollBox', 'paywallTimelineBox']) {
   assert.ok(htmlIds.has(id11), `Missing v11.0 Flo-grade UI element #${id11}`);
 }

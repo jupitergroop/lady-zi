@@ -11,9 +11,9 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=11.4" />
-  <script src="./data.js?v=11.4" defer></script>
-  <script src="./app.js?v=11.4" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=11.5" />
+  <script src="./data.js?v=11.5" defer></script>
+  <script src="./app.js?v=11.5" defer></script>
 </head>
 <body>
   <a href="#mainCanvas" class="skip-link visually-hidden">Перейти к пространству</a>
@@ -1217,11 +1217,16 @@
       </div>
 
       <form id="onboardingForm" class="onb-wizard-form" data-onb-step="1" action="#dailyRitualSection" method="post" aria-labelledby="onbDialogTitle">
-        <!-- STEP 1 OF 3: Warm Name -->
+        <!-- STEP 1 OF 3: Warm Name & Optional Birth Date (Auto-Detects Zodiac & Age Screenings) -->
         <div class="onb-step-pane" data-step-pane="1">
           <div class="form-field onb-name-field">
             <label id="onbNameLabel" for="onbNameInput">Как к тебе обращаться?</label>
             <input type="text" id="onbNameInput" name="first_name" class="form-input onb-hero-input" required minlength="2" maxlength="60" autocomplete="given-name" placeholder="Например: Анна" autofocus />
+          </div>
+          <div class="form-field onb-bday-field">
+            <label id="onbBirthLbl" for="onbBirthInput">Дата рождения (по желанию — сами определим знак Зодиака и чекапы по возрасту):</label>
+            <input type="date" id="onbBirthInput" name="birth_date" class="form-input" autocomplete="bday" min="1925-01-01" max="2015-12-31" aria-describedby="onbBirthDetectedHint" />
+            <p id="onbBirthDetectedHint" class="bday-detected-pill" aria-live="polite" hidden></p>
           </div>
         </div>
 
@@ -1656,9 +1661,15 @@
       <p id="storiesCfgSub" class="pillar-desc">Оставь только то, что близко именно тебе — лишние иконки сразу скроются с главного экрана.</p>
       <form id="storiesCfgForm" action="#dailyRitualSection" method="post" aria-labelledby="storiesCfgTitle">
         <div id="storiesCfgList" class="diag-options-list"></div>
-        <div class="form-field life-custom-field">
-          <label id="storiesCfgZodiacLbl" for="storiesCfgZodiacSelect">Твой знак Зодиака (появится на иконке гороскопа):</label>
-          <select id="storiesCfgZodiacSelect" class="form-select"></select>
+        <div class="form-row-2col life-custom-field">
+          <div class="form-field">
+            <label id="storiesCfgBirthLbl" for="storiesCfgBirthInput">Твоя дата рождения (знак Зодиака определится сам):</label>
+            <input type="date" id="storiesCfgBirthInput" name="cfg_birth_date" class="form-input" autocomplete="bday" min="1925-01-01" max="2015-12-31" />
+          </div>
+          <div class="form-field">
+            <label id="storiesCfgZodiacLbl" for="storiesCfgZodiacSelect">Знак Зодиака на иконке главного экрана:</label>
+            <select id="storiesCfgZodiacSelect" name="cfg_zodiac_sign" class="form-select"></select>
+          </div>
         </div>
         <div class="dialog-footer">
           <button type="button" id="cancelStoriesCfgBtn" class="btn btn-subtle">Отмена</button>
