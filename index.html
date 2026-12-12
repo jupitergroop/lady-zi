@@ -11,9 +11,9 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=6.0" />
-  <script src="./data.js?v=6.0" defer></script>
-  <script src="./app.js?v=6.0" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=6.1" />
+  <script src="./data.js?v=6.1" defer></script>
+  <script src="./app.js?v=6.1" defer></script>
 </head>
 <body>
   <a href="#mainCanvas" class="skip-link visually-hidden">Перейти к пространству</a>
@@ -70,7 +70,7 @@
                 </button>
               </div>
               <hr class="menu-divider" />
-              <a href="./brandbook.html?v=6.0" id="brandbookLink" class="menu-item-btn">
+              <a href="./brandbook.html?v=6.1" id="brandbookLink" class="menu-item-btn">
                 <span id="brandbookBtnLabel">Брендбук</span>
               </a>
               <button type="button" id="openBricsBtn" class="menu-item-btn">
@@ -131,6 +131,7 @@
               <button type="button" id="cycleBtnSensitive" class="cycle-pill" data-cycle="sensitive" aria-pressed="false">Чуткость</button>
               <button type="button" id="cycleBtnRest" class="cycle-pill" data-cycle="rest" aria-pressed="false">Дни тишины</button>
             </div>
+            <button type="button" id="toggleBioModeBtn" class="bio-mode-link">Без цикла · биоритм</button>
           </div>
         </div>
 
@@ -328,6 +329,8 @@
                     <label id="modeLabelBusiness" for="modeRadioBusiness">Бизнес</label>
                     <input type="radio" id="modeRadioCareer" name="work_mode" value="career" />
                     <label id="modeLabelCareer" for="modeRadioCareer">Карьера</label>
+                    <input type="radio" id="modeRadioHome" name="work_mode" value="home" />
+                    <label id="modeLabelHome" for="modeRadioHome">Дом и путь</label>
                   </div>
                 </fieldset>
                 <span id="colWorkPctBadge" class="contour-pct-pill">0%</span>
@@ -918,19 +921,24 @@
               <label id="onbHasParentsLbl" for="onbHasParents">Старшие родители</label>
             </div>
             <div class="checkbox-inline-row">
-              <input type="checkbox" id="onbModeBusiness" name="is_business" value="1" />
-              <label id="onbModeBusinessLbl" for="onbModeBusiness">Веду свой бизнес или проект</label>
+              <input type="checkbox" id="onbTrackCycle" name="track_cycle" value="1" checked />
+              <label id="onbTrackCycleLbl" for="onbTrackCycle">Учитывать фазы цикла (или биоритм без цикла)</label>
             </div>
           </div>
         </fieldset>
 
         <fieldset class="radio-fieldset">
-          <legend id="onbPainLegend" class="radio-group-legend">3. Что сейчас сильнее всего забирает силы?</legend>
+          <legend id="onbWorkLegend" class="radio-group-legend">3. Твой ритм занятости сейчас:</legend>
+          <div id="onbWorkContainer" class="diag-options-list"></div>
+        </fieldset>
+
+        <fieldset class="radio-fieldset">
+          <legend id="onbPainLegend" class="radio-group-legend">4. Что сейчас сильнее всего забирает силы?</legend>
           <div id="onbPainContainer" class="diag-options-list"></div>
         </fieldset>
 
         <fieldset class="radio-fieldset">
-          <legend id="onbRestoreLegend" class="radio-group-legend">4. Что лучше всего возвращает тебе силы за 15 минут?</legend>
+          <legend id="onbRestoreLegend" class="radio-group-legend">5. Что возвращает тебе силы за 15 минут?</legend>
           <div id="onbRestoreContainer" class="diag-options-list"></div>
         </fieldset>
 

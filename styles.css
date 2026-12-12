@@ -938,6 +938,20 @@ body {
   box-shadow: 0 0 0 1.5px var(--synergy-border);
 }
 
+.bio-mode-link {
+  font: inherit;
+  font-size: 0.79rem;
+  font-weight: 550;
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+  padding: 0.25rem 0.5rem;
+  min-height: 36px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .ritual-hero-grid {
   display: grid;
   grid-template-columns: 1fr;

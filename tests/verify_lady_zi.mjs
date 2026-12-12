@@ -393,7 +393,36 @@ assert.ok(memLine.includes('прогулк'), 'Personal memory line must reflect
 const memCoach = ENGINE.buildDailyCoachResponse('', 'steady', 'ru', 'Мария', [], { restorePref: 'walk' });
 assert.ok(memCoach.focus.self.includes('прогулк'), 'Coach focus.self must weave chosen 15-min restoration anchor');
 
-console.log('✓ [6/8] Live Highlighting Engine, B2C Funnel & All 7 World Top-20 Mechanics (v6.0) passed');
+// v6.1 BRICS+ 200-Persona Inclusivity Checks:
+// (1) Non-working mode 'home' ("Дом и путь")
+const homeOnb = ENGINE.applyQuickOnboarding(ENGINE.buildDefaultAppState(), {
+  name: 'Вероника',
+  hasPartner: true,
+  hasKids: true,
+  workMode: 'home',
+  trackCycle: false
+});
+assert.equal(homeOnb.profiles.personal_clean.workMode, 'home');
+assert.equal(homeOnb.profiles.personal_clean.trackCycle, false, 'Woman can opt into natural biorhythm without cycle tracking at any age');
+assert.ok(DATA.I18N.ru.pillars['work.projects'].home.name.includes('Учёба'));
+
+// (2) Best Friend cards ALWAYS present (both when married AND when unmarried), zero "Husband" trigger when unmarried
+const marriedCards = ENGINE.getContextualViralCards('ru', { hasPartner: true, hasKids: true });
+assert.ok(marriedCards.some((c) => c.id === 'sos_husband'), 'Married woman sees Husband SOS card');
+assert.ok(marriedCards.some((c) => c.id === 'friend_warmth'), 'Married woman ALSO always has soulful Best Friend card');
+const singleCards = ENGINE.getContextualViralCards('ru', { hasPartner: false, hasKids: false });
+assert.equal(singleCards.some((c) => c.id === 'sos_husband' || c.id === 'weekend_sync'), false, 'Unmarried/widowed woman never sees Husband card');
+assert.ok(singleCards.some((c) => c.id === 'friend_warmth') && singleCards.some((c) => c.id === 'kin_warmth'));
+
+// (3) Contextual Evening Sparks for (hasPartner, hasKids) combinations
+const spMarriedChildfree = ENGINE.getConnectionSparks('ru', 0, { hasPartner: true, hasKids: false });
+assert.equal(spMarriedChildfree.primary.scenario, 'partner');
+assert.equal(spMarriedChildfree.secondary.scenario, 'friend_warmth', 'Married woman without kids gets Best Friend evening spark instead of Kids');
+const spSingleMom = ENGINE.getConnectionSparks('ru', 0, { hasPartner: false, hasKids: true });
+assert.equal(spSingleMom.primary.scenario, 'friend_warmth', 'Single/divorced mom gets Best Friend spark instead of Husband');
+assert.equal(spSingleMom.secondary.scenario, 'kids');
+
+console.log('✓ [6/8] Live Highlighting Engine, B2C Funnel, All 7 World Top-20 Mechanics & v6.1 BRICS+ Inclusivity passed');
 
 // 7. Offline ISO/IEC 18004 QR Generator Verification
 const qr = DATA.generateQrMatrix('https://jupiter-wisdom-tales.com');
