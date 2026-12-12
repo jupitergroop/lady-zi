@@ -11,9 +11,9 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=9.0" />
-  <script src="./data.js?v=9.0" defer></script>
-  <script src="./app.js?v=9.0" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=10.0" />
+  <script src="./data.js?v=10.0" defer></script>
+  <script src="./app.js?v=10.0" defer></script>
 </head>
 <body>
   <a href="#mainCanvas" class="skip-link visually-hidden">Перейти к пространству</a>
@@ -117,10 +117,10 @@
         <a href="#weekSection" id="jumpWeekLink" class="jump-link" data-mob-tab="week">Неделя</a>
         <a href="#contoursSection" id="jumpContoursLink" class="jump-link" data-mob-tab="balance">Три сферы</a>
         <a href="#healthShieldSection" id="jumpHealthLink" class="jump-link" data-mob-tab="health">Щит здоровья</a>
-        <a href="#strategySection" id="jumpStrategyLink" class="jump-link">Стратегия «Мы»</a>
-        <a href="#radarSection" id="jumpRadarLink" class="jump-link">Подсветка связей</a>
-        <a href="#bricsIndexSection" id="jumpIndexLink" class="jump-link">Индекс гармонии</a>
-        <a href="#grantsSection" id="jumpGrantsLink" class="jump-link">Окна БРИКС+</a>
+        <a href="#strategySection" id="jumpStrategyLink" class="jump-link" hidden>Стратегия «Мы»</a>
+        <a href="#radarSection" id="jumpRadarLink" class="jump-link" hidden>Подсветка связей</a>
+        <a href="#bricsIndexSection" id="jumpIndexLink" class="jump-link" hidden>Индекс гармонии</a>
+        <a href="#grantsSection" id="jumpGrantsLink" class="jump-link" hidden>Окна БРИКС+</a>
       </nav>
     </header>
 
@@ -176,50 +176,52 @@
                   <button type="button" id="energyBtnHigh" class="energy-pill energy-high" data-energy="high" aria-pressed="false">На подъёме</button>
                 </div>
               </div>
-
-              <div class="cycle-wave-bar" role="group" aria-labelledby="cycleLegend">
-                <span id="cycleLegend" class="cycle-wave-label">Волна цикла:</span>
-                <div class="cycle-pills-row">
-                  <button type="button" id="cycleBtnRise" class="cycle-pill" data-cycle="rise" aria-pressed="true">Подъём</button>
-                  <button type="button" id="cycleBtnPeak" class="cycle-pill" data-cycle="peak" aria-pressed="false">Расцвет</button>
-                  <button type="button" id="cycleBtnSensitive" class="cycle-pill" data-cycle="sensitive" aria-pressed="false">Чуткость</button>
-                  <button type="button" id="cycleBtnRest" class="cycle-pill" data-cycle="rest" aria-pressed="false">Тишина</button>
-                </div>
-                <button type="button" id="toggleBioModeBtn" class="bio-mode-link">Биоритм</button>
-              </div>
             </div>
 
             <div class="velvet-quick-actions">
               <p id="ritualVoiceHint" class="visually-hidden">Коснись сферы и расскажи, что тревожит</p>
               <button type="button" id="startBreathBtn" class="btn btn-compact velvet-glass-btn" aria-pressed="false">
                 <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c2.5-3 5-3 7.5 0s5 3 7.5 0 3-1.5 3-1.5"/></svg>
-                <span id="startBreathLabel">Экстренный выдох · 30 сек</span>
+                <span id="startBreathLabel">Выдох · 30 сек</span>
               </button>
 
               <details id="writeInsteadDetails" class="write-instead-details">
                 <summary class="write-instead-summary velvet-glass-btn">
-                  <span id="writeToggleLabel">Написать текстом</span>
+                  <span id="writeToggleLabel">Написать / мысль</span>
                 </summary>
-                <form id="ritualForm" class="ritual-form" action="#dailyRitualSection" method="post" aria-labelledby="ritualTitle">
-                  <label id="ritualInputLabel" for="ritualInput" class="visually-hidden">Выговорись голосом или напиши за 60 секунд:</label>
-                  <textarea
-                    id="ritualInput"
-                    name="ritual_dump"
-                    class="capture-textarea ritual-textarea"
-                    rows="3"
-                    maxlength="900"
-                    placeholder="Напиши всё, что крутится в голове: усталость, дети, ужин, сообщения по работе…"
-                  ></textarea>
-                  <button type="submit" id="ritualSubmitBtn" class="btn btn-primary btn-compact">
-                    <span id="ritualSubmitLabel">Разгрузить голову и собрать день</span>
-                  </button>
-                </form>
-              </details>
-            </div>
+                <div class="write-drawer-panel">
+                  <div class="cycle-wave-bar" role="group" aria-labelledby="cycleLegend">
+                    <span id="cycleLegend" class="cycle-wave-label">Волна цикла:</span>
+                    <div class="cycle-pills-row">
+                      <button type="button" id="cycleBtnRise" class="cycle-pill" data-cycle="rise" aria-pressed="true">Подъём</button>
+                      <button type="button" id="cycleBtnPeak" class="cycle-pill" data-cycle="peak" aria-pressed="false">Расцвет</button>
+                      <button type="button" id="cycleBtnSensitive" class="cycle-pill" data-cycle="sensitive" aria-pressed="false">Чуткость</button>
+                      <button type="button" id="cycleBtnRest" class="cycle-pill" data-cycle="rest" aria-pressed="false">Тишина</button>
+                    </div>
+                    <button type="button" id="toggleBioModeBtn" class="bio-mode-link">Биоритм</button>
+                  </div>
 
-            <div class="ritual-triggers-bar">
-              <span id="ritualTriggersLabel" class="visually-hidden">Готовая мысль в одно касание:</span>
-              <div id="ritualTriggersWrap" class="ritual-triggers-row"></div>
+                  <div class="ritual-triggers-bar">
+                    <span id="ritualTriggersLabel" class="visually-hidden">Готовая мысль в одно касание:</span>
+                    <div id="ritualTriggersWrap" class="ritual-triggers-row"></div>
+                  </div>
+
+                  <form id="ritualForm" class="ritual-form" action="#dailyRitualSection" method="post" aria-labelledby="ritualTitle">
+                    <label id="ritualInputLabel" for="ritualInput" class="visually-hidden">Выговорись голосом или напиши за 60 секунд:</label>
+                    <textarea
+                      id="ritualInput"
+                      name="ritual_dump"
+                      class="capture-textarea ritual-textarea"
+                      rows="2"
+                      maxlength="900"
+                      placeholder="Напиши всё, что крутится в голове: усталость, дети, ужин, сообщения по работе…"
+                    ></textarea>
+                    <button type="submit" id="ritualSubmitBtn" class="btn btn-primary btn-compact">
+                      <span id="ritualSubmitLabel">Разгрузить голову и собрать день</span>
+                    </button>
+                  </form>
+                </div>
+              </details>
             </div>
           </div>
 
@@ -367,65 +369,65 @@
         </div>
       </section>
 
-      <!-- SECTION 0B: Anonymous Women's Support Circle ("Тёплый круг": Groups, 1-on-1 Soul Sister & Rare-Topic Beacons) -->
+      <!-- SECTION 0B: Anonymous Women's Support Circle ("Тёплый круг": Telegram / Flo Secret Chats Messenger UX) -->
       <section id="circleSection" class="canvas-block circle-section">
-        <div class="section-head">
-          <div>
-            <h2 id="circleTitle" class="section-title">Тёплый круг — анонимная женская поддержка без имён</h2>
-            <p id="circleSub" class="section-sub">Обсуди наболевшее без настоящего имени: в общей психологической группе, 1-на-1 со случайной попутчицей или оставь маячок по узкой теме.</p>
-          </div>
-        </div>
+        <h2 id="circleTitle" class="visually-hidden">Тёплый круг — анонимная женская поддержка без имён</h2>
+        <p id="circleSub" class="visually-hidden">Обсуди наболевшее без настоящего имени: в общей группе, 1-на-1 или через маячок.</p>
+        <span id="circleSafeRule" class="visually-hidden">Без настоящих имён, телефонов и осуждения.</span>
 
-        <div class="circle-mask-bar">
+        <div class="circle-messenger-top">
           <div class="circle-mask-info">
-            <span id="circleMaskPrefix" class="micro-kicker">Твоя анонимная маска:</span>
+            <span class="circle-flower-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 4.5c2.2 2.8 3.1 5.6 2.1 8.4-1-1.6-2.1-2.4-2.1-2.4s-1.1.8-2.1 2.4c-1-2.8-.1-5.6 2.1-8.4zM12 20s-6.2-3.4-6.7-8.4c-.3-2.8 1.6-4.7 3.7-4.4 1.4.2 2.4 1.1 3 2.1.6-1 1.6-1.9 3-2.1 2.1-.3 4 1.6 3.7 4.4-.5 5-6.7 8.4-6.7 8.4z"/></svg>
+            </span>
+            <span id="circleMaskPrefix" class="visually-hidden">Маска:</span>
             <strong id="circleCurrentMask" class="circle-mask-badge">Тихая Камелия</strong>
-            <button type="button" id="nextMaskBtn" class="btn btn-compact btn-subtle">Сменить псевдоним</button>
+            <button type="button" id="nextMaskBtn" class="circle-mask-switch-btn">Сменить</button>
+            <span id="circleLiveStatusBadge" class="circle-live-pill">Живой эфир</span>
           </div>
-          <span id="circleSafeRule" class="pillar-desc">Без настоящих имён, телефонов и осуждения — только бережное плечо.</span>
+
+          <div class="circadian-switch circle-mode-tabs" role="group" aria-labelledby="circleTitle">
+            <button type="button" id="circleModeRoomsBtn" class="circadian-pill" aria-pressed="true">Группы</button>
+            <button type="button" id="circleModePairBtn" class="circadian-pill" aria-pressed="false">1-на-1</button>
+            <button type="button" id="circleModeBeaconBtn" class="circadian-pill" aria-pressed="false">Маячок</button>
+          </div>
         </div>
 
-        <div class="circadian-switch circle-mode-tabs" role="group" aria-labelledby="circleTitle">
-          <button type="button" id="circleModeRoomsBtn" class="circadian-pill" aria-pressed="true">Общие группы (6)</button>
-          <button type="button" id="circleModePairBtn" class="circadian-pill" aria-pressed="false">Попутчица 1-на-1</button>
-          <button type="button" id="circleModeBeaconBtn" class="circadian-pill" aria-pressed="false">Узкая тема · Маячок</button>
-        </div>
-
-        <div id="circleRoomsNav" class="circle-rooms-grid"></div>
+        <div id="circleRoomsNav" class="circle-rooms-strip" role="group" aria-labelledby="circleTitle"></div>
 
         <div id="circlePairBannerBox" class="circle-pair-banner" hidden>
           <span id="circlePairBannerText"></span>
-          <button type="button" id="rematchPairBtn" class="btn btn-compact btn-subtle">Найти другую попутчицу по теме</button>
+          <button type="button" id="rematchPairBtn" class="btn btn-compact btn-subtle">Другая попутчица</button>
         </div>
 
         <div id="circleBeaconPanel" class="circle-beacon-panel" hidden>
           <div class="circle-beacon-intro">
-            <strong id="circleBeaconTitle" class="pillar-name">Если проблема редкая и в чате пока никого нет — зажги Маячок</strong>
-            <p id="circleBeaconSub" class="pillar-desc">Бережный ИИ-психолог поддержит тебя в первую же секунду (пустой тишины не будет), а как только появится женщина с похожей болью — мы соединим вас в мини-круг 2–4 человек.</p>
+            <strong id="circleBeaconTitle" class="pillar-name">Если проблема редкая — зажги Маячок</strong>
+            <p id="circleBeaconSub" class="pillar-desc">ИИ-психолог ответит сразу, а женщины с похожей ситуацией увидят твой маячок в прямом эфире.</p>
           </div>
-          <form id="circleBeaconForm" class="circle-post-form" action="#circleSection" method="post">
+          <form id="circleBeaconForm" class="circle-compose-bar" action="#circleSection" method="post">
             <label for="circleBeaconInput" class="visually-hidden">Опиши узкую ситуацию</label>
-            <input type="text" id="circleBeaconInput" class="form-input" maxlength="240" placeholder="Опиши узкую ситуацию (например: переезд в новый город после развода с подростком)…" />
-            <button type="submit" id="circleBeaconCreateBtn" class="btn btn-primary btn-compact">Зажечь маячок и получить поддержку</button>
+            <input type="text" id="circleBeaconInput" class="form-input circle-compose-input" maxlength="240" placeholder="Опиши узкую ситуацию…" />
+            <button type="submit" id="circleBeaconCreateBtn" class="btn btn-primary btn-compact">Зажечь</button>
           </form>
           <div id="circleBeaconsList" class="circle-beacons-list"></div>
         </div>
 
         <div id="circleChatStage" class="circle-chat-stage">
           <div class="circle-room-header">
-            <div>
-              <strong id="circleActiveRoomTitle" class="pillar-name"></strong>
-              <p id="circleActiveRoomSub" class="pillar-desc"></p>
+            <div class="circle-room-head-copy">
+              <strong id="circleActiveRoomTitle" class="circle-active-title"></strong>
+              <p id="circleActiveRoomSub" class="circle-active-sub"></p>
             </div>
             <span id="circleOnlineBadge" class="gentle-days-pill"></span>
           </div>
 
           <div id="circleMessagesList" class="circle-messages-list" aria-live="polite"></div>
 
-          <form id="circlePostForm" class="circle-post-form" action="#circleSection" method="post">
+          <form id="circlePostForm" class="circle-compose-bar" action="#circleSection" method="post">
             <label for="circleMsgInput" class="visually-hidden">Сообщение в анонимный круг</label>
-            <textarea id="circleMsgInput" class="capture-textarea" rows="2" maxlength="600" placeholder="Напиши анонимно, что сейчас на душе…"></textarea>
-            <button type="submit" id="circleSendBtn" class="btn btn-primary btn-compact">Отправить анонимно</button>
+            <textarea id="circleMsgInput" class="capture-textarea circle-compose-input" rows="1" maxlength="600" placeholder="Напиши анонимно в круг…"></textarea>
+            <button type="submit" id="circleSendBtn" class="btn btn-primary btn-compact circle-send-btn">Отправить</button>
           </form>
         </div>
       </section>
@@ -438,14 +440,21 @@
             <p id="timelineSub" class="section-sub">Личный ресурс, тепло семьи и дело в едином ритме — пересечения по времени видны сразу.</p>
           </div>
           <div class="timeline-controls">
-            <div class="view-toggle-group">
-              <button type="button" id="viewGridBtn" class="btn btn-compact btn-subtle" aria-pressed="true">Неделя</button>
-              <button type="button" id="viewListBtn" class="btn btn-compact btn-subtle" aria-pressed="false">Список</button>
+            <div class="view-toggle-group circadian-switch">
+              <button type="button" id="viewGridBtn" class="circadian-pill" aria-pressed="true">Неделя</button>
+              <button type="button" id="viewListBtn" class="circadian-pill" aria-pressed="false">Список</button>
             </div>
-            <button type="button" id="simulateConflictBtn" class="btn btn-compact btn-subtle">Пример накладки</button>
             <button type="button" id="rolloverWeekBtn" class="btn btn-compact btn-subtle">Новая неделя</button>
-            <button type="button" id="icsExportBtn" class="btn btn-compact btn-subtle">В Календарь (.ics)</button>
-            <button type="button" id="printPlanBtn" class="btn btn-compact btn-subtle">Печать А4</button>
+            <details class="studio-menu week-more-menu">
+              <summary class="btn btn-compact btn-subtle studio-menu-trigger">
+                <span id="weekMoreLbl">Ещё</span>
+              </summary>
+              <div class="studio-menu-popover">
+                <button type="button" id="icsExportBtn" class="menu-item-btn">В Календарь (.ics)</button>
+                <button type="button" id="printPlanBtn" class="menu-item-btn">Печать А4</button>
+                <button type="button" id="simulateConflictBtn" class="menu-item-btn">Пример накладки</button>
+              </div>
+            </details>
           </div>
         </div>
 
@@ -473,26 +482,36 @@
         </div>
 
         <div class="three-contours-board">
-          <!-- Column 1: 1. Me -->
+          <!-- Column 1: Me -->
           <div class="contour-column contour-col-self" id="colSelf">
             <div class="contour-col-head">
-              <div>
-                <h3 id="pSelfTitle" class="contour-col-title">1. Я · Личное</h3>
-                <p id="pSelfSub" class="contour-col-sub">Тело · Ум · Тишина · Авторский путь</p>
+              <div class="contour-head-brand">
+                <span class="focus-medallion med-self" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 4c3 3.5 4.5 7 3 10.5-1.5-2-3-3-3-3s-1.5 1-3 3C7.5 11 9 7.5 12 4zM6 19c3.5-1.5 8.5-1.5 12 0"/></svg>
+                </span>
+                <div>
+                  <h3 id="pSelfTitle" class="contour-col-title">Я · Личный ресурс</h3>
+                  <p id="pSelfSub" class="contour-col-sub">Тело · Ум · Тишина · Призвание</p>
+                </div>
               </div>
-              <span id="colSelfPctBadge" class="contour-pct-pill">0%</span>
+              <span id="colSelfPctBadge" class="contour-pct-pill">В ритме</span>
             </div>
             <div id="gridSelf" class="contour-pillars-stack"></div>
           </div>
 
-          <!-- Column 2: 2. We · Family -->
+          <!-- Column 2: We · Family -->
           <div class="contour-column contour-col-family" id="colFamily">
             <div class="contour-col-head">
-              <div>
-                <h3 id="pFamilyTitle" class="contour-col-title">2. Мы · Семья</h3>
-                <p id="pFamilySub" class="contour-col-sub">Муж · Традиции · Дети · Родители</p>
+              <div class="contour-head-brand">
+                <span class="focus-medallion med-family" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7.5-9.8C4.1 7 6.4 5 9 5.3c1.4.2 2.5 1.1 3 2.1.5-1 1.6-1.9 3-2.1 2.6-.3 4.9 1.7 4.5 4.9C19 15.7 12 20 12 20z"/></svg>
+                </span>
+                <div>
+                  <h3 id="pFamilyTitle" class="contour-col-title">Мы · Тепло семьи</h3>
+                  <p id="pFamilySub" class="contour-col-sub">Муж · Традиции · Дети · Родители</p>
+                </div>
               </div>
-              <span id="colFamilyPctBadge" class="contour-pct-pill">0%</span>
+              <span id="colFamilyPctBadge" class="contour-pct-pill">В ритме</span>
             </div>
 
             <div class="quick-rituals-strip">
@@ -503,12 +522,17 @@
             <div id="gridFamily" class="contour-pillars-stack"></div>
           </div>
 
-          <!-- Column 3: 3. Work or Venture -->
+          <!-- Column 3: Work or Venture -->
           <div class="contour-column contour-col-work" id="colWork">
             <div class="contour-col-head contour-col-head-work">
-              <div>
-                <h3 id="pWorkTitle" class="contour-col-title">3. Своё дело</h3>
-                <p id="pWorkSub" class="contour-col-sub">Доход семьи · Команда и ИИ · Ключевые проекты</p>
+              <div class="contour-head-brand">
+                <span class="focus-medallion med-work" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4L20 11l-5.4 2.6L12 19l-2.6-5.4L4 11l5.4-2.6L12 3z"/></svg>
+                </span>
+                <div>
+                  <h3 id="pWorkTitle" class="contour-col-title">Своё дело и проекты</h3>
+                  <p id="pWorkSub" class="contour-col-sub">Доход · Помощники и ИИ · Ключевые проекты</p>
+                </div>
               </div>
               <div class="work-head-controls">
                 <fieldset class="mode-fieldset">
@@ -522,7 +546,7 @@
                     <label id="modeLabelHome" for="modeRadioHome">Дом и путь</label>
                   </div>
                 </fieldset>
-                <span id="colWorkPctBadge" class="contour-pct-pill">0%</span>
+                <span id="colWorkPctBadge" class="contour-pct-pill">В ритме</span>
               </div>
             </div>
             <div id="gridWork" class="contour-pillars-stack"></div>
@@ -825,7 +849,7 @@
         </div>
       </details>
 
-      <div id="mobViewAllBar" class="mob-view-all-bar">
+      <div id="mobViewAllBar" class="mob-view-all-bar" hidden>
         <button type="button" id="mobShowAllBtn" class="btn btn-subtle btn-compact">Показать все разделы одним полотном</button>
       </div>
 
@@ -842,9 +866,9 @@
       <span id="footerFormula">Lady Zi · Бережная ИИ-помощница женщины и семьи · Автор системы: Зинаида Юпитер, DBA</span>
       <div class="footer-links">
         <button type="button" id="footerPlusBtn" class="btn btn-compact btn-subtle">Lady Zi Plus</button>
-        <button type="button" id="footerBricsLink" class="btn btn-compact btn-subtle">Паспорт и QR</button>
-        <button type="button" id="footerExportIcsBtn" class="btn btn-compact btn-subtle">Календарь (.ics)</button>
-        <button type="button" id="footerPrintBtn" class="btn btn-compact btn-subtle">Печать А4</button>
+        <button type="button" id="footerBricsLink" class="btn btn-compact btn-subtle" hidden>Паспорт и QR</button>
+        <button type="button" id="footerExportIcsBtn" class="btn btn-compact btn-subtle" hidden>Календарь (.ics)</button>
+        <button type="button" id="footerPrintBtn" class="btn btn-compact btn-subtle" hidden>Печать А4</button>
       </div>
     </footer>
   </div>

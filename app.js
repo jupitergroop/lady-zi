@@ -4,7 +4,7 @@ const DATA = typeof window !== 'undefined' && window.LADY_ZI_DATA
 ? window.LADY_ZI_DATA
 : typeof require === 'function' ? require('./data.js') : null;
 if (!DATA) throw new Error('LADY_ZI_DATA missing');
-const { PILLAR_KEYS, DAYS, SUBSCRIPTION_PLANS, COUNTRY_DEFAULTS, I18N, buildFamilyHealthCards, buildDailyHoroscope, buildTarotCard, getTarotDeckMeta, pickDailyTarotIdx, getCircleInitData, buildOpportunities, buildProfilePresets, buildMessageTemplate, generateQrMatrix } = DATA;
+const { PILLAR_KEYS, DAYS, SUBSCRIPTION_PLANS, COUNTRY_DEFAULTS, I18N, buildFamilyHealthCards, buildDailyHoroscope, buildTarotCard, getTarotDeckMeta, pickDailyTarotIdx, getCircleInitData, buildCirclePsychReply, buildOpportunities, buildProfilePresets, buildMessageTemplate, generateQrMatrix } = DATA;
 const STORAGE_KEY = 'lady_zi_state_v5';
 const LEGACY_KEY = 'lady_zi_state_v4';
 const GEMINI_KEY = 'lady_zi_gemini_key';
@@ -944,7 +944,7 @@ card.append(top, ftr); grid.appendChild(card);
 }
 function renderWeekSection() {
 const t = getT(), prof = activeProfile(), { conflicts, conflictIds } = detectTimeOverlaps(prof.items);
-bindT(t, ['timelineTitle', 'timelineSub', 'viewGridBtn', 'viewListBtn', 'rolloverWeekBtn', 'icsExportBtn', 'printPlanBtn']);
+bindT(t, ['timelineTitle', 'timelineSub', 'viewGridBtn', 'viewListBtn', 'rolloverWeekBtn', 'weekMoreLbl', 'icsExportBtn', 'printPlanBtn']);
 setTexts({ simulateConflictBtn: t.simulateBtn, resolveConflictBtn: t.resolveBtn });
 $('viewGridBtn').setAttribute('aria-pressed', String(state.timelineView === 'grid'));
 $('viewListBtn').setAttribute('aria-pressed', String(state.timelineView === 'list'));
@@ -1031,14 +1031,18 @@ card.appendChild(ul);
 box.appendChild(card);
 }
 }
+const sphereBadgeOf = (pfx, t, items) => {
+const list = items.filter((i) => i.pillar.startsWith(pfx));
+return t.sphereStepsFmt(list.filter((i) => i.done).length, list.length);
+};
 function renderContoursAndGrants() {
 const t = getT(), prof = activeProfile(), wm = prof.workMode;
 bindT(t, ['contoursCanvasTitle', 'contoursCanvasSub', 'pSelfTitle', 'pSelfSub', 'pFamilyTitle', 'pFamilySub', 'familyQuickTemplatesTitle', 'modeLabelBusiness', 'modeLabelCareer', 'modeLabelHome', 'radarSectionTitle', 'radarSectionSub']);
 setTexts({
-colSelfPctBadge: `${pctOf('self.')}%`, colFamilyPctBadge: `${pctOf('family.')}%`,
+colSelfPctBadge: sphereBadgeOf('self.', t, prof.items), colFamilyPctBadge: sphereBadgeOf('family.', t, prof.items),
 pWorkTitle: wm === 'business' ? t.pWorkTitleBusiness : wm === 'home' ? t.pWorkTitleHome : t.pWorkTitleCareer,
 pWorkSub: wm === 'home' ? t.pWorkSubHome : t.pWorkSub,
-colWorkPctBadge: `${pctOf('work.')}%`
+colWorkPctBadge: sphereBadgeOf('work.', t, prof.items)
 });
 $('modeRadioBusiness').checked = wm === 'business';
 $('modeRadioCareer').checked = wm === 'career';
@@ -1175,22 +1179,96 @@ const b = $('paywallActiveBanner');
 if (sub.trialActive) { const ch = SUBSCRIPTION_PLANS[sub.plan] || SUBSCRIPTION_PLANS.yearly; b.hidden = false; b.textContent = t.paywallActiveStatus(isEn ? ch.priceEn : ch.priceRu); }
 else { b.hidden = true; b.textContent = ''; }
 }
+const NTFY_BASE = 'https://ntfy.sh/ladyzi_v10_';
+const CAN_SYNC = typeof window !== 'undefined' && typeof window.fetch === 'function' && /^https?:/.test(window.location?.protocol || '');
+let circleEs = null, circleEsTopic = '', circleLiveOk = false;
+const circlePolled = new Set(), livePosts = {}, liveBeacons = [];
+const sanitizeAnonText = (s) => String(s || '').replace(/\S+@\S+\.\S+/g, '[почта скрыта]').replace(/(?:\+?\d[\s()-]*){10,}/g, '[номер скрыт]').trim().slice(0, 520);
+async function askGeminiOptional(prompt, onReply) {
+if (!CAN_SYNC) return;
+let key = '';
+try { key = (localStorage.getItem(GEMINI_KEY) || '').trim(); } catch (_) {}
+if (!key) return;
+try {
+const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+method: 'POST', headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 220, temperature: 0.7 } })
+});
+if (!r.ok) return;
+const j = await r.json(), txt = j?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+if (txt && txt.length > 15) onReply(txt.slice(0, 520));
+} catch (_) {}
+}
 function ensureCircleState() {
 const prof = activeProfile();
 if (!state.circle || typeof state.circle !== 'object') {
-state.circle = { maskIdx: 0, mode: 'rooms', roomId: prof.hasPartner === false ? 'divorce' : 'overload', pairIdx: 1, hugs: {}, posts: {}, beacons: [] };
+state.circle = { cid: uid('cl'), maskIdx: 0, mode: 'rooms', roomId: prof.hasPartner === false ? 'divorce' : 'overload', pairIdx: 1, turnCount: 0, hugs: {}, posts: {}, beacons: [] };
 }
+if (!state.circle.cid) state.circle.cid = uid('cl');
 return state.circle;
+}
+const circleTopicOf = (cs, roomId) => (cs.mode === 'beacon' ? 'beacons' : cs.mode === 'pair' ? `pr_${roomId}_${(cs.pairIdx || 1) % 4}` : `rm_${roomId}`);
+function ingestLiveCircleLine(topic, line) {
+if (!line) return false;
+try {
+const env = JSON.parse(line);
+if (env?.event !== 'message' || typeof env.message !== 'string') return false;
+const d = JSON.parse(env.message);
+if (!d || typeof d.id !== 'string' || typeof d.text !== 'string' || typeof d.mask !== 'string') return false;
+const cs = ensureCircleState(), clean = sanitizeAnonText(d.text), mask = d.mask.slice(0, 48);
+if (!clean) return false;
+if (d.kind === 'beacon') {
+if (liveBeacons.some((b) => b.id === d.id) || (cs.beacons || []).some((b) => b.id === d.id)) return false;
+liveBeacons.unshift({ id: d.id, text: clean, waiting: 1 });
+if (liveBeacons.length > 20) liveBeacons.length = 20;
+return true;
+}
+livePosts[topic] = livePosts[topic] || [];
+if (livePosts[topic].some((m) => m.id === d.id)) return false;
+const localThread = `${cs.mode}:${cs.roomId}`;
+if ((cs.posts[localThread] || []).some((m) => m.id === d.id)) return false;
+livePosts[topic].push({ id: d.id, mine: d.cid === cs.cid, author: mask, text: clean, hugs: 1 });
+if (livePosts[topic].length > 35) livePosts[topic].shift();
+return true;
+} catch (_) { return false; }
+}
+function syncCircleChannel(topic) {
+if (!CAN_SYNC || !topic) return;
+if (!circlePolled.has(topic)) {
+circlePolled.add(topic);
+fetch(`${NTFY_BASE}${topic}/json?poll=1&since=24h`).then((r) => (r.ok ? r.text() : '')).then((txt) => {
+circleLiveOk = true;
+let changed = false;
+for (const ln of String(txt || '').split('\n')) if (ingestLiveCircleLine(topic, ln)) changed = true;
+if (changed || $('mainCanvas')?.getAttribute('data-mob-view') === 'circle') renderCircleSection();
+}).catch(() => {});
+}
+if (typeof window.EventSource === 'function' && circleEsTopic !== topic) {
+try { circleEs?.close(); } catch (_) {}
+circleEsTopic = topic;
+try {
+circleEs = new window.EventSource(`${NTFY_BASE}${topic}/sse`);
+circleEs.onopen = () => { if (!circleLiveOk) { circleLiveOk = true; setTexts({ circleLiveStatusBadge: getT().circleLiveOnline }); } };
+circleEs.onmessage = (ev) => { circleLiveOk = true; if (ingestLiveCircleLine(topic, JSON.stringify({ event: 'message', message: ev.data }))) renderCircleSection(); };
+} catch (_) {}
+}
+}
+function publishCircleEvent(topic, payload) {
+if (!CAN_SYNC || !topic) return;
+fetch(`${NTFY_BASE}${topic}`, { method: 'POST', body: JSON.stringify(payload) }).catch(() => {});
 }
 function renderCircleSection() {
 const t = getT(), cd = getCircleInitData(state.lang), cs = ensureCircleState();
 const masks = cd.masks, myMask = masks[cs.maskIdx % masks.length] || masks[0];
 const room = cd.rooms.find((r) => r.id === cs.roomId) || cd.rooms[0];
 cs.roomId = room.id;
+const topic = circleTopicOf(cs, room.id);
+syncCircleChannel(topic);
 bindT(t, ['circleTitle', 'circleSub', 'circleMaskPrefix', 'circleSafeRule', 'circleBeaconTitle', 'circleBeaconSub', 'circleBeaconCreateBtn', 'circleSendBtn']);
 setTexts({
 circleCurrentMask: myMask,
 nextMaskBtn: t.circleNextMaskBtn,
+circleLiveStatusBadge: circleLiveOk || CAN_SYNC ? t.circleLiveOnline : t.circleLiveLocal,
 circleModeRoomsBtn: t.circleTabRooms,
 circleModePairBtn: t.circleTabPair,
 circleModeBeaconBtn: t.circleTabBeacon,
@@ -1207,16 +1285,17 @@ $('circleBeaconPanel').hidden = cs.mode !== 'beacon';
 $('circleRoomsNav').hidden = cs.mode === 'beacon';
 const rNav = $('circleRoomsNav'); rNav.replaceChildren();
 for (const r of cd.rooms) {
-const b = mkBtn('circle-room-btn', '', () => { cs.roomId = r.id; saveState(); renderCircleSection(); });
+const b = mkBtn('circle-room-btn', '', () => {
+cs.roomId = r.id; saveState(); renderCircleSection();
+b.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+});
 b.setAttribute('aria-pressed', String(r.id === room.id));
-const top = mk('div', 'circle-room-top');
-top.append(mk('strong', 'pillar-name', r.title), mk('span', 'circle-room-count', String(r.online)));
-b.append(top, mk('span', 'circle-room-sub', r.sub));
+b.append(mk('span', 'circle-room-title', r.title), mk('span', 'circle-room-count', String(r.online)));
 rNav.appendChild(b);
 }
 if (cs.mode === 'beacon') {
 const bList = $('circleBeaconsList'); bList.replaceChildren();
-const allBeacons = [...(cs.beacons || []), ...cd.beacons];
+const allBeacons = [...(cs.beacons || []), ...liveBeacons, ...cd.beacons];
 for (const bc of allBeacons) {
 const card = mk('div', 'beacon-item-card');
 card.append(mk('span', '', `${bc.text} (${bc.waiting})`), mkBtn('btn btn-compact btn-subtle', t.circleJoinBeaconBtn, () => {
@@ -1232,7 +1311,7 @@ bList.appendChild(card);
 const partnerMask = masks[(cs.maskIdx + (cs.pairIdx || 1) + 1) % masks.length];
 const isPair = cs.mode === 'pair', isBeacon = cs.mode === 'beacon';
 setTexts({
-circleActiveRoomTitle: isPair ? `${room.title} · 1-на-1 (${partnerMask})` : isBeacon ? t.circleTabBeacon : room.title,
+circleActiveRoomTitle: isPair ? `${room.title} · ${partnerMask}` : isBeacon ? t.circleTabBeacon : room.title,
 circleActiveRoomSub: isPair ? t.circlePairBanner : room.sub,
 circleOnlineBadge: isPair ? '1 : 1' : `${room.online}`
 });
@@ -1242,7 +1321,8 @@ const baseMsgs = isPair
 : isBeacon
 ? [{ id: 'bc_welcome', author: t.circleModeratorTag, text: room.psychReply, hugs: 5, psych: true }]
 : room.msgs;
-const allMsgs = [...baseMsgs, ...(cs.posts[threadKey] || [])];
+const remoteMsgs = isBeacon ? [] : (livePosts[topic] || []);
+const allMsgs = [...baseMsgs, ...remoteMsgs, ...(cs.posts[threadKey] || [])];
 const mWrap = $('circleMessagesList'); mWrap.replaceChildren();
 for (const m of allMsgs) {
 const card = mk('article', `circle-msg-card${m.mine ? ' is-mine' : ''}${m.psych ? ' is-psych' : ''}`);
@@ -1317,14 +1397,22 @@ const openPaywallDialog = () => { renderPaywallContent(); $('paywallDialog').sho
 function handleRitualDumpSubmit(raw) {
 const clean = String(raw || '').trim();
 if (!clean) { $('ritualInput').focus(); return; }
-const prof = activeProfile();
-const resp = buildDailyCoachResponse(clean, prof.energy || 'steady', state.lang, extractFirstName(ownerOf(prof)), prof.items, { cyclePhase: prof.cyclePhase, restorePref: prof.restorePref, ritualMode: getRitualMode(), hasPartner: prof.hasPartner !== false, supportMode: prof.supportMode });
+const prof = activeProfile(), fn = extractFirstName(ownerOf(prof));
+const resp = buildDailyCoachResponse(clean, prof.energy || 'steady', state.lang, fn, prof.items, { cyclePhase: prof.cyclePhase, restorePref: prof.restorePref, ritualMode: getRitualMode(), hasPartner: prof.hasPartner !== false, supportMode: prof.supportMode });
 prof.energy = resp.energy;
 if (resp.added.length) { prof.items.unshift(...resp.added); lastParsedBatch = resp.added; }
 lastCoachOverride = { lang: state.lang, data: resp };
-$('ritualInput').value = ''; saveState();
+$('ritualInput').value = '';
+if ($('writeInsteadDetails')?.open) $('writeInsteadDetails').open = false;
+saveState();
 announceStatus((tr) => tr.parsedBanner(resp.added.length, detectTimeOverlaps(prof.items).conflicts.length, computeReclaimedHours(resp.added, 0)));
 renderAll();
+askGeminiOptional(
+state.lang === 'en'
+? `You are Lady Zi, a warm empathetic women's balance coach. Address ${fn} gently in 2 short sentences acknowledging: "${clean}".`
+: `Ты — бережная женская помощница Lady Zi. Ответь ${fn} тепло и чутко в 2 коротких предложениях без канцелярита на её слова: «${clean}».`,
+(aiTxt) => { if (lastCoachOverride?.data === resp) { resp.empathy = aiTxt; renderDailyRitualSection(); } }
+);
 }
 function openItemDialog(defPillar = 'self.mind', editItem = null) {
 const t = getT(), team = getTeam();
@@ -1660,33 +1748,47 @@ click(id, () => { const cs = ensureCircleState(); cs.mode = m; saveState(); rend
 click('rematchPairBtn', () => { const cs = ensureCircleState(); cs.pairIdx = ((cs.pairIdx || 1) + 1) % 7 || 1; saveState(); renderCircleSection(); });
 $('circlePostForm').addEventListener('submit', (e) => {
 e.preventDefault();
-const txt = $('circleMsgInput').value.trim();
+const txt = sanitizeAnonText($('circleMsgInput').value);
 if (txt.length < 2) { $('circleMsgInput').focus(); return; }
 const cs = ensureCircleState(), cd = getCircleInitData(state.lang), room = cd.rooms.find((r) => r.id === cs.roomId) || cd.rooms[0];
-const tk = `${cs.mode}:${room.id}`;
+const myMask = cd.masks[cs.maskIdx % cd.masks.length] || cd.masks[0];
+const tk = `${cs.mode}:${room.id}`, msgId = uid('cm'), psychId = uid('cp');
+const turnIdx = (cs.turnCount = (cs.turnCount || 0) + 1) - 1;
+const psychMsg = { id: psychId, psych: true, author: '', text: buildCirclePsychReply(txt, room.id, turnIdx, state.lang), hugs: 3 };
 cs.posts[tk] = cs.posts[tk] || [];
-cs.posts[tk].push({ id: uid('cm'), mine: true, author: '', text: txt, hugs: 1 });
-cs.posts[tk].push({ id: uid('cp'), psych: true, author: '', text: room.psychReply, hugs: 3 });
+cs.posts[tk].push({ id: msgId, mine: true, author: myMask, text: txt, hugs: 1 }, psychMsg);
+publishCircleEvent(circleTopicOf(cs, room.id), { id: msgId, cid: cs.cid, kind: 'msg', mask: myMask, text: txt, ts: Date.now() });
 $('circleMsgInput').value = '';
 recordGentleAction(activeProfile(), `circle_${todayIso()}`);
 saveState(); renderDailyRitualSection(); renderCircleSection();
+const ml = $('circleMessagesList'); if (ml) ml.scrollTop = ml.scrollHeight;
+askGeminiOptional(
+state.lang === 'en'
+? `You are a warm women's psychologist in an anonymous support circle (${room.title}). Reply empathetically in 2 short sentences + 1 gentle follow-up question to: "${txt}".`
+: `Ты — бережный женский психолог в анонимном круге поддержки («${room.title}»). Ответь тепло и по-человечески в 2 коротких предложениях и задай 1 мягкий уточняющий вопрос на сообщение женщины: «${txt}».`,
+(aiTxt) => { psychMsg.text = aiTxt; saveState(); renderCircleSection(); }
+);
 });
 $('circleBeaconForm').addEventListener('submit', (e) => {
 e.preventDefault();
-const txt = $('circleBeaconInput').value.trim();
+const txt = sanitizeAnonText($('circleBeaconInput').value);
 if (txt.length < 4) { $('circleBeaconInput').focus(); return; }
 const cs = ensureCircleState(), cd = getCircleInitData(state.lang), room = cd.rooms.find((r) => r.id === cs.roomId) || cd.rooms[0];
+const myMask = cd.masks[cs.maskIdx % cd.masks.length] || cd.masks[0], bcId = uid('bc');
+const turnIdx = (cs.turnCount = (cs.turnCount || 0) + 1) - 1;
 cs.beacons = cs.beacons || [];
-cs.beacons.unshift({ id: uid('bc'), text: txt, waiting: 1 });
+cs.beacons.unshift({ id: bcId, text: txt, waiting: 1 });
+publishCircleEvent('beacons', { id: bcId, cid: cs.cid, kind: 'beacon', mask: myMask, text: txt, ts: Date.now() });
 const tk = `beacon:${room.id}`;
 cs.posts[tk] = cs.posts[tk] || [];
-cs.posts[tk].push({ id: uid('cm'), mine: true, author: '', text: txt, hugs: 1 });
-cs.posts[tk].push({ id: uid('cp'), psych: true, author: '', text: room.psychReply, hugs: 2 });
+cs.posts[tk].push({ id: uid('cm'), mine: true, author: myMask, text: txt, hugs: 1 });
+cs.posts[tk].push({ id: uid('cp'), psych: true, author: '', text: buildCirclePsychReply(txt, room.id, turnIdx, state.lang), hugs: 2 });
 $('circleBeaconInput').value = '';
 saveState(); renderCircleSection();
+const ml = $('circleMessagesList'); if (ml) ml.scrollTop = ml.scrollHeight;
 });
 if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=9.0').then((r) => r.update()).catch(() => {}); });
+window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=10.0').then((r) => r.update()).catch(() => {}); });
 }
 renderAll();
 if (!state.onboardingDone && !window.location.search.includes('demo=1')) openOnboardingDialog();

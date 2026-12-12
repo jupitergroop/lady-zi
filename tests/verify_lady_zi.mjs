@@ -500,7 +500,21 @@ assert.ok(hCardsOnlyMe[0].freeTag.includes('China'));
 const elderMsg = DATA.buildMessageTemplate('elder_diplomacy', 'ru', 'Семейный вопрос на завтра', '', 'Гульнара');
 assert.ok(elderMsg.includes('уважением'));
 
-console.log('✓ [6/8] Live Engine, B2C Funnel, Top-20 Mechanics, v6.1 Inclusivity & v6.2 Cultural + Family Health Shield passed');
+// v10.0 Consumer Polish & Multi-Turn Conversational Psychologist Checks
+for (const pk of DATA.PILLAR_KEYS.slice(0, 8)) {
+  assert.equal(/^\d/.test(DATA.I18N.ru.pillars[pk].kicker), false, `Pillar ${pk} must not start with bureaucratic 1.1 numbering`);
+}
+for (const it of zProfile.items) {
+  assert.equal(/149\s*₽|\$1\.99|БРИКС/i.test(it.ru), false, `Starter task ${it.id} must be consumer-clean: ${it.ru}`);
+}
+const psy0 = DATA.buildCirclePsychReply('Муж молчит весь вечер, обидно до слёз', 'couple', 0, 'ru');
+const psy1 = DATA.buildCirclePsychReply('Муж молчит весь вечер, обидно до слёз', 'couple', 1, 'ru');
+const psy2 = DATA.buildCirclePsychReply('Муж молчит весь вечер, обидно до слёз', 'couple', 2, 'ru');
+assert.notEqual(psy0, psy1, 'Turn 0 and Turn 1 psychologist replies must not repeat');
+assert.notEqual(psy1, psy2, 'Turn 1 and Turn 2 psychologist replies must not repeat');
+assert.ok(htmlIds.has('circleLiveStatusBadge') && htaccess.includes('https://ntfy.sh'), 'Missing live Circle sync badge or CSP connect-src');
+
+console.log('✓ [6/8] Live Engine, B2C Funnel, Top-20 Mechanics, v6.1 Inclusivity, v6.2 Health Shield & v10.0 Consumer Polish passed');
 
 // 7. Offline ISO/IEC 18004 QR Generator Verification
 const qr = DATA.generateQrMatrix('https://jupitergroop.github.io/lady-zi/');

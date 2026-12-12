@@ -1185,15 +1185,22 @@ body {
     linear-gradient(152deg, color-mix(in oklab, var(--work-accent) 48%, #1d0d38) 0%, color-mix(in oklab, var(--work-accent) 72%, #2e1065) 48%, color-mix(in oklab, var(--accent) 82%, #3b0764) 100%);
   color: #ffffff;
   border: 0;
-  border-radius: 1.75rem;
-  padding: 1.25rem 1.15rem 1.3rem;
-  box-shadow: 0 20px 46px rgb(58 18 98 / 0.24);
+  border-radius: 1.65rem;
+  padding: 0.9rem 1rem 0.95rem;
+  box-shadow: 0 18px 42px rgb(58 18 98 / 0.22);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   text-align: center;
-  gap: 0.85rem;
+  gap: 0.5rem;
+}
+
+@media (min-width: 920px) {
+  .ritual-orb-stage {
+    padding: 1.25rem 1.2rem 1.3rem;
+    gap: 0.8rem;
+  }
 }
 
 :root:not([data-palette]) .ritual-orb-stage,
@@ -1252,11 +1259,29 @@ body {
 
 .velvet-hero-card .ritual-hero-title {
   color: #ffffff;
-  font-size: clamp(1.36rem, 2.5vw, 1.82rem);
+  font-size: clamp(1.22rem, 2.3vw, 1.72rem);
 }
 
 .velvet-hero-card .ritual-hero-sub {
   color: rgb(255 236 248 / 0.82);
+}
+
+@media (max-width: 919px) {
+  .velvet-hero-card .ritual-hero-sub {
+    display: none;
+  }
+}
+
+.write-drawer-panel {
+  margin-block-start: 0.55rem;
+  padding: 0.75rem;
+  border-radius: 1.15rem;
+  background: rgb(22 8 44 / 0.34);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
 }
 
 .velvet-hero-card .h-ring-track {
@@ -1353,17 +1378,17 @@ body {
 
 .voice-orb-wrap {
   position: relative;
-  width: 11.2rem;
-  height: 11.2rem;
+  width: 8.8rem;
+  height: 8.8rem;
   display: grid;
   place-items: center;
-  margin-block: 0.05rem;
+  margin-block: 0;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 920px) {
   .voice-orb-wrap {
-    width: 12.6rem;
-    height: 12.6rem;
+    width: 12.2rem;
+    height: 12.2rem;
   }
 }
 
@@ -1470,8 +1495,8 @@ body {
 .voice-orb-btn {
   position: relative;
   z-index: 2;
-  width: 6.1rem;
-  height: 6.1rem;
+  width: 5.25rem;
+  height: 5.25rem;
   border-radius: 999px;
   border: 0;
   background: radial-gradient(circle at 32% 26%, color-mix(in oklab, var(--accent) 68%, #ffffff) 0%, var(--accent) 68%, var(--accent-strong) 100%);
@@ -1482,15 +1507,15 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.24rem;
-  padding: 0.5rem;
+  gap: 0.2rem;
+  padding: 0.4rem;
   transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 920px) {
   .voice-orb-btn {
-    width: 6.85rem;
-    height: 6.85rem;
+    width: 6.75rem;
+    height: 6.75rem;
   }
 }
 
@@ -1590,20 +1615,20 @@ body {
 
 /* Porcelain Editorial AI Letter Card */
 .ritual-coach-card {
-  background: var(--surface);
-  border: 1px solid color-mix(in oklab, var(--border) 75%, transparent);
-  border-radius: 1.45rem;
-  padding: 1.1rem;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--surface) 92%, var(--accent-soft)) 0%, var(--surface) 100%);
+  border: 1px solid color-mix(in oklab, var(--accent) 16%, var(--border));
+  border-radius: 1.5rem;
+  padding: 0.9rem 1rem;
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 0.52rem;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 920px) {
   .ritual-coach-card {
-    padding: 1.45rem;
-    gap: 0.85rem;
+    padding: 1.35rem 1.4rem;
+    gap: 0.8rem;
   }
 }
 
@@ -1650,29 +1675,29 @@ body {
 .ritual-empathy-text {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.08rem;
-  line-height: 1.58;
-  font-weight: 500;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  font-weight: 600;
   text-wrap: pretty;
 }
 
 .ritual-focus-grid {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.45rem;
 }
 
 .ritual-focus-item {
   background: var(--surface-subtle);
   border: 0;
-  border-radius: 1.05rem;
-  padding: 0.78rem 0.95rem;
+  border-radius: 1rem;
+  padding: 0.58rem 0.82rem;
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 0.8rem;
-  font-size: 0.87rem;
-  line-height: 1.42;
+  gap: 0.7rem;
+  font-size: 0.85rem;
+  line-height: 1.36;
 }
 
 .focus-medallion {
@@ -2101,13 +2126,14 @@ body {
 
 .day-col {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 0.95rem;
+  border: 1px solid color-mix(in oklab, var(--accent) 14%, var(--border));
+  border-radius: 1.15rem;
   padding: 0.75rem;
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  min-height: 8rem;
+  min-height: 7.5rem;
 }
 
 .day-col.day-has-conflict {
@@ -2118,14 +2144,21 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 700;
-  padding-block-end: 0.35rem;
+  padding: 0.32rem 0.65rem;
+  border-radius: 0.7rem;
+  background: color-mix(in oklab, var(--accent-soft) 45%, var(--surface-subtle));
+  color: var(--fg);
 }
 
 .day-count-dot {
-  font-size: 0.78rem;
-  color: var(--fg-muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.1rem 0.48rem;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--work-accent);
 }
 
 .day-col-empty {
@@ -2235,19 +2268,27 @@ body {
 }
 
 .contour-column {
-  background: var(--surface-subtle);
-  border: 0;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--accent-soft) 35%, var(--surface-subtle)) 0%, var(--surface-subtle) 12rem);
+  border: 1px solid color-mix(in oklab, var(--accent) 14%, var(--border));
   border-radius: 1.45rem;
-  padding: 1.15rem;
+  padding: 1.1rem;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
 }
 
-.contour-col-self,
-.contour-col-family,
+.contour-col-self {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--self-tint) 65%, var(--surface-subtle)) 0%, var(--surface-subtle) 12rem);
+}
+
 .contour-col-work {
-  border-block-start: 0;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--work-tint) 65%, var(--surface-subtle)) 0%, var(--surface-subtle) 12rem);
+}
+
+.contour-head-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .contour-col-head {
@@ -2278,12 +2319,17 @@ body {
 }
 
 .contour-pct-pill {
-  font-size: 0.8125rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  padding: 0.22rem 0.68rem;
+  padding: 0.25rem 0.72rem;
   border-radius: 999px;
   background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 2px 8px rgb(28 18 56 / 0.06);
 }
+
+.contour-col-self .contour-pct-pill { color: var(--self-accent); }
+.contour-col-work .contour-pct-pill { color: var(--work-accent); }
 
 .quick-rituals-strip {
   display: flex;
@@ -2429,11 +2475,54 @@ body {
 }
 
 .task-check-wrap input[type="checkbox"] {
-  width: 1.2rem;
-  height: 1.2rem;
-  margin-block-start: 0.2rem;
+  --icon-check: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'></polyline></svg>");
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  inline-size: 1.42rem;
+  aspect-ratio: 1;
+  margin-block-start: 0.1rem;
+  border-radius: 999px;
+  border: 2px solid color-mix(in oklab, var(--accent) 42%, var(--border-strong));
+  background: var(--surface);
   flex-shrink: 0;
   cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+
+.task-check-wrap input[type="checkbox"]::before {
+  content: "";
+  inline-size: 0.78rem;
+  aspect-ratio: 1;
+  background-color: #ffffff;
+  mask: var(--icon-check) no-repeat center / contain;
+  scale: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .task-check-wrap input[type="checkbox"]::before {
+    transition: scale 150ms ease;
+  }
+}
+
+.task-check-wrap input[type="checkbox"]:checked {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--work-accent) 100%);
+  border-color: transparent;
+}
+
+.task-check-wrap input[type="checkbox"]:checked::before {
+  scale: 1;
+}
+
+.task-check-wrap input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .task-check-wrap input[type="checkbox"]::before {
+    background-color: CanvasText;
+  }
 }
 
 .task-text-wrap {
@@ -3400,7 +3489,7 @@ dialog::backdrop {
 .canvas-main[data-mob-view="week"] > :not(#weekSection):not(#mobViewAllBar):not(#liveStatus) {
   display: none;
 }
-.canvas-main[data-mob-view="balance"] > :not(#contoursSection):not(#healthShieldSection):not(#strategyDrawer):not(#bricsDrawer):not(#mobViewAllBar):not(#liveStatus) {
+.canvas-main[data-mob-view="balance"] > :not(#contoursSection):not(#healthShieldSection):not(#mobViewAllBar):not(#liveStatus) {
   display: none;
 }
 .canvas-main[data-mob-view="health"] > :not(#healthShieldSection):not(#mobViewAllBar):not(#liveStatus) {
@@ -4068,128 +4157,177 @@ dialog::backdrop {
 }
 
 /* ==========================================================================
-   v7.3 Anonymous Women's Support Circle ("Тёплый круг": Rooms, 1-on-1 & Beacons)
+   v10.0 Telegram / Flo Messenger UX for Anonymous Sister Circle ("Тёплый круг")
    ========================================================================== */
 
 .circle-section {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.65rem;
+  padding: 0.95rem 1.05rem;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--surface) 90%, var(--accent-soft)) 0%, var(--surface) 100%);
+  border: 1px solid color-mix(in oklab, var(--accent) 16%, var(--border));
 }
 
-.circle-mask-bar {
-  background: var(--surface-subtle);
-  border-radius: 1.15rem;
-  padding: 0.85rem 1.05rem;
+.circle-messenger-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.6rem;
+  gap: 0.5rem;
 }
 
 .circle-mask-info {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.42rem;
+}
+
+.circle-flower-avatar {
+  width: 2.05rem;
+  height: 2.05rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--work-accent) 100%);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.circle-flower-avatar svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .circle-mask-badge {
-  padding: 0.26rem 0.78rem;
+  padding: 0.24rem 0.72rem;
   border-radius: 999px;
   background: var(--work-tint);
   color: var(--work-accent);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 700;
 }
 
+.circle-mask-switch-btn {
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 650;
+  min-height: 32px;
+  padding: 0.2rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg-muted);
+  cursor: pointer;
+}
+
+.circle-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  background: var(--self-tint);
+  color: var(--self-accent);
+}
+
+.circle-live-pill::before {
+  content: "";
+  width: 0.44rem;
+  height: 0.44rem;
+  border-radius: 999px;
+  background: currentColor;
+}
+
 .circle-mode-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: 100%;
-  max-width: 26rem;
+  display: inline-grid;
+  grid-template-columns: repeat(3, auto);
   border-radius: 999px;
 }
 
 .circle-mode-tabs .circadian-pill {
-  padding-inline: 0.4rem;
+  padding-inline: 0.65rem;
+  font-size: 0.77rem;
   text-align: center;
 }
 
-.circle-rooms-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.6rem;
+.circle-rooms-strip {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 0.45rem;
+  padding-block: 0.1rem;
+  scrollbar-width: none;
+  scroll-snap-type: inline proximity;
 }
 
-@media (min-width: 640px) {
-  .circle-rooms-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 980px) {
-  .circle-rooms-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.circle-rooms-strip::-webkit-scrollbar {
+  display: none;
 }
 
 .circle-room-btn {
   font: inherit;
-  text-align: start;
+  flex: none;
+  scroll-snap-align: start;
   background: var(--surface-subtle);
   color: var(--fg);
-  border: 1.5px solid transparent;
-  border-radius: 1.15rem;
-  padding: 0.85rem 1rem;
+  border: 1.5px solid color-mix(in oklab, var(--accent) 14%, transparent);
+  border-radius: 999px;
+  min-height: 38px;
+  padding: 0.36rem 0.82rem;
   cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .circle-room-btn[aria-pressed="true"] {
-  background: var(--surface);
-  border-color: var(--accent);
-  box-shadow: var(--shadow-card);
+  background: linear-gradient(135deg, var(--accent) 0%, var(--work-accent) 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 6px 16px color-mix(in oklab, var(--accent) 28%, transparent);
 }
 
-.circle-room-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.4rem;
+.circle-room-title {
+  font-size: 0.82rem;
+  font-weight: 650;
 }
 
 .circle-room-count {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  padding: 0.15rem 0.55rem;
+  padding: 0.12rem 0.48rem;
   border-radius: 999px;
   background: var(--accent-soft);
   color: var(--accent);
-  white-space: nowrap;
 }
 
-.circle-room-sub {
-  font-size: 0.8rem;
-  color: var(--fg-muted);
-  line-height: 1.35;
+.circle-room-btn[aria-pressed="true"] .circle-room-count {
+  background: rgb(255 255 255 / 0.22);
+  color: #ffffff;
 }
 
 .circle-pair-banner,
 .circle-beacon-panel {
-  background: linear-gradient(135deg, color-mix(in oklab, var(--accent-soft) 55%, var(--surface)), color-mix(in oklab, var(--work-tint) 65%, var(--surface)));
-  border-radius: 1.2rem;
-  padding: 1rem 1.15rem;
+  background: linear-gradient(135deg, color-mix(in oklab, var(--accent-soft) 50%, var(--surface)), color-mix(in oklab, var(--work-tint) 60%, var(--surface)));
+  border-radius: 1.1rem;
+  padding: 0.75rem 0.95rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  font-size: 0.86rem;
+  gap: 0.6rem;
+  font-size: 0.83rem;
 }
 
 .circle-beacon-panel {
@@ -4200,60 +4338,90 @@ dialog::backdrop {
 .circle-beacons-list {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.45rem;
 }
 
 .beacon-item-card {
   background: var(--surface);
-  border-radius: 1rem;
-  padding: 0.75rem 0.95rem;
+  border-radius: 0.95rem;
+  padding: 0.65rem 0.85rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.6rem;
-  font-size: 0.85rem;
+  gap: 0.5rem;
+  font-size: 0.83rem;
 }
 
 .circle-chat-stage {
-  background: var(--surface-subtle);
-  border-radius: 1.35rem;
-  padding: 1.15rem 1.2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
-
-.circle-room-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-}
-
-.circle-messages-list {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--accent-soft) 36%, var(--surface-subtle)) 0%, color-mix(in oklab, var(--work-tint) 42%, var(--surface-subtle)) 100%);
+  border-radius: 1.3rem;
+  padding: 0.8rem 0.9rem;
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
 }
 
-.circle-msg-card {
-  background: var(--surface);
-  border-radius: 1.1rem;
-  padding: 0.85rem 1rem;
+.circle-room-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block-end: 0.45rem;
+  border-block-end: 1px solid color-mix(in oklab, var(--accent) 14%, var(--border));
+}
+
+.circle-room-head-copy {
+  min-width: 0;
+}
+
+.circle-active-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.circle-active-sub {
+  margin: 0.08rem 0 0;
+  font-size: 0.78rem;
+  color: var(--fg-muted);
+}
+
+.circle-messages-list {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  box-shadow: 0 3px 10px rgb(25 18 45 / 0.04);
+  gap: 0.55rem;
+  max-height: 20.5rem;
+  overflow-y: auto;
+  padding-inline-end: 0.15rem;
+}
+
+.circle-msg-card {
+  max-width: 90%;
+  align-self: flex-start;
+  background: var(--surface);
+  border-radius: 1.1rem 1.1rem 1.1rem 0.35rem;
+  padding: 0.72rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  box-shadow: 0 4px 12px rgb(38 18 68 / 0.06);
 }
 
 .circle-msg-card.is-mine {
-  border-inline-start: 3.5px solid var(--accent);
+  align-self: flex-end;
+  border-radius: 1.1rem 1.1rem 0.35rem 1.1rem;
+  background: color-mix(in oklab, var(--accent-soft) 68%, var(--surface));
+  border: 1px solid color-mix(in oklab, var(--accent) 26%, transparent);
 }
 
 .circle-msg-card.is-psych {
-  background: color-mix(in oklab, var(--work-tint) 55%, var(--surface));
+  max-width: 96%;
+  align-self: stretch;
+  border-radius: 1.05rem;
+  background: linear-gradient(135deg, color-mix(in oklab, var(--work-tint) 75%, var(--surface)), color-mix(in oklab, var(--accent-soft) 45%, var(--surface)));
   border-inline-start: 3.5px solid var(--work-accent);
 }
 
@@ -4266,7 +4434,7 @@ dialog::backdrop {
 }
 
 .circle-msg-author {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--work-accent);
 }
@@ -4277,17 +4445,17 @@ dialog::backdrop {
 
 .circle-msg-text {
   margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.48;
+  font-size: 0.86rem;
+  line-height: 1.44;
   color: var(--fg);
 }
 
 .circle-hug-btn {
   font: inherit;
-  font-size: 0.77rem;
+  font-size: 0.74rem;
   font-weight: 650;
-  min-height: 32px;
-  padding: 0.2rem 0.68rem;
+  min-height: 28px;
+  padding: 0.14rem 0.58rem;
   border-radius: 999px;
   border: 0;
   background: var(--accent-soft);
@@ -4295,21 +4463,42 @@ dialog::backdrop {
   cursor: pointer;
 }
 
-.circle-post-form {
+.circle-compose-bar {
   display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--surface);
+  padding: 0.35rem 0.4rem 0.35rem 0.75rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgb(38 18 68 / 0.07);
 }
 
-@media (min-width: 640px) {
-  .circle-post-form {
-    flex-direction: row;
-    align-items: flex-end;
-  }
-  .circle-post-form .form-input,
-  .circle-post-form .capture-textarea {
-    flex: 1 1 auto;
-  }
+.circle-compose-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  min-height: 36px;
+  max-height: 5rem;
+  padding: 0.35rem 0.25rem;
+  font-size: 0.88rem;
+  resize: none;
+}
+
+.circle-compose-input:focus {
+  outline: none;
+}
+
+.circle-compose-bar:focus-within {
+  box-shadow: 0 0 0 2px var(--accent), 0 4px 14px rgb(38 18 68 / 0.08);
+}
+
+.circle-send-btn {
+  flex-shrink: 0;
+  min-height: 38px;
+  padding-inline: 0.95rem;
 }
 
 @media print {
