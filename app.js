@@ -534,13 +534,14 @@ team: { ru: cpT('ru'), en: cpT('en') }, strategyGoals, items
 function buildDefaultAppState() {
 const presets = buildProfilePresets(), profiles = {};
 for (const k of Object.keys(presets)) profiles[k] = sanitizeProfileData(presets[k], presets[k]);
-return { version: 6, lang: 'ru', palette: 'rose', ritualMode: 'auto', sparkIndex: 0, activeProfileId: 'brics_zinaida', timelineView: 'grid', onboardingDone: false, subscription: { trialActive: false, plan: 'yearly', activatedAt: '' }, diagAnswers: { q_ai: 4, q_strategy: 4, q_soul: 4, q_care: 4, q_income: 4 }, profiles };
+return { version: 6, v8Rose: true, lang: 'ru', palette: 'rose', ritualMode: 'auto', sparkIndex: 0, activeProfileId: 'brics_zinaida', timelineView: 'grid', onboardingDone: false, subscription: { trialActive: false, plan: 'yearly', activatedAt: '' }, diagAnswers: { q_ai: 4, q_strategy: 4, q_soul: 4, q_care: 4, q_income: 4 }, profiles };
 }
 function validateImportedState(raw) {
 if (!raw || typeof raw !== 'object') return null;
 const presets = buildProfilePresets(), b = buildDefaultAppState();
 if (raw.lang === 'en' || raw.lang === 'ru') b.lang = raw.lang;
 if (PALETTES.includes(raw.palette)) b.palette = raw.palette;
+b.v8Rose = Boolean(raw.v8Rose);
 if (['auto', 'morning', 'evening'].includes(raw.ritualMode)) b.ritualMode = raw.ritualMode;
 b.sparkIndex = Math.max(0, Math.trunc(Number(raw.sparkIndex) || 0));
 if (raw.timelineView === 'list' || raw.timelineView === 'grid') b.timelineView = raw.timelineView;
@@ -576,7 +577,14 @@ lbl.htmlFor = id; row.append(inp, lbl); wrap.appendChild(row);
 };
 const todayIso = () => new Date().toISOString().slice(0, 10);
 let state = (() => {
-try { const r = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY); if (r) return validateImportedState(JSON.parse(r)) || buildDefaultAppState(); } catch (_) {}
+try {
+const r = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
+if (r) {
+const parsed = validateImportedState(JSON.parse(r)) || buildDefaultAppState();
+if (!parsed.v8Rose) { parsed.palette = 'rose'; parsed.v8Rose = true; localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed)); }
+return parsed;
+}
+} catch (_) {}
 return buildDefaultAppState();
 })();
 let activeLens = 'all', hoverTrace = null, searchQuery = '', statusFilter = 'all', lastParsedBatch = null, lastStatusBuilder = null, lastCoachOverride = null, breathTimer = null, tarotSpinTimer = null, isTarotSpinning = false;
@@ -1655,7 +1663,7 @@ $('circleBeaconInput').value = '';
 saveState(); renderCircleSection();
 });
 if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=7.3').then((r) => r.update()).catch(() => {}); });
+window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=8.0').then((r) => r.update()).catch(() => {}); });
 }
 renderAll();
 if (!state.onboardingDone && !window.location.search.includes('demo=1')) openOnboardingDialog();

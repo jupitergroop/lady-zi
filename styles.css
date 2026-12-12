@@ -40,21 +40,21 @@
   --font-display: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  /* Default Backdrop 1 ("rose"): Zinaida's Signature Rose + Orchid Violet */
-  --bg-light: #fcf6fb;
-  --tg-mesh-light: radial-gradient(at 12% 10%, #ffe3f0 0%, transparent 50%), radial-gradient(at 88% 15%, #e8e0ff 0%, transparent 52%), radial-gradient(at 50% 92%, #f4e6ff 0%, transparent 56%), #fcf6fb;
+  /* Default Backdrop 1 ("rose"): Zinaida's Signature Rose + Royal Orchid Violet */
+  --bg-light: #f6edf8;
+  --tg-mesh-light: radial-gradient(at 10% 8%, #fbd2e6 0%, transparent 48%), radial-gradient(at 90% 14%, #dfd2ff 0%, transparent 50%), radial-gradient(at 50% 92%, #eedbff 0%, transparent 56%), #f6edf8;
   --bg-dark: #13101d;
   --surface-light: #ffffff;
   --surface-dark: #1c172a;
-  --surface-subtle-light: #f6f2fa;
+  --surface-subtle-light: #f4effa;
   --surface-subtle-dark: #262038;
-  --fg-light: #1b1626;
+  --fg-light: #1b1528;
   --fg-dark: #f7f5fc;
-  --fg-muted-light: #645c7a;
+  --fg-muted-light: #655b7c;
   --fg-muted-dark: #bdb4d4;
-  --border-light: #ede8f6;
+  --border-light: #eadff5;
   --border-dark: #322a47;
-  --border-strong-light: #a298bc;
+  --border-strong-light: #a294c0;
   --border-strong-dark: #82779e;
 
   --accent-light: #cf2d68;
@@ -560,131 +560,126 @@ body {
 .app-shell {
   max-width: 72rem;
   margin-inline: auto;
-  padding: 0.9rem 1rem 6rem;
+  padding: 0.65rem 0.8rem 5.6rem;
   display: flex;
   flex-direction: column;
-  gap: 1.35rem;
+  gap: 0.85rem;
 }
 
 @media (min-width: 761px) {
   .app-shell {
-    padding: 1.25rem 1.5rem 3.5rem;
-    gap: 1.5rem;
+    padding: 1rem 1.4rem 3rem;
+    gap: 1.15rem;
   }
 }
 
 .top-header {
-  background: color-mix(in oklab, var(--surface) 84%, transparent);
-  backdrop-filter: blur(18px);
-  border: 0;
-  border-radius: 1.45rem;
-  padding: 0.8rem 1.2rem;
-  box-shadow: var(--shadow-card);
+  background: color-mix(in oklab, var(--surface) 88%, transparent);
+  backdrop-filter: blur(20px);
+  border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+  border-radius: 1.25rem;
+  padding: 0.55rem 0.85rem;
+  box-shadow: 0 8px 24px rgb(42 20 74 / 0.06);
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.45rem;
 }
 
 .header-main-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.65rem 0.75rem;
+  gap: 0.5rem;
 }
 
 .brand-row {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.6rem;
   min-width: 0;
 }
 
 .brand-monogram {
-  width: 2.55rem;
-  height: 2.55rem;
-  border-radius: 0.85rem;
-  background: var(--accent-soft);
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--work-accent) 100%);
   border: 0;
-  color: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 6px 16px color-mix(in oklab, var(--accent) 28%, transparent);
   display: grid;
   place-items: center;
   flex-shrink: 0;
 }
 
 .brand-lotus-svg {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.32rem;
+  height: 1.32rem;
 }
 
 .brand-title-line {
   display: flex;
-  flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.5rem;
+  gap: 0.45rem;
+  min-width: 0;
 }
 
 .brand-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.42rem;
+  font-size: 1.26rem;
   font-weight: 700;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 
 .brand-badge {
-  font-size: 0.82rem;
+  display: none;
+  font-size: 0.78rem;
   font-weight: 500;
   color: var(--fg-muted);
+  white-space: nowrap;
+}
+
+@media (min-width: 820px) {
+  .brand-badge {
+    display: inline;
+  }
 }
 
 .brand-sub {
   display: none;
-  margin: 0.1rem 0 0;
-  font-size: 0.84rem;
-  color: var(--fg-muted);
-}
-
-@media (min-width: 960px) {
-  .brand-sub {
-    display: block;
-  }
 }
 
 .header-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.38rem;
   flex-shrink: 0;
 }
 
+@media (max-width: 530px) {
+  #installHeaderBtn,
+  #menuBtnLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #openInstallBtn,
+  .studio-menu-trigger {
+    padding-inline: 0.62rem;
+  }
+}
+
 @media (max-width: 680px) {
-  .top-header {
-    padding: 0.7rem 0.85rem;
-    border-radius: 1.25rem;
-  }
-  .header-actions {
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 0.4rem;
-  }
-  .tg-backdrop-bar {
-    gap: 0.24rem;
-    padding: 0.2rem 0.34rem;
-  }
-  .tg-swatch {
-    width: 1.06rem;
-    height: 1.06rem;
-    min-width: 1.06rem;
-    min-height: 1.06rem;
-  }
   .header-actions .btn-compact {
-    min-height: 38px;
-    padding: 0.3rem 0.65rem;
-    font-size: 0.8rem;
+    min-height: 36px;
+    padding: 0.28rem 0.68rem;
+    font-size: 0.79rem;
   }
 }
 
@@ -863,7 +858,13 @@ body {
 .btn-primary {
   background: var(--accent);
   color: var(--accent-fg);
-  box-shadow: 0 8px 20px color-mix(in oklab, var(--accent) 24%, transparent);
+  box-shadow: 0 8px 20px color-mix(in oklab, var(--accent) 26%, transparent);
+}
+
+:root:not([data-palette]) .btn-primary,
+:root[data-palette="rose"] .btn-primary {
+  background: linear-gradient(135deg, #cf2d68 0%, #7c3aed 100%);
+  box-shadow: 0 8px 22px rgb(156 42 146 / 0.26);
 }
 
 .btn-primary:hover {
@@ -938,142 +939,135 @@ body {
 }
 
 .ritual-hero-panel {
-  background: color-mix(in oklab, var(--surface) 76%, transparent);
-  backdrop-filter: blur(20px);
-  border: 0;
-  border-radius: 1.85rem;
-  padding: 1.75rem 1.4rem;
-  box-shadow: var(--shadow);
+  background: color-mix(in oklab, var(--surface) 86%, transparent);
+  backdrop-filter: blur(22px);
+  border: 1px solid color-mix(in oklab, var(--border) 85%, transparent);
+  border-radius: 1.55rem;
+  padding: 1rem 1rem;
+  box-shadow: 0 14px 36px rgb(42 20 78 / 0.07);
   display: flex;
   flex-direction: column;
-  gap: 1.45rem;
+  gap: 0.85rem;
 }
 
 @media (min-width: 761px) {
   .ritual-hero-panel {
-    padding: 2.35rem 2.5rem;
-    gap: 1.9rem;
+    padding: 1.45rem 1.75rem;
+    gap: 1.15rem;
   }
 }
 
 .ritual-top-meta {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.65rem;
+  gap: 0.5rem;
 }
 
 .circadian-switch {
   display: inline-flex;
   align-items: center;
-  gap: 0.22rem;
-  padding: 0.22rem;
+  gap: 0.18rem;
+  padding: 0.2rem;
   border-radius: 999px;
   background: var(--surface-subtle);
 }
 
 .circadian-pill {
   font: inherit;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  min-height: 36px;
-  padding: 0.3rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 650;
+  min-height: 32px;
+  padding: 0.24rem 0.75rem;
   border-radius: 999px;
   border: 0;
   background: transparent;
   color: var(--fg-muted);
   cursor: pointer;
+  white-space: nowrap;
   transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .circadian-pill[aria-pressed="true"] {
   background: var(--surface);
   color: var(--fg);
-  box-shadow: 0 2px 8px rgb(20 25 48 / 0.08);
+  box-shadow: 0 2px 8px rgb(28 18 56 / 0.09);
 }
 
 .gentle-days-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  font-size: 0.82rem;
-  font-weight: 550;
-  padding: 0.34rem 0.85rem;
-  border-radius: 0.7rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--self-accent);
+  gap: 0.35rem;
+  font-size: 0.77rem;
+  font-weight: 650;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  background: var(--work-tint);
+  border: 0;
+  color: var(--work-accent);
+  white-space: nowrap;
 }
 
 .ritual-hero-center {
   text-align: center;
-  max-width: 46rem;
+  max-width: 42rem;
+  width: 100%;
   margin-inline: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.38rem;
 }
 
 .ritual-kicker-pill {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent);
 }
 
 .ritual-hero-title {
-  margin: 0.1rem 0 0;
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  font-weight: 600;
-  line-height: 1.22;
-  letter-spacing: -0.015em;
+  font-size: clamp(1.24rem, 2.3vw, 1.72rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 .ritual-hero-sub {
   margin: 0;
-  font-size: 0.96rem;
+  font-size: 0.84rem;
   color: var(--fg-muted);
-  max-width: 52ch;
-  text-wrap: pretty;
+  max-width: 50ch;
+  line-height: 1.38;
 }
 
 .energy-bar-group {
-  margin-block-start: 0.45rem;
+  width: 100%;
+  max-width: 26rem;
+  margin-block-start: 0.2rem;
 }
 
 .energy-pills-row {
-  display: inline-flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.25rem;
-  padding: 0.25rem;
-  max-width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.22rem;
+  padding: 0.22rem;
+  width: 100%;
   border-radius: 999px;
   background: var(--surface-subtle);
 }
 
-@media (max-width: 680px) {
-  .ritual-hero-panel {
-    padding: 1.25rem 1rem;
-    border-radius: 1.5rem;
-    gap: 1.2rem;
-  }
-  .energy-pills-row {
-    border-radius: 1.2rem;
-  }
-}
-
 .energy-pill {
   font: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  min-height: 40px;
-  padding: 0.4rem 1rem;
+  font-size: 0.79rem;
+  font-weight: 650;
+  min-height: 36px;
+  padding: 0.3rem 0.45rem;
   border-radius: 999px;
   border: 0;
   background: transparent;
@@ -1082,15 +1076,18 @@ body {
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: center;
+  gap: 0.32rem;
+  white-space: nowrap;
   transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .energy-pill::before {
   content: '';
-  width: 0.48rem;
-  height: 0.48rem;
+  width: 0.44rem;
+  height: 0.44rem;
   border-radius: 999px;
+  flex-shrink: 0;
   background: var(--self-accent);
 }
 .energy-low::before { background: var(--work-accent); }
@@ -1099,7 +1096,7 @@ body {
 .energy-pill[aria-pressed="true"] {
   background: var(--surface);
   color: var(--fg);
-  box-shadow: 0 3px 10px rgb(20 25 48 / 0.08);
+  box-shadow: 0 3px 10px rgb(28 18 56 / 0.09);
 }
 
 .cycle-wave-bar {
@@ -1107,93 +1104,101 @@ body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  margin-block-start: 0.2rem;
+  gap: 0.3rem;
+  width: 100%;
+  max-width: 28rem;
 }
 
 .cycle-wave-label {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--fg-muted);
+  display: none;
 }
 
 .cycle-pills-row {
-  display: flex;
-  flex-wrap: wrap;
+  display: inline-flex;
+  flex-wrap: nowrap;
   justify-content: center;
-  gap: 0.38rem;
+  gap: 0.22rem;
 }
 
 .cycle-pill {
   font: inherit;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  min-height: 36px;
-  padding: 0.3rem 0.82rem;
+  font-size: 0.75rem;
+  font-weight: 650;
+  min-height: 32px;
+  padding: 0.24rem 0.64rem;
   border-radius: 999px;
   border: 0;
-  background: color-mix(in oklab, var(--surface) 74%, transparent);
+  background: var(--surface-subtle);
   color: var(--fg-muted);
   cursor: pointer;
-  transition: background-color 0.16s ease, color 0.16s ease;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .cycle-pill[aria-pressed="true"] {
-  background: var(--surface);
-  color: var(--fg);
-  box-shadow: 0 0 0 1.5px var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
 }
 
 .bio-mode-link {
   font: inherit;
-  font-size: 0.79rem;
-  font-weight: 550;
-  color: var(--accent);
-  background: transparent;
+  font-size: 0.74rem;
+  font-weight: 650;
+  color: var(--work-accent);
+  background: var(--work-tint);
   border: 0;
-  padding: 0.25rem 0.5rem;
-  min-height: 36px;
+  border-radius: 999px;
+  padding: 0.24rem 0.64rem;
+  min-height: 32px;
   cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .ritual-hero-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.35rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem;
   align-items: stretch;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 540px) {
   .ritual-hero-grid {
-    grid-template-columns: 0.95fr 1.05fr;
-    gap: 1.65rem;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 1rem;
   }
 }
 
-/* Living Breathing Voice Sphere Stage */
+/* Living Breathing Voice Sphere Stage (Jewel Rose-Orchid Bento Tile) */
 .ritual-orb-stage {
-  background: var(--surface);
-  border: 0;
-  border-radius: 1.55rem;
-  padding: 1.65rem 1.25rem;
-  box-shadow: var(--shadow-card);
+  background: radial-gradient(circle at 50% 30%, color-mix(in oklab, var(--accent-soft) 82%, var(--surface)) 0%, color-mix(in oklab, var(--work-tint) 68%, var(--surface)) 58%, var(--surface) 100%);
+  border: 1px solid color-mix(in oklab, var(--work-accent) 14%, var(--border));
+  border-radius: 1.45rem;
+  padding: 1.2rem 0.9rem 1.05rem;
+  box-shadow: 0 10px 28px rgb(54 24 98 / 0.06);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   text-align: center;
-  gap: 0.85rem;
+  gap: 0.6rem;
 }
 
 .voice-orb-wrap {
   position: relative;
-  width: 13.5rem;
-  height: 13.5rem;
+  width: 11.2rem;
+  height: 11.2rem;
   display: grid;
   place-items: center;
-  margin-block: 0.15rem;
+  margin-block: 0.05rem;
+}
+
+@media (min-width: 900px) {
+  .voice-orb-wrap {
+    width: 12.6rem;
+    height: 12.6rem;
+  }
 }
 
 .harmony-rings-svg {
@@ -1299,26 +1304,34 @@ body {
 .voice-orb-btn {
   position: relative;
   z-index: 2;
-  width: 7.15rem;
-  height: 7.15rem;
+  width: 6.1rem;
+  height: 6.1rem;
   border-radius: 999px;
   border: 0;
   background: radial-gradient(circle at 32% 26%, color-mix(in oklab, var(--accent) 68%, #ffffff) 0%, var(--accent) 68%, var(--accent-strong) 100%);
   color: #ffffff;
-  box-shadow: 0 10px 26px color-mix(in oklab, var(--accent) 30%, transparent);
+  box-shadow: 0 12px 28px color-mix(in oklab, var(--accent) 34%, transparent);
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.3rem;
-  padding: 0.6rem;
+  gap: 0.24rem;
+  padding: 0.5rem;
   transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+@media (min-width: 900px) {
+  .voice-orb-btn {
+    width: 6.85rem;
+    height: 6.85rem;
+  }
 }
 
 :root:not([data-palette]) .voice-orb-btn,
 :root[data-palette="rose"] .voice-orb-btn {
-  background: radial-gradient(circle at 30% 24%, #ff8cb8 0%, #cf2d68 56%, #6b3ec7 100%);
+  background: radial-gradient(circle at 28% 22%, #ff99c2 0%, #db2777 52%, #6d28d9 100%);
+  box-shadow: 0 12px 28px rgb(147 51 234 / 0.3);
 }
 
 .voice-orb-btn:hover {
@@ -1388,12 +1401,14 @@ body {
 .write-instead-summary {
   list-style: none;
   cursor: pointer;
-  font-size: 0.84rem;
-  font-weight: 550;
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  padding-block: 0.25rem;
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+  background: var(--surface-subtle);
+  border-radius: 999px;
+  padding: 0.32rem 0.85rem;
+  text-decoration: none;
 }
 .write-instead-summary::-webkit-details-marker {
   display: none;
@@ -1410,13 +1425,20 @@ body {
 /* Porcelain Editorial AI Letter Card */
 .ritual-coach-card {
   background: var(--surface);
-  border: 0;
-  border-radius: 1.55rem;
-  padding: 1.6rem;
+  border: 1px solid color-mix(in oklab, var(--border) 75%, transparent);
+  border-radius: 1.45rem;
+  padding: 1.1rem;
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
+  gap: 0.7rem;
+}
+
+@media (min-width: 900px) {
+  .ritual-coach-card {
+    padding: 1.45rem;
+    gap: 0.85rem;
+  }
 }
 
 .ritual-coach-card[data-energy-state="low"] {
@@ -3338,14 +3360,21 @@ dialog::backdrop {
 }
 
 .health-mini-select {
+  appearance: none;
   font: inherit;
-  font-size: 0.85rem;
-  min-height: 38px;
-  padding: 0.3rem 0.65rem;
-  border-radius: 0.65rem;
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
+  font-size: 0.82rem;
+  font-weight: 600;
+  min-height: 36px;
+  padding: 0.28rem 1.95rem 0.28rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23655b7c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  background-size: 1rem;
   color: var(--fg);
+  cursor: pointer;
 }
 
 .health-shield-grid {
@@ -3587,14 +3616,15 @@ dialog::backdrop {
 }
 
 .tarot-mini-card {
-  width: 4.9rem;
-  height: 7rem;
+  position: relative;
+  width: 5.1rem;
+  height: 7.35rem;
   flex-shrink: 0;
-  border-radius: 0.85rem;
-  background: var(--surface);
-  border: 1.5px solid color-mix(in oklab, var(--work-accent) 26%, var(--border));
+  border-radius: 0.95rem;
+  background: linear-gradient(160deg, var(--surface) 0%, var(--work-tint) 100%);
+  border: 1.5px solid color-mix(in oklab, var(--work-accent) 24%, var(--border));
   box-shadow: 0 6px 16px rgb(35 20 60 / 0.08);
-  padding: 0.45rem 0.35rem;
+  padding: 0.5rem 0.38rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3604,11 +3634,29 @@ dialog::backdrop {
   transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
 }
 
+.tarot-mini-card::before {
+  content: '';
+  position: absolute;
+  inset: 0.26rem;
+  border-radius: 0.7rem 0.7rem 0.55rem 0.55rem;
+  border: 1px solid color-mix(in oklab, currentColor 22%, transparent);
+  pointer-events: none;
+}
+
 .tarot-mini-card.is-selected {
-  transform: scale(1.07);
-  border-color: var(--accent);
-  color: var(--accent);
-  box-shadow: 0 10px 24px color-mix(in oklab, var(--accent) 24%, transparent);
+  transform: scale(1.08);
+  background: linear-gradient(160deg, #3b1c63 0%, #6d28d9 52%, #db2777 100%);
+  border-color: #f9a8d4;
+  color: #fff3f8;
+  box-shadow: 0 12px 26px rgb(124 58 237 / 0.32);
+}
+
+.tarot-mini-card.is-selected::before {
+  border-color: rgb(255 232 214 / 0.42);
+}
+
+.tarot-mini-card.is-selected .tarot-mini-name {
+  color: #ffffff;
 }
 
 .tarot-mini-num {
@@ -3717,9 +3765,16 @@ dialog::backdrop {
 }
 
 .circle-mode-tabs {
-  align-self: flex-start;
-  flex-wrap: wrap;
-  border-radius: 1.1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  max-width: 26rem;
+  border-radius: 999px;
+}
+
+.circle-mode-tabs .circadian-pill {
+  padding-inline: 0.4rem;
+  text-align: center;
 }
 
 .circle-rooms-grid {
