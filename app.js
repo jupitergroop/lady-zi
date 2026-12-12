@@ -1274,12 +1274,25 @@ btn.append(dot, mk('span', '', t.palettes[pk] || pk));
 wrap.appendChild(btn);
 }
 }
+let onbStep = 1;
+function setOnbStep(s) {
+onbStep = Math.max(1, Math.min(3, s));
+$('onboardingForm').setAttribute('data-onb-step', String(onbStep));
+$('onbProg1').classList.toggle('is-active', onbStep >= 1);
+$('onbProg2').classList.toggle('is-active', onbStep >= 2);
+$('onbProg3').classList.toggle('is-active', onbStep >= 3);
+$('cancelOnbBtn').hidden = onbStep !== 1;
+$('onbBackBtn').hidden = onbStep === 1;
+$('onbNextBtn').hidden = onbStep === 3;
+$('onbSubmitBtn').hidden = onbStep !== 3;
+}
 function openOnboardingDialog() {
 const t = getT(), prof = activeProfile(), defC = COUNTRIES.includes(prof.country) ? prof.country : detectCountryFromTimezone();
-bindT(t, ['onbDialogTitle', 'onbDialogSub', 'onbThemeLegend', 'onbMoreSummary', 'onbEnableMysticLbl', 'onbZodiacLbl', 'onbSmartBioLbl', 'onbSmartBioHint', 'onbNameLabel', 'onbCountryLbl', 'onbAgeLbl', 'onbTraditionLbl', 'onbSupportLbl', 'onbFamilyLegend', 'onbHasPartnerLbl', 'onbHasKidsLbl', 'onbHasParentsLbl', 'onbTrackCycleLbl', 'onbFamilyHealthLbl', 'onbWorkLegend', 'onbPainLegend', 'onbRestoreLegend', 'onbSubmitBtn']);
+bindT(t, ['onbDialogTitle', 'onbDialogSub', 'onbThemeLegend', 'onbMoreSummary', 'onbNextBtn', 'onbBackBtn', 'onbEnableMysticLbl', 'onbZodiacLbl', 'onbSmartBioLbl', 'onbSmartBioHint', 'onbNameLabel', 'onbCountryLbl', 'onbAgeLbl', 'onbTraditionLbl', 'onbSupportLbl', 'onbFamilyLegend', 'onbHasPartnerLbl', 'onbHasKidsLbl', 'onbHasParentsLbl', 'onbTrackCycleLbl', 'onbFamilyHealthLbl', 'onbWorkLegend', 'onbPainLegend', 'onbRestoreLegend', 'onbSubmitBtn']);
 setTexts({ cancelOnbBtn: state.onboardingDone ? t.cancelBtn : t.onbDemoSkipBtn });
 renderOnbThemeGrid();
 clearOnbSuggestions();
+setOnbStep(1);
 $('onbSmartBioInput').value = '';
 $('onbSmartBioInput').placeholder = t.onbSmartBioPlaceholder;
 $('onbNameInput').placeholder = t.onbNamePlaceholder;
@@ -1439,8 +1452,13 @@ $('hlthCountrySelect').addEventListener('change', (e) => { const p = activeProfi
 $('hlthAgeSelect').addEventListener('change', (e) => { const p = activeProfile(); p.ageGroup = e.target.value; saveState(); renderHealthShieldSection(); });
 $('onboardingForm').addEventListener('submit', (e) => {
 e.preventDefault();
+if (onbStep < 3) {
+if (onbStep === 1 && $('onbNameInput').value.trim().length < 2) { $('onbNameInput').reportValidity(); return; }
+setOnbStep(onbStep + 1);
+return;
+}
 const nm = $('onbNameInput').value.trim();
-if (nm.length < 2) return;
+if (nm.length < 2) { setOnbStep(1); $('onbNameInput').focus(); return; }
 applyQuickOnboarding(state, {
 name: nm, country: $('onbCountrySelect').value, ageGroup: $('onbAgeSelect').value,
 tradition: $('onbTraditionSelect').value, supportMode: $('onbSupportSelect').value,
@@ -1579,8 +1597,13 @@ $('mainCanvas').setAttribute('data-mob-view', v);
 for (const el of document.querySelectorAll('[data-mob-tab]')) el.setAttribute('aria-current', String(el.getAttribute('data-mob-tab') === v));
 };
 for (const el of document.querySelectorAll('[data-mob-tab]')) el.addEventListener('click', (e) => { e.preventDefault(); setMobView(el.getAttribute('data-mob-tab')); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+click('onbNextBtn', () => {
+if (onbStep === 1 && $('onbNameInput').value.trim().length < 2) { $('onbNameInput').reportValidity(); return; }
+setOnbStep(onbStep + 1);
+});
+click('onbBackBtn', () => setOnbStep(onbStep - 1));
 click('mobShowAllBtn', () => setMobView('all'));
-for (const lk of document.querySelectorAll('#canvasJumpNav a')) lk.addEventListener('click', () => setMobView('all'));
+for (const lk of document.querySelectorAll('#canvasJumpNav a:not([data-mob-tab])')) lk.addEventListener('click', () => setMobView('all'));
 let deferredPrompt = null;
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; if ($('installDialog').open) $('installNativeBtn').hidden = false; });
 function openInstallDialog() {
@@ -1663,7 +1686,7 @@ $('circleBeaconInput').value = '';
 saveState(); renderCircleSection();
 });
 if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=8.0').then((r) => r.update()).catch(() => {}); });
+window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=9.0').then((r) => r.update()).catch(() => {}); });
 }
 renderAll();
 if (!state.onboardingDone && !window.location.search.includes('demo=1')) openOnboardingDialog();

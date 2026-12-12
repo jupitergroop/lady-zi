@@ -11,9 +11,9 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=8.0" />
-  <script src="./data.js?v=8.0" defer></script>
-  <script src="./app.js?v=8.0" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=9.0" />
+  <script src="./data.js?v=9.0" defer></script>
+  <script src="./app.js?v=9.0" defer></script>
 </head>
 <body>
   <a href="#mainCanvas" class="skip-link visually-hidden">Перейти к пространству</a>
@@ -112,11 +112,11 @@
       </div>
 
       <nav id="canvasJumpNav" class="jump-nav" aria-label="Навигация по пространству">
-        <a href="#dailyRitualSection" id="jumpRitualLink" class="jump-link">Сегодня</a>
-        <a href="#circleSection" id="jumpCircleLink" class="jump-link">Тёплый круг</a>
-        <a href="#weekSection" id="jumpWeekLink" class="jump-link">Неделя</a>
-        <a href="#contoursSection" id="jumpContoursLink" class="jump-link">Три сферы</a>
-        <a href="#healthShieldSection" id="jumpHealthLink" class="jump-link">Щит здоровья</a>
+        <a href="#dailyRitualSection" id="jumpRitualLink" class="jump-link" data-mob-tab="today" aria-current="true">Сегодня</a>
+        <a href="#circleSection" id="jumpCircleLink" class="jump-link" data-mob-tab="circle">Тёплый круг</a>
+        <a href="#weekSection" id="jumpWeekLink" class="jump-link" data-mob-tab="week">Неделя</a>
+        <a href="#contoursSection" id="jumpContoursLink" class="jump-link" data-mob-tab="balance">Три сферы</a>
+        <a href="#healthShieldSection" id="jumpHealthLink" class="jump-link" data-mob-tab="health">Щит здоровья</a>
         <a href="#strategySection" id="jumpStrategyLink" class="jump-link">Стратегия «Мы»</a>
         <a href="#radarSection" id="jumpRadarLink" class="jump-link">Подсветка связей</a>
         <a href="#bricsIndexSection" id="jumpIndexLink" class="jump-link">Индекс гармонии</a>
@@ -125,48 +125,28 @@
     </header>
 
     <main id="mainCanvas" class="canvas-main" data-mob-view="today" tabindex="-1">
-      <!-- SECTION 0: Serene 60-Second Sanctuary With Living Breathing Voice Sphere -->
+      <!-- SECTION 0: Luxury Bento Today Screen (Velvet Celestial Hero + Porcelain Daily Anchors) -->
       <section id="dailyRitualSection" class="ritual-hero-panel">
-        <div class="ritual-top-meta">
-          <div class="circadian-switch" role="group" aria-labelledby="ritualKicker">
-            <button type="button" id="ritualModeMorningBtn" class="circadian-pill" aria-pressed="true">Утро · настрой</button>
-            <button type="button" id="ritualModeEveningBtn" class="circadian-pill" aria-pressed="false">Вечер · выдох</button>
-          </div>
-          <span id="gentleDaysBadge" class="gentle-days-pill">
-            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7-4.4-7-10.2A4.3 4.3 0 0 1 9.3 6c1.5 0 2.7.8 2.7.8S13.2 6 14.7 6A4.3 4.3 0 0 1 19 10.3c0 5.8-7 10.2-7 10.2z"/></svg>
-            <span id="gentleDaysText">Бережных дней: 14</span>
-          </span>
-        </div>
-
-        <div class="ritual-hero-center">
-          <span id="ritualKicker" class="ritual-kicker-pill">Утренний настрой · 60 секунд тишины и ясности</span>
-          <h2 id="ritualTitle" class="ritual-hero-title">Зинаида, как ты чувствуешь себя сегодня?</h2>
-          <p id="ritualSub" class="ritual-hero-sub">Отметь свой ритм и волну цикла, коснись живой сферы — я сниму лишнее напряжение и соберу три спокойные опоры дня.</p>
-
-          <div class="energy-bar-group" role="group" aria-labelledby="energyLegend">
-            <span id="energyLegend" class="visually-hidden">Твоё состояние:</span>
-            <div class="energy-pills-row">
-              <button type="button" id="energyBtnLow" class="energy-pill energy-low" data-energy="low" aria-pressed="false">Мало сил · бережём меня</button>
-              <button type="button" id="energyBtnSteady" class="energy-pill energy-steady" data-energy="steady" aria-pressed="true">Ровный ритм</button>
-              <button type="button" id="energyBtnHigh" class="energy-pill energy-high" data-energy="high" aria-pressed="false">На подъёме · творю</button>
-            </div>
-          </div>
-
-          <div class="cycle-wave-bar" role="group" aria-labelledby="cycleLegend">
-            <span id="cycleLegend" class="cycle-wave-label">Волна цикла:</span>
-            <div class="cycle-pills-row">
-              <button type="button" id="cycleBtnRise" class="cycle-pill" data-cycle="rise" aria-pressed="true">Подъём</button>
-              <button type="button" id="cycleBtnPeak" class="cycle-pill" data-cycle="peak" aria-pressed="false">Расцвет</button>
-              <button type="button" id="cycleBtnSensitive" class="cycle-pill" data-cycle="sensitive" aria-pressed="false">Чуткость</button>
-              <button type="button" id="cycleBtnRest" class="cycle-pill" data-cycle="rest" aria-pressed="false">Дни тишины</button>
-            </div>
-            <button type="button" id="toggleBioModeBtn" class="bio-mode-link">Без цикла · биоритм</button>
-          </div>
-        </div>
-
         <div class="ritual-hero-grid">
-          <!-- Left Centerpiece: Apple-Health / Flo 3-Ring Harmony Halo + Luminous Breathing Sphere -->
-          <div class="ritual-orb-stage">
+          <!-- Left / Top Bento Hero: Velvet Plum-Orchid-Rose Celestial Sanctuary Card -->
+          <div class="ritual-orb-stage velvet-hero-card">
+            <div class="ritual-top-meta">
+              <div class="circadian-switch velvet-glass-switch" role="group" aria-labelledby="ritualKicker">
+                <button type="button" id="ritualModeMorningBtn" class="circadian-pill" aria-pressed="true">Утро</button>
+                <button type="button" id="ritualModeEveningBtn" class="circadian-pill" aria-pressed="false">Вечер</button>
+              </div>
+              <span id="gentleDaysBadge" class="gentle-days-pill velvet-glass-badge">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7-4.4-7-10.2A4.3 4.3 0 0 1 9.3 6c1.5 0 2.7.8 2.7.8S13.2 6 14.7 6A4.3 4.3 0 0 1 19 10.3c0 5.8-7 10.2-7 10.2z"/></svg>
+                <span id="gentleDaysText">Бережных дней: 14</span>
+              </span>
+            </div>
+
+            <div class="ritual-hero-center">
+              <span id="ritualKicker" class="ritual-kicker-pill">Утренний настрой · 60 секунд тишины</span>
+              <h2 id="ritualTitle" class="ritual-hero-title">Зинаида, как ты сегодня?</h2>
+              <p id="ritualSub" class="ritual-hero-sub">Отметь состояние и коснись сферы — соберу три бережные опоры дня.</p>
+            </div>
+
             <div id="voiceOrbWrap" class="voice-orb-wrap">
               <span class="voice-orb-halo" aria-hidden="true"></span>
               <svg id="harmonyRingsSvg" class="harmony-rings-svg" viewBox="0 0 220 220" aria-hidden="true">
@@ -186,36 +166,61 @@
                 <span id="ritualVoiceLabel" class="voice-orb-label">Выговориться · 60 сек</span>
               </button>
             </div>
-            <p id="ritualVoiceHint" class="voice-orb-hint">Коснись сферы и расскажи, что тревожит</p>
-            <button type="button" id="startBreathBtn" class="btn btn-compact btn-subtle breath-trigger-btn" aria-pressed="false">
-              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c2.5-3 5-3 7.5 0s5 3 7.5 0 3-1.5 3-1.5"/></svg>
-              <span id="startBreathLabel">Экстренный выдох · 30 сек</span>
-            </button>
 
-            <div class="ritual-triggers-bar">
-              <span id="ritualTriggersLabel" class="micro-kicker">Или выбери готовую мысль в одно касание:</span>
-              <div id="ritualTriggersWrap" class="ritual-triggers-row"></div>
+            <div class="velvet-controls-stack">
+              <div class="energy-bar-group" role="group" aria-labelledby="energyLegend">
+                <span id="energyLegend" class="visually-hidden">Твоё состояние:</span>
+                <div class="energy-pills-row velvet-energy-row">
+                  <button type="button" id="energyBtnLow" class="energy-pill energy-low" data-energy="low" aria-pressed="false">Мало сил</button>
+                  <button type="button" id="energyBtnSteady" class="energy-pill energy-steady" data-energy="steady" aria-pressed="true">Ровно</button>
+                  <button type="button" id="energyBtnHigh" class="energy-pill energy-high" data-energy="high" aria-pressed="false">На подъёме</button>
+                </div>
+              </div>
+
+              <div class="cycle-wave-bar" role="group" aria-labelledby="cycleLegend">
+                <span id="cycleLegend" class="cycle-wave-label">Волна цикла:</span>
+                <div class="cycle-pills-row">
+                  <button type="button" id="cycleBtnRise" class="cycle-pill" data-cycle="rise" aria-pressed="true">Подъём</button>
+                  <button type="button" id="cycleBtnPeak" class="cycle-pill" data-cycle="peak" aria-pressed="false">Расцвет</button>
+                  <button type="button" id="cycleBtnSensitive" class="cycle-pill" data-cycle="sensitive" aria-pressed="false">Чуткость</button>
+                  <button type="button" id="cycleBtnRest" class="cycle-pill" data-cycle="rest" aria-pressed="false">Тишина</button>
+                </div>
+                <button type="button" id="toggleBioModeBtn" class="bio-mode-link">Биоритм</button>
+              </div>
             </div>
 
-            <details id="writeInsteadDetails" class="write-instead-details">
-              <summary class="write-instead-summary">
-                <span id="writeToggleLabel">Написать текстом вместо голоса</span>
-              </summary>
-              <form id="ritualForm" class="ritual-form" action="#dailyRitualSection" method="post" aria-labelledby="ritualTitle">
-                <label id="ritualInputLabel" for="ritualInput" class="visually-hidden">Выговорись голосом или напиши за 60 секунд:</label>
-                <textarea
-                  id="ritualInput"
-                  name="ritual_dump"
-                  class="capture-textarea ritual-textarea"
-                  rows="3"
-                  maxlength="900"
-                  placeholder="Напиши всё, что крутится в голове: усталость, дети, ужин, сообщения по работе…"
-                ></textarea>
-                <button type="submit" id="ritualSubmitBtn" class="btn btn-primary btn-compact">
-                  <span id="ritualSubmitLabel">Разгрузить голову и собрать день</span>
-                </button>
-              </form>
-            </details>
+            <div class="velvet-quick-actions">
+              <p id="ritualVoiceHint" class="visually-hidden">Коснись сферы и расскажи, что тревожит</p>
+              <button type="button" id="startBreathBtn" class="btn btn-compact velvet-glass-btn" aria-pressed="false">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c2.5-3 5-3 7.5 0s5 3 7.5 0 3-1.5 3-1.5"/></svg>
+                <span id="startBreathLabel">Экстренный выдох · 30 сек</span>
+              </button>
+
+              <details id="writeInsteadDetails" class="write-instead-details">
+                <summary class="write-instead-summary velvet-glass-btn">
+                  <span id="writeToggleLabel">Написать текстом</span>
+                </summary>
+                <form id="ritualForm" class="ritual-form" action="#dailyRitualSection" method="post" aria-labelledby="ritualTitle">
+                  <label id="ritualInputLabel" for="ritualInput" class="visually-hidden">Выговорись голосом или напиши за 60 секунд:</label>
+                  <textarea
+                    id="ritualInput"
+                    name="ritual_dump"
+                    class="capture-textarea ritual-textarea"
+                    rows="3"
+                    maxlength="900"
+                    placeholder="Напиши всё, что крутится в голове: усталость, дети, ужин, сообщения по работе…"
+                  ></textarea>
+                  <button type="submit" id="ritualSubmitBtn" class="btn btn-primary btn-compact">
+                    <span id="ritualSubmitLabel">Разгрузить голову и собрать день</span>
+                  </button>
+                </form>
+              </details>
+            </div>
+
+            <div class="ritual-triggers-bar">
+              <span id="ritualTriggersLabel" class="visually-hidden">Готовая мысль в одно касание:</span>
+              <div id="ritualTriggersWrap" class="ritual-triggers-row"></div>
+            </div>
           </div>
 
           <!-- Right: Warm Porcelain Editorial Letter Card -->
@@ -1118,119 +1123,143 @@
     </div>
   </dialog>
 
-  <!-- Modal 6: 60-Second Personal Onboarding -->
-  <dialog id="onboardingDialog" closedby="any" aria-labelledby="onbDialogTitle">
-    <div class="dialog-body">
-      <div class="dialog-head">
-        <h2 id="onbDialogTitle" class="dialog-title">Настроим пространство бережно под тебя</h2>
+  <!-- Modal 6: Top-10 App 3-Step Card Onboarding Wizard (Zero Raw Checkboxes / Radios) -->
+  <dialog id="onboardingDialog" class="onb-wizard-dialog" closedby="any" aria-labelledby="onbDialogTitle">
+    <div class="dialog-body onb-wizard-body">
+      <div class="onb-wizard-top">
+        <div class="onb-progress-track" aria-hidden="true">
+          <span id="onbProg1" class="onb-prog-seg is-active"></span>
+          <span id="onbProg2" class="onb-prog-seg"></span>
+          <span id="onbProg3" class="onb-prog-seg"></span>
+        </div>
         <form method="dialog">
           <button type="submit" value="cancel" class="icon-btn" aria-label="Закрыть окно">✕</button>
         </form>
       </div>
 
-      <p id="onbDialogSub" class="pillar-desc">
-        Три коротких вопроса без таблиц — чтобы я помнила твою семью и берегла твои силы.
-      </p>
+      <div class="onb-hero-header">
+        <div class="brand-monogram onb-lotus-jewel" aria-hidden="true">
+          <svg class="brand-lotus-svg" viewBox="0 0 28 28" aria-hidden="true">
+            <path d="M14 5.5c2.4 3.2 3.4 6.5 2.4 9.7-1.1-1.9-2.4-2.8-2.4-2.8s-1.3.9-2.4 2.8c-1-3.2 0-6.5 2.4-9.7z" fill="currentColor" opacity="0.32"/>
+            <path d="M14 22.5s-7.2-3.9-7.8-9.6c-.4-3.2 1.8-5.4 4.3-5.1 1.6.2 2.8 1.3 3.5 2.5.7-1.2 1.9-2.3 3.5-2.5 2.5-.3 4.7 1.9 4.3 5.1-.6 5.7-7.8 9.6-7.8 9.6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2 id="onbDialogTitle" class="dialog-title onb-main-title">Добро пожаловать в Lady Zi</h2>
+        <p id="onbDialogSub" class="pillar-desc onb-main-sub">
+          Бережная ИИ-помощница твоего баланса, тепла семьи и здоровья.
+        </p>
+      </div>
 
-      <form id="onboardingForm" action="#dailyRitualSection" method="post" aria-labelledby="onbDialogTitle">
-        <div class="form-field">
-          <label id="onbNameLabel" for="onbNameInput">1. Как к тебе обращаться по-тёплому? *</label>
-          <input type="text" id="onbNameInput" name="first_name" class="form-input" required minlength="2" maxlength="60" autocomplete="given-name" placeholder="Например: Анна" autofocus />
+      <form id="onboardingForm" class="onb-wizard-form" data-onb-step="1" action="#dailyRitualSection" method="post" aria-labelledby="onbDialogTitle">
+        <!-- STEP 1 OF 3: Warm Name -->
+        <div class="onb-step-pane" data-step-pane="1">
+          <div class="form-field onb-name-field">
+            <label id="onbNameLabel" for="onbNameInput">Как к тебе обращаться?</label>
+            <input type="text" id="onbNameInput" name="first_name" class="form-input onb-hero-input" required minlength="2" maxlength="60" autocomplete="given-name" placeholder="Например: Анна" autofocus />
+          </div>
         </div>
 
-        <fieldset class="radio-fieldset">
-          <legend id="onbThemeLegend" class="radio-group-legend">2. Выбери атмосферу пространства (потом можно сменить в Настройках):</legend>
-          <div id="onbThemeGrid" class="onb-theme-grid"></div>
-        </fieldset>
+        <!-- STEP 2 OF 3: Spacious 2-Column Visual Atmosphere Picker -->
+        <div class="onb-step-pane" data-step-pane="2">
+          <fieldset class="radio-fieldset onb-clean-fieldset">
+            <legend id="onbThemeLegend" class="radio-group-legend">Выбери атмосферу пространства</legend>
+            <div id="onbThemeGrid" class="onb-theme-grid"></div>
+          </fieldset>
+        </div>
 
-        <fieldset class="radio-fieldset" id="onbFsFamily">
-          <legend id="onbFamilyLegend" class="radio-group-legend">3. Кто в твоей главной команде жизни?</legend>
-          <div class="radio-grid">
-            <div class="checkbox-inline-row">
-              <input type="checkbox" id="onbHasPartner" name="has_partner" value="1" checked />
-              <label id="onbHasPartnerLbl" for="onbHasPartner">Муж / партнёр</label>
-            </div>
-            <div class="checkbox-inline-row">
-              <input type="checkbox" id="onbHasKids" name="has_kids" value="1" checked />
-              <label id="onbHasKidsLbl" for="onbHasKids">Дети</label>
-            </div>
-            <div class="checkbox-inline-row">
-              <input type="checkbox" id="onbHasParents" name="has_parents" value="1" />
-              <label id="onbHasParentsLbl" for="onbHasParents">Старшие родители</label>
-            </div>
-            <div class="checkbox-inline-row">
-              <input type="checkbox" id="onbTrackCycle" name="track_cycle" value="1" checked />
-              <label id="onbTrackCycleLbl" for="onbTrackCycle">Фазы женского цикла (или биоритм без цикла)</label>
-            </div>
-          </div>
-          <div class="checkbox-inline-row">
-            <input type="checkbox" id="onbFamilyHealth" name="family_health" value="1" checked />
-            <label id="onbFamilyHealthLbl" for="onbFamilyHealth">Включить график чекапов и прививок близких (ОМС и желательно)</label>
-          </div>
-          <div class="checkbox-inline-row">
-            <input type="checkbox" id="onbEnableMystic" name="enable_mystic" value="1" checked />
-            <label id="onbEnableMysticLbl" for="onbEnableMystic">Включить ежедневный Гороскоп и Карту дня Таро (по желанию)</label>
-          </div>
-        </fieldset>
-
-        <fieldset class="radio-fieldset" id="onbFsWork">
-          <legend id="onbWorkLegend" class="radio-group-legend">4. Твой ритм занятости сейчас:</legend>
-          <div id="onbWorkContainer" class="diag-options-list"></div>
-        </fieldset>
-
-        <details class="onb-more-details">
-          <summary id="onbMoreSummary" class="onb-more-summary">Точнее: страна, чекапы ОМС, традиция и что забирает силы</summary>
-          <div class="onb-more-body">
-            <div class="smart-bio-box" id="smartBioBox">
-              <label id="onbSmartBioLbl" for="onbSmartBioInput">Опиши себя одной фразой (по желанию — анкета подсветится сама):</label>
-              <input type="text" id="onbSmartBioInput" name="smart_bio" class="form-input" maxlength="220" placeholder="Например: Казань, 44 года, муж и двое детей, пятница наш день, родители…" />
-              <p id="onbSmartBioHint" class="smart-bio-hint">Страна и программа здоровья выставлены априори по региону устройства — можно изменить любой пункт.</p>
-            </div>
-
-            <div class="form-row-2col">
-              <div class="form-field" id="onbFieldCountry">
-                <label id="onbCountryLbl" for="onbCountrySelect">Страна (определена априори)</label>
-                <select id="onbCountrySelect" name="country" class="form-select"></select>
+        <!-- STEP 3 OF 3: Tactile Tap-Tiles (Zero Raw Checkboxes or Radio Dots) -->
+        <div class="onb-step-pane" data-step-pane="3">
+          <fieldset class="radio-fieldset onb-clean-fieldset" id="onbFsFamily">
+            <legend id="onbFamilyLegend" class="radio-group-legend">Что включить в твоё пространство?</legend>
+            <div class="onb-tiles-grid">
+              <div class="checkbox-inline-row">
+                <input type="checkbox" id="onbHasPartner" name="has_partner" value="1" checked />
+                <label id="onbHasPartnerLbl" for="onbHasPartner">Муж / партнёр</label>
               </div>
-              <div class="form-field" id="onbFieldAge">
-                <label id="onbAgeLbl" for="onbAgeSelect">Возрастное окно (для скринингов)</label>
-                <select id="onbAgeSelect" name="age_group" class="form-select"></select>
+              <div class="checkbox-inline-row">
+                <input type="checkbox" id="onbHasKids" name="has_kids" value="1" checked />
+                <label id="onbHasKidsLbl" for="onbHasKids">Дети</label>
+              </div>
+              <div class="checkbox-inline-row">
+                <input type="checkbox" id="onbHasParents" name="has_parents" value="1" />
+                <label id="onbHasParentsLbl" for="onbHasParents">Старшие родители</label>
+              </div>
+              <div class="checkbox-inline-row">
+                <input type="checkbox" id="onbTrackCycle" name="track_cycle" value="1" checked />
+                <label id="onbTrackCycleLbl" for="onbTrackCycle">Женский цикл</label>
+              </div>
+              <div class="checkbox-inline-row">
+                <input type="checkbox" id="onbFamilyHealth" name="family_health" value="1" checked />
+                <label id="onbFamilyHealthLbl" for="onbFamilyHealth">Чекапы семьи (ОМС)</label>
+              </div>
+              <div class="checkbox-inline-row">
+                <input type="checkbox" id="onbEnableMystic" name="enable_mystic" value="1" checked />
+                <label id="onbEnableMysticLbl" for="onbEnableMystic">Гороскоп и Таро</label>
               </div>
             </div>
+          </fieldset>
 
-            <div class="form-row-2col">
-              <div class="form-field" id="onbFieldTradition">
-                <label id="onbTraditionLbl" for="onbTraditionSelect">Традиция тишины и дня семьи</label>
-                <select id="onbTraditionSelect" name="tradition" class="form-select"></select>
+          <fieldset class="radio-fieldset onb-clean-fieldset" id="onbFsWork">
+            <legend id="onbWorkLegend" class="radio-group-legend">Твой основной ритм сейчас</legend>
+            <div id="onbWorkContainer" class="onb-work-tiles"></div>
+          </fieldset>
+
+          <details class="onb-more-details">
+            <summary id="onbMoreSummary" class="onb-more-summary">Страна, ОМС и знак Зодиака</summary>
+            <div class="onb-more-body">
+              <div class="smart-bio-box" id="smartBioBox">
+                <label id="onbSmartBioLbl" for="onbSmartBioInput">Опиши себя одной фразой (по желанию):</label>
+                <input type="text" id="onbSmartBioInput" name="smart_bio" class="form-input" maxlength="220" placeholder="Например: Казань, 44 года, муж и двое детей…" />
+                <p id="onbSmartBioHint" class="smart-bio-hint">Страна и программа здоровья выставлены априори по региону устройства.</p>
               </div>
-              <div class="form-field" id="onbFieldSupport">
-                <label id="onbSupportLbl" for="onbSupportSelect">На кого опираешься в быту</label>
-                <select id="onbSupportSelect" name="support_mode" class="form-select"></select>
+
+              <div class="form-row-2col">
+                <div class="form-field" id="onbFieldCountry">
+                  <label id="onbCountryLbl" for="onbCountrySelect">Страна</label>
+                  <select id="onbCountrySelect" name="country" class="form-select"></select>
+                </div>
+                <div class="form-field" id="onbFieldAge">
+                  <label id="onbAgeLbl" for="onbAgeSelect">Возрастное окно</label>
+                  <select id="onbAgeSelect" name="age_group" class="form-select"></select>
+                </div>
               </div>
+
+              <div class="form-row-2col">
+                <div class="form-field" id="onbFieldTradition">
+                  <label id="onbTraditionLbl" for="onbTraditionSelect">Традиция семьи</label>
+                  <select id="onbTraditionSelect" name="tradition" class="form-select"></select>
+                </div>
+                <div class="form-field" id="onbFieldSupport">
+                  <label id="onbSupportLbl" for="onbSupportSelect">Опора в быту</label>
+                  <select id="onbSupportSelect" name="support_mode" class="form-select"></select>
+                </div>
+              </div>
+
+              <div class="form-row-2col">
+                <div class="form-field">
+                  <label id="onbZodiacLbl" for="onbZodiacSelect">Знак Зодиака</label>
+                  <select id="onbZodiacSelect" name="zodiac_sign" class="form-select"></select>
+                </div>
+              </div>
+
+              <fieldset class="radio-fieldset onb-clean-fieldset">
+                <legend id="onbPainLegend" class="radio-group-legend">Что чаще забирает силы?</legend>
+                <div id="onbPainContainer" class="diag-options-list"></div>
+              </fieldset>
+
+              <fieldset class="radio-fieldset onb-clean-fieldset">
+                <legend id="onbRestoreLegend" class="radio-group-legend">Что возвращает силы за 15 минут?</legend>
+                <div id="onbRestoreContainer" class="diag-options-list"></div>
+              </fieldset>
             </div>
+          </details>
+        </div>
 
-            <div class="form-row-2col">
-              <div class="form-field">
-                <label id="onbZodiacLbl" for="onbZodiacSelect">Знак Зодиака (по желанию)</label>
-                <select id="onbZodiacSelect" name="zodiac_sign" class="form-select"></select>
-              </div>
-            </div>
-
-            <fieldset class="radio-fieldset">
-              <legend id="onbPainLegend" class="radio-group-legend">Что сейчас сильнее всего забирает силы?</legend>
-              <div id="onbPainContainer" class="diag-options-list"></div>
-            </fieldset>
-
-            <fieldset class="radio-fieldset">
-              <legend id="onbRestoreLegend" class="radio-group-legend">Что возвращает тебе силы за 15 минут?</legend>
-              <div id="onbRestoreContainer" class="diag-options-list"></div>
-            </fieldset>
-          </div>
-        </details>
-
-        <div class="dialog-footer dialog-footer-split">
-          <button type="button" id="cancelOnbBtn" class="btn btn-subtle">Посмотреть готовый пример</button>
-          <button type="submit" id="onbSubmitBtn" class="btn btn-primary">Собрать моё пространство</button>
+        <div class="dialog-footer dialog-footer-split onb-wizard-footer">
+          <button type="button" id="cancelOnbBtn" class="btn btn-subtle">Готовый пример</button>
+          <button type="button" id="onbBackBtn" class="btn btn-subtle" hidden>Назад</button>
+          <button type="button" id="onbNextBtn" class="btn btn-primary">Далее</button>
+          <button type="submit" id="onbSubmitBtn" class="btn btn-primary" hidden>Открыть мой день</button>
         </div>
       </form>
     </div>
