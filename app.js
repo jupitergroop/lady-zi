@@ -569,7 +569,7 @@ if (raw.activeProfileId && presets[raw.activeProfileId]) b.activeProfileId = raw
 b.onboardingDone = Boolean(raw.onboardingDone);
 if (raw.subscription && typeof raw.subscription === 'object') b.subscription = { trialActive: Boolean(raw.subscription.trialActive), plan: raw.subscription.plan === 'monthly' ? 'monthly' : 'yearly', activatedAt: String(raw.subscription.activatedAt || '').slice(0, 24) };
 if (raw.diagAnswers && typeof raw.diagAnswers === 'object') for (const qk of QUIZ_KEYS) { const v = Number(raw.diagAnswers[qk]); if (v >= 1 && v <= 4) b.diagAnswers[qk] = Math.round(v); }
-if (raw.circle && typeof raw.circle === 'object') b.circle = { maskIdx: Math.max(0, Number(raw.circle.maskIdx) || 0) % 8, mode: ['rooms', 'pair', 'beacon'].includes(raw.circle.mode) ? raw.circle.mode : 'rooms', roomId: String(raw.circle.roomId || 'overload').slice(0, 24), pairIdx: Math.max(1, Number(raw.circle.pairIdx) || 1) % 7 || 1, turnCount: Math.max(0, Number(raw.circle.turnCount) || 0), hugs: typeof raw.circle.hugs === 'object' && raw.circle.hugs ? raw.circle.hugs : {}, votes: typeof raw.circle.votes === 'object' && raw.circle.votes ? raw.circle.votes : {}, hiddenMsgs: typeof raw.circle.hiddenMsgs === 'object' && raw.circle.hiddenMsgs ? raw.circle.hiddenMsgs : {}, posts: typeof raw.circle.posts === 'object' && raw.circle.posts ? raw.circle.posts : {}, beacons: Array.isArray(raw.circle.beacons) ? raw.circle.beacons.slice(0, 20) : [] };
+if (raw.circle && typeof raw.circle === 'object') b.circle = { maskIdx: Math.max(0, Number(raw.circle.maskIdx) || 0) % 8, mode: ['rooms', 'pair', 'beacon'].includes(raw.circle.mode) ? raw.circle.mode : 'rooms', roomId: String(raw.circle.roomId || 'overload').slice(0, 24), pairIdx: Math.max(1, Number(raw.circle.pairIdx) || 1) % 7 || 1, turnCount: Math.max(0, Number(raw.circle.turnCount) || 0), hugs: typeof raw.circle.hugs === 'object' && raw.circle.hugs ? raw.circle.hugs : {}, votes: typeof raw.circle.votes === 'object' && raw.circle.votes ? raw.circle.votes : {}, hiddenMsgs: typeof raw.circle.hiddenMsgs === 'object' && raw.circle.hiddenMsgs ? raw.circle.hiddenMsgs : {}, blockedAuthors: typeof raw.circle.blockedAuthors === 'object' && raw.circle.blockedAuthors ? raw.circle.blockedAuthors : {}, posts: typeof raw.circle.posts === 'object' && raw.circle.posts ? raw.circle.posts : {}, beacons: Array.isArray(raw.circle.beacons) ? raw.circle.beacons.slice(0, 20) : [] };
 if (raw.profiles && typeof raw.profiles === 'object') { for (const k of Object.keys(presets)) if (raw.profiles[k]) b.profiles[k] = sanitizeProfileData(raw.profiles[k], presets[k]); return b; }
 if (Array.isArray(raw.items)) { b.profiles[b.activeProfileId] = sanitizeProfileData(raw, presets[b.activeProfileId]); return b; }
 return null;
@@ -1285,6 +1285,7 @@ state.circle = { cid: uid('cl'), maskIdx: 0, mode: 'rooms', roomId: prof.hasPart
 if (!state.circle.cid) state.circle.cid = uid('cl');
 if (!state.circle.votes) state.circle.votes = {};
 if (!state.circle.hiddenMsgs) state.circle.hiddenMsgs = {};
+if (!state.circle.blockedAuthors) state.circle.blockedAuthors = {};
 return state.circle;
 }
 const circleTopicOf = (cs, roomId) => (cs.mode === 'beacon' ? 'beacons' : cs.mode === 'pair' ? `pr_${roomId}_${(cs.pairIdx || 1) % 4}` : `rm_${roomId}`);
@@ -1431,7 +1432,7 @@ const baseMsgs = isPair
 ? [{ id: 'bc_welcome', author: t.circleModeratorTag, text: room.psychReply, hugs: 5, psych: true }]
 : [...room.msgs, { id: `${room.id}_psy0`, author: t.circleModeratorTag, text: room.psychReply, hugs: 6, psych: true }];
 const remoteMsgs = isBeacon ? [] : (livePosts[topic] || []);
-const allMsgs = [...baseMsgs, ...remoteMsgs, ...(cs.posts[threadKey] || [])].filter((m) => !cs.hiddenMsgs[m.id]);
+const allMsgs = [...baseMsgs, ...remoteMsgs, ...(cs.posts[threadKey] || [])].filter((m) => !cs.hiddenMsgs[m.id] && !(m.author && !m.mine && !m.psych && cs.blockedAuthors[m.author]));
 const mWrap = $('circleMessagesList'); mWrap.replaceChildren();
 let lastPsychIdx = -1;
 allMsgs.forEach((m, idx) => { if (m.psych) lastPsychIdx = idx; });
@@ -1446,12 +1447,17 @@ if (!m.mine && !m.psych) {
 actGrp.appendChild(mkBtn('circle-report-btn', t.circleReportBtn, () => {
 cs.hiddenMsgs[m.id] = true; saveState(); renderCircleSection(); announceStatus((tr) => tr.circleReportedNote);
 }));
+if (m.author) {
+actGrp.appendChild(mkBtn('circle-report-btn', t.circleBlockBtn, () => {
+cs.blockedAuthors[m.author] = true; saveState(); renderCircleSection(); announceStatus((tr) => tr.circleBlockedNote);
+}));
+}
 }
 meta.append(mk('span', 'circle-msg-author', m.psych ? t.circleModeratorTag : m.mine ? myMask : m.author), actGrp);
 card.append(meta, mk('p', 'circle-msg-text', m.text));
 if (m.psych && idx === lastPsychIdx) {
-const qRow = mk('div', 'psych-quick-chips');
-for (const qr of fd.quickReplies) qRow.appendChild(mkBtn('psych-chip-btn', qr, () => submitCircleText(qr)));
+const qRow = mk('div', 'psych-quick-chips'), roomChips = fd.quickRepliesByRoom?.[room.id] || fd.quickReplies;
+for (const qr of roomChips) qRow.appendChild(mkBtn('psych-chip-btn', qr, () => submitCircleText(qr)));
 card.appendChild(qRow);
 }
 mWrap.appendChild(card);
@@ -2057,14 +2063,15 @@ click('storyNextBtn', () => renderStorySlide(activeStoryIdx + 1));
 function buildDoctorSummaryLines() {
 const t = getT(), fd = getFloUpgradeData(state.lang), prof = activeProfile();
 const bs = fd.bodyStages.find((b) => b.id === prof.bodyStage) || fd.bodyStages[0];
+const ch = fd.lifeChapters.find((c) => c.id === prof.lifeChapter) || fd.lifeChapters[0];
 const ci = prof.checkin || {}, syms = fd.symptoms.filter((s) => (ci.symptoms || []).includes(s.id)).map((s) => s.label);
 const sl = fd.sleepOpts.find((s) => s.id === ci.sleep)?.label || '7–8 ч';
 const cards = buildFamilyHealthCards(prof, state.lang);
 return [
-[`${t.onbAgeLbl}: ${t.ageGroups[prof.ageGroup] || prof.ageGroup}`, `${bs.title} · ${t.countries[prof.country] || prof.country}`],
+[`${t.onbAgeLbl}: ${t.ageGroups[prof.ageGroup] || prof.ageGroup}`, `${bs.title} · ${ch.title} · ${t.countries[prof.country] || prof.country}`],
 [t.checkinSymLegend, `${syms.length ? syms.join(', ') : '—'} · ${t.checkinSleepLbl} ${sl} · ${t.checkinWaterLbl} ${ci.water ?? 5}/8`],
 [t.healthShieldTitle, cards.map((c) => `${c.done ? '✓' : '•'} ${c.title}: ${c.freeText}`).join('\n')],
-['3 ?', fd.doctorQs.map((q, i) => `${i + 1}. ${q}`).join('\n')]
+[t.doctorQsHeading, fd.doctorQs.map((q, i) => `${i + 1}. ${q}`).join('\n')]
 ];
 }
 function openDoctorDialog() {
@@ -2087,6 +2094,26 @@ click('doctorPrintBtn', () => { $('doctorDialog').close(); window.print(); });
 
 let pinMode = 'setup';
 const readPin = () => { try { return localStorage.getItem(PIN_KEY) || ''; } catch (_) { return ''; } };
+function syncPinDots() {
+const len = $('pinCodeInput').value.length;
+$('pinDotsRow').querySelectorAll('.pin-dot').forEach((d, idx) => d.classList.toggle('is-filled', idx < len));
+}
+function pushPinDigit(dg) {
+const inp = $('pinCodeInput');
+$('pinErrorText').hidden = true;
+if (dg === 'back') inp.value = inp.value.slice(0, -1);
+else if (inp.value.length < 4) inp.value += dg;
+syncPinDots();
+if (inp.value.length === 4 && pinMode === 'unlock') $('pinForm').requestSubmit();
+}
+function renderPinKeypad() {
+const pad = $('pinKeypadGrid');
+if (pad.childElementCount) return;
+for (const k of ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'back']) {
+if (!k) { pad.appendChild(mk('span', 'pin-key-spacer')); continue; }
+pad.appendChild(mkBtn('pin-key-btn', k === 'back' ? '⌫' : k, () => pushPinDigit(k), k === 'back' ? 'Backspace' : k));
+}
+}
 function openPinDialog(mode = 'setup') {
 const t = getT(), dlg = $('pinDialog'), hasPin = Boolean(readPin());
 pinMode = mode;
@@ -2097,6 +2124,8 @@ $('pinDisableBtn').hidden = isUnlock || !hasPin;
 $('pinResetBtn').hidden = !isUnlock;
 $('pinErrorText').hidden = true;
 $('pinCodeInput').value = '';
+renderPinKeypad();
+syncPinDots();
 bindT(t, ['pinDialogSub', 'pinInputLbl', 'pinDisableBtn', 'pinResetBtn']);
 setTexts({
 pinDialogTitle: isUnlock ? t.pinDialogUnlockTitle : t.pinDialogSetupTitle,
@@ -2104,6 +2133,11 @@ pinSubmitBtn: isUnlock ? t.pinUnlockBtn : t.pinSaveBtn
 });
 if (!dlg.open) dlg.showModal();
 }
+document.addEventListener('keydown', (e) => {
+if (!$('pinDialog').open) return;
+if (/^\d$/.test(e.key)) { e.preventDefault(); pushPinDigit(e.key); }
+else if (e.key === 'Backspace') { e.preventDefault(); pushPinDigit('back'); }
+});
 $('pinDialog').addEventListener('cancel', (e) => { if (pinMode === 'unlock') e.preventDefault(); });
 click('openPinBtn', () => openPinDialog('setup'));
 click('pinDisableBtn', () => { try { localStorage.removeItem(PIN_KEY); } catch (_) {} $('pinDialog').close(); });
@@ -2111,10 +2145,10 @@ click('pinResetBtn', () => { try { localStorage.removeItem(PIN_KEY); } catch (_)
 $('pinForm').addEventListener('submit', (e) => {
 e.preventDefault();
 const code = $('pinCodeInput').value.trim(), saved = readPin();
-if (!/^\d{4}$/.test(code)) { $('pinCodeInput').reportValidity(); return; }
+if (!/^\d{4}$/.test(code)) { $('pinErrorText').hidden = false; $('pinErrorText').textContent = getT().pinWrongMsg; return; }
 if (pinMode === 'unlock') {
 if (code === saved) { pinMode = 'setup'; $('pinDialog').setAttribute('closedby', 'any'); $('pinDialog').close(); }
-else { $('pinErrorText').hidden = false; $('pinErrorText').textContent = getT().pinWrongMsg; $('pinCodeInput').value = ''; }
+else { $('pinErrorText').hidden = false; $('pinErrorText').textContent = getT().pinWrongMsg; $('pinCodeInput').value = ''; syncPinDots(); }
 return;
 }
 try { localStorage.setItem(PIN_KEY, code); } catch (_) {}
@@ -2122,7 +2156,7 @@ $('pinDialog').close();
 });
 
 if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=11.0').then((r) => r.update()).catch(() => {}); });
+window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=11.1').then((r) => r.update()).catch(() => {}); });
 }
 renderAll();
 const urlParams = new URLSearchParams(window.location.search);

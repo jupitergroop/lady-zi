@@ -11,9 +11,9 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=11.0" />
-  <script src="./data.js?v=11.0" defer></script>
-  <script src="./app.js?v=11.0" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=11.1" />
+  <script src="./data.js?v=11.1" defer></script>
+  <script src="./app.js?v=11.1" defer></script>
 </head>
 <body>
   <a href="#mainCanvas" class="skip-link visually-hidden">Перейти к пространству</a>
@@ -1615,7 +1615,14 @@
       <form id="pinForm" action="#dailyRitualSection" method="post" aria-labelledby="pinDialogTitle">
         <div class="form-field onb-name-field">
           <label id="pinInputLbl" for="pinCodeInput">4 цифры кода:</label>
-          <input type="password" id="pinCodeInput" class="form-input onb-hero-input pin-hero-input" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="off" placeholder="••••" required />
+          <div id="pinDotsRow" class="pin-dots-row" aria-hidden="true">
+            <span class="pin-dot"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-dot"></span>
+          </div>
+          <input type="password" id="pinCodeInput" class="visually-hidden" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="off" required />
+          <div id="pinKeypadGrid" class="pin-keypad-grid"></div>
         </div>
         <p id="pinErrorText" class="pin-error-text" role="alert" hidden></p>
         <div class="dialog-footer">
