@@ -31,346 +31,354 @@
   const I18N = {
     ru: {
       appName: 'Lady Zi',
-      headerBadge: 'ИИ-помощница женского баланса · Единое полотно',
-      headerSubtitle: 'Ритуал за 60 сек · Я · Семья · Дело — всё связано и подсвечено (автор: Зинаида Юпитер, DBA)',
-      onbHeaderBtn: '✨ Под себя (60 сек)',
-      paywallBtnFree: '7 дней бесплатно · 149 ₽',
-      paywallBtnActive: 'Plus активен ✓',
+      headerBadge: 'Бережный баланс женщины и семьи',
+      headerSubtitle: 'Я · Семья · Дело — в едином живом ритме (автор: Зинаида Юпитер, DBA)',
+      menuBtnLabel: 'Меню',
+      onbHeaderBtn: 'Настроить под себя',
+      paywallBtnFree: 'Plus · 7 дней 0 ₽',
+      paywallBtnActive: 'Plus активен',
       profileBtnPrefix: 'Профиль:',
-      addBtnLabel: 'Добавить шаг',
+      addBtnLabel: 'Шаг',
       advisorBtnLabel: 'Индекс БРИКС',
-      bricsBtnLabel: 'Паспорт / QR',
-      brandbookBtnLabel: '🎨 Брендбук',
-      langSwitchTo: 'EN',
-      palettes: { rose: '🌸 Пион', sage: '🌿 Шалфей', lavender: '🪻 Лаванда' },
-      themeSwitchDark: 'Тёмная тема',
-      themeSwitchLight: 'Светлая тема',
+      bricsBtnLabel: 'Паспорт и QR',
+      brandbookBtnLabel: 'Брендбук',
+      langSwitchTo: 'English',
+      palettes: { rose: 'Палитра: Пион', sage: 'Палитра: Шалфей', lavender: 'Палитра: Лаванда' },
+      themeSwitchDark: 'Ночная тема',
+      themeSwitchLight: 'Дневная тема',
 
-      jumpNavLabel: 'Быстрый переход по полотну',
-      jumpRitual: '🌸 Сегодня (60 сек)',
-      jumpRadar: '🔆 Радар',
-      jumpStrategy: '🧭 Стратегия',
-      jumpWeek: '🗓 Неделя',
-      jumpContours: '🏛 3 контура',
-      jumpGrants: '🎯 Гранты',
-      jumpIndex: '📊 Индекс',
+      jumpNavLabel: 'Навигация по пространству',
+      jumpRitual: 'Сегодня',
+      jumpWeek: 'Неделя',
+      jumpContours: 'Три сферы',
+      jumpStrategy: 'Стратегия «Мы»',
+      jumpRadar: 'Подсветка связей',
+      jumpGrants: 'Окна БРИКС+',
+      jumpIndex: 'Индекс гармонии',
 
-      mobNavAria: 'Мобильная панель',
+      mobNavAria: 'Быстрый доступ',
       mobNavRitual: 'Сегодня',
       mobNavWeek: 'Неделя',
       mobNavContours: 'Баланс',
       mobNavPlusFree: 'Plus · 149 ₽',
-      mobNavPlusActive: 'Plus ✓',
+      mobNavPlusActive: 'Plus',
 
-      ritualKicker: '🌸 Бережный ИИ-ритуал женщины · 60 секунд без таблиц и чувства вины',
-      ritualGreeting: (firstName) => `${firstName}, как твой ресурс сегодня?`,
-      ritualSub: 'Отметь энергию в 1 тап и выговорись голосом — Lady Zi снимет тревогу, выделит 3 посильных шага и подготовит тёплую карточку близким без упрёков.',
-      energyLegend: 'Энергия сегодня:',
-      energyLow: '🕯 Мало сил · Бережём меня',
-      energySteady: '🌿 Ровный ритм · В балансе',
-      energyHigh: '✨ На подъёме · Творю',
+      ritualKicker: 'Ежедневный ритуал · 60 секунд тишины и ясности',
+      ritualGreeting: (firstName) => `${firstName}, как ты чувствуешь себя сегодня?`,
+      ritualSub: 'Отметь свой ритм и коснись живой сферы голоса — я сниму лишнее напряжение и соберу три спокойные опоры дня.',
+      energyLegend: 'Твоё состояние:',
+      energyLow: 'Мало сил · бережём меня',
+      energySteady: 'Ровный ритм',
+      energyHigh: 'На подъёме · творю',
 
-      ritualTriggersLabel: 'Быстрый старт в 1 тап:',
+      ritualTriggersLabel: 'Или выбери готовую мысль в одно касание:',
       ritualTriggers: [
-        { label: '💭 Всё в голове, устала', text: 'Устала держать всё в голове одна: ужин, школа детей и рабочие чаты — нужен спокойный вечер' },
-        { label: '🎒 Тревожно за детей', text: 'В школьном чате суета про уроки и субботу 18:30; хочу поддержать детей тепло без пиления' },
-        { label: '⚡ Работа и дом столкнулись', text: 'В четверг в 15:30 рабочий звонок поверх семейного дела; нужно развести график и попросить мужа помочь с ужином' }
+        { label: 'Всё держу в голове, устала', text: 'Устала держать всё в голове одна: ужин, школа детей и рабочие чаты — нужен спокойный вечер' },
+        { label: 'Тревожно за детей и уроки', text: 'В школьном чате суета про уроки и субботу 18:30; хочу поддержать детей тепло без пиления' },
+        { label: 'Работа и дом столкнулись', text: 'В четверг в 15:30 рабочий звонок поверх семейного дела; нужно развести график и попросить мужа помочь с ужином' }
       ],
-      ritualInputLabel: 'Выговорись голосом или текстом за 60 секунд:',
-      ritualPlaceholder: 'Нажми микрофон или напиши, что тревожит: усталость, дети, ужин, работа…',
-      ritualVoiceBtn: 'Выговориться голосом (60 сек)',
+      writeToggleLabel: 'Написать текстом вместо голоса',
+      ritualInputLabel: 'Выговорись голосом или напиши за 60 секунд:',
+      ritualPlaceholder: 'Напиши всё, что крутится в голове: усталость, дети, ужин, сообщения по работе…',
+      ritualVoiceBtn: 'Выговориться · 60 сек',
       ritualVoiceListening: 'Слушаю бережно… говори',
-      ritualSubmitBtn: '✨ Снять перегруз и разложить день',
-      ritualCoachBadgeLow: '🕯 Режим бережной защиты ресурса',
-      ritualCoachBadgeSteady: '🌿 Режим спокойного женского ритма',
-      ritualCoachBadgeHigh: '✨ Режим созидания без выгорания',
-      ritualFocusTitles: { self: '1. Для себя (Я)', family: '2. Тепло дома (Мы)', work: '3. В деле (с ИИ)' },
-      ritualSosBtn: '❤️ Тёплая карточка мужу в 1 тап',
-      ritualPersonalizeBtn: '✨ Настроить под мою семью',
+      ritualVoiceHint: 'Коснись сферы и расскажи, что тревожит',
+      ritualSubmitBtn: 'Разгрузить голову и собрать день',
+      ritualCoachBadgeLow: 'Бережная защита твоего ресурса',
+      ritualCoachBadgeSteady: 'Спокойный устойчивый ритм',
+      ritualCoachBadgeHigh: 'Созидание без выгорания',
+      ritualFocusTitles: { self: 'Для себя · Я', family: 'Тепло дома · Мы', work: 'В деле · с ИИ' },
+      ritualSosBtn: 'Тёплая весточка мужу',
+      ritualPersonalizeBtn: 'Настроить под мою семью',
 
       coachDefaults: {
         low: {
-          empathy: 'выдохни бережно — ты не обязана тащить всё одна. Главная задача дня — сберечь сон и тепло: быт делим с близкими, рутину отдаём ИИ.',
-          self: '25 минут тишины с чаем без телефона и сон на 45 минут раньше.',
-          family: 'Отправить мужу тёплую карточку в 1 тап про помощь с ужином и тихий вечер вдвоём.',
-          work: 'Оставить 1 главный вопрос дня, а черновики и сводки поручить ИИ.'
+          empathy: 'выдохни бережно — сегодня ты не обязана тащить всё одна. Главная задача дня — сберечь твой сон и тепло: быт делим с близкими, а рутину отдаём ИИ.',
+          self: '25 минут тишины с тёплым чаем без телефона и сон на 45 минут раньше.',
+          family: 'Отправить мужу тёплую просьбу подхватить ужин и побыть вечером в тишине вдвоём.',
+          work: 'Оставить одно главное решение дня, а черновики и сводки поручить ИИ.'
         },
         steady: {
-          empathy: 'ты в устойчивом ритме. Держим фокус всего на трёх спокойных опорах дня — остальное бережно собрано на полотне.',
-          self: 'Защитить личный час восстановления (прогулка, книга или тишина).',
-          family: 'Тёплый вечерний контакт с мужем и детьми без бытовых споров.',
-          work: 'Закрыть ключевой шаг недели и в 1 клик развести накладки с семьёй.'
+          empathy: 'ты в хорошем, устойчивом ритме. Держим фокус всего на трёх спокойных опорах дня — всё остальное бережно сохранено на полотне.',
+          self: 'Защитить личный час восстановления — прогулка, книга или тишина.',
+          family: 'Один тёплый вечерний разговор с близкими без обсуждения бытовых мелочей.',
+          work: 'Закрыть ключевой шаг недели и в одно касание развести накладки с семьёй.'
         },
         high: {
-          empathy: 'прекрасный подъём энергии! Направь волну в главный проект или творчество, сохранив вечерний берег для семьи.',
-          self: 'Зафиксировать свежую идею или шаг личного роста на пике вдохновения.',
-          family: 'Поделиться радостью дня за семейным ужином и запланировать общий выходной.',
-          work: 'Сделать смелый шаг (запуск, партнёрство, грант), делегировав рутину ИИ.'
+          empathy: 'прекрасная светлая энергия. Направь эту волну в главный проект или творчество, сохранив уютный вечерний берег для семьи.',
+          self: 'Записать свежую идею или шаг личного развития на волне вдохновения.',
+          family: 'Поделиться радостью дня за семейным ужином и наметить общий выходной.',
+          work: 'Сделать смелый шаг в проекте или партнёрстве, делегировав подготовку ИИ.'
         }
       },
 
-      viralBarTitle: '💌 Тёплые карточки близким и подруге в 1 тап (WhatsApp / Telegram):',
+      viralBarTitle: 'Тёплые карточки близким и подруге в одно касание',
       viralCards: [
-        { id: 'sos_husband', badge: '❤️ Мужу · Без ссор', title: '«Мне сегодня нужна опора и тёплый вечер»', scenario: 'sos_husband', task: 'Подхватить сегодня ужин и подарить 20 минут тихого тёплого вечера вдвоём' },
-        { id: 'weekend_sync', badge: '🤝 Мужу · Выходные', title: '«Сверим планы семьи за 10 минут за чаем»', scenario: 'partner', task: '10 минут за чаем: выберем общую радость на выходные и распределим дела' },
-        { id: 'kid_warmth', badge: '💛 Ребёнку · Опора', title: '«Тёплое слово любви без пиления за уроки»', scenario: 'kids', task: 'Я рядом и очень верю в тебя — вечером просто обнимемся и поговорим по душам' },
-        { id: 'friend_gift', badge: '🌸 Подруге · Подарок', title: '«Дарю 7 дней ИИ-помощницы женского баланса»', scenario: 'friend_gift', task: '60-секундная разгрузка головы, баланс семьи и тёплые карточки мужу в Lady Zi' }
+        { id: 'sos_husband', badge: 'Мужу · без упрёков', title: '«Мне сегодня нужна опора и тихий вечер»', scenario: 'sos_husband', task: 'Подхватить сегодня ужин и подарить 20 минут тихого тёплого вечера вдвоём' },
+        { id: 'weekend_sync', badge: 'Мужу · выходные', title: '«Сверим планы семьи за 10 минут за чаем»', scenario: 'partner', task: '10 минут за чаем: выберем общую радость на выходные и спокойно разделим дела' },
+        { id: 'kid_warmth', badge: 'Ребёнку · любовь', title: '«Тёплое слово опоры без разговоров про уроки»', scenario: 'kids', task: 'Я рядом и очень верю в тебя — вечером просто обнимемся и поговорим по душам' },
+        { id: 'friend_gift', badge: 'Подруге · подарок', title: '«Дарю 7 дней бережной ИИ-помощницы Lady Zi»', scenario: 'friend_gift', task: '60-секундная разгрузка головы, баланс семьи и тёплые карточки мужу в Lady Zi' }
       ],
 
-      onbDialogTitle: '✨ Настроим Lady Zi под тебя за 60 секунд',
-      onbDialogSub: 'Ответь на 3 коротких вопроса — без скучных таблиц ИИ-помощница запомнит состав семьи и защитит твой ресурс.',
-      onbNameLabel: '1. Как к тебе обращаться? *',
+      drawerStrategySummary: 'Стратегия семьи «Мы» (1–3–5 лет) и радар подсветки связей',
+      drawerStrategyHint: 'Раскрыть 4 опоры семьи, светофор 12 сфер и разбор переписок из чатов',
+      drawerBricsSummary: 'Трек женщины-лидера БРИКС+: Индекс гармонии и окна возможностей',
+      drawerBricsHint: 'Пятилучевая диагностика ИИ-зрелости, аудит недели и международные конкурсы',
+
+      onbDialogTitle: 'Настроим пространство бережно под тебя',
+      onbDialogSub: 'Три коротких вопроса без таблиц — чтобы я помнила твою семью и берегла твои силы.',
+      onbNameLabel: '1. Как к тебе обращаться по-тёплому? *',
       onbNamePlaceholder: 'Например: Анна',
       onbFamilyLegend: '2. Кто в твоей главной команде жизни?',
-      onbHasPartnerLbl: '🤝 Муж / партнёр',
-      onbHasKidsLbl: '🎓 Дети',
-      onbHasParentsLbl: '🤍 Старшие родители',
-      onbModeBusinessLbl: '🚀 Веду свой бизнес / проект',
+      onbHasPartnerLbl: 'Муж / партнёр',
+      onbHasKidsLbl: 'Дети',
+      onbHasParentsLbl: 'Старшие родители',
+      onbModeBusinessLbl: 'Веду свой бизнес или проект',
       onbPainLegend: '3. Что сейчас сильнее всего забирает силы?',
       onbPains: [
-        { val: 'overload', label: '💭 Держу 100 дел в голове — устала тащить всё сама' },
-        { val: 'noself', label: '🕯 На всех хватает, а на себя и сон — ноль времени' },
-        { val: 'clashes', label: '⚡ Работа и дом сталкиваются, вечером чувство вины' },
-        { val: 'couple', label: '❤️ Хочется больше помощи от мужа без бытовых ссор' }
+        { val: 'overload', label: 'Держу сто дел в голове — устала контролировать всё сама' },
+        { val: 'noself', label: 'На всех хватает, а на себя, сон и тишину — ноль времени' },
+        { val: 'clashes', label: 'Работа и дом сталкиваются, вечером накрывает чувство вины' },
+        { val: 'couple', label: 'Хочется больше тёплой помощи от мужа без бытовых споров' }
       ],
-      onbSubmitBtn: '✨ Собрать моё пространство',
-      onbDoneBanner: (name) => `Готово, ${name}! Пространство настроено под твою семью.`,
+      onbSubmitBtn: 'Собрать моё пространство',
+      onbDoneBanner: (name) => `Пространство бережно настроено под тебя, ${name}.`,
 
-      paywallDialogTitle: '💎 Lady Zi Plus — твоя личная ИИ-хранительница баланса',
-      paywallDialogSub: 'Дешевле одной чашки кофе в месяц: снимает тревогу за 60 секунд и освобождает до 8 часов в неделю.',
-      paywallPlansLegend: 'Выбери тариф (первые 7 дней — 0 ₽, отмена в 1 тап):',
+      paywallDialogTitle: 'Lady Zi Plus — твоя личная хранительница баланса',
+      paywallDialogSub: 'Меньше чашки кофе в месяц: снимает тревогу за 60 секунд и освобождает до 8 часов в неделю.',
+      paywallPlansLegend: 'Выбери тариф (первые 7 дней — 0 ₽, отмена в одно касание):',
       paywallBadgeBest: 'Выбор 82% женщин',
       paywallPlanYearlyTitle: 'Годовой баланс семьи',
       paywallPlanMonthlyTitle: 'Месячная подписка',
-      paywallFeaturesTitle: 'Чем Lady Zi отличается от обычных ИИ-чатов:',
+      paywallFeaturesTitle: 'Почему женщины выбирают Lady Zi вместо обычных ИИ-чатов:',
       paywallFeatures: [
-        '🌸 Помнит твою семью, детей и состояние энергии без промптов',
-        '🎙 60-секундная голосовая разгрузка головы и тревоги каждый день',
-        '💌 Тёплые карточки мужу и детям в 1 тап — помощь дома без упрёков',
-        '🔆 Живой радар недели: сразу подсвечивает накладки и забытые сферы «Я»'
+        'Помнит твою семью, детей и уровень энергии без длинных запросов',
+        '60-секундная голосовая разгрузка головы и тревоги каждый день',
+        'Тёплые карточки мужу и детям в одно касание — помощь дома без ссор',
+        'Живая карта недели: сразу подсвечивает накладки и забытое время на себя'
       ],
-      paywallActivateBtn: '✨ Включить 7 дней бесплатно (0 ₽ сегодня)',
-      paywallManageActiveBtn: '✓ Пробный период 7 дней активен — обновить тариф',
-      paywallLegalNote: 'Оплата СБП и картами РФ (152-ФЗ) / международными картами. Напоминание за 2 дня до списания.',
-      paywallActiveStatus: (planPrice) => `💎 Lady Zi Plus активен (7 дней бесплатно, далее ${planPrice}).`,
+      paywallActivateBtn: 'Включить 7 дней бесплатно (0 ₽ сегодня)',
+      paywallManageActiveBtn: 'Пробный доступ 7 дней активен — обновить тариф',
+      paywallLegalNote: 'Безопасная оплата СБП и картами РФ (152-ФЗ) / международными картами. Напомним за 2 дня до окончания пробного периода.',
+      paywallActiveStatus: (planPrice) => `Пробный доступ Lady Zi Plus активен (7 дней бесплатно, далее ${planPrice}).`,
 
-      radarTitle: '🔆 Живой радар подсветки: накладки, связи со Стратегией и светофор сфер',
-      radarSub: 'Нажмите на сигнал, опору или члена семьи — на едином полотне подсветится вся связанная цепочка',
+      radarTitle: 'Радар связей и внимания к сферам жизни',
+      radarSub: 'Коснись любого сигнала или роли — вся связанная цепочка подсветится на полотне.',
 
-      sigConflictsTitle: '⚡ Накладки по времени',
-      sigConflictsActive: (n) => `${n} пересеч. в расписании`,
-      sigConflictsClear: 'Накладок сейчас нет',
-      sigConflictsHintActive: 'Нажмите — подсветятся столкнувшиеся слоты и кнопка развода',
-      sigConflictsHintClear: 'Все часы согласованы · доступно демо накладки',
+      sigConflictsTitle: 'Накладки в графике',
+      sigConflictsActive: (n) => `${n} пересеч. по часам`,
+      sigConflictsClear: 'Часы согласованы',
+      sigConflictsHintActive: 'Показать столкнувшиеся слоты',
+      sigConflictsHintClear: 'Пересечений нет',
 
-      sigBlindspotsTitle: '🚦 Светофор забытых сфер',
-      sigBlindspotsStat: (red, yellow, green) => `🔴 ${red} забыто · 🟡 ${yellow} внимания · 🟢 ${green}`,
-      sigBlindspotsHint: 'Нажмите — подсветятся сферы без внимания и перегруз',
+      sigBlindspotsTitle: 'Сферы без внимания',
+      sigBlindspotsStat: (red, yellow, green) => `${red} ждёт · ${yellow} гибко · ${green} в ритме`,
+      sigBlindspotsHint: 'Показать забытые опоры недели',
 
-      sigSynergyTitle: '✦ Синергии контуров',
-      sigSynergyStat: (n) => `${n} общих точек силы`,
-      sigSynergyHint: 'Где 1 шаг питает сразу Семью, Личное и Дело',
+      sigSynergyTitle: 'Точки синергии',
+      sigSynergyStat: (n) => `${n} общих шагов силы`,
+      sigSynergyHint: 'Где один шаг питает сразу Семью и Я',
 
-      sigBalanceTitle: '🟢 Пульс 3 контуров и ИИ',
-      sigBalanceStat: (sPct, fPct, wPct) => `Я ${sPct}% · Семья ${fPct}% · Дело ${wPct}%`,
-      sigBalanceHint: (hrs) => `Освобождено ИИ и делегированием: +${hrs.toFixed(1)} ч/нед`,
+      sigBalanceTitle: 'Пульс трёх сфер и ИИ',
+      sigBalanceStat: (sPct, fPct, wPct) => `Я ${sPct}% · Мы ${fPct}% · Дело ${wPct}%`,
+      sigBalanceHint: (hrs) => `Сэкономлено с ИИ и близкими: +${hrs.toFixed(1)} ч/нед`,
 
-      lensGroupGoals: 'Опоры Стратегии:',
-      lensGroupActors: 'Кто в контуре:',
-      lensResetBtn: '✕ Сбросить подсветку',
-      activeLensBanner: (label, count) => `Подсвечено «${label}»: блоков — ${count}`,
+      lensGroupGoals: 'Опоры «Мы»:',
+      lensGroupActors: 'Кто ведёт:',
+      lensResetBtn: 'Сбросить подсветку',
+      activeLensBanner: (label, count) => `Подсвечено «${label}»: связанных карточек — ${count}`,
 
       lensLabels: {
-        conflicts: '⚡ Накладки по времени',
-        blindspots: '🚦 Забытые сферы и риски',
-        synergies: '✦ Синергии контуров',
-        'goal:soul': '🕊 Душа и традиции',
-        'goal:mind': '🎓 Ум и образование',
-        'goal:body': '🌿 Тело и забота',
-        'goal:path': '🚀 Путь и доход',
-        'actor:me': '👩 Я лично',
-        'actor:partner': '🤝 Муж / Совет семьи',
-        'actor:kids': '🎓 Дети',
-        'actor:caregiver': '🤍 Родители и сиделка',
-        'actor:ai': '🤖 ИИ-штаб'
+        conflicts: 'Накладки по времени',
+        blindspots: 'Забытые сферы',
+        synergies: 'Синергии контуров',
+        'goal:soul': 'Душа и традиции',
+        'goal:mind': 'Ум и образование',
+        'goal:body': 'Тело и забота',
+        'goal:path': 'Путь и доход',
+        'actor:me': 'Я лично',
+        'actor:partner': 'Муж и совет семьи',
+        'actor:kids': 'Дети',
+        'actor:caregiver': 'Родители и помощница',
+        'actor:ai': 'ИИ-помощник'
       },
 
       statusTraffic: {
-        red: '🔴 Забыто (0 шагов)',
-        conflict: '⚡ Накладка часов',
-        yellow: '🟡 Нужен точный час',
-        overload: '🟡 Перегруз «Я сама»',
-        green: '🟢 В ритме недели'
+        red: 'Ждёт внимания',
+        conflict: 'Накладка часов',
+        yellow: 'Гибко без часа',
+        overload: 'Много на тебе одной',
+        green: 'В ритме'
       },
-      fillBlindspotBtn: '＋ Поставить слот в график',
-      conflictBadge: '⚡ Накладка',
-      synergyBadgePrefix: '✦ Связь:',
-      resolveInlineBtn: '✨ Развести накладку',
+      fillBlindspotBtn: 'Забронировать час для себя',
+      conflictBadge: 'Накладка',
+      synergyBadgePrefix: 'Синергия:',
+      resolveInlineBtn: 'Развести часы',
 
-      captureHeading: '✨ Пакетный ИИ-разбор переписок из чатов или списка дел на неделю',
-      captureSub: 'Вставьте сообщения из школьных/рабочих чатов — Lady Zi разложит их по контурам и подсветит накладки',
-      chaosLabel: 'Поток задач или сообщений:',
-      chaosPlaceholder: 'Например: В школьном чате олимпиада в субботу 11:00 (отвезёт муж); маме подтвердить сиделку четверг 15:00…',
-      voiceBtnText: 'Голос',
+      captureHeading: 'Разбор переписок из школьных и рабочих чатов',
+      captureSub: 'Вставь поток сообщений — я разложу дела по сферам и проверю часы',
+      chaosLabel: 'Сообщения из чатов или список дел:',
+      chaosPlaceholder: 'Например: В школьном чате олимпиада в субботу 11:00 (отвезёт муж); маме подтвердить помощницу четверг 15:00…',
+      voiceBtnText: 'Голосом',
       voiceListening: 'Слушаю…',
-      parseSubmitText: 'Разложить и подсветить на карте',
-      aiKeyToggleBtn: '🔑 ИИ-ключ (опц.)',
-      aiKeyLabel: 'Ключ Gemini API (хранится локально; без ключа работает встроенный офлайн-анализатор):',
-      aiKeyPlaceholder: 'Оставьте пустым для офлайн-режима',
-      aiKeySaved: 'Настройка ИИ сохранена.',
+      parseSubmitText: 'Разложить по неделе',
+      aiKeyToggleBtn: 'Ключ Gemini (опц.)',
+      aiKeyLabel: 'Ключ Gemini API (хранится только в твоём браузере; без ключа работает встроенный анализатор):',
+      aiKeyPlaceholder: 'Оставь пустым для автономного режима',
+      aiKeySaved: 'Настройка сохранена.',
 
-      searchLabel: 'Поиск по полотну:',
-      searchPlaceholder: 'Найти дело, традицию, члена семьи или проект…',
-      filterAll: 'Все шаги',
-      filterActive: 'В работе',
-      filterDone: 'Выполнено',
-      filterRituals: '🔁 Ритуалы',
+      searchLabel: 'Поиск по делам и ритуалам:',
+      searchPlaceholder: 'Найти шаг, традицию или проект…',
+      filterAll: 'Все',
+      filterActive: 'В фокусе',
+      filterDone: 'Готово',
+      filterRituals: 'Ритуалы',
 
-      pStratTitle: '🧭 Единая Стратегия Семьи «Мы» (1–3–5 лет) — вершина системы',
-      pStratSub: 'Семья — главная команда жизни: кликните опору, чтобы подсветить все её шаги в Неделе и 3 контурах',
-      pStratPill: 'Клик подсвечивает всю вертикаль',
-      editGoalBtn: '✎ Изменить',
-      highlightGoalBtn: '🔆 Подсветить связь',
+      pStratTitle: 'Стратегия семьи «Мы» на 1–3–5 лет',
+      pStratSub: 'Семья — главная команда жизни. Коснись опоры, чтобы увидеть её живые шаги на неделе.',
+      pStratPill: '4 опоры семьи',
+      editGoalBtn: 'Изменить',
+      highlightGoalBtn: 'Связи',
       linkedStepsCount: (done, total) => `Шагов: ${done} из ${total}`,
 
-      timelineTitle: '🗓 Единая неделя на ладони (Пн — Вс): контуры, накладки и синергии',
-      timelineSub: '«1. Я» (изумрудный), «2. Семья» (золотой) и «3. Дело» (сапфировый) рядом: накладки горят красным, синергии — ✦',
-      viewGridBtn: 'Сетка Пн–Вс',
-      viewListBtn: 'Хронология',
-      simulateBtn: '⚡ Демо накладки',
-      rolloverWeekBtn: '🔄 Новая неделя',
-      icsExportBtn: '📅 Календарь (.ics)',
-      printPlanBtn: '🖨 Печать А4',
-      resolveBtn: '✨ Умно развести все накладки (защитить Семью)',
-      conflictAlertMsg: (dayName, interval, titles) => `Накладка (${dayName}, ${interval}): ${titles.join(' ⚡ ')}`,
-      resolvedBanner: (movedTo) => `Накладки разведены: деловой слот перенесён на «${movedTo}», сводку взял ИИ (+0.8 ч семье).`,
-      rolloverBanner: (archived, resetRituals) => `Новая неделя: в архиве побед — ${archived}, ритуалов обновлено — ${resetRituals}.`,
-      icsDownloadedBanner: 'Файл lady-zi-week.ics готов для календаря.',
-      protectedLabel: '🔒 Приоритет семьи',
-      ritualBadge: '🔁 Ритуал',
-      emptyDaySlot: 'Свободно',
-      contourShort: { self: '1. Я', family: '2. Семья', work: '3. Дело' },
+      timelineTitle: 'Твоя неделя на ладони (Пн — Вс)',
+      timelineSub: 'Личный ресурс, тепло семьи и дело в едином ритме — пересечения по времени видны сразу.',
+      viewGridBtn: 'Неделя',
+      viewListBtn: 'Список',
+      simulateBtn: 'Пример накладки',
+      rolloverWeekBtn: 'Новая неделя',
+      icsExportBtn: 'В Календарь (.ics)',
+      printPlanBtn: 'Печать А4',
+      resolveBtn: 'Бережно развести накладки (защитить семью)',
+      conflictAlertMsg: (dayName, interval, titles) => `${dayName}, ${interval}: ${titles.join(' · ')}`,
+      resolvedBanner: (movedTo) => `График бережно разведён: рабочий слот перенесён на «${movedTo}», подготовку сводки взял ИИ (+0.8 ч для семьи).`,
+      rolloverBanner: (archived, resetRituals) => `Открыта новая неделя: в архиве побед — ${archived}, ритуалов сохранено — ${resetRituals}.`,
+      icsDownloadedBanner: 'Файл lady-zi-week.ics готов для добавления в календарь телефона.',
+      protectedLabel: 'Защищено',
+      ritualBadge: 'Ритуал',
+      emptyDaySlot: 'Свободный воздух',
+      contourShort: { self: 'Я', family: 'Мы', work: 'Дело' },
 
-      days: { MON: 'Понедельник', TUE: 'Вторник', WED: 'Среда', THU: 'Четверг', FRI: 'Пятница', SAT: 'Суббота', SUN: 'Воскресенье', FLEX: 'Гибко (без часа)' },
+      days: { MON: 'Понедельник', TUE: 'Вторник', WED: 'Среда', THU: 'Четверг', FRI: 'Пятница', SAT: 'Суббота', SUN: 'Воскресенье', FLEX: 'Гибко на неделе' },
       daysShort: { MON: 'Пн', TUE: 'Вт', WED: 'Ср', THU: 'Чт', FRI: 'Пт', SAT: 'Сб', SUN: 'Вс', FLEX: 'Гибко' },
-      goalShort: { soul: '🕊 Душа и традиции', mind: '🎓 Ум и образование', body: '🌿 Тело и забота', path: '🚀 Путь и доход' },
+      goalShort: { soul: 'Душа и традиции', mind: 'Ум и образование', body: 'Тело и забота', path: 'Путь и достаток' },
 
-      contoursCanvasTitle: '🏛 Три контура жизни рядом: 1. Я · 2. Мы (Семья) · 3. Работа или Бизнес',
-      contoursCanvasSub: 'Наведите или нажмите на карточку — видна связь со Стратегией, днём недели и светофором сфер',
+      contoursCanvasTitle: 'Три сферы твоей жизни рядом',
+      contoursCanvasSub: 'Личный ресурс, семья и реализация — без перекосов и чувства вины.',
 
       pSelfTitle: '1. Я · Личное',
       pSelfSub: 'Тело · Ум · Тишина · Авторский путь',
       pFamilyTitle: '2. Мы · Семья',
       pFamilySub: 'Муж · Традиции · Дети · Родители',
-      familyQuickTemplatesTitle: 'Добавить семейный ритуал:',
+      familyQuickTemplatesTitle: 'Семейные ритуалы в одно касание:',
       familyQuickBtns: [
-        { label: '＋ Совет с мужем', pillar: 'family.council', synergyPillars: ['work.income'], day: 'TUE', start: '19:00', end: '20:00', delegate: 'partner', recurring: true, title: 'Еженедельный совет семьи: календарь, бюджет и планы' },
-        { label: '＋ Сказка с детьми', pillar: 'family.kids', synergyPillars: ['self.path'], day: 'WED', start: '20:00', end: '20:45', delegate: 'me', recurring: true, title: 'Чтение и разбор притчи о мудрости с детьми' },
-        { label: '＋ Забота о старших', pillar: 'family.parents', synergyPillars: [], day: 'THU', start: '10:00', end: '13:00', delegate: 'caregiver', recurring: true, title: 'Визит проверенной помощницы к родителям и созвон' }
+        { label: '+ Совет с мужем', pillar: 'family.council', synergyPillars: ['work.income'], day: 'TUE', start: '19:00', end: '20:00', delegate: 'partner', recurring: true, title: 'Тёплый совет семьи за чаем: планы и бюджет недели' },
+        { label: '+ Сказка с детьми', pillar: 'family.kids', synergyPillars: ['self.path'], day: 'WED', start: '20:00', end: '20:45', delegate: 'me', recurring: true, title: 'Чтение и обсуждение мудрой притчи с детьми' },
+        { label: '+ Забота о родителях', pillar: 'family.parents', synergyPillars: [], day: 'THU', start: '10:00', end: '13:00', delegate: 'caregiver', recurring: true, title: 'Помощница у старших родителей и тёплый звонок' }
       ],
 
-      pWorkTitleBusiness: '3. Предпринимательство',
-      pWorkTitleCareer: '3. Работа и карьера',
-      pWorkSub: 'Доход семьи · Команда и ИИ · Проекты · БРИКС',
+      pWorkTitleBusiness: '3. Своё дело',
+      pWorkTitleCareer: '3. Карьера и работа',
+      pWorkSub: 'Доход семьи · Команда и ИИ · Ключевые проекты',
       modeLabelBusiness: 'Бизнес',
       modeLabelCareer: 'Карьера',
 
-      radarSectionTitle: '🎯 Радар целевых окон: Гранты РФ и Международный трек БРИКС (2026–2027)',
-      radarSectionSub: 'Конкурсы женских стартапов, гранты и события — добавляйте в план недели одной кнопкой:',
+      radarSectionTitle: 'Международные окна, конкурсы стартапов и гранты (2026–2027)',
+      radarSectionSub: 'Возможности для женских проектов — добавляй в свою неделю одним касанием.',
       radarToPlanBtn: 'В план недели',
 
-      pIndexTitle: '📊 ИИ-Советник Баланса и Экспресс-Индекс женщины-лидера БРИКС',
-      pIndexSub: 'Аудит вашей недели + 60-секундный тест ИИ-зрелости и гармонии (для личной сверки и когорт БРИКС+)',
-      advisorBoxTitle: '🧠 Что подсветил ИИ-Советник на неделе',
-      harmonyScoreLabel: 'Индекс баланса',
-      reclaimedHoursLabel: 'Освобождено ИИ и семьёй',
+      pIndexTitle: 'Советник баланса и Индекс женщины-лидера БРИКС+',
+      pIndexSub: 'Бережный аудит твоей недели и 60-секундный профиль гармонии по 5 осям.',
+      advisorBoxTitle: 'На что обратить внимание на этой неделе',
+      harmonyScoreLabel: 'Индекс гармонии',
+      reclaimedHoursLabel: 'Освобождено часов',
       archivedWinsLabel: 'В архиве побед',
-      diagBoxTitle: '🌏 60-секундный тест: Индекс ИИ-зрелости и гармонии женщины БРИКС (5 осей)',
-      diagBoxSub: 'Ответьте на 5 вопросов — Lady Zi построит 5-лучевую диаграмму и предложит шаг роста.',
-      diagShareBtn: '📲 Поделиться Индексом',
-      diagApplyTipBtn: '＋ Добавить шаг роста',
+      diagBoxTitle: 'Индекс гармонии и ИИ-зрелости женщины (5 осей)',
+      diagBoxSub: 'Ответь на 5 вопросов — построится твоя диаграмма баланса и ближайший шаг роста.',
+      diagShareBtn: 'Поделиться карточкой Индекса',
+      diagApplyTipBtn: 'Добавить шаг роста',
 
-      footerFormula: 'Lady Zi · ИИ-помощница женского баланса и семьи (7 дней бесплатно · 149 ₽/мес)',
+      footerFormula: 'Lady Zi · Бережная ИИ-помощница женщины и семьи · Автор системы: Зинаида Юпитер, DBA',
 
-      itemDialogAddTitle: 'Добавить шаг или ритуал',
-      itemDialogEditTitle: 'Редактировать шаг',
-      addTitleLabel: 'Формулировка задачи или ритуала *',
-      addNoteLabel: 'Заметка / детали (необязательно)',
-      addNotePlaceholder: 'Адрес, вопросы или чеклист…',
-      addPillarLabel: 'Основной контур и опора',
-      addSynergyLegend: '✦ Синергия со смежными контурами (2–3 сферы)',
+      itemDialogAddTitle: 'Новый шаг или ритуал',
+      itemDialogEditTitle: 'Изменить шаг',
+      addTitleLabel: 'Что важно сделать или сберечь *',
+      addNoteLabel: 'Детали или заметка (необязательно)',
+      addNotePlaceholder: 'Мысли к разговору, адрес или детали для помощницы…',
+      addPillarLabel: 'Сфера жизни',
+      addSynergyLegend: 'Питает сразу несколько сфер (синергия)',
       synergyOptions: [
-        { val: 'self.soul', label: '1. Я · Душа и тишина' },
-        { val: 'self.path', label: '1. Я · Авторский путь' },
-        { val: 'family.council', label: '2. Семья · Совет и бюджет' },
-        { val: 'family.kids', label: '2. Семья · Дети' },
-        { val: 'work.income', label: '3. Дело · Доход' },
-        { val: 'work.projects', label: '3. Дело · Проекты' }
+        { val: 'self.soul', label: 'Я · Душа и тишина' },
+        { val: 'self.path', label: 'Я · Авторский путь' },
+        { val: 'family.council', label: 'Мы · Совет и бюджет' },
+        { val: 'family.kids', label: 'Мы · Дети' },
+        { val: 'work.income', label: 'Дело · Доход' },
+        { val: 'work.projects', label: 'Дело · Проекты' }
       ],
-      addDayLabel: 'День недели',
+      addDayLabel: 'День',
       addStartLabel: 'Начало',
-      addEndLabel: 'Окончание',
-      addGoalLabel: 'Опора Стратегии семьи «Мы»',
-      addRecurringLabel: '🔁 Еженедельный ритуал',
-      addProtectedLabel: '🔒 Приоритет Семьи / Души (защищён при накладках)',
-      addDelegateLegend: 'Кто ведёт / кому поручить',
+      addEndLabel: 'Конец',
+      addGoalLabel: 'Опора стратегии «Мы»',
+      addRecurringLabel: 'Еженедельный ритуал (переходит на новую неделю)',
+      addProtectedLabel: 'Неприкосновенное время семьи или тишины',
+      addDelegateLegend: 'Кто ведёт',
       cancelBtn: 'Отмена',
-      saveItemBtn: 'Сохранить на полотне',
+      saveItemBtn: 'Сохранить',
 
-      strategyDialogTitle: 'Настроить опору Стратегии семьи (1–3–5 лет)',
+      strategyDialogTitle: 'Опора стратегии семьи (1–3–5 лет)',
       editGoalTitleLabel: 'Название опоры *',
       editGoalMembersLabel: 'Кто в связке «Мы» *',
-      editGoalHorizonLabel: 'Вектор на 1–3–5 лет *',
-      saveStrategyBtn: 'Обновить стратегию',
+      editGoalHorizonLabel: 'Общий вектор на 1–3–5 лет *',
+      saveStrategyBtn: 'Сохранить',
 
-      profileDialogTitle: 'Профиль женщины и команда «Мы»',
-      profileSelectLegend: 'Выберите профиль или настройте свой:',
-      profileOwnerLabel: 'Ваше имя',
-      profilePartnerLabel: 'Партнёр / совет семьи',
-      profileKidsLabel: 'Дети и их маршруты',
-      profileCareLabel: 'Помощники по заботе и дому',
-      profileSaveBtn: 'Применить профиль',
+      profileDialogTitle: 'Твой профиль и команда семьи',
+      profileSelectLegend: 'Выбери близкий сценарий или настрой свой:',
+      profileOwnerLabel: 'Твоё имя',
+      profilePartnerLabel: 'Муж / партнёр',
+      profileKidsLabel: 'Дети',
+      profileCareLabel: 'Помощники по дому и старшим',
+      profileSaveBtn: 'Сохранить профиль',
 
       shareDialogTitle: 'Тёплая карточка близким и делегирование',
-      shareScenarioLegend: 'Кому и в каком тоне отправляем:',
+      shareScenarioLegend: 'Кому отправляем:',
       shareScenarios: {
-        sos_husband: '❤️ Мужу: бережная просьба о помощи и тёплом вечере',
-        partner: '🤝 Мужу / в семейный чат',
-        kids: '💛 Ребёнку (тёплая опора без контроля)',
-        caregiver: '🤍 Помощнице / сиделке',
-        ai: '🤖 ИИ-агенту / команде',
-        boundary: '🛡 Мягкий перенос звонка при накладке',
-        friend_gift: '🌸 Подруге: подарить 7 дней Lady Zi'
+        sos_husband: 'Мужу: бережная просьба об опоре и тихом вечере',
+        partner: 'Мужу: тёплая сверка планов семьи',
+        kids: 'Ребёнку: слова любви без контроля',
+        caregiver: 'Помощнице / сиделке',
+        ai: 'ИИ-помощнику / команде',
+        boundary: 'Вежливый перенос рабочего звонка при накладке',
+        friend_gift: 'Подруге: подарить 7 дней Lady Zi'
       },
-      shareMsgLabel: 'Готовый текст (можно изменить):',
-      nativeShareBtn: '📲 Отправить в 1 тап',
+      shareMsgLabel: 'Текст сообщения (можно дополнить от себя):',
+      nativeShareBtn: 'Отправить в 1 касание',
       copyBtn: 'Скопировать',
-      copiedBtn: 'Скопировано ✓',
+      copiedBtn: 'Скопировано',
 
-      bricsDialogTitle: 'Lady Zi — Паспорт системы, QR и Данные',
+      bricsDialogTitle: 'Lady Zi — Паспорт системы, QR и резервная копия',
       bricsQuote: '«Формирование навыков помогает человеку уверенно идти по пути, а стратегия отвечает на главный вопрос: куда именно идти».',
       matrixCaption: 'Матрица связей Стратегии семьи и 3 контуров Lady Zi',
-      thContour: 'Уровень / Контур',
-      qrBoxTitle: 'QR-код открытия на телефоне',
-      qrBoxSub: 'Наведите камеру смартфона — откроется мобильная ИИ-помощница Lady Zi.',
-      dataToolsTitle: 'Экспорт, печать и резервная копия',
-      exportJsonBtn: '💾 Скачать бэкап (.json)',
-      importJsonBtn: '📂 Загрузить бэкап (.json)',
-      importSuccessBanner: 'Резервная копия загружена!',
-      importErrorBanner: 'Ошибка формата JSON.',
-      resetDemoBtn: '↺ Восстановить демо с подсветкой',
-      bricsCloseBtn: 'Готово',
+      thContour: 'Контур',
+      qrBoxTitle: 'Открыть на смартфоне по QR-коду',
+      qrBoxSub: 'Наведи камеру телефона — откроется мобильное пространство Lady Zi.',
+      dataToolsTitle: 'Календарь, печать А4 и резервная копия',
+      exportJsonBtn: 'Скачать копию (.json)',
+      importJsonBtn: 'Восстановить из копии (.json)',
+      importSuccessBanner: 'Данные успешно восстановлены.',
+      importErrorBanner: 'Не удалось прочитать файл JSON.',
+      resetDemoBtn: 'Восстановить демонстрационный пример',
+      bricsCloseBtn: 'Закрыть',
 
-      quickAddCardBtn: '＋ Шаг',
+      quickAddCardBtn: '+ Шаг',
       editActionLabel: 'Изменить',
-      shareActionLabel: 'Переслать',
-      deleteActionLabel: 'Удалить',
+      shareActionLabel: 'Отправить карточку',
+      deleteActionLabel: 'Убрать',
 
-      delegatesDefault: { me: 'Я · Лично', partner: 'Мы / Муж', kids: 'Дети', caregiver: 'Помощница', ai: 'ИИ-агент' },
+      delegatesDefault: { me: 'Я сама', partner: 'Вместе с мужем', kids: 'Дети', caregiver: 'Помощница', ai: 'ИИ-помощник' },
 
       parsedBanner: (n, conflictsCount, hrs) =>
-        `Добавлено: ${n} · ${conflictsCount > 0 ? `⚡ накладок: ${conflictsCount}` : 'слоты свободны'} · экономия +${hrs.toFixed(1)} ч.`,
-      voiceUnsupported: 'Голосовой ввод недоступен в браузере — нажмите быстрый чип или введите текст.',
+        `Бережно добавлено: ${n} · ${conflictsCount > 0 ? `накладок по времени: ${conflictsCount}` : 'часы свободны'} · +${hrs.toFixed(1)} ч освобождено.`,
+      voiceUnsupported: 'Голосовой ввод недоступен в этом браузере — выбери готовую мысль или открой поле текста ниже.',
 
       presets: [
         {
@@ -388,37 +396,37 @@
       ],
 
       pillars: {
-        'self.body': { kicker: '1.1 · Моё Тело', name: 'Сон, чекапы и энергия', desc: 'Восстановление, анализы, движение и сон.' },
-        'self.mind': { kicker: '1.2 · Мой Ум', name: 'Обучение и книги', desc: 'Чтение, языки и новые ИИ-компетенции.' },
-        'self.soul': { kicker: '1.3 · Моя Тишина ★', name: 'Молитва и уединение', desc: 'Внутренняя тишина и духовная опора.', soul: true },
-        'self.path': { kicker: '1.4 · Моё Призвание', name: 'Авторский голос', desc: 'Книги, исследования и личная миссия.' },
-        'family.council': { kicker: '2.1 · Совет семьи', name: 'Муж, совет и бюджет', desc: 'Общие решения, капитал и баланс быта.' },
-        'family.traditions': { kicker: '2.2 · Душа семьи ★', name: 'Традиции и культура', desc: 'Храм семьёй, выставки, ужины и древо рода.', soul: true },
-        'family.kids': { kicker: '2.3 · Дети', name: 'Маршрут поколений', desc: '«Сказки Мудрости Юпитера» и треки в вузы («ИнКадр»).' },
-        'family.parents': { kicker: '2.4 · Родители', name: 'Старшие и Care', desc: 'Забота о родителях и проверенные сиделки.' },
+        'self.body': { kicker: '1.1 · Тело', name: 'Сон, здоровье и энергия', desc: 'Восстановление, чекапы, движение и бережный сон.' },
+        'self.mind': { kicker: '1.2 · Ум', name: 'Книги и развитие', desc: 'Чтение, языки и спокойное освоение нового.' },
+        'self.soul': { kicker: '1.3 · Тишина', name: 'Молитва и уединение', desc: 'Внутренняя тишина и опора наедине с собой.', soul: true },
+        'self.path': { kicker: '1.4 · Призвание', name: 'Авторский голос', desc: 'Книги, смыслы и личная миссия.' },
+        'family.council': { kicker: '2.1 · Совет семьи', name: 'Муж и общие решения', desc: 'Тёплый диалог, бюджет и распределение забот.' },
+        'family.traditions': { kicker: '2.2 · Душа дома', name: 'Традиции и культура', desc: 'Воскресный храм, выставки, ужины без телефонов.', soul: true },
+        'family.kids': { kicker: '2.3 · Дети', name: 'Маршрут детей', desc: 'Мудрость («Сказки Мудрости Юпитера») и образовательные треки («ИнКадр»).' },
+        'family.parents': { kicker: '2.4 · Родители', name: 'Старшие родители', desc: 'Тёплое внимание и проверенные помощники.' },
         'work.income': {
-          business: { kicker: '3.1 · Доход семьи', name: 'Прибыль и гранты', desc: 'Денежный поток дела для целей семьи.' },
-          career: { kicker: '3.1 · Доход семьи', name: 'Доход и резерв', desc: 'Рост вознаграждения и финансовый резерв.' }
+          business: { kicker: '3.1 · Достаток', name: 'Прибыль и капитал семьи', desc: 'Устойчивый денежный поток дела ради целей семьи.' },
+          career: { kicker: '3.1 · Достаток', name: 'Доход и финансовый резерв', desc: 'Рост дохода в здоровых границах дня.' }
         },
         'work.team': {
-          business: { kicker: '3.2 · Команда и ИИ', name: 'Команда и ИИ-штаб', desc: 'ИИ-агенты снимают 40% рутины и сводок.' },
-          career: { kicker: '3.2 · Команда и ИИ', name: 'Отдел и ИИ', desc: 'ИИ готовит сводки и черновики писем.' }
+          business: { kicker: '3.2 · Команда и ИИ', name: 'Делегирование и ИИ', desc: 'ИИ снимает до 40% рутины, сводок и черновиков.' },
+          career: { kicker: '3.2 · Команда и ИИ', name: 'Помощь ИИ в работе', desc: 'Краткие сводки и черновики писем за минуты.' }
         },
         'work.projects': {
-          business: { kicker: '3.3 · Проекты', name: 'Ключевые запуски', desc: 'Флагманские продукты без ущерба семье.' },
-          career: { kicker: '3.3 · Проекты', name: 'Ключевые проекты', desc: 'Проекты в согласии с календарём семьи.' }
+          business: { kicker: '3.3 · Проекты', name: 'Главные запуски', desc: 'Ключевые продукты с защитой семейных вечеров.' },
+          career: { kicker: '3.3 · Проекты', name: 'Ключевые задачи', desc: 'Важные проекты в согласии с календарём дома.' }
         },
         'work.impact': {
-          business: { kicker: '3.4 · Вклад и БРИКС', name: 'Вклад и БРИКС', desc: 'Социальная устойчивость и мосты БРИКС.' },
-          career: { kicker: '3.4 · Вклад и БРИКС', name: 'Экспертный голос', desc: 'Выступления, БРИКС и наставничество.' }
+          business: { kicker: '3.4 · Созидание', name: 'Вклад и мосты БРИКС', desc: 'Социальная устойчивость и международные проекты.' },
+          career: { kicker: '3.4 · Созидание', name: 'Экспертный голос', desc: 'Выступления, сообщества и наставничество.' }
         }
       },
 
       matrixRows: [
-        ['🧭 Стратегия «Мы»', 'Душа и традиции', 'Маршруты поколений', 'Здоровье и забота', 'Капитал и вклад'],
-        ['1. Я · Личное', 'Моё Тело', 'Мой Ум', 'Моя Тишина ★', 'Моё Призвание'],
-        ['2. Мы · Семья', 'Совет и бюджет', 'Традиции и храм ★', 'Дети и вузы', 'Родители (Care)'],
-        ['3. Работа / Бизнес', 'Доход и гранты', 'Команда и ИИ', 'Ключевые проекты', 'Вклад и БРИКС']
+        ['Стратегия «Мы»', 'Душа и традиции', 'Маршруты поколений', 'Здоровье и забота', 'Капитал и вклад'],
+        ['1. Я · Личное', 'Тело и сон', 'Ум и книги', 'Тишина', 'Призвание'],
+        ['2. Мы · Семья', 'Совет с мужем', 'Традиции дома', 'Дети и вузы', 'Родители'],
+        ['3. Дело', 'Доход семьи', 'Команда и ИИ', 'Проекты', 'Вклад и БРИКС']
       ],
 
       bricsBio: [
@@ -428,41 +436,41 @@
       ],
 
       advisorTips: {
-        conflict: { badge: '🔴 Накладка по времени', text: 'Семья и Дело пересеклись по часам — разведите в 1 клик с защитой семьи.', actionLabel: '✨ Развести накладку' },
-        blindspot: { badge: '🟠 Забытая сфера (0 шагов)', text: (p) => `На неделе без внимания сфера «${p}». Забронируйте 45 минут для себя.`, actionLabel: '＋ Поставить слот' },
-        overloadedMeWork: { badge: '🤖 Ручной перегруз в Деле', text: 'Передайте подготовку черновика и сводки ИИ-помощнице.', actionLabel: 'Поручить ИИ-агенту' },
-        synergyHighlight: { badge: '✦ Точки синергии контуров', text: (n) => `Событий-синергий на неделе: ${n} (питают сразу Семью, Я и Дело).`, actionLabel: '🔆 Подсветить синергии' },
-        strongHarmony: { badge: '🟢 Неделя сбалансирована', text: 'Накладки разведены, все 12 опор и семейные ритуалы защищены.', actionLabel: '📅 Выгрузить в Календарь' }
+        conflict: { badge: 'Накладка по времени', text: 'Семья и работа пересеклись — разведи часы одним касанием, сохранив вечер для близких.', actionLabel: 'Развести бережно' },
+        blindspot: { badge: 'Сфера ждёт тепла', text: (p) => `На этой неделе пока пусто в опоре «${p}». Подари себе хотя бы 45 защищённых минут.`, actionLabel: 'Забронировать час' },
+        overloadedMeWork: { badge: 'Много рутины на тебе', text: 'Передай подготовку черновика или сводки ИИ-помощнице.', actionLabel: 'Передать ИИ' },
+        synergyHighlight: { badge: 'Точки двойной силы', text: (n) => `На неделе ${n} шагов одновременно питают и семью, и тебя.`, actionLabel: 'Показать связи' },
+        strongHarmony: { badge: 'Неделя в гармонии', text: 'Часы согласованы, личный ресурс и семейные традиции защищены.', actionLabel: 'Сохранить в Календарь' }
       },
 
       diagnostic: {
-        axes: ['ИИ-делегирование', 'Картина «Мы»', 'Душа и традиции', 'Поколения и Care', 'Доход семьи'],
+        axes: ['Помощь ИИ', 'Картина «Мы»', 'Тишина и традиции', 'Дети и старшие', 'Достаток'],
         questions: [
           {
             id: 'q_ai',
-            legend: '1. Как вы используете ИИ в работе и рутине?',
+            legend: '1. Насколько ИИ разгружает твою рутину?',
             options: [
-              { val: 1, label: 'Редко: читаю чаты и пишу вручную' },
-              { val: 2, label: 'Точечно для отдельных текстов' },
-              { val: 3, label: 'Регулярно для черновиков и сводок' },
-              { val: 4, label: 'ИИ снимает ≥ 40% рутины по сводкам' }
+              { val: 1, label: 'Пока делаю и читаю всё сама' },
+              { val: 2, label: 'Иногда прошу помочь с текстом' },
+              { val: 3, label: 'Регулярно отдаю черновики и сводки' },
+              { val: 4, label: 'ИИ снимает до 40% операционной суеты' }
             ]
           },
           {
             id: 'q_strategy',
-            legend: '2. Связаны ли Стратегия семьи, Личное и Дело?',
+            legend: '2. Видишь ли ты личное, семью и работу на одной картине?',
             options: [
-              { val: 1, label: 'Тушим пожары и внезапные накладки' },
-              { val: 2, label: 'Разные списки без общей картины' },
-              { val: 3, label: 'Есть цели, но календари разделены' },
-              { val: 4, label: 'Единое полотно с живой подсветкой' }
+              { val: 1, label: 'Живу в режиме тушения пожаров' },
+              { val: 2, label: 'Разные списки в голове и заметках' },
+              { val: 3, label: 'Цели есть, но графики разделены' },
+              { val: 4, label: 'Единое спокойное полотно недели' }
             ]
           },
           {
             id: 'q_soul',
-            legend: '3. Защищено ли время на тишину и традиции семьи?',
+            legend: '3. Защищено ли время на тишину и семейные традиции?',
             options: [
-              { val: 1, label: 'Почти не остаётся сил и времени' },
+              { val: 1, label: 'Почти не остаётся сил на себя' },
               { val: 2, label: 'Редко, когда спадает аврал' },
               { val: 3, label: 'Семейные вечера раз в 2–3 недели' },
               { val: 4, label: 'Еженедельные ритуалы неприкосновенны' }
@@ -470,375 +478,383 @@
           },
           {
             id: 'q_care',
-            legend: '4. Как устроены треки детей, помощь старшим и быт?',
+            legend: '4. Как распределены заботы о доме, детях и родителях?',
             options: [
               { val: 1, label: 'Вся «вторая смена» на мне одной' },
-              { val: 2, label: 'Помогают разово, весь контроль на мне' },
-              { val: 3, label: 'Делим с мужем, есть маршрут детей' },
-              { val: 4, label: 'Треки детей и помощники без выгорания' }
+              { val: 2, label: 'Помогают разово, контроль в моей голове' },
+              { val: 3, label: 'Делим тепло с мужем, есть маршрут детей' },
+              { val: 4, label: 'Командная опора в семье без выгорания' }
             ]
           },
           {
             id: 'q_income',
-            legend: '5. Как доход дела питает цели семьи?',
+            legend: '5. Как доход питает цели семьи без истощения?',
             options: [
-              { val: 1, label: 'Нестабильно или ценой выгорания' },
-              { val: 2, label: 'Стабильно, но без резерва и грантов' },
-              { val: 3, label: 'Плановый вклад в бюджет семьи' },
-              { val: 4, label: 'Системно растит капитал семьи' }
+              { val: 1, label: 'Нестабильно или ценой моего сна' },
+              { val: 2, label: 'Стабильно, но без спокойного резерва' },
+              { val: 3, label: 'Понятный вклад в планы семьи' },
+              { val: 4, label: 'Устойчиво растит благополучие семьи' }
             ]
           }
         ],
         tiers: [
-          { min: 0, max: 54, title: 'Уровень 1 · Нужна бережная разгрузка', summary: 'Слишком много держится в голове. Начните с 60-сек ритуала и передайте рутину ИИ.', recPillar: 'work.team', recText: 'Настроить ежедневную ИИ-сводку вместо чтения чатов' },
-          { min: 55, max: 79, title: 'Уровень 2 · Сборка единой картины', summary: 'Крепкая база, но личные сферы проседают. Включите светофор сфер и карточки семье.', recPillar: 'family.council', recText: 'Провести 20-минутный тёплый Совет семьи за чаем' },
-          { min: 80, max: 100, title: 'Уровень 3 · Архитектор гармонии БРИКС', summary: 'Эталонная ясность: стратегия семьи, 3 контура и ИИ работают синхронно.', recPillar: 'work.impact', recText: 'Упаковать кейс для международного трека БРИКС' }
+          { min: 0, max: 54, title: 'Уровень 1 · Время бережно выдохнуть', summary: 'Слишком много держится в твоей голове. Начни с 60-секундной голосовой разгрузки и тёплой карточки мужу.', recPillar: 'work.team', recText: 'Отдать ежедневный разбор рутины ИИ-помощнице' },
+          { min: 55, max: 79, title: 'Уровень 2 · Сборка тёплой системы', summary: 'Хорошая опора, но время на себя иногда ускользает. Забронируй личный час тишины на неделе.', recPillar: 'family.council', recText: 'Провести 15-минутное чаепитие с мужем по планам недели' },
+          { min: 80, max: 100, title: 'Уровень 3 · Архитектор женской гармонии', summary: 'Твоя стратегия семьи, личный ресурс и дело звучат в унисон.', recPillar: 'work.impact', recText: 'Поделиться своим опытом женского лидерства в сообществе БРИКС+' }
         ]
       }
     },
 
     en: {
       appName: 'Lady Zi',
-      headerBadge: 'Women’s AI Balance Co-Pilot · Unified Canvas',
-      headerSubtitle: '60-Sec Daily Relief · Me · Family · Work — Connected & Lit Up (Dr. Zinaida Jupiter, DBA)',
-      onbHeaderBtn: '✨ Personalize (60s)',
-      paywallBtnFree: '7 Days Free · $1.99',
-      paywallBtnActive: 'Plus Active ✓',
+      headerBadge: 'Gentle Balance for Woman & Family',
+      headerSubtitle: 'Me · Family · Work — in one calm living rhythm (Dr. Zinaida Jupiter, DBA)',
+      menuBtnLabel: 'Menu',
+      onbHeaderBtn: 'Personalize',
+      paywallBtnFree: 'Plus · 7 Days $0',
+      paywallBtnActive: 'Plus Active',
       profileBtnPrefix: 'Profile:',
-      addBtnLabel: 'Add Step',
+      addBtnLabel: 'Step',
       advisorBtnLabel: 'BRICS Index',
-      bricsBtnLabel: 'Passport / QR',
-      brandbookBtnLabel: '🎨 Brandbook',
-      langSwitchTo: 'RU',
-      palettes: { rose: '🌸 Peony', sage: '🌿 Sage', lavender: '🪻 Lavender' },
-      themeSwitchDark: 'Dark theme',
-      themeSwitchLight: 'Light theme',
+      bricsBtnLabel: 'Passport & QR',
+      brandbookBtnLabel: 'Brandbook',
+      langSwitchTo: 'Русский',
+      palettes: { rose: 'Palette: Peony', sage: 'Palette: Sage', lavender: 'Palette: Lavender' },
+      themeSwitchDark: 'Night mode',
+      themeSwitchLight: 'Day mode',
 
-      jumpNavLabel: 'Quick jump across canvas',
-      jumpRitual: '🌸 Today (60s)',
-      jumpRadar: '🔆 Radar',
-      jumpStrategy: '🧭 Strategy',
-      jumpWeek: '🗓 Week',
-      jumpContours: '🏛 3 Contours',
-      jumpGrants: '🎯 Grants',
-      jumpIndex: '📊 Index',
+      jumpNavLabel: 'Sanctuary navigation',
+      jumpRitual: 'Today',
+      jumpWeek: 'Week',
+      jumpContours: 'Three Spheres',
+      jumpStrategy: '"We" Strategy',
+      jumpRadar: 'Connections',
+      jumpGrants: 'BRICS+ Windows',
+      jumpIndex: 'Harmony Index',
 
-      mobNavAria: 'Mobile navigation',
+      mobNavAria: 'Quick navigation',
       mobNavRitual: 'Today',
       mobNavWeek: 'Week',
       mobNavContours: 'Balance',
       mobNavPlusFree: 'Plus · $1.99',
-      mobNavPlusActive: 'Plus ✓',
+      mobNavPlusActive: 'Plus',
 
-      ritualKicker: '🌸 Gentle Daily AI Ritual for Women · 60 Seconds Without Spreadsheets or Guilt',
-      ritualGreeting: (firstName) => `${firstName}, how is your energy today?`,
-      ritualSub: 'Tap your energy level and speak for 60 seconds — Lady Zi calms overload, picks 3 doable steps, and writes a warm note to your family without nagging.',
-      energyLegend: 'Energy today:',
-      energyLow: '🕯 Low Energy · Gentle Mode',
-      energySteady: '🌿 Steady Rhythm · Balanced',
-      energyHigh: '✨ High Spark · Creating',
+      ritualKicker: 'Daily Sanctuary · 60 Seconds of Calm & Clarity',
+      ritualGreeting: (firstName) => `${firstName}, how are you feeling today?`,
+      ritualSub: 'Tap your rhythm and touch the breathing voice sphere — I will lift mental overload into three gentle anchors.',
+      energyLegend: 'Your rhythm:',
+      energyLow: 'Low energy · gentle care',
+      energySteady: 'Steady rhythm',
+      energyHigh: 'High spark · creating',
 
-      ritualTriggersLabel: '1-Tap Quick Check-In:',
+      ritualTriggersLabel: 'Or tap a thought in one touch:',
       ritualTriggers: [
-        { label: '💭 Carrying it all in my head', text: 'Exhausted holding dinner, kids schedules, and work chats in my head alone — need a calm evening' },
-        { label: '🎒 Worried about kids', text: 'School chat buzzing about homework and Saturday 18:30; want warm connection with kids without nagging' },
-        { label: '⚡ Work & home colliding', text: 'Thursday 15:30 work call landed on family care; need to resolve clash and ask husband for dinner help' }
+        { label: 'Carrying everything in my head', text: 'Exhausted holding dinner, kids schedules, and work chats in my head alone — need a calm evening' },
+        { label: 'Worried about kids & school', text: 'School chat buzzing about homework and Saturday 18:30; want warm connection with kids without nagging' },
+        { label: 'Work and home colliding', text: 'Thursday 15:30 work call landed on family care; need to resolve clash and ask husband for dinner help' }
       ],
-      ritualInputLabel: 'Speak or type what weighs on you in 60 seconds:',
-      ritualPlaceholder: 'Tap mic or type what is on your mind: fatigue, kids, dinner, work…',
-      ritualVoiceBtn: 'Voice Brain-Dump (60 sec)',
+      writeToggleLabel: 'Type text instead of voice',
+      ritualInputLabel: 'Speak or write freely in 60 seconds:',
+      ritualPlaceholder: 'Write whatever weighs on your mind: fatigue, kids, dinner, work messages…',
+      ritualVoiceBtn: 'Speak freely · 60 sec',
       ritualVoiceListening: 'Listening warmly… speak',
-      ritualSubmitBtn: '✨ Relieve Overload & Shape Day',
-      ritualCoachBadgeLow: '🕯 Gentle Self-Protection Mode',
-      ritualCoachBadgeSteady: '🌿 Calm Balanced Rhythm',
-      ritualCoachBadgeHigh: '✨ High-Spark Creation Mode',
-      ritualFocusTitles: { self: '1. For Myself (Me)', family: '2. Warmth at Home (We)', work: '3. At Work (with AI)' },
-      ritualSosBtn: '❤️ 1-Tap Warm Note to Husband',
-      ritualPersonalizeBtn: '✨ Tailor to My Family',
+      ritualVoiceHint: 'Touch the sphere and let it out',
+      ritualSubmitBtn: 'Clear Overload & Shape Today',
+      ritualCoachBadgeLow: 'Gentle Self-Protection Mode',
+      ritualCoachBadgeSteady: 'Calm Balanced Rhythm',
+      ritualCoachBadgeHigh: 'Creative Flow Without Burnout',
+      ritualFocusTitles: { self: 'For Myself · Me', family: 'Warmth at Home · We', work: 'At Work · with AI' },
+      ritualSosBtn: 'Warm Note to Husband',
+      ritualPersonalizeBtn: 'Tailor to My Family',
 
       coachDefaults: {
         low: {
           empathy: 'take a slow breath — you do not have to carry everything solo today. Protect your sleep and nervous system: share dinner care and hand routine to AI.',
           self: '25 phone-free minutes with warm tea and sleep 45 minutes earlier.',
-          family: 'Send your husband a 1-tap warm note asking for dinner help and a quiet hug tonight.',
-          work: 'Keep just 1 essential decision today and delegate drafts to AI.'
+          family: 'Send your husband a warm note asking for dinner help and a quiet hug tonight.',
+          work: 'Keep just one essential decision today and delegate drafts to AI.'
         },
         steady: {
-          empathy: 'you are in a grounded rhythm. Focus on just three calm anchors today — everything else is safely held on your canvas.',
-          self: 'Protect one solo restoration hour (walk, reading, or quiet reflection).',
+          empathy: 'you are moving in a grounded rhythm. Focus on just three calm anchors today — everything else rests safely on your canvas.',
+          self: 'Protect one solo restoration hour — walk, reading, or quiet reflection.',
           family: 'One warm, logistics-free moment with your partner and kids tonight.',
-          work: 'Advance your key weekly step and clear family clashes in 1 tap.'
+          work: 'Advance your key weekly step and clear family clashes in one tap.'
         },
         high: {
-          empathy: 'wonderful creative spark! Channel this wave into your flagship project while keeping tonight’s family boundary warm.',
+          empathy: 'beautiful creative energy. Channel this wave into your flagship project while keeping tonight’s family shore protected.',
           self: 'Capture a fresh creative idea or learning milestone while inspired.',
           family: 'Share today’s joy at dinner and plan a weekend outing together.',
-          work: 'Make a bold move (launch, partnership, grant) while AI handles admin.'
+          work: 'Make a bold move in your project while AI handles admin.'
         }
       },
 
-      viralBarTitle: '💌 1-Tap Warm Cards to Family & Best Friend (WhatsApp / Telegram):',
+      viralBarTitle: 'Warm Cards to Family & Best Friend in One Touch',
       viralCards: [
-        { id: 'sos_husband', badge: '❤️ Husband · Zero Friction', title: '“Low battery today — need warmth & dinner help”', scenario: 'sos_husband', task: 'Help cover dinner tonight and share 20 quiet minutes together' },
-        { id: 'weekend_sync', badge: '🤝 Husband · Weekend', title: '“10-min tea check-in on weekend joy”', scenario: 'partner', task: '10-min tea sync: pick one joyful weekend ritual and split errands' },
-        { id: 'kid_warmth', badge: '💛 Child · Support', title: '“Warm proud note without homework nagging”', scenario: 'kids', task: 'I believe in you so much — let’s just hug tonight and talk heart-to-heart' },
-        { id: 'friend_gift', badge: '🌸 Friend · Free Gift', title: '“Gift 7 free days of Lady Zi women’s AI”', scenario: 'friend_gift', task: '60-sec mental load relief, family harmony & warm partner cards in Lady Zi' }
+        { id: 'sos_husband', badge: 'Husband · zero friction', title: '“Low battery today — need warmth & dinner help”', scenario: 'sos_husband', task: 'Help cover dinner tonight and share 20 quiet minutes together' },
+        { id: 'weekend_sync', badge: 'Husband · weekend', title: '“10-min tea check-in on our weekend joy”', scenario: 'partner', task: '10-min tea sync: pick one joyful weekend ritual and split errands calmly' },
+        { id: 'kid_warmth', badge: 'Child · encouragement', title: '“Warm proud note without homework nagging”', scenario: 'kids', task: 'I believe in you so much — let’s just hug tonight and talk heart-to-heart' },
+        { id: 'friend_gift', badge: 'Friend · free gift', title: '“Gift 7 free days of Lady Zi gentle AI”', scenario: 'friend_gift', task: '60-sec mental load relief, family harmony & warm partner cards in Lady Zi' }
       ],
 
-      onbDialogTitle: '✨ Tailor Lady Zi to You in 60 Seconds',
-      onbDialogSub: 'Answer 3 quick questions — zero spreadsheets, so your AI co-pilot remembers your family and protects your energy.',
-      onbNameLabel: '1. What should Lady Zi call you? *',
+      drawerStrategySummary: 'Family Strategy "We" (1–3–5 Years) & Connection Radar',
+      drawerStrategyHint: 'Explore 4 family pillars, 12-sphere balance lights, and batch chat triage',
+      drawerBricsSummary: 'BRICS+ Woman Leader Track: Harmony Index & Opportunity Windows',
+      drawerBricsHint: '5-axis AI maturity radar, weekly advisor, and international startup windows',
+
+      onbDialogTitle: 'Tailor Your Sanctuary in 60 Seconds',
+      onbDialogSub: 'Three quick questions with zero spreadsheets — so I remember your family and protect your energy.',
+      onbNameLabel: '1. What should I call you? *',
       onbNamePlaceholder: 'E.g., Anna',
       onbFamilyLegend: '2. Who is in your main team of life?',
-      onbHasPartnerLbl: '🤝 Husband / Partner',
-      onbHasKidsLbl: '🎓 Children',
-      onbHasParentsLbl: '🤍 Aging Parents',
-      onbModeBusinessLbl: '🚀 I run a business / startup',
+      onbHasPartnerLbl: 'Husband / Partner',
+      onbHasKidsLbl: 'Children',
+      onbHasParentsLbl: 'Aging Parents',
+      onbModeBusinessLbl: 'I run a business or startup',
       onbPainLegend: '3. What drains your energy most right now?',
       onbPains: [
-        { val: 'overload', label: '💭 Holding 100 details in my head — tired of doing it solo' },
-        { val: 'noself', label: '🕯 Caring for everyone while leaving zero time for my sleep' },
-        { val: 'clashes', label: '⚡ Work and home collide, ending evenings with guilt' },
-        { val: 'couple', label: '❤️ Wanting warm partner support without household friction' }
+        { val: 'overload', label: 'Holding 100 details in my head — tired of carrying it solo' },
+        { val: 'noself', label: 'Caring for everyone while leaving zero time for my own sleep' },
+        { val: 'clashes', label: 'Work and home collide, ending evenings with guilt' },
+        { val: 'couple', label: 'Wanting warm partner support without household friction' }
       ],
-      onbSubmitBtn: '✨ Build My Space',
-      onbDoneBanner: (name) => `Ready, ${name}! Your space is tailored to your family.`,
+      onbSubmitBtn: 'Create My Sanctuary',
+      onbDoneBanner: (name) => `Your sanctuary is tailored for you, ${name}.`,
 
-      paywallDialogTitle: '💎 Lady Zi Plus — Your Personal AI Balance Guardian',
-      paywallDialogSub: 'Less than half a cup of coffee a month: relieves mental load in 60s and saves up to 8 hrs/week.',
-      paywallPlansLegend: 'Choose your plan (7 days $0, cancel in 1 tap):',
+      paywallDialogTitle: 'Lady Zi Plus — Your Personal Balance Guardian',
+      paywallDialogSub: 'Less than half a cup of coffee a month: relieves mental load in 60s and reclaims up to 8 hrs/week.',
+      paywallPlansLegend: 'Choose your plan (first 7 days $0, cancel in one tap):',
       paywallBadgeBest: 'Chosen by 82% of women',
       paywallPlanYearlyTitle: 'Annual Family Balance Pass',
       paywallPlanMonthlyTitle: 'Monthly Pass',
       paywallFeaturesTitle: 'Why women choose Lady Zi over generic AI chats:',
       paywallFeatures: [
-        '🌸 Remembers your family, kids & daily energy with zero prompts',
-        '🎙 60-second daily voice relief lifting anxiety and mental load',
-        '💌 1-tap warm cards to husband & kids — home help without conflict',
-        '🔆 Live weekly radar: highlights time clashes & neglected self-care'
+        'Remembers your family, kids & daily energy with zero prompts',
+        '60-second daily voice relief lifting anxiety and mental load',
+        '1-tap warm cards to husband & kids — home help without conflict',
+        'Living weekly map: highlights time clashes & neglected self-care'
       ],
-      paywallActivateBtn: '✨ Start 7-Day Free Trial ($0 today)',
-      paywallManageActiveBtn: '✓ 7-Day Free Trial Active — Update Plan',
-      paywallLegalNote: 'Secure checkout globally across BRICS+. Reminder 2 days before trial ends.',
-      paywallActiveStatus: (planPrice) => `💎 Lady Zi Plus Active (7 days free, then ${planPrice}).`,
+      paywallActivateBtn: 'Start 7-Day Free Trial ($0 today)',
+      paywallManageActiveBtn: '7-Day Free Trial Active — Update Plan',
+      paywallLegalNote: 'Secure checkout globally across BRICS+. Gentle reminder 2 days before trial ends.',
+      paywallActiveStatus: (planPrice) => `Lady Zi Plus Active (7 days free, then ${planPrice}).`,
 
-      radarTitle: '🔆 Live Highlighting Radar: Clashes, Strategy Links & Neglected Spheres',
-      radarSub: 'Click any signal, pillar, or family role to light up its connected chain across the canvas',
+      radarTitle: 'Connection & Sphere Attention Radar',
+      radarSub: 'Touch any signal or family role to illuminate its connected chain.',
 
-      sigConflictsTitle: '⚡ Time Clashes',
-      sigConflictsActive: (n) => `${n} schedule ${n === 1 ? 'clash' : 'clashes'}`,
-      sigConflictsClear: 'No schedule clashes',
-      sigConflictsHintActive: 'Click to highlight colliding slots & resolve',
-      sigConflictsHintClear: 'Hours aligned · demo clash available',
+      sigConflictsTitle: 'Schedule Clashes',
+      sigConflictsActive: (n) => `${n} time ${n === 1 ? 'clash' : 'clashes'}`,
+      sigConflictsClear: 'Hours aligned',
+      sigConflictsHintActive: 'Highlight colliding slots',
+      sigConflictsHintClear: 'No overlaps',
 
-      sigBlindspotsTitle: '🚦 Attention Traffic Light',
-      sigBlindspotsStat: (red, yellow, green) => `🔴 ${red} neglected · 🟡 ${yellow} attention · 🟢 ${green}`,
-      sigBlindspotsHint: 'Click to highlight neglected spheres & overload',
+      sigBlindspotsTitle: 'Unattended Spheres',
+      sigBlindspotsStat: (red, yellow, green) => `${red} waiting · ${yellow} flex · ${green} steady`,
+      sigBlindspotsHint: 'Highlight neglected pillars',
 
-      sigSynergyTitle: '✦ Cross-Contour Synergies',
-      sigSynergyStat: (n) => `${n} shared power points`,
-      sigSynergyHint: 'Where 1 step nourishes Family, Self & Work',
+      sigSynergyTitle: 'Synergy Points',
+      sigSynergyStat: (n) => `${n} shared power steps`,
+      sigSynergyHint: 'Where one step nourishes Family & Self',
 
-      sigBalanceTitle: '🟢 3-Contour Pulse & AI',
-      sigBalanceStat: (sPct, fPct, wPct) => `Me ${sPct}% · Family ${fPct}% · Work ${wPct}%`,
-      sigBalanceHint: (hrs) => `Reclaimed via AI & delegation: +${hrs.toFixed(1)} hrs/wk`,
+      sigBalanceTitle: 'Three-Sphere Pulse',
+      sigBalanceStat: (sPct, fPct, wPct) => `Me ${sPct}% · We ${fPct}% · Work ${wPct}%`,
+      sigBalanceHint: (hrs) => `Reclaimed with AI & family: +${hrs.toFixed(1)} hrs/wk`,
 
-      lensGroupGoals: 'Strategy Pillars:',
-      lensGroupActors: 'People & AI:',
-      lensResetBtn: '✕ Clear Highlight',
-      activeLensBanner: (label, count) => `Highlighting "${label}": ${count} block(s)`,
+      lensGroupGoals: '"We" Pillars:',
+      lensGroupActors: 'Led by:',
+      lensResetBtn: 'Clear highlight',
+      activeLensBanner: (label, count) => `Illuminated "${label}": ${count} connected card(s)`,
 
       lensLabels: {
-        conflicts: '⚡ Time Clashes',
-        blindspots: '🚦 Neglected Spheres & Risks',
-        synergies: '✦ Cross-Contour Synergies',
-        'goal:soul': '🕊 Soul & Traditions',
-        'goal:mind': '🎓 Mind & Education',
-        'goal:body': '🌿 Body & Elder Care',
-        'goal:path': '🚀 Path & Capital',
-        'actor:me': '👩 Me Solo',
-        'actor:partner': '🤝 Husband / Council',
-        'actor:kids': '🎓 Children',
-        'actor:caregiver': '🤍 Elders & Caregiver',
-        'actor:ai': '🤖 AI Staff'
+        conflicts: 'Schedule clashes',
+        blindspots: 'Unattended spheres',
+        synergies: 'Cross-sphere synergies',
+        'goal:soul': 'Soul & traditions',
+        'goal:mind': 'Mind & growth',
+        'goal:body': 'Body & care',
+        'goal:path': 'Path & prosperity',
+        'actor:me': 'Me solo',
+        'actor:partner': 'Husband & family',
+        'actor:kids': 'Children',
+        'actor:caregiver': 'Parents & helper',
+        'actor:ai': 'AI co-pilot'
       },
 
       statusTraffic: {
-        red: '🔴 Neglected (0 active)',
-        conflict: '⚡ Time Clash',
-        yellow: '🟡 Needs Exact Hour',
-        overload: '🟡 Solo Overload',
-        green: '🟢 On Track'
+        red: 'Needs care',
+        conflict: 'Time clash',
+        yellow: 'Flexible',
+        overload: 'Heavy solo load',
+        green: 'In rhythm'
       },
-      fillBlindspotBtn: '＋ Book Protected Hour',
-      conflictBadge: '⚡ Clash',
-      synergyBadgePrefix: '✦ Links:',
-      resolveInlineBtn: '✨ Resolve Clash',
+      fillBlindspotBtn: 'Book a protected hour',
+      conflictBadge: 'Clash',
+      synergyBadgePrefix: 'Synergy:',
+      resolveInlineBtn: 'Resolve hours',
 
-      captureHeading: '✨ Batch AI Triage for School/Work Chats & Weekly Lists',
-      captureSub: 'Paste chat messages — Lady Zi maps items across contours and highlights time clashes',
-      chaosLabel: 'Chat messages or tasks:',
+      captureHeading: 'Triage School & Work Chat Messages',
+      captureSub: 'Paste chat messages — I will sort steps across spheres and check times',
+      chaosLabel: 'Messages or weekly tasks:',
       chaosPlaceholder: 'E.g.: School chat Olympiad Saturday 11:00 (husband drives); caregiver for Mom Thursday 15:00…',
       voiceBtnText: 'Voice',
       voiceListening: 'Listening…',
-      parseSubmitText: 'Map & Highlight on Canvas',
-      aiKeyToggleBtn: '🔑 AI Key (Opt.)',
-      aiKeyLabel: 'Gemini API Key (stored locally; offline analyzer runs automatically without key):',
+      parseSubmitText: 'Place on My Week',
+      aiKeyToggleBtn: 'Gemini Key (Opt.)',
+      aiKeyLabel: 'Gemini API Key (stored locally in your browser; built-in analyzer works offline without key):',
       aiKeyPlaceholder: 'Leave blank for offline mode',
-      aiKeySaved: 'AI preference saved.',
+      aiKeySaved: 'Preference saved.',
 
-      searchLabel: 'Search canvas:',
-      searchPlaceholder: 'Search task, tradition, family member, or venture…',
-      filterAll: 'All steps',
-      filterActive: 'Active',
-      filterDone: 'Completed',
-      filterRituals: '🔁 Rituals',
+      searchLabel: 'Search steps & rituals:',
+      searchPlaceholder: 'Find a ritual, task, or project…',
+      filterAll: 'All',
+      filterActive: 'Focused',
+      filterDone: 'Done',
+      filterRituals: 'Rituals',
 
-      pStratTitle: '🧭 Unified Family Strategy "We" (1–3–5 Years) — Crown of System',
-      pStratSub: 'Family is the main team of life: click any pillar to light up its steps across Week & 3 Contours',
-      pStratPill: 'Click to highlight vertical chain',
-      editGoalBtn: '✎ Edit',
-      highlightGoalBtn: '🔆 Highlight Links',
+      pStratTitle: 'Family Strategy "We" (1–3–5 Years)',
+      pStratSub: 'Family is the main team of life. Touch any pillar to see its weekly steps.',
+      pStratPill: '4 family pillars',
+      editGoalBtn: 'Edit',
+      highlightGoalBtn: 'Links',
       linkedStepsCount: (done, total) => `Steps: ${done} of ${total}`,
 
-      timelineTitle: '🗓 Unified Week at a Glance (Mon — Sun): Contours, Clashes & Synergies',
-      timelineSub: '"1. Me" (emerald), "2. Family" (gold), and "3. Work" (sapphire): clashes glow red, synergies carry ✦',
-      viewGridBtn: 'Mon–Sun Grid',
-      viewListBtn: 'Timeline List',
-      simulateBtn: '⚡ Demo Clash',
-      rolloverWeekBtn: '🔄 New Week',
-      icsExportBtn: '📅 Calendar (.ics)',
-      printPlanBtn: '🖨 Print A4',
-      resolveBtn: '✨ Smart-Resolve All Clashes (Protect Family)',
-      conflictAlertMsg: (dayName, interval, titles) => `Clash (${dayName}, ${interval}): ${titles.join(' ⚡ ')}`,
-      resolvedBanner: (movedTo) => `Clashes resolved: work call moved to "${movedTo}", AI prepping brief (+0.8 hrs saved).`,
-      rolloverBanner: (archived, resetRituals) => `New week: ${archived} archived, ${resetRituals} rituals refreshed.`,
-      icsDownloadedBanner: 'File lady-zi-week.ics ready for calendar import.',
-      protectedLabel: '🔒 Family Priority',
-      ritualBadge: '🔁 Ritual',
-      emptyDaySlot: 'Open',
-      contourShort: { self: '1. Me', family: '2. Family', work: '3. Work' },
+      timelineTitle: 'Your Week at a Glance (Mon — Sun)',
+      timelineSub: 'Personal restoration, family warmth, and work in one calm view.',
+      viewGridBtn: 'Week',
+      viewListBtn: 'List',
+      simulateBtn: 'Sample clash',
+      rolloverWeekBtn: 'Fresh week',
+      icsExportBtn: 'Calendar (.ics)',
+      printPlanBtn: 'Print A4',
+      resolveBtn: 'Gently Resolve Clashes (Protect Family)',
+      conflictAlertMsg: (dayName, interval, titles) => `${dayName}, ${interval}: ${titles.join(' · ')}`,
+      resolvedBanner: (movedTo) => `Schedule gently aligned: work call moved to "${movedTo}", AI prepping brief (+0.8 hrs saved).`,
+      rolloverBanner: (archived, resetRituals) => `Fresh week opened: ${archived} wins archived, ${resetRituals} rituals kept.`,
+      icsDownloadedBanner: 'File lady-zi-week.ics ready for your phone calendar.',
+      protectedLabel: 'Protected',
+      ritualBadge: 'Ritual',
+      emptyDaySlot: 'Breathing space',
+      contourShort: { self: 'Me', family: 'We', work: 'Work' },
 
-      days: { MON: 'Monday', TUE: 'Tuesday', WED: 'Wednesday', THU: 'Thursday', FRI: 'Friday', SAT: 'Saturday', SUN: 'Sunday', FLEX: 'Flexible (no hour)' },
+      days: { MON: 'Monday', TUE: 'Tuesday', WED: 'Wednesday', THU: 'Thursday', FRI: 'Friday', SAT: 'Saturday', SUN: 'Sunday', FLEX: 'Flexible this week' },
       daysShort: { MON: 'Mon', TUE: 'Tue', WED: 'Wed', THU: 'Thu', FRI: 'Fri', SAT: 'Sat', SUN: 'Sun', FLEX: 'Flex' },
-      goalShort: { soul: '🕊 Soul & Traditions', mind: '🎓 Mind & Education', body: '🌿 Body & Care', path: '🚀 Path & Capital' },
+      goalShort: { soul: 'Soul & traditions', mind: 'Mind & growth', body: 'Body & care', path: 'Path & prosperity' },
 
-      contoursCanvasTitle: '🏛 Three Contours Side by Side: 1. Me · 2. We (Family) · 3. Work or Business',
-      contoursCanvasSub: 'Hover or tap any card to trace its link to Strategy, weekly hours, and sphere traffic lights',
+      contoursCanvasTitle: 'Three Spheres of Your Life Together',
+      contoursCanvasSub: 'Personal restoration, family warmth, and purposeful work — without guilt.',
 
       pSelfTitle: '1. Me · Personal',
-      pSelfSub: 'Body · Mind · Quiet · Creative Voice',
+      pSelfSub: 'Body · Mind · Quiet · Personal Voice',
       pFamilyTitle: '2. We · Family',
-      pFamilySub: 'Husband · Traditions · Kids · Elders',
-      familyQuickTemplatesTitle: 'Add Family Ritual:',
+      pFamilySub: 'Husband · Traditions · Kids · Parents',
+      familyQuickTemplatesTitle: 'One-touch family rituals:',
       familyQuickBtns: [
-        { label: '＋ Family Council', pillar: 'family.council', synergyPillars: ['work.income'], day: 'TUE', start: '19:00', end: '20:00', delegate: 'partner', recurring: true, title: 'Weekly Family Council: calendar, budget, and plans' },
-        { label: '＋ Wisdom Tale Night', pillar: 'family.kids', synergyPillars: ['self.path'], day: 'WED', start: '20:00', end: '20:45', delegate: 'me', recurring: true, title: 'Read & discuss a folk parable on wisdom with kids' },
-        { label: '＋ Elder Care Sync', pillar: 'family.parents', synergyPillars: [], day: 'THU', start: '10:00', end: '13:00', delegate: 'caregiver', recurring: true, title: 'Vetted caregiver visit for parents & warm call' }
+        { label: '+ Tea with husband', pillar: 'family.council', synergyPillars: ['work.income'], day: 'TUE', start: '19:00', end: '20:00', delegate: 'partner', recurring: true, title: 'Warm family tea sync: weekly plans and budget' },
+        { label: '+ Story with kids', pillar: 'family.kids', synergyPillars: ['self.path'], day: 'WED', start: '20:00', end: '20:45', delegate: 'me', recurring: true, title: 'Read & discuss a folk parable on wisdom with kids' },
+        { label: '+ Parents care', pillar: 'family.parents', synergyPillars: [], day: 'THU', start: '10:00', end: '13:00', delegate: 'caregiver', recurring: true, title: 'Vetted caregiver visit for parents & warm call' }
       ],
 
-      pWorkTitleBusiness: '3. Business & Ventures',
-      pWorkTitleCareer: '3. Work & Career',
-      pWorkSub: 'Family Capital · Team & AI · Projects · BRICS',
+      pWorkTitleBusiness: '3. My Venture',
+      pWorkTitleCareer: '3. Career & Work',
+      pWorkSub: 'Family Prosperity · Team & AI · Key Projects',
       modeLabelBusiness: 'Business',
       modeLabelCareer: 'Career',
 
-      radarSectionTitle: '🎯 Opportunity Radar: Grants & BRICS Women Startup Windows (2026–2027)',
-      radarSectionSub: 'Startup contests, grants, and diplomatic milestones — add to your week in 1 tap:',
-      radarToPlanBtn: 'Add to Week',
+      radarSectionTitle: 'International Windows, Startup Contests & Grants (2026–2027)',
+      radarSectionSub: 'Opportunities for women-led initiatives — add to your week in one touch.',
+      radarToPlanBtn: 'Add to week',
 
-      pIndexTitle: '📊 AI Harmony Advisor & 60-Sec BRICS Women’s AI Maturity Index',
-      pIndexSub: 'Weekly audit + 5-axis BRICS Women’s AI & Harmony Assessment',
-      advisorBoxTitle: '🧠 What Your AI Radar Highlighted',
-      harmonyScoreLabel: 'Balance Score',
-      reclaimedHoursLabel: 'Saved via AI & Family',
-      archivedWinsLabel: 'Archived Wins',
-      diagBoxTitle: '🌏 60-Second Assessment: BRICS Women’s AI & Harmony Index (5 Axes)',
-      diagBoxSub: 'Answer 5 questions — Lady Zi draws your 5-axis radar and suggests a growth step.',
-      diagShareBtn: '📲 Share Index',
-      diagApplyTipBtn: '＋ Add Growth Step',
+      pIndexTitle: 'Balance Advisor & BRICS+ Woman Leader Index',
+      pIndexSub: 'Gentle weekly reflection and 60-second 5-axis harmony profile.',
+      advisorBoxTitle: 'Gentle notes for your week',
+      harmonyScoreLabel: 'Harmony score',
+      reclaimedHoursLabel: 'Hours reclaimed',
+      archivedWinsLabel: 'Archived wins',
+      diagBoxTitle: 'Women’s Harmony & AI Fluency Index (5 Axes)',
+      diagBoxSub: 'Answer 5 questions to draw your balance radar and next gentle growth step.',
+      diagShareBtn: 'Share Index Card',
+      diagApplyTipBtn: 'Add Growth Step',
 
-      footerFormula: 'Lady Zi · Women’s AI Balance & Family Co-Pilot (7 Days Free · $1.99/mo)',
+      footerFormula: 'Lady Zi · Gentle AI Balance for Woman & Family · Created by Dr. Zinaida Jupiter, DBA',
 
-      itemDialogAddTitle: 'Add Step or Ritual',
+      itemDialogAddTitle: 'New Step or Ritual',
       itemDialogEditTitle: 'Edit Step',
-      addTitleLabel: 'Task or ritual description *',
-      addNoteLabel: 'Notes / details (optional)',
-      addNotePlaceholder: 'Venue, points, or instructions…',
-      addPillarLabel: 'Primary Contour & Pillar',
-      addSynergyLegend: '✦ Synergy With Sister Contours (2–3 spheres)',
+      addTitleLabel: 'What matters to do or protect *',
+      addNoteLabel: 'Gentle notes (optional)',
+      addNotePlaceholder: 'Talking points, venue, or helper notes…',
+      addPillarLabel: 'Life Sphere',
+      addSynergyLegend: 'Nourishes sister spheres too (synergy)',
       synergyOptions: [
-        { val: 'self.soul', label: '1. Me · Quiet & Soul' },
-        { val: 'self.path', label: '1. Me · Creative Voice' },
-        { val: 'family.council', label: '2. Family · Council & Budget' },
-        { val: 'family.kids', label: '2. Family · Kids' },
-        { val: 'work.income', label: '3. Work · Income' },
-        { val: 'work.projects', label: '3. Work · Projects' }
+        { val: 'self.soul', label: 'Me · Quiet & Soul' },
+        { val: 'self.path', label: 'Me · Personal Voice' },
+        { val: 'family.council', label: 'We · Council & Budget' },
+        { val: 'family.kids', label: 'We · Kids' },
+        { val: 'work.income', label: 'Work · Prosperity' },
+        { val: 'work.projects', label: 'Work · Projects' }
       ],
-      addDayLabel: 'Day of Week',
+      addDayLabel: 'Day',
       addStartLabel: 'Start',
       addEndLabel: 'End',
-      addGoalLabel: 'Family Strategy Pillar "We"',
-      addRecurringLabel: '🔁 Weekly Ritual',
-      addProtectedLabel: '🔒 Priority Family / Soul Slot',
-      addDelegateLegend: 'Owner / Delegation',
+      addGoalLabel: 'Family "We" Pillar',
+      addRecurringLabel: 'Weekly ritual (refreshes on Fresh Week)',
+      addProtectedLabel: 'Protected family or solo quiet time',
+      addDelegateLegend: 'Led by',
       cancelBtn: 'Cancel',
-      saveItemBtn: 'Save on Canvas',
+      saveItemBtn: 'Save',
 
-      strategyDialogTitle: 'Customize Family Strategy Pillar (1–3–5 Years)',
+      strategyDialogTitle: 'Family Strategy Pillar (1–3–5 Years)',
       editGoalTitleLabel: 'Pillar Title *',
-      editGoalMembersLabel: 'Members in "We" *',
-      editGoalHorizonLabel: '1–3–5 Year Vector *',
-      saveStrategyBtn: 'Update Strategy',
+      editGoalMembersLabel: 'Connected in "We" *',
+      editGoalHorizonLabel: '1–3–5 Year Horizon *',
+      saveStrategyBtn: 'Save',
 
-      profileDialogTitle: 'Woman Profile & "We" Team',
-      profileSelectLegend: 'Choose preset or customize:',
+      profileDialogTitle: 'Your Profile & Family Team',
+      profileSelectLegend: 'Choose a preset or tailor your own:',
       profileOwnerLabel: 'Your Name',
-      profilePartnerLabel: 'Partner / Family Council',
-      profileKidsLabel: 'Children & Tracks',
-      profileCareLabel: 'Care / Home Helpers',
-      profileSaveBtn: 'Apply Profile',
+      profilePartnerLabel: 'Husband / Partner',
+      profileKidsLabel: 'Children',
+      profileCareLabel: 'Home & Elder Helpers',
+      profileSaveBtn: 'Save Profile',
 
       shareDialogTitle: 'Warm Family Card & Delegation',
-      shareScenarioLegend: 'Recipient & tone:',
+      shareScenarioLegend: 'Send with warmth to:',
       shareScenarios: {
-        sos_husband: '❤️ Husband: gentle low-battery & dinner note',
-        partner: '🤝 Husband / Family Chat',
-        kids: '💛 Child (warm support, no nagging)',
-        caregiver: '🤍 Vetted Caregiver',
-        ai: '🤖 AI Agent / Team',
-        boundary: '🛡 Polite Call Reschedule on Clash',
-        friend_gift: '🌸 Friend: gift 7 free days of Lady Zi'
+        sos_husband: 'Husband: gentle low-battery & quiet evening request',
+        partner: 'Husband: warm family week sync',
+        kids: 'Child: proud loving note, zero nagging',
+        caregiver: 'Vetted Caregiver',
+        ai: 'AI Co-Pilot / Team',
+        boundary: 'Polite work call reschedule on clash',
+        friend_gift: 'Best Friend: gift 7 free days of Lady Zi'
       },
-      shareMsgLabel: 'Ready-to-send card (editable):',
-      nativeShareBtn: '📲 Share in 1 Tap',
-      copyBtn: 'Copy Text',
-      copiedBtn: 'Copied ✓',
+      shareMsgLabel: 'Message text (feel free to personalize):',
+      nativeShareBtn: 'Share in 1 Touch',
+      copyBtn: 'Copy',
+      copiedBtn: 'Copied',
 
-      bricsDialogTitle: 'Lady Zi — System Passport, QR & Data',
+      bricsDialogTitle: 'Lady Zi — Passport, Mobile QR & Backup',
       bricsQuote: '“Building skills helps a person walk the path with confidence, while strategy answers the main question: where to go.”',
       matrixCaption: 'Matrix linking Family Strategy and 3 Contours in Lady Zi',
-      thContour: 'Layer / Contour',
-      qrBoxTitle: 'Instant Mobile QR',
-      qrBoxSub: 'Scan with smartphone camera to open Lady Zi mobile AI co-pilot.',
-      dataToolsTitle: 'Export, Print & Backup',
-      exportJsonBtn: '💾 Download Backup (.json)',
-      importJsonBtn: '📂 Restore Backup (.json)',
-      importSuccessBanner: 'Backup restored!',
-      importErrorBanner: 'Invalid JSON format.',
-      resetDemoBtn: '↺ Restore Demo With Highlights',
-      bricsCloseBtn: 'Done',
+      thContour: 'Sphere',
+      qrBoxTitle: 'Open on Phone via QR',
+      qrBoxSub: 'Point your phone camera to open your Lady Zi sanctuary.',
+      dataToolsTitle: 'Calendar, A4 Print & JSON Backup',
+      exportJsonBtn: 'Download Backup (.json)',
+      importJsonBtn: 'Restore Backup (.json)',
+      importSuccessBanner: 'Backup restored.',
+      importErrorBanner: 'Could not read JSON file.',
+      resetDemoBtn: 'Restore Showcase Example',
+      bricsCloseBtn: 'Close',
 
-      quickAddCardBtn: '＋ Step',
+      quickAddCardBtn: '+ Step',
       editActionLabel: 'Edit',
-      shareActionLabel: 'Share',
+      shareActionLabel: 'Send card',
       deleteActionLabel: 'Remove',
 
-      delegatesDefault: { me: 'Me · Solo', partner: 'We / Husband', kids: 'Kids', caregiver: 'Caregiver', ai: 'AI Agent' },
+      delegatesDefault: { me: 'Me', partner: 'With husband', kids: 'Kids', caregiver: 'Helper', ai: 'AI co-pilot' },
 
       parsedBanner: (n, conflictsCount, hrs) =>
-        `Added: ${n} · ${conflictsCount > 0 ? `⚡ clashes: ${conflictsCount}` : 'slots clear'} · +${hrs.toFixed(1)} hrs saved.`,
-      voiceUnsupported: 'Speech input unavailable in this browser — tap a quick chip or type.',
+        `Gently placed: ${n} · ${conflictsCount > 0 ? `clashes: ${conflictsCount}` : 'hours clear'} · +${hrs.toFixed(1)} hrs reclaimed.`,
+      voiceUnsupported: 'Speech input is unavailable in this browser — tap a quick thought or type below.',
 
       presets: [
         {
@@ -856,37 +872,37 @@
       ],
 
       pillars: {
-        'self.body': { kicker: '1.1 · My Body', name: 'Sleep, Checkups & Vitality', desc: 'Recovery, checkups, movement, and sleep.' },
-        'self.mind': { kicker: '1.2 · My Mind', name: 'Learning & Books', desc: 'Reading, languages, and AI fluency.' },
-        'self.soul': { kicker: '1.3 · My Quiet ★', name: 'Prayer & Solitude', desc: 'Inner quiet and spiritual grounding.', soul: true },
-        'self.path': { kicker: '1.4 · My Calling', name: 'Personal Voice', desc: 'Books, research, and personal mission.' },
-        'family.council': { kicker: '2.1 · Family Council', name: 'Husband & Budget', desc: 'Shared decisions, capital, and home balance.' },
-        'family.traditions': { kicker: '2.2 · Shared Soul ★', name: 'Traditions & Culture', desc: 'Sunday service, exhibitions, dinners, roots.', soul: true },
-        'family.kids': { kicker: '2.3 · Kids Track', name: 'Generational Route', desc: 'Tales of Jupiter Wisdom & university tracks (InKadr).' },
-        'family.parents': { kicker: '2.4 · Elder Care', name: 'Parents & Care', desc: 'Elder attention and vetted caregivers.' },
+        'self.body': { kicker: '1.1 · Body', name: 'Sleep, Health & Energy', desc: 'Recovery, checkups, movement, and restful sleep.' },
+        'self.mind': { kicker: '1.2 · Mind', name: 'Books & Growth', desc: 'Reading, languages, and calm learning.' },
+        'self.soul': { kicker: '1.3 · Quiet', name: 'Prayer & Solitude', desc: 'Inner quiet and spiritual grounding.', soul: true },
+        'self.path': { kicker: '1.4 · Calling', name: 'Personal Voice', desc: 'Books, meaning, and creative mission.' },
+        'family.council': { kicker: '2.1 · Family Council', name: 'Husband & Shared Plans', desc: 'Warm dialogue, budget, and shared care.' },
+        'family.traditions': { kicker: '2.2 · Home Soul', name: 'Traditions & Culture', desc: 'Sunday service, exhibitions, phone-free dinners.', soul: true },
+        'family.kids': { kicker: '2.3 · Children', name: 'Children’s Route', desc: 'Wisdom (Tales of Jupiter Wisdom) & academic tracks (InKadr).' },
+        'family.parents': { kicker: '2.4 · Parents', name: 'Aging Parents', desc: 'Warm attention and vetted caregivers.' },
         'work.income': {
-          business: { kicker: '3.1 · Family Capital', name: 'Profit & Grants', desc: 'Business cashflow serving family goals.' },
-          career: { kicker: '3.1 · Family Capital', name: 'Income & Reserve', desc: 'Income growth and family reserve.' }
+          business: { kicker: '3.1 · Prosperity', name: 'Profit & Family Capital', desc: 'Sustainable cashflow serving family dreams.' },
+          career: { kicker: '3.1 · Prosperity', name: 'Income & Reserve', desc: 'Income growth within healthy boundaries.' }
         },
         'work.team': {
-          business: { kicker: '3.2 · Team & AI', name: 'Team & AI Staff', desc: 'AI agents absorb 40% of routine & briefs.' },
-          career: { kicker: '3.2 · Team & AI', name: 'Team & AI', desc: 'AI prepares 1-page briefs and drafts.' }
+          business: { kicker: '3.2 · Team & AI', name: 'Delegation & AI', desc: 'AI absorbs 40% of routine briefs and drafts.' },
+          career: { kicker: '3.2 · Team & AI', name: 'AI Support at Work', desc: 'Concise briefs and email drafts in minutes.' }
         },
         'work.projects': {
-          business: { kicker: '3.3 · Projects', name: 'Key Launches', desc: 'Flagship products protecting family hours.' },
-          career: { kicker: '3.3 · Projects', name: 'Key Projects', desc: 'Projects aligned with family calendar.' }
+          business: { kicker: '3.3 · Projects', name: 'Key Launches', desc: 'Flagship products protecting family evenings.' },
+          career: { kicker: '3.3 · Projects', name: 'Key Initiatives', desc: 'Important projects aligned with home life.' }
         },
         'work.impact': {
-          business: { kicker: '3.4 · BRICS & Impact', name: 'Impact & BRICS', desc: 'Social sustainability and BRICS bridges.' },
-          career: { kicker: '3.4 · BRICS & Impact', name: 'Public Voice', desc: 'Speaking, BRICS groups, and mentoring.' }
+          business: { kicker: '3.4 · Impact', name: 'Impact & BRICS Bridges', desc: 'Social sustainability and international bridges.' },
+          career: { kicker: '3.4 · Impact', name: 'Public Voice', desc: 'Speaking, communities, and mentoring.' }
         }
       },
 
       matrixRows: [
-        ['🧭 Unified "We"', 'Soul & Traditions', 'Generational Growth', 'Vitality & Care', 'Capital & Impact'],
-        ['1. Me · Personal', 'My Body', 'My Mind', 'My Quiet ★', 'My Calling'],
-        ['2. We · Family', 'Council & Budget', 'Traditions & Faith ★', 'Kids & Universities', 'Parents (Care)'],
-        ['3. Work / Business', 'Income & Grants', 'Team & AI Staff', 'Key Projects', 'Impact & BRICS']
+        ['"We" Strategy', 'Soul & Traditions', 'Generational Growth', 'Vitality & Care', 'Capital & Impact'],
+        ['1. Me · Personal', 'Body & Sleep', 'Mind & Books', 'Quiet', 'Calling'],
+        ['2. We · Family', 'Council', 'Traditions', 'Kids & Tracks', 'Parents'],
+        ['3. Work', 'Family Income', 'Team & AI', 'Projects', 'Impact & BRICS']
       ],
 
       bricsBio: [
@@ -896,41 +912,41 @@
       ],
 
       advisorTips: {
-        conflict: { badge: '🔴 Time Clash', text: 'Family and Work collide — resolve in 1 click protecting family priority.', actionLabel: '✨ Resolve Clash' },
-        blindspot: { badge: '🟠 Neglected Sphere (0 active)', text: (p) => `Unattended sphere: "${p}". Book 45 protected minutes.`, actionLabel: '＋ Book Slot' },
-        overloadedMeWork: { badge: '🤖 Manual Work Overload', text: 'Delegate first drafts and summaries to your AI co-pilot.', actionLabel: 'Delegate to AI' },
-        synergyHighlight: { badge: '✦ Multi-Contour Synergies', text: (n) => `${n} synergy events strengthen Family, Self, and Work together.`, actionLabel: '🔆 Highlight Synergies' },
-        strongHarmony: { badge: '🟢 Week in Harmony', text: 'Clashes resolved, all 12 pillars and family rituals protected.', actionLabel: '📅 Export Calendar' }
+        conflict: { badge: 'Schedule overlap', text: 'Family and work collide — align hours in one touch while protecting evening warmth.', actionLabel: 'Align gently' },
+        blindspot: { badge: 'Sphere awaiting care', text: (p) => `"${p}" has no time booked yet. Gift yourself 45 protected minutes.`, actionLabel: 'Book quiet hour' },
+        overloadedMeWork: { badge: 'Solo routine load', text: 'Hand first drafts or summaries to your AI co-pilot.', actionLabel: 'Hand to AI' },
+        synergyHighlight: { badge: 'Shared strength', text: (n) => `${n} steps this week nourish Family and Self together.`, actionLabel: 'Show links' },
+        strongHarmony: { badge: 'Week in harmony', text: 'Hours aligned, personal energy and family rituals protected.', actionLabel: 'Save to Calendar' }
       },
 
       diagnostic: {
-        axes: ['Applied AI', 'Unified "We"', 'Soul & Culture', 'Generations & Care', 'Family Capital'],
+        axes: ['AI Relief', 'Unified "We"', 'Quiet & Roots', 'Family Care', 'Prosperity'],
         questions: [
           {
             id: 'q_ai',
-            legend: '1. How do you use AI in work and routine?',
+            legend: '1. How much routine does AI lift from your shoulders?',
             options: [
-              { val: 1, label: 'Rarely: manual chats and reports' },
-              { val: 2, label: 'Occasionally for isolated texts' },
-              { val: 3, label: 'Regularly for drafts and briefs' },
-              { val: 4, label: 'AI absorbs ≥ 40% routine via digests' }
+              { val: 1, label: 'I still read and write everything myself' },
+              { val: 2, label: 'Occasional text drafts' },
+              { val: 3, label: 'Regular summaries and drafts' },
+              { val: 4, label: 'AI absorbs up to 40% of routine' }
             ]
           },
           {
             id: 'q_strategy',
-            legend: '2. Are Family Strategy, Self, and Work connected?',
+            legend: '2. Can you see self, family, and work in one calm picture?',
             options: [
-              { val: 1, label: 'Firefighting and sudden clashes' },
-              { val: 2, label: 'Separate lists, no full picture' },
-              { val: 3, label: 'Shared goals, separate calendars' },
-              { val: 4, label: 'One living canvas with live highlights' }
+              { val: 1, label: 'Constant firefighting' },
+              { val: 2, label: 'Scattered lists in my head' },
+              { val: 3, label: 'Goals exist, calendars separate' },
+              { val: 4, label: 'One calm living weekly canvas' }
             ]
           },
           {
             id: 'q_soul',
             legend: '3. Is weekly time for quiet and family traditions protected?',
             options: [
-              { val: 1, label: 'Almost no energy or time left' },
+              { val: 1, label: 'Almost no energy left for myself' },
               { val: 2, label: 'Rarely when work slows down' },
               { val: 3, label: 'Family evenings every 2–3 weeks' },
               { val: 4, label: 'Weekly rituals are non-negotiable' }
@@ -938,29 +954,29 @@
           },
           {
             id: 'q_care',
-            legend: '4. How are kids tracks, elder care, and home shared?',
+            legend: '4. How is home, children, and elder care shared?',
             options: [
-              { val: 1, label: 'Full "second shift" on me alone' },
-              { val: 2, label: 'Ad-hoc help, all mental load on me' },
-              { val: 3, label: 'Shared with spouse + kids track' },
-              { val: 4, label: 'Kids tracks & vetted helpers, zero burnout' }
+              { val: 1, label: 'Full second shift on me alone' },
+              { val: 2, label: 'Ad-hoc help, mental load on me' },
+              { val: 3, label: 'Shared warmly with spouse' },
+              { val: 4, label: 'True family teamwork, zero burnout' }
             ]
           },
           {
             id: 'q_income',
-            legend: '5. How does work income nourish family goals?',
+            legend: '5. How sustainably does work nourish family life?',
             options: [
-              { val: 1, label: 'Unstable or at cost of burnout' },
-              { val: 2, label: 'Stable, lacking reserves or grants' },
-              { val: 3, label: 'Planned contribution to family budget' },
-              { val: 4, label: 'Systematically grows family capital' }
+              { val: 1, label: 'Unstable or costs my sleep' },
+              { val: 2, label: 'Stable, lacking calm reserve' },
+              { val: 3, label: 'Steady contribution to family plans' },
+              { val: 4, label: 'Grows family wellbeing sustainably' }
             ]
           }
         ],
         tiers: [
-          { min: 0, max: 54, title: 'Level 1 · Needs Gentle Relief', summary: 'Too much sits in your head. Start with the 60s daily ritual and delegate routine to AI.', recPillar: 'work.team', recText: 'Set up a daily AI brief instead of manual chat scanning' },
-          { min: 55, max: 79, title: 'Level 2 · Connecting the Canvas', summary: 'Solid base, though self-care slips. Use sphere traffic lights and warm family cards.', recPillar: 'family.council', recText: 'Hold a 20-min warm Family Council over tea' },
-          { min: 80, max: 100, title: 'Level 3 · BRICS Harmony Architect', summary: 'Exemplary clarity: family strategy, 3 contours, and AI run in harmony.', recPillar: 'work.impact', recText: 'Package your case for BRICS international partnerships' }
+          { min: 0, max: 54, title: 'Level 1 · Time to Exhale Gently', summary: 'Too much rests in your head. Begin with the 60-second voice relief and a warm note to your partner.', recPillar: 'work.team', recText: 'Delegate daily routine summaries to your AI co-pilot' },
+          { min: 55, max: 79, title: 'Level 2 · Building Warm Rhythm', summary: 'Strong base, though solo rest slips away. Book one protected quiet hour this week.', recPillar: 'family.council', recText: 'Share a 15-min tea check-in with your partner' },
+          { min: 80, max: 100, title: 'Level 3 · Harmony Architect', summary: 'Your family strategy, personal energy, and work move in calm unison.', recPillar: 'work.impact', recText: 'Share your women’s leadership story across BRICS+' }
         ]
       }
     }
@@ -979,25 +995,25 @@
     return {
       brics_zinaida: {
         id: 'brics_zinaida',
-        labelRu: 'Зинаида Юпитер · БРИКС Демо',
-        labelEn: 'Dr. Zinaida Jupiter · BRICS Demo',
+        labelRu: 'Зинаида Юпитер · БРИКС',
+        labelEn: 'Dr. Zinaida Jupiter · BRICS',
         ownerRu: 'Зинаида Юпитер, DBA',
         ownerEn: 'Dr. Zinaida Jupiter, DBA',
         workMode: 'business',
         energy: 'steady',
         pain: 'clashes',
         team: {
-          ru: { me: 'Я · Лично', partner: 'Мы / Муж и Совет семьи', kids: 'Дети (МГУ · КНР)', caregiver: 'Помощница / Сиделка', ai: 'ИИ-штаб (агенты)' },
-          en: { me: 'Me · Solo', partner: 'We / Husband & Council', kids: 'Kids (MSU · China)', caregiver: 'Vetted Caregiver', ai: 'Digital AI Staff' }
+          ru: { me: 'Я сама', partner: 'С мужем', kids: 'Дети (МГУ · КНР)', caregiver: 'Помощница', ai: 'ИИ-штаб' },
+          en: { me: 'Me', partner: 'With husband', kids: 'Kids (MSU · China)', caregiver: 'Caregiver', ai: 'AI Staff' }
         },
         strategyGoals: [
-          { id: 'soul', soul: true, kickerRu: 'Опора I · Душа, вера и традиции рода ★', kickerEn: 'Pillar I · Soul, Faith & Family Roots ★', membersRu: 'Я · Муж · Дети · Старшие родители', membersEn: 'Me · Husband · Children · Parents', titleRu: 'Духовный стержень и память поколений', titleEn: 'Spiritual Core & Family Heritage', horizonRu: 'Защищённые часы семьи без гаджетов: воскресный храм и выставки, субботние ужины и альбом родословной.', horizonEn: 'Device-free family rituals: Sunday service & exhibitions, Saturday dinners, and family tree.' },
-          { id: 'mind', soul: false, kickerRu: 'Опора II · Ум и маршруты поколений', kickerEn: 'Pillar II · Mind & Generational Routes', membersRu: 'Я (DBA) · Сын (физфак МГУ) · Дочь (МГУ-ППИ, КНР)', membersEn: 'Me (DBA) · Son (MSU Physics) · Daughter (MSU-BIT China)', titleRu: 'Стратегическое мышление и ведущие вузы', titleEn: 'Strategic Thinking & Top Universities', horizonRu: 'Мудрость через «Сказки Мудрости Юпитера» и образовательные маршруты РФ — КНР — БРИКС («ИнКадр»).', horizonEn: 'Wisdom via Tales of Jupiter Wisdom and Russia — China — BRICS tracks (InKadr).' },
-          { id: 'body', soul: false, kickerRu: 'Опора III · Тело, ресурс и забота', kickerEn: 'Pillar III · Vitality & Elder Care', membersRu: 'Я · Муж · Родители · Помощники', membersEn: 'Me · Husband · Parents · Caregivers', titleRu: 'Здоровье поколений и дом без выгорания', titleEn: 'Family Health & Zero Home Burnout', horizonRu: 'Чекапы и защита сна, бережная опора старшим через проверенных сиделок (Care Economy).', horizonEn: 'Checkups, sleep protection, and elder support via vetted caregivers (Care Economy).' },
-          { id: 'path', soul: false, kickerRu: 'Опора IV · Путь, капитал и созидание', kickerEn: 'Pillar IV · Path, Capital & BRICS Impact', membersRu: 'Совет семьи · ООО «Юпитер Групп» · ИИ-штаб', membersEn: 'Family Council · Jupiter Group LLC · AI Staff', titleRu: 'Устойчивый доход и польза в БРИКС+', titleEn: 'Sustainable Cashflow & BRICS+ Impact', horizonRu: 'Прибыль и гранты питают цели семьи; ИИ снимает 40% рутины; мосты БРИКС растут в гармонии с домом.', horizonEn: 'Cashflow nourishes family goals; AI absorbs 40% routine; BRICS bridges grow with family.' }
+          { id: 'soul', soul: true, kickerRu: 'Опора I · Душа и традиции', kickerEn: 'Pillar I · Soul & Roots', membersRu: 'Я · Муж · Дети · Родители', membersEn: 'Me · Husband · Children · Parents', titleRu: 'Духовный стержень и память рода', titleEn: 'Spiritual Core & Family Heritage', horizonRu: 'Защищённые часы семьи без гаджетов: воскресный храм и выставки, субботние ужины и родословная.', horizonEn: 'Device-free family rituals: Sunday service & exhibitions, Saturday dinners, and family tree.' },
+          { id: 'mind', soul: false, kickerRu: 'Опора II · Ум и поколения', kickerEn: 'Pillar II · Mind & Generations', membersRu: 'Я (DBA) · Сын (физфак МГУ) · Дочь (МГУ-ППИ, КНР)', membersEn: 'Me (DBA) · Son (MSU Physics) · Daughter (MSU-BIT China)', titleRu: 'Стратегическое мышление и сильные вузы', titleEn: 'Strategic Thinking & Top Universities', horizonRu: 'Мудрость через «Сказки Мудрости Юпитера» и образовательные маршруты РФ — КНР — БРИКС («ИнКадр»).', horizonEn: 'Wisdom via Tales of Jupiter Wisdom and Russia — China — BRICS tracks (InKadr).' },
+          { id: 'body', soul: false, kickerRu: 'Опора III · Тело и забота', kickerEn: 'Pillar III · Vitality & Care', membersRu: 'Я · Муж · Родители · Помощники', membersEn: 'Me · Husband · Parents · Caregivers', titleRu: 'Здоровье поколений и дом без выгорания', titleEn: 'Family Health & Zero Burnout', horizonRu: 'Чекапы и защита сна, бережная опора старшим через проверенных сиделок (Care Economy).', horizonEn: 'Checkups, sleep protection, and elder support via vetted caregivers (Care Economy).' },
+          { id: 'path', soul: false, kickerRu: 'Опора IV · Путь и созидание', kickerEn: 'Pillar IV · Path & Impact', membersRu: 'Совет семьи · ООО «Юпитер Групп» · ИИ-штаб', membersEn: 'Family Council · Jupiter Group LLC · AI Staff', titleRu: 'Устойчивый доход и польза в БРИКС+', titleEn: 'Sustainable Cashflow & BRICS+ Impact', horizonRu: 'Прибыль питает цели семьи; ИИ снимает 40% рутины; международные мосты растут в согласии с домом.', horizonEn: 'Cashflow nourishes family goals; AI absorbs 40% routine; BRICS bridges grow with family.' }
         ],
         items: [
-          { id: 'z1', pillar: 'self.body', synergyPillars: [], day: 'WED', start: '08:30', end: '09:30', goal: 'body', recurring: true, protected: true, ru: 'Личная утренняя тренировка, чекап и защита сна 7,5 ч', en: 'Solo morning workout, checkup & 7.5h sleep protection', noteRu: 'Уведомления отключены', noteEn: 'Notifications muted', delegate: 'me', done: false },
+          { id: 'z1', pillar: 'self.body', synergyPillars: [], day: 'WED', start: '08:30', end: '09:30', goal: 'body', recurring: true, protected: true, ru: 'Утренняя тренировка, чекап и защита сна 7,5 ч', en: 'Morning workout, checkup & 7.5h sleep protection', noteRu: 'Уведомления отключены', noteEn: 'Notifications muted', delegate: 'me', done: false },
           { id: 'z3', pillar: 'self.soul', synergyPillars: [], day: 'FRI', start: '14:00', end: '15:00', goal: 'soul', recurring: true, protected: true, ru: 'Час личной тишины, молитвы и дневника наедине с собой', en: 'Solo quiet hour of prayer & journaling', delegate: 'me', done: false },
           { id: 'z4', pillar: 'self.path', synergyPillars: ['family.kids', 'work.projects'], day: 'FLEX', start: '', end: '', goal: 'path', recurring: false, protected: false, ru: 'Глава книги «Семья — главная команда жизни» (автор — Зинаида Юпитер, DBA)', en: 'Book chapter "Family — The Main Team of Life" (Dr. Zinaida Jupiter, DBA)', delegate: 'me', done: false },
           { id: 'z5', pillar: 'family.council', synergyPillars: ['work.income'], day: 'TUE', start: '19:00', end: '20:00', goal: 'path', recurring: true, protected: true, ru: 'Семейный совет с мужем: бюджет, поездки и планы недели', en: 'Family council with husband: budget, travel & weekly plans', delegate: 'partner', done: true },
@@ -1014,19 +1030,19 @@
 
       social_ngo: {
         id: 'social_ngo',
-        labelRu: 'Лидер соцпроекта / НКО',
+        labelRu: 'Лидер соцпроекта',
         labelEn: 'Social Enterprise Leader',
-        ownerRu: 'Лидер соцпроекта',
-        ownerEn: 'Social Leader',
+        ownerRu: 'Елена',
+        ownerEn: 'Elena',
         workMode: 'business',
         energy: 'steady',
         pain: 'overload',
         team: {
-          ru: { me: 'Я · Лично', partner: 'Муж и семья', kids: 'Дети', caregiver: 'Помощница', ai: 'ИИ-ассистент' },
-          en: { me: 'Me · Solo', partner: 'Spouse & Family', kids: 'Kids', caregiver: 'Helper', ai: 'AI Assistant' }
+          ru: { me: 'Я сама', partner: 'С мужем', kids: 'Дети', caregiver: 'Помощница', ai: 'ИИ-помощник' },
+          en: { me: 'Me', partner: 'With spouse', kids: 'Kids', caregiver: 'Helper', ai: 'AI co-pilot' }
         },
         strategyGoals: [
-          { id: 'soul', soul: true, kickerRu: 'Опора I · Душа ★', kickerEn: 'Pillar I · Soul ★', membersRu: 'Я и семья', membersEn: 'Me & Family', titleRu: 'Служение без выгорания дома', titleEn: 'Impact Without Home Burnout', horizonRu: 'Защищённое воскресенье для семьи и традиций.', horizonEn: 'Protected Sundays for family traditions.' },
+          { id: 'soul', soul: true, kickerRu: 'Опора I · Душа', kickerEn: 'Pillar I · Soul', membersRu: 'Я и семья', membersEn: 'Me & Family', titleRu: 'Служение без выгорания дома', titleEn: 'Impact Without Home Burnout', horizonRu: 'Защищённое воскресенье для семьи и традиций.', horizonEn: 'Protected Sundays for family traditions.' },
           { id: 'mind', soul: false, kickerRu: 'Опора II · Ум', kickerEn: 'Pillar II · Mind', membersRu: 'Я и дети', membersEn: 'Me & Kids', titleRu: 'ИИ-навыки и учёба детей', titleEn: 'AI Fluency & Kids Growth', horizonRu: 'ИИ для отчётов и совместное чтение с детьми.', horizonEn: 'AI for reports and reading with kids.' },
           { id: 'body', soul: false, kickerRu: 'Опора III · Тело', kickerEn: 'Pillar III · Body', membersRu: 'Я и родители', membersEn: 'Me & Parents', titleRu: 'Сон и помощь близким', titleEn: 'Sleep & Shared Care', horizonRu: 'Режим сна и помощники для родителей.', horizonEn: 'Restful sleep and helpers for parents.' },
           { id: 'path', soul: false, kickerRu: 'Опора IV · Доход', kickerEn: 'Pillar IV · Income', membersRu: 'Команда и ИИ', membersEn: 'Team & AI', titleRu: 'Самоокупаемость и гранты', titleEn: 'Earned Income & Grants', horizonRu: 'Гранты, отчётность с ИИ и платные услуги.', horizonEn: 'Grants, AI reporting, and paid services.' }
@@ -1041,19 +1057,19 @@
 
       personal_clean: {
         id: 'personal_clean',
-        labelRu: 'Моя семья · Личный старт',
-        labelEn: 'My Family · Personal Start',
+        labelRu: 'Моя семья · Чистый лист',
+        labelEn: 'My Family · Clean Slate',
         ownerRu: 'Анна',
         ownerEn: 'Anna',
         workMode: 'career',
         energy: 'steady',
         pain: 'overload',
         team: {
-          ru: { me: 'Я · Лично', partner: 'Муж и семья', kids: 'Дети', caregiver: 'Помощники', ai: 'ИИ Lady Zi' },
-          en: { me: 'Me · Solo', partner: 'Husband & Family', kids: 'Kids', caregiver: 'Helpers', ai: 'Lady Zi AI' }
+          ru: { me: 'Я сама', partner: 'С мужем', kids: 'Дети', caregiver: 'Помощники', ai: 'ИИ Lady Zi' },
+          en: { me: 'Me', partner: 'With husband', kids: 'Kids', caregiver: 'Helpers', ai: 'Lady Zi AI' }
         },
         strategyGoals: [
-          { id: 'soul', soul: true, kickerRu: 'Опора I · Душа и тепло ★', kickerEn: 'Pillar I · Soul & Warmth ★', membersRu: 'Я и семья', membersEn: 'Me & Family', titleRu: 'Тёплые вечера и покой', titleEn: 'Warm Evenings & Peace', horizonRu: 'Общий семейный ритуал и час личной тишины каждую неделю.', horizonEn: 'One shared family ritual and one solo quiet hour weekly.' },
+          { id: 'soul', soul: true, kickerRu: 'Опора I · Душа и тепло', kickerEn: 'Pillar I · Soul & Warmth', membersRu: 'Я и семья', membersEn: 'Me & Family', titleRu: 'Тёплые вечера и покой', titleEn: 'Warm Evenings & Peace', horizonRu: 'Общий семейный ритуал и час личной тишины каждую неделю.', horizonEn: 'One shared family ritual and one solo quiet hour weekly.' },
           { id: 'mind', soul: false, kickerRu: 'Опора II · Развитие', kickerEn: 'Pillar II · Growth', membersRu: 'Я и дети', membersEn: 'Me & Kids', titleRu: 'Развитие без гонки', titleEn: 'Calm Growth', horizonRu: 'ИИ-навыки для экономии времени и поддержка детей.', horizonEn: 'AI skills saving time and warm kids support.' },
           { id: 'body', soul: false, kickerRu: 'Опора III · Бережность', kickerEn: 'Pillar III · Care', membersRu: 'Я и близкие', membersEn: 'Me & Loved Ones', titleRu: 'Сон и дом без «второй смены»', titleEn: 'Sleep & Shared Home', horizonRu: 'Высыпаться и делить быт с близкими без вины.', horizonEn: 'Sleep well and share home care without guilt.' },
           { id: 'path', soul: false, kickerRu: 'Опора IV · Достаток', kickerEn: 'Pillar IV · Prosperity', membersRu: 'Бюджет и дело', membersEn: 'Budget & Work', titleRu: 'Доход в здоровых границах', titleEn: 'Income With Healthy Boundaries', horizonRu: 'Растить доход с ИИ, оставляя вечера для любви.', horizonEn: 'Grow income with AI while keeping evenings free.' }
@@ -1073,37 +1089,37 @@
     if (lang === 'en') {
       switch (scenario) {
         case 'sos_husband':
-          return `My love ❤️ My battery is really low today. Could you help me tonight${cleanSlot}:\n\n• ${taskText}\n\nA warm hug and quiet evening together would mean so much 🙏\n— via Lady Zi 🌸`;
+          return `My love, my battery is running really low today. Could you help me tonight${cleanSlot}:\n\n• ${taskText}\n\nA warm hug and a quiet evening together would mean the world to me.\n— sent with love via Lady Zi`;
         case 'caregiver':
-          return `Hello! Confirming our care plan via Lady Zi${cleanSlot}:\n\n• ${taskText}\n\nPlease check wellness and send a quick note afterward. Thank you! 🙏`;
+          return `Hello! Confirming our care plan via Lady Zi${cleanSlot}:\n\n• ${taskText}\n\nPlease check wellness and send a quick note afterward. Thank you warmly!`;
         case 'kids':
-          return `Sweetheart, just a warm note ❤️\n\n• ${taskText}\n\nLove you and can’t wait to hug you tonight! 💛`;
+          return `Sweetheart, just a warm note for you:\n\n• ${taskText}\n\nI love you and can’t wait to hug you tonight.`;
         case 'ai':
           return `AI Brief [${ownerName}]:\n• Goal: ${taskText}\n• Window: ${slotLabel || 'This week'}\n• Output: 1-page summary with 3 decisions & drafts.`;
         case 'boundary':
-          return `Thank you! That slot${cleanSlot} overlaps with a protected family commitment. Could we speak Monday at 11:00 AM instead? My assistant will send a 1-page brief.`;
+          return `Thank you for reaching out! That slot${cleanSlot} overlaps with protected family time. Could we speak Monday at 11:00 AM instead? My assistant will prepare a concise 1-page brief.`;
         case 'friend_gift':
-          return `Hey! 🌸 Try Lady Zi — a 60-sec women’s AI balance co-pilot that clears mental overload and writes warm notes to our husbands:\n\n• ${taskText}\n\n7 days free: https://jupiter-wisdom-tales.com`;
+          return `Thinking of you! Try Lady Zi — a 60-second women’s AI sanctuary that clears mental overload and writes warm, zero-conflict notes to our partners:\n\n• ${taskText}\n\n7 days free: https://jupiter-wisdom-tales.com`;
         default:
-          return `Hey love! Quick warm sync for our family week${cleanSlot}:\n\n• ${taskText}\n\nDoes this work smoothly for you? ❤️`;
+          return `My love, quick warm check-in for our family week${cleanSlot}:\n\n• ${taskText}\n\nDoes this work smoothly for you?`;
       }
     }
 
     switch (scenario) {
       case 'sos_husband':
-        return `Родной, пишу бережно и с теплом ❤️ У меня сегодня совсем на нуле батарейка. Подхватишь вечером${cleanSlot}?\n\n• ${taskText}\n\nПросто обними меня вечером и побудем в тишине вдвоём 🙏\n— карточка из моей Lady Zi 🌸`;
+        return `Родной, пишу тебе бережно и с теплом. У меня сегодня совсем на нуле силы. Подхватишь вечером${cleanSlot}?\n\n• ${taskText}\n\nПросто обними меня вечером, и побудем в тишине вдвоём.\n— тёплая весточка из Lady Zi`;
       case 'caregiver':
-        return `Здравствуйте! Подтверждаем план заботы через Lady Zi${cleanSlot}:\n\n• ${taskText}\n\nПроверьте самочувствие и напишите весточку. Спасибо! 🙏`;
+        return `Здравствуйте! Подтверждаем план заботы через Lady Zi${cleanSlot}:\n\n• ${taskText}\n\nПожалуйста, проверьте самочувствие и напишите короткую весточку. Большое спасибо!`;
       case 'kids':
-        return `Родной мой человек, тёплое слово для тебя ❤️\n\n• ${taskText}\n\nОчень люблю и горжусь тобой! 💛`;
+        return `Родной мой человек, просто тёплое слово для тебя:\n\n• ${taskText}\n\nОчень люблю тебя и горжусь тобой.`;
       case 'ai':
-        return `ТЗ ИИ-помощнику [${ownerName}]:\n• Задача: ${taskText}\n• Окно: ${slotLabel || 'На неделе'}\n• Итог: сводка на 1 стр. (3 вывода и черновик).`;
+        return `ТЗ ИИ-помощнику [${ownerName}]:\n• Задача: ${taskText}\n• Окно: ${slotLabel || 'На неделе'}\n• Итог: сводка на 1 страницу (3 вывода и черновик).`;
       case 'boundary':
-        return `Благодарю! В этом окне${cleanSlot} у меня защищённое семейное время. Предлагаю созвониться в понедельник в 11:00 — ИИ подготовит краткую сводку.`;
+        return `Благодарю за приглашение! В этом окне${cleanSlot} у меня защищённое семейное время. Предлагаю спокойно созвониться в понедельник в 11:00 — ИИ подготовит краткую сводку.`;
       case 'friend_gift':
-        return `Привет, дорогая! 🌸 Попробуй Lady Zi — бережная ИИ-помощница для женщин: за 60 сек снимает перегруз в голове и пишет тёплые карточки мужу без ссор:\n\n• ${taskText}\n\n7 дней бесплатно: https://jupiter-wisdom-tales.com`;
+        return `Дорогая, вспомнила о тебе! Попробуй Lady Zi — бережная ИИ-помощница для женщин: за 60 секунд голосом снимает перегруз в голове и пишет тёплые карточки мужу без ссор:\n\n• ${taskText}\n\n7 дней бесплатно: https://jupiter-wisdom-tales.com`;
       default:
-        return `Родной, давай сверимся по нашей семейной неделе${cleanSlot}:\n\n• ${taskText}\n\nУдобно ли тебе это окно? ❤️`;
+        return `Родной, давай бережно сверимся по нашей семейной неделе${cleanSlot}:\n\n• ${taskText}\n\nУдобно ли тебе это окно?`;
     }
   }
 

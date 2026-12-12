@@ -6,370 +6,215 @@
   <meta name="color-scheme" content="light dark" />
   <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch(_){}</script>
   <meta name="theme-color" content="#9e2f5b" />
-  <meta name="description" content="Lady Zi — бережная ИИ-помощница женского баланса и семьи: 60-секундная голосовая разгрузка, тёплые карточки мужу и детям без ссор и живое полотно Стратегии семьи и недели. Автор: Зинаида Юпитер, DBA." />
-  <title>Lady Zi — ИИ-помощница женского баланса и семьи</title>
+  <meta name="description" content="Lady Zi — бережная ИИ-помощница женского баланса и семьи: 60-секундная голосовая разгрузка, тёплые карточки близким и живая карта недели. Автор системы: Зинаида Юпитер, DBA." />
+  <title>Lady Zi — Бережный баланс женщины и семьи</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=5.2" />
-  <script src="./data.js?v=5.2" defer></script>
-  <script src="./app.js?v=5.2" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=5.3" />
+  <script src="./data.js?v=5.3" defer></script>
+  <script src="./app.js?v=5.3" defer></script>
 </head>
 <body>
-  <a href="#mainCanvas" class="skip-link visually-hidden">Перейти к единому полотну</a>
+  <a href="#mainCanvas" class="skip-link visually-hidden">Перейти к пространству</a>
 
   <div class="app-shell">
-    <!-- Top Brand, Startup CTAs & Quick Section Jump Bar -->
+    <!-- Serene Minimalist Sanctuary Header (Only 3 Top Actions + Clean Popover Menu) -->
     <header class="top-header">
       <div class="header-main-row">
         <div class="brand-row">
           <div class="brand-monogram" aria-hidden="true">Zi</div>
-          <div>
+          <div class="brand-copy">
             <div class="brand-title-line">
               <h1 class="brand-title">Lady Zi</h1>
-              <span id="headerBadge" class="brand-badge">ИИ-помощница женского баланса · Единое полотно</span>
+              <span id="headerBadge" class="brand-badge">Бережный баланс женщины и семьи</span>
             </div>
             <p id="headerSubtitle" class="brand-sub">
-              Бережный ритуал за 60 секунд · Я · Семья · Дело — всё связано и подсвечено (автор: Зинаида Юпитер, DBA)
+              Я · Семья · Дело — в едином живом ритме (автор: Зинаида Юпитер, DBA)
             </p>
           </div>
         </div>
 
         <div class="header-actions">
           <button type="button" id="openPaywallBtn" class="btn btn-trial-pill btn-compact">
-            <span aria-hidden="true">💎</span>
-            <span id="paywallBtnLabel">7 дней бесплатно · 149 ₽</span>
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l3.5 5.5L21 12l-5.5 3.5L12 21l-3.5-5.5L3 12l5.5-3.5L12 3z"/></svg>
+            <span id="paywallBtnLabel">Plus · 7 дней 0 ₽</span>
           </button>
-          <button type="button" id="openOnboardingBtn" class="btn btn-subtle btn-compact">
-            <span id="onbHeaderBtnLabel">✨ Под себя (60 сек)</span>
+
+          <button type="button" id="openAddModalBtn" class="btn btn-primary btn-compact">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span id="addBtnLabel">Шаг</span>
           </button>
-          <button type="button" id="openProfileBtn" class="btn btn-compact profile-pill-btn">
-            <span aria-hidden="true">👤</span>
-            <span id="profileBtnLabel">Профиль: Зинаида Юпитер, DBA</span>
-          </button>
-          <button type="button" id="openAddModalBtn" class="btn btn-primary">
-            <span aria-hidden="true">＋</span>
-            <span id="addBtnLabel">Добавить шаг</span>
-          </button>
-          <a href="#bricsIndexSection" id="jumpAdvisorBtn" class="btn btn-subtle btn-compact">
-            <span aria-hidden="true">📊</span>
-            <span id="advisorBtnLabel">Индекс БРИКС</span>
-          </a>
-          <button type="button" id="openBricsBtn" class="btn btn-subtle btn-compact">
-            <span aria-hidden="true">🌍</span>
-            <span id="bricsBtnLabel">Паспорт / QR</span>
-          </button>
-          <a href="./brandbook.html?v=5.2" id="brandbookLink" class="btn btn-subtle btn-compact">
-            <span id="brandbookBtnLabel">🎨 Брендбук</span>
-          </a>
-          <button type="button" id="paletteBtn" class="btn btn-subtle btn-compact palette-cycle-btn">
-            <span id="paletteBtnLabel">🌸 Пион</span>
-          </button>
-          <button type="button" id="langBtn" class="btn btn-subtle btn-compact" aria-label="Switch language / Переключить язык">EN</button>
-          <button type="button" id="themeBtn" class="btn btn-subtle btn-compact theme-toggle-btn">
-            <span class="theme-opt-dark">
-              <span aria-hidden="true">🌙</span>
-              <span id="themeDarkLabel" class="visually-hidden">Тёмная тема</span>
-            </span>
-            <span class="theme-opt-light">
-              <span aria-hidden="true">☀️</span>
-              <span id="themeLightLabel" class="visually-hidden">Светлая тема</span>
-            </span>
-          </button>
+
+          <details id="studioMenuDetails" class="studio-menu">
+            <summary class="btn btn-subtle btn-compact studio-menu-trigger">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+              <span id="menuBtnLabel">Меню</span>
+            </summary>
+
+            <div class="studio-menu-popover">
+              <button type="button" id="openOnboardingBtn" class="menu-item-btn">
+                <span id="onbHeaderBtnLabel">Настроить под себя</span>
+              </button>
+              <button type="button" id="openProfileBtn" class="menu-item-btn">
+                <span id="profileBtnLabel">Профиль: Зинаида Юпитер, DBA</span>
+              </button>
+              <button type="button" id="paletteBtn" class="menu-item-btn">
+                <span id="paletteBtnLabel">Палитра: Пион</span>
+              </button>
+              <div class="menu-inline-pair">
+                <button type="button" id="langBtn" class="menu-item-btn" aria-label="Switch language / Переключить язык">English</button>
+                <button type="button" id="themeBtn" class="menu-item-btn theme-toggle-btn">
+                  <span class="theme-opt-dark" id="themeDarkLabel">Ночная тема</span>
+                  <span class="theme-opt-light" id="themeLightLabel">Дневная тема</span>
+                </button>
+              </div>
+              <hr class="menu-divider" />
+              <a href="./brandbook.html?v=5.3" id="brandbookLink" class="menu-item-btn">
+                <span id="brandbookBtnLabel">Брендбук</span>
+              </a>
+              <button type="button" id="openBricsBtn" class="menu-item-btn">
+                <span id="bricsBtnLabel">Паспорт и QR</span>
+              </button>
+              <a href="#bricsIndexSection" id="jumpAdvisorBtn" class="menu-item-btn">
+                <span id="advisorBtnLabel">Индекс БРИКС</span>
+              </a>
+            </div>
+          </details>
         </div>
       </div>
 
-      <nav id="canvasJumpNav" class="jump-nav" aria-label="Быстрый переход по единому полотну">
-        <a href="#dailyRitualSection" id="jumpRitualLink" class="jump-chip">🌸 Сегодня (60 сек)</a>
-        <a href="#radarSection" id="jumpRadarLink" class="jump-chip">🔆 Радар</a>
-        <a href="#strategySection" id="jumpStrategyLink" class="jump-chip">🧭 Стратегия</a>
-        <a href="#weekSection" id="jumpWeekLink" class="jump-chip">🗓 Неделя</a>
-        <a href="#contoursSection" id="jumpContoursLink" class="jump-chip">🏛 3 контура</a>
-        <a href="#grantsSection" id="jumpGrantsLink" class="jump-chip">🎯 Гранты</a>
-        <a href="#bricsIndexSection" id="jumpIndexLink" class="jump-chip">📊 Индекс</a>
+      <nav id="canvasJumpNav" class="jump-nav" aria-label="Навигация по пространству">
+        <a href="#dailyRitualSection" id="jumpRitualLink" class="jump-link">Сегодня</a>
+        <a href="#weekSection" id="jumpWeekLink" class="jump-link">Неделя</a>
+        <a href="#contoursSection" id="jumpContoursLink" class="jump-link">Три сферы</a>
+        <a href="#strategySection" id="jumpStrategyLink" class="jump-link">Стратегия «Мы»</a>
+        <a href="#radarSection" id="jumpRadarLink" class="jump-link">Подсветка связей</a>
+        <a href="#bricsIndexSection" id="jumpIndexLink" class="jump-link">Индекс гармонии</a>
+        <a href="#grantsSection" id="jumpGrantsLink" class="jump-link">Окна БРИКС+</a>
       </nav>
     </header>
 
     <main id="mainCanvas" class="canvas-main" tabindex="-1">
-      <!-- SECTION 0: Mobile-First 60-Second Daily Woman's AI Ritual & Viral Family Cards -->
+      <!-- SECTION 0: Serene 60-Second Sanctuary With Living Breathing Voice Sphere -->
       <section id="dailyRitualSection" class="ritual-hero-panel">
-        <div class="ritual-hero-head">
-          <div>
-            <span id="ritualKicker" class="ritual-kicker-pill">🌸 Бережный ИИ-ритуал женщины · 60 секунд без таблиц и чувства вины</span>
-            <h2 id="ritualTitle" class="ritual-hero-title">Зинаида, как твой ресурс и состояние сегодня?</h2>
-            <p id="ritualSub" class="section-sub">Отметь энергию в 1 тап и выговорись голосом — Lady Zi снимет тревогу, разгрузит голову на 3 посильных шага и подготовит тёплую карточку близким без упрёков.</p>
-          </div>
+        <div class="ritual-hero-center">
+          <span id="ritualKicker" class="ritual-kicker-pill">Ежедневный ритуал · 60 секунд тишины и ясности</span>
+          <h2 id="ritualTitle" class="ritual-hero-title">Зинаида, как ты чувствуешь себя сегодня?</h2>
+          <p id="ritualSub" class="ritual-hero-sub">Отметь свой ритм и коснись живой сферы голоса — я сниму лишнее напряжение и соберу три спокойные опоры дня.</p>
+
           <div class="energy-bar-group" role="group" aria-labelledby="energyLegend">
-            <span id="energyLegend" class="lens-group-label">Уровень энергии сегодня:</span>
+            <span id="energyLegend" class="visually-hidden">Твоё состояние:</span>
             <div class="energy-pills-row">
-              <button type="button" id="energyBtnLow" class="energy-pill energy-low" data-energy="low" aria-pressed="false">🕯 Мало сил · Бережём меня</button>
-              <button type="button" id="energyBtnSteady" class="energy-pill energy-steady" data-energy="steady" aria-pressed="true">🌿 Ровный ритм · В балансе</button>
-              <button type="button" id="energyBtnHigh" class="energy-pill energy-high" data-energy="high" aria-pressed="false">✨ На подъёме · Творю</button>
+              <button type="button" id="energyBtnLow" class="energy-pill energy-low" data-energy="low" aria-pressed="false">Мало сил · бережём меня</button>
+              <button type="button" id="energyBtnSteady" class="energy-pill energy-steady" data-energy="steady" aria-pressed="true">Ровный ритм</button>
+              <button type="button" id="energyBtnHigh" class="energy-pill energy-high" data-energy="high" aria-pressed="false">На подъёме · творю</button>
             </div>
           </div>
         </div>
 
         <div class="ritual-hero-grid">
-          <!-- Left: 60-Second Voice / Text Emotional Relief Dump -->
-          <div class="ritual-dump-card">
+          <!-- Left Centerpiece: Living Breathing Voice Orb + Soft 1-Touch Thoughts -->
+          <div class="ritual-orb-stage">
+            <div class="voice-orb-wrap">
+              <span class="voice-orb-halo" aria-hidden="true"></span>
+              <span class="voice-orb-ring" aria-hidden="true"></span>
+              <button type="button" id="ritualVoiceBtn" class="voice-orb-btn" aria-pressed="false">
+                <svg class="voice-orb-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="9" y="3" width="6" height="11" rx="3" />
+                  <path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6" />
+                </svg>
+                <span id="ritualVoiceLabel" class="voice-orb-label">Выговориться · 60 сек</span>
+              </button>
+            </div>
+            <p id="ritualVoiceHint" class="voice-orb-hint">Коснись сферы и расскажи, что тревожит</p>
+
             <div class="ritual-triggers-bar">
-              <span id="ritualTriggersLabel" class="lens-group-label">Быстрый старт в 1 тап:</span>
+              <span id="ritualTriggersLabel" class="micro-kicker">Или выбери готовую мысль в одно касание:</span>
               <div id="ritualTriggersWrap" class="ritual-triggers-row"></div>
             </div>
 
-            <form id="ritualForm" class="ritual-form" action="#dailyRitualSection" method="post" aria-labelledby="ritualTitle">
-              <label id="ritualInputLabel" for="ritualInput" class="visually-hidden">Выговорись голосом или текстом за 60 секунд:</label>
-              <textarea
-                id="ritualInput"
-                name="ritual_dump"
-                class="capture-textarea ritual-textarea"
-                rows="3"
-                maxlength="900"
-                placeholder="Нажми микрофон или напиши всё, что крутится в голове: усталость, дети, ужин, сообщения по работе…"
-              ></textarea>
-              <div class="ritual-form-actions">
-                <button type="button" id="ritualVoiceBtn" class="btn btn-voice-hero" aria-pressed="false">
-                  <span aria-hidden="true">🎙</span>
-                  <span id="ritualVoiceLabel">Выговориться голосом (60 сек)</span>
+            <details id="writeInsteadDetails" class="write-instead-details">
+              <summary class="write-instead-summary">
+                <span id="writeToggleLabel">Написать текстом вместо голоса</span>
+              </summary>
+              <form id="ritualForm" class="ritual-form" action="#dailyRitualSection" method="post" aria-labelledby="ritualTitle">
+                <label id="ritualInputLabel" for="ritualInput" class="visually-hidden">Выговорись голосом или напиши за 60 секунд:</label>
+                <textarea
+                  id="ritualInput"
+                  name="ritual_dump"
+                  class="capture-textarea ritual-textarea"
+                  rows="3"
+                  maxlength="900"
+                  placeholder="Напиши всё, что крутится в голове: усталость, дети, ужин, сообщения по работе…"
+                ></textarea>
+                <button type="submit" id="ritualSubmitBtn" class="btn btn-primary btn-compact">
+                  <span id="ritualSubmitLabel">Разгрузить голову и собрать день</span>
                 </button>
-                <button type="submit" id="ritualSubmitBtn" class="btn btn-primary">
-                  <span id="ritualSubmitLabel">✨ Снять перегруз и разложить день</span>
-                </button>
-              </div>
-            </form>
+              </form>
+            </details>
           </div>
 
-          <!-- Right: Warm Empathetic AI Mirror & 3 Doable Micro-Steps -->
+          <!-- Right: Warm Porcelain Editorial Letter Card -->
           <article id="ritualCoachCard" class="ritual-coach-card" aria-live="polite">
             <div class="ritual-coach-top">
-              <span id="ritualCoachBadge" class="section-pill">🌿 Режим спокойного женского ритма</span>
+              <span id="ritualCoachBadge" class="section-pill">Спокойный устойчивый ритм</span>
             </div>
             <p id="ritualCoachEmpathy" class="ritual-empathy-text"></p>
             <div class="ritual-focus-grid">
               <div class="ritual-focus-item focus-self">
-                <strong id="ritualFocusSelfTitle">1. Для себя (Я)</strong>
+                <strong id="ritualFocusSelfTitle">Для себя · Я</strong>
                 <span id="ritualFocusSelfText"></span>
               </div>
               <div class="ritual-focus-item focus-family">
-                <strong id="ritualFocusFamilyTitle">2. Тепло дома (Мы)</strong>
+                <strong id="ritualFocusFamilyTitle">Тепло дома · Мы</strong>
                 <span id="ritualFocusFamilyText"></span>
               </div>
               <div class="ritual-focus-item focus-work">
-                <strong id="ritualFocusWorkTitle">3. В деле (с ИИ)</strong>
+                <strong id="ritualFocusWorkTitle">В деле · с ИИ</strong>
                 <span id="ritualFocusWorkText"></span>
               </div>
             </div>
             <div class="ritual-coach-actions">
-              <button type="button" id="ritualSosBtn" class="btn btn-primary btn-compact">❤️ Тёплая карточка мужу в 1 тап</button>
-              <button type="button" id="ritualPersonalizeBtn" class="btn btn-subtle btn-compact">✨ Настроить под мою семью</button>
+              <button type="button" id="ritualSosBtn" class="btn btn-primary btn-compact">Тёплая весточка мужу</button>
+              <button type="button" id="ritualPersonalizeBtn" class="btn btn-subtle btn-compact">Настроить под мою семью</button>
             </div>
           </article>
         </div>
 
-        <!-- 1-Click Viral Family & Friend Warm Cards -->
+        <!-- 1-Touch Warm Family & Friend Cards -->
         <div id="viralCardsBar" class="viral-bar">
-          <span id="viralBarTitle" class="lens-group-label">💌 Тёплые карточки близким и подруге в 1 тап (WhatsApp / Telegram):</span>
+          <span id="viralBarTitle" class="micro-kicker">Тёплые карточки близким и подруге в одно касание</span>
           <div id="viralCardsContainer" class="viral-cards-grid"></div>
         </div>
       </section>
 
-      <!-- SECTION 1: Live Highlighting Radar & Traffic-Light Bar -->
-      <section id="radarSection" class="radar-panel">
-        <div class="radar-head">
-          <div>
-            <h2 id="radarTitle" class="section-title">🔆 Живой радар подсветки: накладки, связи со Стратегией и светофор сфер</h2>
-            <p id="radarSub" class="section-sub">Нажмите на любую карточку-сигнал, опору или члена семьи — на едином полотне сразу подсветится вся связанная цепочка в Стратегии, Неделе и 3 контурах</p>
-          </div>
-          <button type="button" id="lensResetBtn" class="btn btn-compact btn-reset-lens" hidden>✕ Сбросить подсветку</button>
-        </div>
-
-        <!-- 4 Interactive Signal Cards -->
-        <div class="signal-grid">
-          <button type="button" id="sigBtnConflicts" class="signal-card signal-conflicts" data-lens="conflicts" aria-pressed="false">
-            <span class="signal-top-row">
-              <span id="sigConflictsTitle" class="signal-kicker">⚡ Накладки по времени</span>
-              <span id="sigConflictsBadge" class="signal-dot-badge">!</span>
-            </span>
-            <strong id="sigConflictsVal" class="signal-val">1 пересеч. в расписании</strong>
-            <span id="sigConflictsHint" class="signal-hint">Нажмите — подсветятся столкнувшиеся слоты и кнопка развода</span>
-          </button>
-
-          <button type="button" id="sigBtnBlindspots" class="signal-card signal-blindspots" data-lens="blindspots" aria-pressed="false">
-            <span class="signal-top-row">
-              <span id="sigBlindspotsTitle" class="signal-kicker">🚦 Светофор забытых сфер</span>
-              <span class="signal-dot-badge">12 опор</span>
-            </span>
-            <strong id="sigBlindspotsVal" class="signal-val">🔴 1 забыто · 🟡 1 без часа · 🟢 10</strong>
-            <span id="sigBlindspotsHint" class="signal-hint">Нажмите — подсветятся опоры без внимания и перегруз «Я сама»</span>
-          </button>
-
-          <button type="button" id="sigBtnSynergies" class="signal-card signal-synergy" data-lens="synergies" aria-pressed="false">
-            <span class="signal-top-row">
-              <span id="sigSynergyTitle" class="signal-kicker">✦ Синергии контуров</span>
-              <span class="signal-dot-badge">Я + Мы + Дело</span>
-            </span>
-            <strong id="sigSynergyVal" class="signal-val">6 общие точки силы</strong>
-            <span id="sigSynergyHint" class="signal-hint">Нажмите — видно, где 1 шаг питает сразу Семью, Личное и Дело</span>
-          </button>
-
-          <button type="button" id="sigBtnBalance" class="signal-card signal-balance" data-lens="all" aria-pressed="true">
-            <span class="signal-top-row">
-              <span id="sigBalanceTitle" class="signal-kicker">🟢 Пульс 3 контуров и ИИ</span>
-              <span class="signal-dot-badge">AI</span>
-            </span>
-            <strong id="sigBalanceVal" class="signal-val">Я · Семья · Дело</strong>
-            <span id="sigBalanceHint" class="signal-hint">Освобождено ИИ и делегированием</span>
-          </button>
-        </div>
-
-        <!-- Cross-Connection Quick Lenses (4 Strategy Pillars + 5 People/AI Roles) -->
-        <div class="lens-strip">
-          <div class="lens-group">
-            <span id="lensGroupGoalsLabel" class="lens-group-label">Опоры Стратегии:</span>
-            <div class="lens-pills-wrap">
-              <button type="button" class="lens-pill" data-lens="goal:soul" id="lensGoalSoul" aria-pressed="false">🕊 Душа и традиции</button>
-              <button type="button" class="lens-pill" data-lens="goal:mind" id="lensGoalMind" aria-pressed="false">🎓 Ум и образование</button>
-              <button type="button" class="lens-pill" data-lens="goal:body" id="lensGoalBody" aria-pressed="false">🌿 Тело и забота</button>
-              <button type="button" class="lens-pill" data-lens="goal:path" id="lensGoalPath" aria-pressed="false">🚀 Путь и доход</button>
-            </div>
-          </div>
-
-          <div class="lens-group">
-            <span id="lensGroupActorsLabel" class="lens-group-label">Кто в контуре:</span>
-            <div class="lens-pills-wrap">
-              <button type="button" class="lens-pill" data-lens="actor:me" id="lensActorMe" aria-pressed="false">👩 Я лично</button>
-              <button type="button" class="lens-pill" data-lens="actor:partner" id="lensActorPartner" aria-pressed="false">🤝 Муж / Совет семьи</button>
-              <button type="button" class="lens-pill" data-lens="actor:kids" id="lensActorKids" aria-pressed="false">🎓 Дети</button>
-              <button type="button" class="lens-pill" data-lens="actor:caregiver" id="lensActorCare" aria-pressed="false">🤍 Родители и сиделка</button>
-              <button type="button" class="lens-pill" data-lens="actor:ai" id="lensActorAi" aria-pressed="false">🤖 ИИ-штаб</button>
-            </div>
-          </div>
-        </div>
-
-        <div id="activeLensBanner" class="active-lens-banner" role="status" aria-live="polite" hidden></div>
-
-        <!-- Instant Search & Status Filter across the entire Canvas -->
-        <search class="filter-bar">
-          <div class="search-field-wrap">
-            <label id="searchLabel" for="searchInput" class="visually-hidden">Быстрый поиск по всему полотну:</label>
-            <input
-              type="search"
-              id="searchInput"
-              name="q"
-              class="form-input search-input"
-              placeholder="Найти дело, традицию, члена семьи или проект…"
-              autocomplete="off"
-              autocorrect="off"
-              autocapitalize="none"
-              spellcheck="false"
-            />
-          </div>
-          <fieldset class="status-filter-fieldset">
-            <legend id="statusFilterLegend" class="visually-hidden">Фильтр статуса шагов</legend>
-            <div class="mode-switch">
-              <input type="radio" id="fltAll" name="status_flt" value="all" checked />
-              <label id="fltAllLbl" for="fltAll">Все шаги</label>
-              <input type="radio" id="fltActive" name="status_flt" value="active" />
-              <label id="fltActiveLbl" for="fltActive">В работе</label>
-              <input type="radio" id="fltDone" name="status_flt" value="done" />
-              <label id="fltDoneLbl" for="fltDone">Выполнено</label>
-              <input type="radio" id="fltRituals" name="status_flt" value="rituals" />
-              <label id="fltRitualsLbl" for="fltRituals">🔁 Ритуалы</label>
-            </div>
-          </fieldset>
-        </search>
-      </section>
-
-      <!-- Collapsible Batch AI Stream Triage (Chat Paste or Weekly List) -->
-      <details id="captureDetails" class="capture-panel">
-        <summary class="capture-summary">
-          <div class="capture-summary-text">
-            <strong id="captureHeading" class="capture-title">✨ Пакетный ИИ-разбор переписок из чатов или списка дел на неделю</strong>
-            <span id="captureSub" class="capture-sub">Вставьте сообщения из школьных/рабочих чатов — Lady Zi разложит их по «Я», «Семье» и «Делу» и подсветит накладки по часам</span>
-          </div>
-          <span class="capture-chevron" aria-hidden="true">▾</span>
-        </summary>
-
-        <div class="capture-inner">
-          <div class="preset-bar">
-            <div id="presetBtnsContainer" class="preset-btns"></div>
-            <button type="button" id="toggleAiKeyBtn" class="btn btn-compact btn-subtle" aria-expanded="false" aria-controls="aiKeyDrawer">🔑 ИИ-ключ (опц.)</button>
-          </div>
-
-          <div id="aiKeyDrawer" class="ai-key-drawer" hidden>
-            <label id="aiKeyLabel" for="geminiApiKeyInput">Ключ Gemini API (хранится локально в браузере; без ключа работает встроенный офлайн-анализатор):</label>
-            <div class="ai-key-row">
-              <input type="password" id="geminiApiKeyInput" name="gemini_key" class="form-input" autocomplete="off" placeholder="Оставьте пустым для 100% офлайн-режима" />
-              <button type="button" id="saveAiKeyBtn" class="btn btn-compact btn-subtle">OK</button>
-            </div>
-          </div>
-
-          <form id="chaosForm" class="capture-form" action="#mainCanvas" method="post" aria-labelledby="captureHeading">
-            <div class="capture-field">
-              <label id="chaosLabel" for="chaosTextarea">Поток задач, сообщений или мыслей голосом:</label>
-              <textarea
-                id="chaosTextarea"
-                name="chaos_input"
-                class="capture-textarea"
-                maxlength="1200"
-                placeholder="Например: В школьном чате 48 сообщений про субботнюю олимпиаду в 11:00 (отвезёт муж); маме подтвердить сиделку на четверг 15:00; проверить сводку продаж от ИИ…"
-              ></textarea>
-            </div>
-            <div class="capture-actions">
-              <button type="button" id="voiceBtn" class="btn btn-subtle" aria-pressed="false">
-                <span aria-hidden="true">🎙</span>
-                <span id="voiceBtnText">Голос</span>
-              </button>
-              <button type="submit" id="parseSubmitBtn" class="btn btn-primary">
-                <span id="parseSubmitText">Разложить и подсветить на карте</span>
-              </button>
-            </div>
-          </form>
-
-          <div id="liveStatus" class="sr-status" role="status" aria-live="polite"></div>
-          <div id="parsedPreview" class="parsed-preview" hidden></div>
-        </div>
-      </details>
-
-      <!-- SECTION 2: Unified Family Strategy "We" (1–3–5 Years) -->
-      <section id="strategySection" class="canvas-block">
-        <div class="section-head">
-          <div>
-            <h2 id="pStratTitle" class="section-title">🧭 Единая Стратегия Семьи «Мы» (1–3–5 лет) — вершина всей системы</h2>
-            <p id="pStratSub" class="section-sub">Женщина держит целостный курс главной команды жизни: нажмите на любую из 4 опор, чтобы подсветить её шаги в Неделе, «Я», «Семье» и «Деле»</p>
-          </div>
-          <span id="pStratPill" class="section-pill">Клик по опоре подсвечивает всю вертикаль</span>
-        </div>
-
-        <div id="strategyGrid" class="strategy-grid"></div>
-      </section>
-
-      <!-- SECTION 3: Unified 7-Day Week With Highlighted Clashes & Synergies -->
+      <!-- SECTION 1: Calm 7-Day Visual Week -->
       <section id="weekSection" class="canvas-block timeline-box">
         <div class="timeline-head">
           <div>
-            <h2 id="timelineTitle" class="section-title">🗓 Единая неделя на ладони (Пн — Вс): все контуры, накладки и синергии рядом</h2>
-            <p id="timelineSub" class="section-sub">Слоты «1. Я» (изумрудный), «2. Семья» (золотой) и «3. Дело» (сапфировый) в общей сетке: накладки горят красным, синергии отмечены знаком ✦</p>
+            <h2 id="timelineTitle" class="section-title">Твоя неделя на ладони (Пн — Вс)</h2>
+            <p id="timelineSub" class="section-sub">Личный ресурс, тепло семьи и дело в едином ритме — пересечения по времени видны сразу.</p>
           </div>
           <div class="timeline-controls">
             <div class="view-toggle-group">
-              <button type="button" id="viewGridBtn" class="btn btn-compact btn-subtle" aria-pressed="true">Сетка Пн–Вс</button>
-              <button type="button" id="viewListBtn" class="btn btn-compact btn-subtle" aria-pressed="false">Хронология</button>
+              <button type="button" id="viewGridBtn" class="btn btn-compact btn-subtle" aria-pressed="true">Неделя</button>
+              <button type="button" id="viewListBtn" class="btn btn-compact btn-subtle" aria-pressed="false">Список</button>
             </div>
-            <button type="button" id="simulateConflictBtn" class="btn btn-compact btn-subtle">⚡ Демо накладки</button>
-            <button type="button" id="rolloverWeekBtn" class="btn btn-compact btn-subtle">🔄 Новая неделя (сохранить ритуалы)</button>
-            <button type="button" id="icsExportBtn" class="btn btn-compact btn-subtle">📅 В Календарь (.ics)</button>
-            <button type="button" id="printPlanBtn" class="btn btn-compact btn-subtle">🖨 Печать А4</button>
+            <button type="button" id="simulateConflictBtn" class="btn btn-compact btn-subtle">Пример накладки</button>
+            <button type="button" id="rolloverWeekBtn" class="btn btn-compact btn-subtle">Новая неделя</button>
+            <button type="button" id="icsExportBtn" class="btn btn-compact btn-subtle">В Календарь (.ics)</button>
+            <button type="button" id="printPlanBtn" class="btn btn-compact btn-subtle">Печать А4</button>
           </div>
         </div>
 
         <div id="conflictAlertBox" class="conflict-banner" role="region" aria-labelledby="conflictAlertHeading" hidden>
           <div class="conflict-banner-body">
-            <strong id="conflictAlertHeading" class="conflict-banner-title">⚡ Подсвечены пересечения по времени:</strong>
+            <strong id="conflictAlertHeading" class="conflict-banner-title">Пересечение по времени в расписании:</strong>
             <div id="conflictAlertText" class="conflict-banner-list"></div>
           </div>
           <button type="button" id="resolveConflictBtn" class="btn btn-primary btn-compact">
-            ✨ Умно развести все накладки (защитить Семью)
+            Бережно развести накладки (защитить семью)
           </button>
         </div>
 
@@ -377,22 +222,22 @@
         <ul id="timelineList" class="timeline-list" role="list" hidden></ul>
       </section>
 
-      <!-- SECTION 4: All Three Life Contours Side by Side on One Canvas -->
+      <!-- SECTION 2: Three Life Spheres Together (Borderless Tonal Sanctuary) -->
       <section id="contoursSection" class="canvas-block">
         <div class="section-head">
           <div>
-            <h2 id="contoursCanvasTitle" class="section-title">🏛 Три контура жизни на одном экране: 1. Я · 2. Мы (Семья) · 3. Работа или Бизнес</h2>
-            <p id="contoursCanvasSub" class="section-sub">Наведите или нажмите на карточку — сразу видно связь со Стратегией семьи, днём недели и светофор забытых сфер</p>
+            <h2 id="contoursCanvasTitle" class="section-title">Три сферы твоей жизни рядом</h2>
+            <p id="contoursCanvasSub" class="section-sub">Личный ресурс, семья и реализация — без перекосов и чувства вины.</p>
           </div>
         </div>
 
         <div class="three-contours-board">
-          <!-- Column 1: 1. Me · Personal -->
+          <!-- Column 1: 1. Me -->
           <div class="contour-column contour-col-self" id="colSelf">
             <div class="contour-col-head">
               <div>
                 <h3 id="pSelfTitle" class="contour-col-title">1. Я · Личное</h3>
-                <p id="pSelfSub" class="contour-col-sub">Мой личный ресурс: Тело · Ум · Тишина · Авторский путь</p>
+                <p id="pSelfSub" class="contour-col-sub">Тело · Ум · Тишина · Авторский путь</p>
               </div>
               <span id="colSelfPctBadge" class="contour-pct-pill">0%</span>
             </div>
@@ -404,25 +249,25 @@
             <div class="contour-col-head">
               <div>
                 <h3 id="pFamilyTitle" class="contour-col-title">2. Мы · Семья</h3>
-                <p id="pFamilySub" class="contour-col-sub">Главная команда жизни: Муж · Традиции · Дети · Родители</p>
+                <p id="pFamilySub" class="contour-col-sub">Муж · Традиции · Дети · Родители</p>
               </div>
               <span id="colFamilyPctBadge" class="contour-pct-pill">0%</span>
             </div>
 
             <div class="quick-rituals-strip">
-              <span id="familyQuickTemplatesTitle" class="quick-rituals-label">Быстро добавить семейный ритуал:</span>
+              <span id="familyQuickTemplatesTitle" class="quick-rituals-label">Семейные ритуалы в одно касание:</span>
               <div id="familyQuickBtnsWrap" class="quick-rituals-btns"></div>
             </div>
 
             <div id="gridFamily" class="contour-pillars-stack"></div>
           </div>
 
-          <!-- Column 3: 3. Work or Business -->
+          <!-- Column 3: 3. Work or Venture -->
           <div class="contour-column contour-col-work" id="colWork">
             <div class="contour-col-head contour-col-head-work">
               <div>
-                <h3 id="pWorkTitle" class="contour-col-title">3. Предпринимательство</h3>
-                <p id="pWorkSub" class="contour-col-sub">Доход семьи · Команда и ИИ · Ключевые проекты · БРИКС</p>
+                <h3 id="pWorkTitle" class="contour-col-title">3. Своё дело</h3>
+                <p id="pWorkSub" class="contour-col-sub">Доход семьи · Команда и ИИ · Ключевые проекты</p>
               </div>
               <div class="work-head-controls">
                 <fieldset class="mode-fieldset">
@@ -442,75 +287,261 @@
         </div>
       </section>
 
-      <!-- SECTION 5: Grants & BRICS Cooperation Radar -->
-      <section id="grantsSection" class="canvas-block radar-section">
-        <div class="section-head">
-          <div>
-            <h2 id="radarSectionTitle" class="section-title">🎯 Радар целевых окон: Гранты РФ и Международный трек БРИКС (2026–2027)</h2>
-            <p id="radarSectionSub" class="section-sub">Практические возможности и конкурсы женских стартапов — добавляйте в план недели одной кнопкой:</p>
+      <!-- CALM EXPANDABLE LAYER A: Family Strategy "We" (1–3–5 Years), Connection Radar & Chat Triage -->
+      <details id="strategyDrawer" class="sanctuary-drawer">
+        <summary class="sanctuary-drawer-summary">
+          <div class="drawer-sum-text">
+            <strong id="drawerStrategySummary" class="drawer-sum-title">Стратегия семьи «Мы» (1–3–5 лет) и радар подсветки связей</strong>
+            <span id="drawerStrategyHint" class="drawer-sum-sub">Раскрыть 4 опоры семьи, светофор 12 сфер и разбор переписок из чатов</span>
           </div>
-        </div>
-        <div id="opportunityGrid" class="opportunity-grid"></div>
-      </section>
+          <span class="capture-chevron" aria-hidden="true">▾</span>
+        </summary>
 
-      <!-- SECTION 6: AI Balance Advisor & 60-Sec BRICS Women's Index -->
-      <section id="bricsIndexSection" class="canvas-block">
-        <div class="section-head">
-          <div>
-            <h2 id="pIndexTitle" class="section-title">📊 ИИ-Советник Баланса и Экспресс-Индекс женщины-лидера БРИКС</h2>
-            <p id="pIndexSub" class="section-sub">Сводка подсвеченных точек недели + 60-секундный тест ИИ-зрелости и гармонии (для личной сверки и когорт БРИКС+)</p>
-          </div>
-        </div>
-
-        <div class="index-split">
-          <!-- Left: Live Highlighted Signals Audit -->
-          <div class="advisor-card">
-            <h3 id="advisorBoxTitle" class="pillar-name">🧠 Что подсветил ИИ-Советник на вашей неделе</h3>
-            <div class="advisor-kpis">
-              <div class="advisor-kpi">
-                <span id="harmonyScoreLabel" class="pillar-kicker">Индекс целостности и баланса</span>
-                <strong id="harmonyScoreVal" class="metric-pct">88 / 100</strong>
+        <div class="sanctuary-drawer-body">
+          <section id="strategySection" class="canvas-block">
+            <div class="section-head">
+              <div>
+                <h2 id="pStratTitle" class="section-title">Стратегия семьи «Мы» на 1–3–5 лет</h2>
+                <p id="pStratSub" class="section-sub">Семья — главная команда жизни. Коснись опоры, чтобы увидеть её живые шаги на неделе.</p>
               </div>
-              <div class="advisor-kpi">
-                <span id="reclaimedHoursLabel" class="pillar-kicker">Освобождено делегированием и ИИ</span>
-                <strong id="reclaimedHoursVal" class="metric-pct">+8.8 ч</strong>
-              </div>
-              <div class="advisor-kpi">
-                <span id="archivedWinsLabel" class="pillar-kicker">Выполнено в архиве побед</span>
-                <strong id="archivedWinsVal" class="metric-pct">0</strong>
-              </div>
+              <span id="pStratPill" class="section-pill">4 опоры семьи</span>
             </div>
-            <ul id="advisorTipsList" class="advisor-tips-list" role="list"></ul>
-          </div>
+            <div id="strategyGrid" class="strategy-grid"></div>
+          </section>
 
-          <!-- Right: 60-Second BRICS 5-Axis Radar Assessment -->
-          <div class="diag-card">
-            <h3 id="diagBoxTitle" class="pillar-name">🌏 60-секундный тест: Индекс ИИ-зрелости и гармонии женщины БРИКС (5 осей)</h3>
-            <p id="diagBoxSub" class="pillar-desc">Ответьте на 5 вопросов — Lady Zi построит 5-лучевую диаграмму баланса и персональный шаг роста.</p>
-
-            <div class="radar-result-row">
-              <div class="radar-svg-wrap">
-                <svg id="radarSvg" viewBox="0 0 300 280" role="img" aria-labelledby="radarChartTitle">
-                  <title id="radarChartTitle">Пятилучевая диаграмма Индекса женщины-лидера БРИКС</title>
-                </svg>
+          <section id="radarSection" class="radar-panel">
+            <div class="radar-head">
+              <div>
+                <h2 id="radarTitle" class="section-title">Радар связей и внимания к сферам жизни</h2>
+                <p id="radarSub" class="section-sub">Коснись любого сигнала или роли — вся связанная цепочка подсветится на полотне.</p>
               </div>
-              <div class="diag-verdict-box">
-                <span id="diagLevelBadge" class="section-pill">Уровень БРИКС</span>
-                <strong id="indexTotalVal" class="diag-score-big">85 / 100</strong>
-                <p id="diagSummaryText" class="pillar-desc"></p>
-                <div class="diag-actions">
-                  <button type="button" id="diagApplyTipBtn" class="btn btn-compact btn-primary">＋ Добавить шаг роста на полотно</button>
-                  <button type="button" id="diagShareBtn" class="btn btn-compact btn-subtle">📲 Поделиться результатом Индекса</button>
+              <button type="button" id="lensResetBtn" class="btn btn-compact btn-reset-lens" hidden>Сбросить подсветку</button>
+            </div>
+
+            <div class="signal-grid">
+              <button type="button" id="sigBtnConflicts" class="signal-card signal-conflicts" data-lens="conflicts" aria-pressed="false">
+                <span class="signal-top-row">
+                  <span id="sigConflictsTitle" class="signal-kicker">Накладки в графике</span>
+                  <span id="sigConflictsBadge" class="signal-dot-badge">!</span>
+                </span>
+                <strong id="sigConflictsVal" class="signal-val">1 пересеч. по часам</strong>
+                <span id="sigConflictsHint" class="signal-hint">Показать столкнувшиеся слоты</span>
+              </button>
+
+              <button type="button" id="sigBtnBlindspots" class="signal-card signal-blindspots" data-lens="blindspots" aria-pressed="false">
+                <span class="signal-top-row">
+                  <span id="sigBlindspotsTitle" class="signal-kicker">Сферы без внимания</span>
+                  <span class="signal-dot-badge">12</span>
+                </span>
+                <strong id="sigBlindspotsVal" class="signal-val">1 ждёт · 3 гибко · 8 в ритме</strong>
+                <span id="sigBlindspotsHint" class="signal-hint">Показать забытые опоры недели</span>
+              </button>
+
+              <button type="button" id="sigBtnSynergies" class="signal-card signal-synergy" data-lens="synergies" aria-pressed="false">
+                <span class="signal-top-row">
+                  <span id="sigSynergyTitle" class="signal-kicker">Точки синергии</span>
+                  <span class="signal-dot-badge">Я + Мы</span>
+                </span>
+                <strong id="sigSynergyVal" class="signal-val">6 общих шагов силы</strong>
+                <span id="sigSynergyHint" class="signal-hint">Где один шаг питает сразу Семью и Я</span>
+              </button>
+
+              <button type="button" id="sigBtnBalance" class="signal-card signal-balance" data-lens="all" aria-pressed="true">
+                <span class="signal-top-row">
+                  <span id="sigBalanceTitle" class="signal-kicker">Пульс трёх сфер и ИИ</span>
+                  <span class="signal-dot-badge">AI</span>
+                </span>
+                <strong id="sigBalanceVal" class="signal-val">Я · Мы · Дело</strong>
+                <span id="sigBalanceHint" class="signal-hint">Сэкономлено с ИИ и близкими</span>
+              </button>
+            </div>
+
+            <div class="lens-strip">
+              <div class="lens-group">
+                <span id="lensGroupGoalsLabel" class="lens-group-label">Опоры «Мы»:</span>
+                <div class="lens-pills-wrap">
+                  <button type="button" class="lens-pill" data-lens="goal:soul" id="lensGoalSoul" aria-pressed="false">Душа и традиции</button>
+                  <button type="button" class="lens-pill" data-lens="goal:mind" id="lensGoalMind" aria-pressed="false">Ум и образование</button>
+                  <button type="button" class="lens-pill" data-lens="goal:body" id="lensGoalBody" aria-pressed="false">Тело и забота</button>
+                  <button type="button" class="lens-pill" data-lens="goal:path" id="lensGoalPath" aria-pressed="false">Путь и доход</button>
+                </div>
+              </div>
+
+              <div class="lens-group">
+                <span id="lensGroupActorsLabel" class="lens-group-label">Кто ведёт:</span>
+                <div class="lens-pills-wrap">
+                  <button type="button" class="lens-pill" data-lens="actor:me" id="lensActorMe" aria-pressed="false">Я лично</button>
+                  <button type="button" class="lens-pill" data-lens="actor:partner" id="lensActorPartner" aria-pressed="false">Муж и совет семьи</button>
+                  <button type="button" class="lens-pill" data-lens="actor:kids" id="lensActorKids" aria-pressed="false">Дети</button>
+                  <button type="button" class="lens-pill" data-lens="actor:caregiver" id="lensActorCare" aria-pressed="false">Родители и помощница</button>
+                  <button type="button" class="lens-pill" data-lens="actor:ai" id="lensActorAi" aria-pressed="false">ИИ-помощник</button>
                 </div>
               </div>
             </div>
 
-            <form id="quizForm" class="quiz-form" action="#bricsIndexSection" method="post" aria-labelledby="diagBoxTitle">
-              <div id="quizContainer" class="quiz-questions-stack"></div>
-            </form>
-          </div>
+            <div id="activeLensBanner" class="active-lens-banner" role="status" aria-live="polite" hidden></div>
+
+            <search class="filter-bar">
+              <div class="search-field-wrap">
+                <label id="searchLabel" for="searchInput" class="visually-hidden">Поиск по делам и ритуалам:</label>
+                <input
+                  type="search"
+                  id="searchInput"
+                  name="q"
+                  class="form-input search-input"
+                  placeholder="Найти шаг, традицию или проект…"
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                />
+              </div>
+              <fieldset class="status-filter-fieldset">
+                <legend id="statusFilterLegend" class="visually-hidden">Фильтр статуса шагов</legend>
+                <div class="mode-switch">
+                  <input type="radio" id="fltAll" name="status_flt" value="all" checked />
+                  <label id="fltAllLbl" for="fltAll">Все</label>
+                  <input type="radio" id="fltActive" name="status_flt" value="active" />
+                  <label id="fltActiveLbl" for="fltActive">В фокусе</label>
+                  <input type="radio" id="fltDone" name="status_flt" value="done" />
+                  <label id="fltDoneLbl" for="fltDone">Готово</label>
+                  <input type="radio" id="fltRituals" name="status_flt" value="rituals" />
+                  <label id="fltRitualsLbl" for="fltRituals">Ритуалы</label>
+                </div>
+              </fieldset>
+            </search>
+          </section>
+
+          <details id="captureDetails" class="capture-panel">
+            <summary class="capture-summary">
+              <div class="capture-summary-text">
+                <strong id="captureHeading" class="capture-title">Разбор переписок из школьных и рабочих чатов</strong>
+                <span id="captureSub" class="capture-sub">Вставь поток сообщений — я разложу дела по сферам и проверю часы</span>
+              </div>
+              <span class="capture-chevron" aria-hidden="true">▾</span>
+            </summary>
+
+            <div class="capture-inner">
+              <div class="preset-bar">
+                <div id="presetBtnsContainer" class="preset-btns"></div>
+                <button type="button" id="toggleAiKeyBtn" class="btn btn-compact btn-subtle" aria-expanded="false" aria-controls="aiKeyDrawer">Ключ Gemini (опц.)</button>
+              </div>
+
+              <div id="aiKeyDrawer" class="ai-key-drawer" hidden>
+                <label id="aiKeyLabel" for="geminiApiKeyInput">Ключ Gemini API (хранится только в твоём браузере; без ключа работает встроенный анализатор):</label>
+                <div class="ai-key-row">
+                  <input type="password" id="geminiApiKeyInput" name="gemini_key" class="form-input" autocomplete="off" placeholder="Оставь пустым для автономного режима" />
+                  <button type="button" id="saveAiKeyBtn" class="btn btn-compact btn-subtle">OK</button>
+                </div>
+              </div>
+
+              <form id="chaosForm" class="capture-form" action="#mainCanvas" method="post" aria-labelledby="captureHeading">
+                <div class="capture-field">
+                  <label id="chaosLabel" for="chaosTextarea">Сообщения из чатов или список дел:</label>
+                  <textarea
+                    id="chaosTextarea"
+                    name="chaos_input"
+                    class="capture-textarea"
+                    maxlength="1200"
+                    placeholder="Например: В школьном чате олимпиада в субботу 11:00 (отвезёт муж); маме подтвердить помощницу четверг 15:00…"
+                  ></textarea>
+                </div>
+                <div class="capture-actions">
+                  <button type="button" id="voiceBtn" class="btn btn-subtle" aria-pressed="false">
+                    <span id="voiceBtnText">Голосом</span>
+                  </button>
+                  <button type="submit" id="parseSubmitBtn" class="btn btn-primary">
+                    <span id="parseSubmitText">Разложить по неделе</span>
+                  </button>
+                </div>
+              </form>
+
+              <div id="parsedPreview" class="parsed-preview" hidden></div>
+            </div>
+          </details>
         </div>
-      </section>
+      </details>
+
+      <!-- CALM EXPANDABLE LAYER B: BRICS+ Woman Leader Track (5-Axis Harmony Index & Grants) -->
+      <details id="bricsDrawer" class="sanctuary-drawer">
+        <summary class="sanctuary-drawer-summary">
+          <div class="drawer-sum-text">
+            <strong id="drawerBricsSummary" class="drawer-sum-title">Трек женщины-лидера БРИКС+: Индекс гармонии и окна возможностей</strong>
+            <span id="drawerBricsHint" class="drawer-sum-sub">Пятилучевая диагностика ИИ-зрелости, аудит недели и международные конкурсы</span>
+          </div>
+          <span class="capture-chevron" aria-hidden="true">▾</span>
+        </summary>
+
+        <div class="sanctuary-drawer-body">
+          <section id="bricsIndexSection" class="canvas-block">
+            <div class="section-head">
+              <div>
+                <h2 id="pIndexTitle" class="section-title">Советник баланса и Индекс женщины-лидера БРИКС+</h2>
+                <p id="pIndexSub" class="section-sub">Бережный аудит твоей недели и 60-секундный профиль гармонии по 5 осям.</p>
+              </div>
+            </div>
+
+            <div class="index-split">
+              <div class="advisor-card">
+                <h3 id="advisorBoxTitle" class="pillar-name">На что обратить внимание на этой неделе</h3>
+                <div class="advisor-kpis">
+                  <div class="advisor-kpi">
+                    <span id="harmonyScoreLabel" class="pillar-kicker">Индекс гармонии</span>
+                    <strong id="harmonyScoreVal" class="metric-pct">88 / 100</strong>
+                  </div>
+                  <div class="advisor-kpi">
+                    <span id="reclaimedHoursLabel" class="pillar-kicker">Освобождено часов</span>
+                    <strong id="reclaimedHoursVal" class="metric-pct">+8.8 ч</strong>
+                  </div>
+                  <div class="advisor-kpi">
+                    <span id="archivedWinsLabel" class="pillar-kicker">В архиве побед</span>
+                    <strong id="archivedWinsVal" class="metric-pct">0</strong>
+                  </div>
+                </div>
+                <ul id="advisorTipsList" class="advisor-tips-list" role="list"></ul>
+              </div>
+
+              <div class="diag-card">
+                <h3 id="diagBoxTitle" class="pillar-name">Индекс гармонии и ИИ-зрелости женщины (5 осей)</h3>
+                <p id="diagBoxSub" class="pillar-desc">Ответь на 5 вопросов — построится твоя диаграмма баланса и ближайший шаг роста.</p>
+
+                <div class="radar-result-row">
+                  <div class="radar-svg-wrap">
+                    <svg id="radarSvg" viewBox="0 0 300 280" role="img" aria-labelledby="radarChartTitle">
+                      <title id="radarChartTitle">Пятилучевая диаграмма Индекса женщины-лидера БРИКС</title>
+                    </svg>
+                  </div>
+                  <div class="diag-verdict-box">
+                    <span id="diagLevelBadge" class="section-pill">Уровень БРИКС</span>
+                    <strong id="indexTotalVal" class="diag-score-big">85 / 100</strong>
+                    <p id="diagSummaryText" class="pillar-desc"></p>
+                    <div class="diag-actions">
+                      <button type="button" id="diagApplyTipBtn" class="btn btn-compact btn-primary">Добавить шаг роста</button>
+                      <button type="button" id="diagShareBtn" class="btn btn-compact btn-subtle">Поделиться карточкой Индекса</button>
+                    </div>
+                  </div>
+                </div>
+
+                <form id="quizForm" class="quiz-form" action="#bricsIndexSection" method="post" aria-labelledby="diagBoxTitle">
+                  <div id="quizContainer" class="quiz-questions-stack"></div>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <section id="grantsSection" class="canvas-block radar-section">
+            <div class="section-head">
+              <div>
+                <h2 id="radarSectionTitle" class="section-title">Международные окна, конкурсы стартапов и гранты (2026–2027)</h2>
+                <p id="radarSectionSub" class="section-sub">Возможности для женских проектов — добавляй в свою неделю одним касанием.</p>
+              </div>
+            </div>
+            <div id="opportunityGrid" class="opportunity-grid"></div>
+          </section>
+        </div>
+      </details>
+
+      <div id="liveStatus" class="sr-status" role="status" aria-live="polite"></div>
     </main>
 
     <!-- Print-Only Executive Summary Header -->
@@ -520,41 +551,41 @@
     </section>
 
     <footer class="app-footer">
-      <span id="footerFormula">Lady Zi · ИИ-помощница женского баланса и семьи (7 дней бесплатно · 149 ₽/мес)</span>
+      <span id="footerFormula">Lady Zi · Бережная ИИ-помощница женщины и семьи · Автор системы: Зинаида Юпитер, DBA</span>
       <div class="footer-links">
-        <button type="button" id="footerPlusBtn" class="btn btn-compact btn-trial-pill">💎 Plus · 149 ₽</button>
-        <button type="button" id="footerBricsLink" class="btn btn-compact btn-subtle">Паспорт БРИКС / QR</button>
+        <button type="button" id="footerPlusBtn" class="btn btn-compact btn-trial-pill">Plus · 149 ₽</button>
+        <button type="button" id="footerBricsLink" class="btn btn-compact btn-subtle">Паспорт и QR</button>
         <button type="button" id="footerExportIcsBtn" class="btn btn-compact btn-subtle">Календарь (.ics)</button>
         <button type="button" id="footerPrintBtn" class="btn btn-compact btn-subtle">Печать А4</button>
       </div>
     </footer>
   </div>
 
-  <!-- Mobile Thumb-Reachable Sticky Bottom Bar -->
-  <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Мобильная панель быстрого доступа">
+  <!-- Mobile Thumb-Reachable Sticky Bottom Bar (Clean Thin-Stroke Vector Icons) -->
+  <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Быстрый доступ">
     <a href="#dailyRitualSection" id="mobNavRitualLink" class="mob-nav-item">
-      <span aria-hidden="true">🌸</span>
+      <svg class="mob-nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3"/></svg>
       <span id="mobNavRitualLbl">Сегодня</span>
     </a>
     <a href="#weekSection" id="mobNavWeekLink" class="mob-nav-item">
-      <span aria-hidden="true">🗓</span>
+      <svg class="mob-nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
       <span id="mobNavWeekLbl">Неделя</span>
     </a>
     <a href="#contoursSection" id="mobNavContoursLink" class="mob-nav-item">
-      <span aria-hidden="true">🏛</span>
+      <svg class="mob-nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><circle cx="8" cy="15" r="4"/><circle cx="16" cy="15" r="4"/></svg>
       <span id="mobNavContoursLbl">Баланс</span>
     </a>
     <button type="button" id="mobNavPlusBtn" class="mob-nav-item mob-nav-plus">
-      <span aria-hidden="true">💎</span>
+      <svg class="mob-nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l3.5 5.5L21 12l-5.5 3.5L12 21l-3.5-5.5L3 12l5.5-3.5L12 3z"/></svg>
       <span id="mobNavPlusLbl">Plus · 149 ₽</span>
     </button>
   </nav>
 
-  <!-- Modal 1: Add / Edit Step With Synergy Multi-Contour Links -->
+  <!-- Modal 1: Add / Edit Step -->
   <dialog id="itemDialog" closedby="any" aria-labelledby="itemDialogTitle">
     <div class="dialog-body">
       <div class="dialog-head">
-        <h2 id="itemDialogTitle" class="dialog-title">Добавить шаг, событие или ритуал на полотно</h2>
+        <h2 id="itemDialogTitle" class="dialog-title">Новый шаг или ритуал</h2>
         <form method="dialog">
           <button type="submit" value="cancel" class="icon-btn" aria-label="Закрыть окно">✕</button>
         </form>
@@ -564,34 +595,34 @@
         <input type="hidden" id="itemEditId" name="edit_id" value="" />
 
         <div class="form-field">
-          <label id="addTitleLabel" for="addTitleInput">Формулировка задачи, события или ритуала *</label>
+          <label id="addTitleLabel" for="addTitleInput">Что важно сделать или сберечь *</label>
           <input type="text" id="addTitleInput" name="title" class="form-input" required minlength="2" maxlength="220" autofocus />
         </div>
 
         <div class="form-field">
-          <label id="addNoteLabel" for="addNoteInput">Заметка / чеклист деталей (необязательно)</label>
-          <textarea id="addNoteInput" name="note" class="capture-textarea note-textarea" rows="2" maxlength="400" placeholder="Например: вопросы к обсуждению, адрес или чеклист для помощницы…"></textarea>
+          <label id="addNoteLabel" for="addNoteInput">Детали или заметка (необязательно)</label>
+          <textarea id="addNoteInput" name="note" class="capture-textarea note-textarea" rows="2" maxlength="400" placeholder="Мысли к разговору, адрес или детали для помощницы…"></textarea>
         </div>
 
         <div class="form-row-2col">
           <div class="form-field">
-            <label id="addPillarLabel" for="addPillarSelect">Основной контур и опора</label>
+            <label id="addPillarLabel" for="addPillarSelect">Сфера жизни</label>
             <select id="addPillarSelect" name="pillar" class="form-select"></select>
           </div>
           <div class="form-field">
-            <label id="addGoalLabel" for="addGoalSelect">Связь с опорой Стратегии семьи «Мы»</label>
+            <label id="addGoalLabel" for="addGoalSelect">Опора стратегии «Мы»</label>
             <select id="addGoalSelect" name="goal" class="form-select"></select>
           </div>
         </div>
 
         <fieldset class="radio-fieldset">
-          <legend id="addSynergyLegend" class="radio-group-legend">✦ Подсветить синергию со смежными контурами (если шаг питает 2–3 сферы)</legend>
+          <legend id="addSynergyLegend" class="radio-group-legend">Питает сразу несколько сфер (синергия)</legend>
           <div id="addSynergyGroup" class="radio-grid"></div>
         </fieldset>
 
         <div class="form-row-3col">
           <div class="form-field">
-            <label id="addDayLabel" for="addDaySelect">День недели</label>
+            <label id="addDayLabel" for="addDaySelect">День</label>
             <select id="addDaySelect" name="day" class="form-select"></select>
           </div>
           <div class="form-field">
@@ -599,7 +630,7 @@
             <input type="time" id="addStartInput" name="start_time" class="form-input" value="10:00" />
           </div>
           <div class="form-field">
-            <label id="addEndLabel" for="addEndInput">Окончание</label>
+            <label id="addEndLabel" for="addEndInput">Конец</label>
             <input type="time" id="addEndInput" name="end_time" class="form-input" value="11:00" />
           </div>
         </div>
@@ -607,22 +638,22 @@
         <div class="checkbox-stack">
           <div class="checkbox-inline-row">
             <input type="checkbox" id="addRecurringCheck" name="recurring" value="1" />
-            <label id="addRecurringLabel" for="addRecurringCheck">🔁 Еженедельный ритуал (переходит на новую неделю)</label>
+            <label id="addRecurringLabel" for="addRecurringCheck">Еженедельный ритуал (переходит на новую неделю)</label>
           </div>
           <div class="checkbox-inline-row">
             <input type="checkbox" id="addProtectedCheck" name="protected" value="1" />
-            <label id="addProtectedLabel" for="addProtectedCheck">🔒 Приоритетный слот Семьи / Души (защищён при разводе накладок)</label>
+            <label id="addProtectedLabel" for="addProtectedCheck">Неприкосновенное время семьи или тишины</label>
           </div>
         </div>
 
         <fieldset class="radio-fieldset">
-          <legend id="addDelegateLegend" class="radio-group-legend">Кто ведёт / кому поручить</legend>
+          <legend id="addDelegateLegend" class="radio-group-legend">Кто ведёт</legend>
           <div id="addDelegateRadios" class="radio-grid"></div>
         </fieldset>
 
         <div class="dialog-footer">
           <button type="button" id="cancelItemBtn" class="btn btn-subtle">Отмена</button>
-          <button type="submit" id="saveItemBtn" class="btn btn-primary">Сохранить и подсветить на карте</button>
+          <button type="submit" id="saveItemBtn" class="btn btn-primary">Сохранить</button>
         </div>
       </form>
     </div>
@@ -632,7 +663,7 @@
   <dialog id="strategyDialog" closedby="any" aria-labelledby="strategyDialogTitle">
     <div class="dialog-body">
       <div class="dialog-head">
-        <h2 id="strategyDialogTitle" class="dialog-title">Настроить опору Стратегии семьи (1–3–5 лет)</h2>
+        <h2 id="strategyDialogTitle" class="dialog-title">Опора стратегии семьи (1–3–5 лет)</h2>
         <form method="dialog">
           <button type="submit" value="cancel" class="icon-btn" aria-label="Закрыть окно">✕</button>
         </form>
@@ -642,23 +673,23 @@
         <input type="hidden" id="editGoalIdInput" name="goal_id" value="soul" />
 
         <div class="form-field">
-          <label id="editGoalTitleLabel" for="editGoalTitleInput">Название стратегической опоры семьи *</label>
+          <label id="editGoalTitleLabel" for="editGoalTitleInput">Название опоры *</label>
           <input type="text" id="editGoalTitleInput" name="goal_title" class="form-input" required minlength="2" maxlength="140" autofocus />
         </div>
 
         <div class="form-field">
-          <label id="editGoalMembersLabel" for="editGoalMembersInput">Кто в связке команды «Мы» *</label>
+          <label id="editGoalMembersLabel" for="editGoalMembersInput">Кто в связке «Мы» *</label>
           <input type="text" id="editGoalMembersInput" name="goal_members" class="form-input" required minlength="2" maxlength="140" />
         </div>
 
         <div class="form-field">
-          <label id="editGoalHorizonLabel" for="editGoalHorizonInput">Общий вектор «Мы и Семья» на 1–3–5 лет *</label>
+          <label id="editGoalHorizonLabel" for="editGoalHorizonInput">Общий вектор на 1–3–5 лет *</label>
           <textarea id="editGoalHorizonInput" name="goal_horizon" class="capture-textarea" rows="3" required minlength="5" maxlength="380"></textarea>
         </div>
 
         <div class="dialog-footer">
           <button type="button" id="cancelStrategyBtn" class="btn btn-subtle">Отмена</button>
-          <button type="submit" id="saveStrategyBtn" class="btn btn-primary">Обновить стратегию семьи</button>
+          <button type="submit" id="saveStrategyBtn" class="btn btn-primary">Сохранить</button>
         </div>
       </form>
     </div>
@@ -668,7 +699,7 @@
   <dialog id="profileDialog" closedby="any" aria-labelledby="profileDialogTitle">
     <div class="dialog-body">
       <div class="dialog-head">
-        <h2 id="profileDialogTitle" class="dialog-title">Профиль женщины и состав команды «Мы»</h2>
+        <h2 id="profileDialogTitle" class="dialog-title">Твой профиль и команда семьи</h2>
         <form method="dialog">
           <button type="submit" value="cancel" class="icon-btn" aria-label="Закрыть окно">✕</button>
         </form>
@@ -676,35 +707,35 @@
 
       <form id="profileForm" action="#mainCanvas" method="post" aria-labelledby="profileDialogTitle">
         <fieldset class="radio-fieldset">
-          <legend id="profileSelectLegend" class="radio-group-legend">Выберите готовый профиль или настройте свой:</legend>
+          <legend id="profileSelectLegend" class="radio-group-legend">Выбери близкий сценарий или настрой свой:</legend>
           <div id="profileRadiosContainer" class="diag-options-list"></div>
         </fieldset>
 
         <div class="form-row-2col">
           <div class="form-field">
-            <label id="profileOwnerLabel" for="profileOwnerInput">Ваше имя / роль в шапке плана</label>
+            <label id="profileOwnerLabel" for="profileOwnerInput">Твоё имя</label>
             <input type="text" id="profileOwnerInput" name="owner_name" class="form-input" required maxlength="90" autocomplete="name" />
           </div>
           <div class="form-field">
-            <label id="profilePartnerLabel" for="profilePartnerInput">Как называть партнёра / семейный контур</label>
+            <label id="profilePartnerLabel" for="profilePartnerInput">Муж / партнёр</label>
             <input type="text" id="profilePartnerInput" name="partner_label" class="form-input" required maxlength="70" />
           </div>
         </div>
 
         <div class="form-row-2col">
           <div class="form-field">
-            <label id="profileKidsLabel" for="profileKidsInput">Дети и их маршруты</label>
+            <label id="profileKidsLabel" for="profileKidsInput">Дети</label>
             <input type="text" id="profileKidsInput" name="kids_label" class="form-input" required maxlength="70" />
           </div>
           <div class="form-field">
-            <label id="profileCareLabel" for="profileCareInput">Помощники по заботе о старших и дому</label>
+            <label id="profileCareLabel" for="profileCareInput">Помощники по дому и старшим</label>
             <input type="text" id="profileCareInput" name="care_label" class="form-input" required maxlength="70" />
           </div>
         </div>
 
         <div class="dialog-footer">
           <button type="button" id="cancelProfileBtn" class="btn btn-subtle">Отмена</button>
-          <button type="submit" id="profileSaveBtn" class="btn btn-primary">Применить профиль</button>
+          <button type="submit" id="profileSaveBtn" class="btn btn-primary">Сохранить профиль</button>
         </div>
       </form>
     </div>
@@ -714,24 +745,24 @@
   <dialog id="shareDialog" closedby="any" aria-labelledby="shareDialogTitle">
     <div class="dialog-body">
       <div class="dialog-head">
-        <h2 id="shareDialogTitle" class="dialog-title">Тёплая карточка близким и бережное делегирование</h2>
+        <h2 id="shareDialogTitle" class="dialog-title">Тёплая карточка близким и делегирование</h2>
         <form method="dialog">
           <button type="submit" value="cancel" class="icon-btn" aria-label="Закрыть окно">✕</button>
         </form>
       </div>
 
       <fieldset class="radio-fieldset">
-        <legend id="shareScenarioLegend" class="radio-group-legend">Кому и в каком тоне отправляем карточку:</legend>
+        <legend id="shareScenarioLegend" class="radio-group-legend">Кому отправляем:</legend>
         <div id="shareScenarioRadios" class="radio-grid"></div>
       </fieldset>
 
       <div class="form-field">
-        <label id="shareMsgLabel" for="shareMsgText">Готовый текст карточки (можно отредактировать перед отправкой):</label>
+        <label id="shareMsgLabel" for="shareMsgText">Текст сообщения (можно дополнить от себя):</label>
         <textarea id="shareMsgText" name="share_text" class="capture-textarea" rows="5"></textarea>
       </div>
 
       <div class="dialog-footer">
-        <button type="button" id="nativeShareBtn" class="btn btn-primary" hidden>📲 Отправить в 1 тап</button>
+        <button type="button" id="nativeShareBtn" class="btn btn-primary" hidden>Отправить в 1 касание</button>
         <button type="button" id="copyShareBtn" class="btn btn-subtle">Скопировать</button>
         <a id="tgShareLink" href="https://t.me/" target="_blank" rel="noopener noreferrer" class="btn btn-subtle">Telegram</a>
         <a id="waShareLink" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">WhatsApp</a>
@@ -743,7 +774,7 @@
   <dialog id="bricsDialog" closedby="any" aria-labelledby="bricsDialogTitle">
     <div class="dialog-body">
       <div class="dialog-head">
-        <h2 id="bricsDialogTitle" class="dialog-title">Lady Zi — Паспорт системы, QR и Управление данными</h2>
+        <h2 id="bricsDialogTitle" class="dialog-title">Lady Zi — Паспорт системы, QR и резервная копия</h2>
         <form method="dialog">
           <button type="submit" value="close" class="icon-btn" autofocus aria-label="Закрыть окно">✕</button>
         </form>
@@ -755,13 +786,13 @@
 
       <div class="table-scroll-wrap">
         <table class="matrix-mini-table">
-          <caption id="matrixCaption" class="visually-hidden">Матрица сквозных связей Стратегии семьи и 3 контуров жизни Lady Zi</caption>
+          <caption id="matrixCaption" class="visually-hidden">Матрица связей Стратегии семьи и 3 контуров Lady Zi</caption>
           <thead>
             <tr>
-              <th scope="col" id="thContour">Уровень / Контур</th>
+              <th scope="col" id="thContour">Контур</th>
               <th scope="col">1</th>
               <th scope="col">2</th>
-              <th scope="col">3 ★</th>
+              <th scope="col">3</th>
               <th scope="col">4</th>
             </tr>
           </thead>
@@ -772,44 +803,44 @@
       <div class="brics-qr-split">
         <div id="qrSvgContainer" class="qr-svg-box" role="img" aria-label="QR-код веб-приложения Lady Zi"></div>
         <div>
-          <h3 id="qrBoxTitle" class="pillar-name timeline-heading-reset">QR-код быстрого открытия на телефоне</h3>
-          <p id="qrBoxSub" class="pillar-desc">Наведите камеру смартфона — открывается мобильная ИИ-помощница и живое полотно Lady Zi.</p>
+          <h3 id="qrBoxTitle" class="pillar-name timeline-heading-reset">Открыть на смартфоне по QR-коду</h3>
+          <p id="qrBoxSub" class="pillar-desc">Наведи камеру телефона — откроется мобильное пространство Lady Zi.</p>
           <div id="bricsBioBox" class="brics-bio-box"></div>
         </div>
       </div>
 
       <div>
-        <h3 id="dataToolsTitle" class="pillar-name timeline-heading-reset">Экспорт, печать и резервная копия данных</h3>
+        <h3 id="dataToolsTitle" class="pillar-name timeline-heading-reset">Календарь, печать А4 и резервная копия</h3>
         <div class="data-tools-bar">
-          <button type="button" id="modalIcsBtn" class="btn btn-compact btn-subtle">📅 В Календарь (.ics)</button>
-          <button type="button" id="modalPrintBtn" class="btn btn-compact btn-subtle">🖨 Печать А4</button>
-          <button type="button" id="exportJsonBtn" class="btn btn-compact btn-subtle">💾 Скачать бэкап (.json)</button>
-          <button type="button" id="importJsonTriggerBtn" class="btn btn-compact btn-subtle">📂 Загрузить бэкап (.json)</button>
+          <button type="button" id="modalIcsBtn" class="btn btn-compact btn-subtle">В Календарь (.ics)</button>
+          <button type="button" id="modalPrintBtn" class="btn btn-compact btn-subtle">Печать А4</button>
+          <button type="button" id="exportJsonBtn" class="btn btn-compact btn-subtle">Скачать копию (.json)</button>
+          <button type="button" id="importJsonTriggerBtn" class="btn btn-compact btn-subtle">Восстановить из копии (.json)</button>
           <input type="file" id="importJsonInput" accept=".json,application/json" class="visually-hidden" />
         </div>
       </div>
 
       <div class="dialog-footer dialog-footer-split">
-        <button type="button" id="resetDemoBtn" class="btn btn-subtle btn-compact">↺ Восстановить эталонную демонстрацию с подсветкой</button>
+        <button type="button" id="resetDemoBtn" class="btn btn-subtle btn-compact">Восстановить демонстрационный пример</button>
         <form method="dialog">
-          <button type="submit" value="ok" class="btn btn-primary" id="bricsCloseBtn">Готово</button>
+          <button type="submit" value="ok" class="btn btn-primary" id="bricsCloseBtn">Закрыть</button>
         </form>
       </div>
     </div>
   </dialog>
 
-  <!-- Modal 6: 60-Second Woman's Personal Onboarding Quiz -->
+  <!-- Modal 6: 60-Second Personal Onboarding -->
   <dialog id="onboardingDialog" closedby="any" aria-labelledby="onbDialogTitle">
     <div class="dialog-body">
       <div class="dialog-head">
-        <h2 id="onbDialogTitle" class="dialog-title">✨ Настроим Lady Zi бережно под тебя за 60 секунд</h2>
+        <h2 id="onbDialogTitle" class="dialog-title">Настроим пространство бережно под тебя</h2>
         <form method="dialog">
           <button type="submit" value="cancel" class="icon-btn" aria-label="Закрыть окно">✕</button>
         </form>
       </div>
 
       <p id="onbDialogSub" class="pillar-desc">
-        Никаких скучных таблиц — ответь на 3 вопроса, чтобы ИИ-помощница знала твой контекст семьи и берегла твой ресурс.
+        Три коротких вопроса без таблиц — чтобы я помнила твою семью и берегла твои силы.
       </p>
 
       <form id="onboardingForm" action="#dailyRitualSection" method="post" aria-labelledby="onbDialogTitle">
@@ -823,62 +854,62 @@
           <div class="radio-grid">
             <div class="checkbox-inline-row">
               <input type="checkbox" id="onbHasPartner" name="has_partner" value="1" checked />
-              <label id="onbHasPartnerLbl" for="onbHasPartner">🤝 Муж / партнёр</label>
+              <label id="onbHasPartnerLbl" for="onbHasPartner">Муж / партнёр</label>
             </div>
             <div class="checkbox-inline-row">
               <input type="checkbox" id="onbHasKids" name="has_kids" value="1" checked />
-              <label id="onbHasKidsLbl" for="onbHasKids">🎓 Дети</label>
+              <label id="onbHasKidsLbl" for="onbHasKids">Дети</label>
             </div>
             <div class="checkbox-inline-row">
               <input type="checkbox" id="onbHasParents" name="has_parents" value="1" />
-              <label id="onbHasParentsLbl" for="onbHasParents">🤍 Старшие родители</label>
+              <label id="onbHasParentsLbl" for="onbHasParents">Старшие родители</label>
             </div>
             <div class="checkbox-inline-row">
               <input type="checkbox" id="onbModeBusiness" name="is_business" value="1" />
-              <label id="onbModeBusinessLbl" for="onbModeBusiness">🚀 Веду свой бизнес / проект</label>
+              <label id="onbModeBusinessLbl" for="onbModeBusiness">Веду свой бизнес или проект</label>
             </div>
           </div>
         </fieldset>
 
         <fieldset class="radio-fieldset">
-          <legend id="onbPainLegend" class="radio-group-legend">3. Что сейчас сильнее всего забирает твои силы?</legend>
+          <legend id="onbPainLegend" class="radio-group-legend">3. Что сейчас сильнее всего забирает силы?</legend>
           <div id="onbPainContainer" class="diag-options-list"></div>
         </fieldset>
 
         <div class="dialog-footer">
           <button type="button" id="cancelOnbBtn" class="btn btn-subtle">Отмена</button>
-          <button type="submit" id="onbSubmitBtn" class="btn btn-primary">✨ Собрать моё бережное пространство</button>
+          <button type="submit" id="onbSubmitBtn" class="btn btn-primary">Собрать моё пространство</button>
         </div>
       </form>
     </div>
   </dialog>
 
-  <!-- Modal 7: Lady Zi Plus Commercial Subscription & 7-Day Free Trial (149 ₽/мес · 1 290 ₽/год) -->
+  <!-- Modal 7: Lady Zi Plus Commercial Subscription (149 ₽/мес · 1 290 ₽/год) -->
   <dialog id="paywallDialog" closedby="any" aria-labelledby="paywallDialogTitle">
     <div class="dialog-body">
       <div class="dialog-head">
-        <h2 id="paywallDialogTitle" class="dialog-title">💎 Lady Zi Plus — твоя личная ИИ-хранительница баланса</h2>
+        <h2 id="paywallDialogTitle" class="dialog-title">Lady Zi Plus — твоя личная хранительница баланса</h2>
         <form method="dialog">
           <button type="submit" value="cancel" class="icon-btn" aria-label="Закрыть окно">✕</button>
         </form>
       </div>
 
       <p id="paywallDialogSub" class="pillar-desc">
-        По цене меньше одной чашки кофе в месяц: снимает тревогу за 60 секунд, бережёт семью и освобождает до 8 часов в неделю.
+        Меньше чашки кофе в месяц: снимает тревогу за 60 секунд и освобождает до 8 часов в неделю.
       </p>
 
       <div id="paywallActiveBanner" class="active-lens-banner" role="status" hidden></div>
 
       <form id="paywallForm" action="#dailyRitualSection" method="post" aria-labelledby="paywallDialogTitle">
         <fieldset class="radio-fieldset">
-          <legend id="paywallPlansLegend" class="radio-group-legend">Выбери удобный тариф (первые 7 дней — 0 ₽, отмена в 1 тап):</legend>
+          <legend id="paywallPlansLegend" class="radio-group-legend">Выбери тариф (первые 7 дней — 0 ₽, отмена в одно касание):</legend>
           <div class="paywall-plans-grid">
             <label for="planYearlyRadio" class="paywall-plan-card paywall-plan-featured">
               <span class="paywall-plan-top">
                 <input type="radio" id="planYearlyRadio" name="sub_plan" value="yearly" checked />
                 <span id="paywallBadgeBest" class="paywall-best-badge">Выбор 82% женщин</span>
               </span>
-              <strong id="paywallPlanYearlyTitle" class="paywall-plan-title">Годовой баланс семьи и ресурса</strong>
+              <strong id="paywallPlanYearlyTitle" class="paywall-plan-title">Годовой баланс семьи</strong>
               <span id="paywallYearlyPrice" class="paywall-plan-price">1 290 ₽ / год</span>
               <span id="paywallYearlySub" class="paywall-plan-sub">107 ₽/мес · выгода 28%</span>
             </label>
@@ -895,17 +926,17 @@
         </fieldset>
 
         <div class="paywall-features-box">
-          <h3 id="paywallFeaturesTitle" class="pillar-name timeline-heading-reset">Почему женщины выбирают Lady Zi вместо обычных чатов ИИ:</h3>
+          <h3 id="paywallFeaturesTitle" class="pillar-name timeline-heading-reset">Почему женщины выбирают Lady Zi вместо обычных ИИ-чатов:</h3>
           <ul id="paywallFeaturesList" class="paywall-features-list" role="list"></ul>
         </div>
 
         <p id="paywallLegalNote" class="paywall-legal-note">
-          Безопасная оплата СБП и картами РФ (152-ФЗ) / международными картами. Напоминание за 2 дня до конца пробного периода.
+          Безопасная оплата СБП и картами РФ (152-ФЗ) / международными картами. Напомним за 2 дня до окончания пробного периода.
         </p>
 
         <div class="dialog-footer">
           <button type="button" id="cancelPaywallBtn" class="btn btn-subtle">Отмена</button>
-          <button type="submit" id="paywallActivateBtn" class="btn btn-primary">✨ Включить 7 дней бесплатно (0 ₽ сегодня)</button>
+          <button type="submit" id="paywallActivateBtn" class="btn btn-primary">Включить 7 дней бесплатно (0 ₽ сегодня)</button>
         </div>
       </form>
     </div>

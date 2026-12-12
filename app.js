@@ -1050,8 +1050,10 @@
       energyBtnSteady: t.energySteady,
       energyBtnHigh: t.energyHigh,
       ritualTriggersLabel: t.ritualTriggersLabel,
+      writeToggleLabel: t.writeToggleLabel,
       ritualInputLabel: t.ritualInputLabel,
       ritualVoiceLabel: t.ritualVoiceBtn,
+      ritualVoiceHint: t.ritualVoiceHint,
       ritualSubmitLabel: t.ritualSubmitBtn
     });
 
@@ -1124,9 +1126,10 @@
     setTexts({
       headerBadge: t.headerBadge,
       headerSubtitle: t.headerSubtitle,
+      menuBtnLabel: t.menuBtnLabel,
       onbHeaderBtnLabel: t.onbHeaderBtn,
       paywallBtnLabel: isPlus ? t.paywallBtnActive : t.paywallBtnFree,
-      footerPlusBtn: `💎 ${isPlus ? t.paywallBtnActive : t.mobNavPlusFree}`,
+      footerPlusBtn: isPlus ? t.paywallBtnActive : t.mobNavPlusFree,
       profileBtnLabel: `${t.profileBtnPrefix} ${ownerName}`,
       addBtnLabel: t.addBtnLabel,
       advisorBtnLabel: t.advisorBtnLabel,
@@ -1147,6 +1150,10 @@
       mobNavWeekLbl: t.mobNavWeek,
       mobNavContoursLbl: t.mobNavContours,
       mobNavPlusLbl: isPlus ? t.mobNavPlusActive : t.mobNavPlusFree,
+      drawerStrategySummary: t.drawerStrategySummary,
+      drawerStrategyHint: t.drawerStrategyHint,
+      drawerBricsSummary: t.drawerBricsSummary,
+      drawerBricsHint: t.drawerBricsHint,
       radarTitle: t.radarTitle,
       radarSub: t.radarSub,
       lensResetBtn: t.lensResetBtn
@@ -1167,7 +1174,7 @@
     sigConfBtn.classList.toggle('has-clashes', conflicts.length > 0);
     sigConfBtn.classList.toggle('is-clear', conflicts.length === 0);
     document.getElementById('sigConflictsTitle').textContent = t.sigConflictsTitle;
-    document.getElementById('sigConflictsBadge').textContent = conflicts.length > 0 ? `${conflicts.length} ⚡` : '✓';
+    document.getElementById('sigConflictsBadge').textContent = conflicts.length > 0 ? String(conflicts.length) : '✓';
     document.getElementById('sigConflictsVal').textContent = conflicts.length > 0 ? t.sigConflictsActive(conflicts.length) : t.sigConflictsClear;
     document.getElementById('sigConflictsHint').textContent = conflicts.length > 0 ? t.sigConflictsHintActive : t.sigConflictsHintClear;
 
@@ -1250,7 +1257,7 @@
         chip.append(
           mk('strong', '', `${getPillarMeta(item.pillar).kicker}${isClash ? ` · ${t.conflictBadge}` : ''}`),
           mk('span', '', state.lang === 'en' ? item.en : item.ru),
-          mk('span', 'parsed-chip-meta', `🗓 ${formatSlotBadge(item)} · ${team[item.delegate] || item.delegate}`)
+          mk('span', 'parsed-chip-meta', `${formatSlotBadge(item)} · ${team[item.delegate] || item.delegate}`)
         );
         previewEl.appendChild(chip);
       }
@@ -1363,7 +1370,7 @@
       const dayHasClash = dayItems.some((it) => !it.done && conflictIds.has(it.id));
       const col = mk('div', `day-col${dayHasClash ? ' day-has-conflict' : ''}`);
       const hdr = mk('div', 'day-col-header');
-      hdr.append(mk('span', '', t.daysShort[dayKey]), mk('span', '', dayHasClash ? '⚡' : String(dayItems.length)));
+      hdr.append(mk('span', '', t.daysShort[dayKey]), mk('span', 'day-count-dot', dayHasClash ? '!' : String(dayItems.length)));
       col.appendChild(hdr);
 
       if (dayItems.length === 0) {
@@ -1380,8 +1387,8 @@
 
           const top = mk('span', 'slot-chip-top');
           top.append(
-            mk('span', '', `${it.start ? `${it.start}–${it.end}` : t.daysShort.FLEX}${it.protected ? ' 🔒' : ''}`),
-            mk('span', '', `${isClash ? '⚡ ' : ''}${getItemSynergies(it).length > 0 ? '✦ ' : ''}${t.contourShort[contourKey]}`)
+            mk('span', '', it.start ? `${it.start}–${it.end}` : t.daysShort.FLEX),
+            mk('span', '', t.contourShort[contourKey])
           );
           chip.append(top, mk('span', 'slot-chip-title', state.lang === 'en' ? it.en : it.ru));
           col.appendChild(chip);
@@ -1503,22 +1510,16 @@
           if (noteTxt) textWrap.appendChild(mk('p', 'task-note-text', noteTxt));
 
           const metaRow = mk('div', 'task-meta');
-          metaRow.appendChild(mk('span', 'delegate-badge', `🗓 ${formatSlotBadge(item)}${item.protected ? ' 🔒' : ''}`));
+          metaRow.appendChild(mk('span', 'delegate-badge', `${formatSlotBadge(item)} · ${team[item.delegate] || item.delegate}`));
 
           if (isClash) {
-            metaRow.appendChild(mk('span', 'conflict-pill', t.conflictBadge));
             const resBtn = mk('button', 'inline-resolve-btn', t.resolveInlineBtn);
             resBtn.type = 'button';
             resBtn.addEventListener('click', () => handleResolveClashes());
             metaRow.appendChild(resBtn);
+          } else if (item.recurring) {
+            metaRow.appendChild(mk('span', 'ritual-pill', t.ritualBadge));
           }
-          if (syns.length > 0) {
-            const synNames = syns.map((sk) => getPillarMeta(sk).kicker.split(' · ')[1] || sk).join(' + ');
-            metaRow.appendChild(mk('span', 'synergy-badge', `${t.synergyBadgePrefix} ${synNames}`));
-          }
-          if (item.recurring) metaRow.appendChild(mk('span', 'ritual-pill', t.ritualBadge));
-          metaRow.appendChild(mk('span', 'delegate-badge', team[item.delegate] || item.delegate));
-          if (item.goal && t.goalShort[item.goal]) metaRow.appendChild(mk('span', 'goal-link-badge', t.goalShort[item.goal]));
 
           textWrap.appendChild(metaRow);
           checkWrap.append(cb, textWrap);
@@ -1619,14 +1620,14 @@
       const top = mk('div');
       const oppTitleTxt = state.lang === 'en' ? opp.enTitle : opp.ruTitle;
       top.append(
-        mk('div', 'opp-deadline', `🗓 ${opp.deadline}`),
+        mk('div', 'opp-deadline', opp.deadline),
         mk('h3', 'opp-title', oppTitleTxt),
         mk('p', 'opp-desc', state.lang === 'en' ? opp.enDesc : opp.ruDesc)
       );
 
-      const addOppBtn = mk('button', 'btn btn-compact btn-subtle', `＋ ${t.radarToPlanBtn}`);
+      const addOppBtn = mk('button', 'btn btn-compact btn-subtle', `+ ${t.radarToPlanBtn}`);
       addOppBtn.type = 'button';
-      addOppBtn.setAttribute('aria-label', `＋ ${t.radarToPlanBtn}: ${oppTitleTxt}`);
+      addOppBtn.setAttribute('aria-label', `${t.radarToPlanBtn}: ${oppTitleTxt}`);
       addOppBtn.addEventListener('click', () => {
         const free = findFreeSlotForWork(prof.items, new Set(), 60);
         prof.items.unshift({
@@ -2783,9 +2784,31 @@
     }
   });
 
+  // Auto-close header menu popover & auto-open drawers when navigating via jump links
+  const studioMenu = document.getElementById('studioMenuDetails');
+  document.addEventListener('click', (e) => {
+    if (studioMenu && studioMenu.open && !studioMenu.contains(e.target)) studioMenu.open = false;
+  });
+  for (const mBtn of studioMenu.querySelectorAll('button, a')) {
+    mBtn.addEventListener('click', () => {
+      if (mBtn.id !== 'paletteBtn' && mBtn.id !== 'langBtn' && mBtn.id !== 'themeBtn') studioMenu.open = false;
+    });
+  }
+  for (const [linkId, drawerId] of [
+    ['jumpStrategyLink', 'strategyDrawer'],
+    ['jumpRadarLink', 'strategyDrawer'],
+    ['jumpIndexLink', 'bricsDrawer'],
+    ['jumpGrantsLink', 'bricsDrawer'],
+    ['jumpAdvisorBtn', 'bricsDrawer']
+  ]) {
+    document.getElementById(linkId).addEventListener('click', () => {
+      document.getElementById(drawerId).open = true;
+    });
+  }
+
   if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=5.2').then((r) => r.update()).catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=5.3').then((r) => r.update()).catch(() => {});
     });
   }
 
