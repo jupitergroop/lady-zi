@@ -15,7 +15,7 @@ Options -Indexes
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), geolocation=(), payment=(), usb=(), microphone=(self)"
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-Mkfxa4uv6YIBcXKI2kd+WCSubne5LMLcE8nUqgqI6M8='; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://generativelanguage.googleapis.com https://ntfy.sh; manifest-src 'self'; worker-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-Mkfxa4uv6YIBcXKI2kd+WCSubne5LMLcE8nUqgqI6M8='; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://generativelanguage.googleapis.com https://www.googleapis.com https://ntfy.sh; manifest-src 'self'; worker-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
 </IfModule>
 
 <IfModule mod_deflate.c>

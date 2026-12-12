@@ -205,9 +205,29 @@ return { day, start: formatMinutes(sMin), end: formatMinutes(eMin), startMin: sM
 }
 const uid = (p) => `${p}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
 const makeStep = (o) => ({
-id: uid('s'), pillar: 'work.projects', synergyPillars: [], day: 'FLEX', start: '', end: '',
+id: uid('s'), pillar: 'work.projects', synergyPillars: [], day: 'FLEX', dateIso: '', start: '', end: '',
 goal: 'path', recurring: false, protected: false, ru: '', en: '', noteRu: '', noteEn: '', delegate: 'me', done: false, ...o
 });
+const localIsoOf = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+function isoToLocalDate(iso = '') {
+const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+}
+function weekdayOfIso(iso = '') {
+const dt = isoToLocalDate(iso);
+if (!dt) return '';
+const jd = dt.getDay();
+return WEEKDAYS[jd === 0 ? 6 : jd - 1];
+}
+function weekDatesForOffset(weekOff = 0, refDate = new Date()) {
+const jd = refDate.getDay();
+const mon = new Date(refDate.getFullYear(), refDate.getMonth(), refDate.getDate() + (jd === 0 ? -6 : 1 - jd) + Math.trunc(Number(weekOff) || 0) * 7);
+return WEEKDAYS.map((dk, idx) => {
+const dt = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + idx);
+return { dk, dt, dateIso: localIsoOf(dt), dayNum: dt.getDate(), monthIdx: dt.getMonth(), year: dt.getFullYear() };
+});
+}
+const itemMatchesDate = (it, dateIso, dk) => (it.dateIso && !it.recurring ? it.dateIso === dateIso : it.day === dk);
 const detectCircadianMode = (h = new Date().getHours()) => (Number(h) >= 18 || Number(h) < 6 ? 'evening' : 'morning');
 function recordGentleAction(prof, token = '') {
 if (!prof || typeof prof !== 'object') return { count: 1, incremented: false };
@@ -614,6 +634,7 @@ else nextItems.push({ ...it });
 return { nextItems, archivedOneOffs, refreshedRituals };
 }
 const escIcs = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+const unescIcs = (s) => String(s || '').replace(/\\n/gi, '\n').replace(/\\,/g, ',').replace(/\\;/g, ';').replace(/\\\\/g, '\\');
 function generateIcsContent(items, lang = 'ru', ownerName = 'Lady Zi', refDate = new Date()) {
 const t = I18N[lang] || I18N.ru;
 const base = new Date(refDate.getFullYear(), refDate.getMonth(), refDate.getDate());
@@ -623,30 +644,82 @@ const fmt = (d, hm) => `${String(d.getFullYear()).padStart(4, '0')}${String(d.ge
 const dIdx = { MON: 0, TUE: 1, WED: 2, THU: 3, FRI: 4, SAT: 5, SUN: 6 };
 const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Jupiter Group//Lady Zi v6.0//RU', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', `X-WR-CALNAME:${escIcs('Lady Zi — ' + ownerName)}`];
 for (const it of items) {
-if (it.done || !(it.day in dIdx)) continue;
-const n = normalizeInterval(it.day, it.start, it.end);
+const exactDt = it.dateIso ? isoToLocalDate(it.dateIso) : null;
+if (it.done || (!exactDt && !(it.day in dIdx))) continue;
+const effDay = exactDt ? weekdayOfIso(it.dateIso) : it.day;
+const n = normalizeInterval(effDay, it.start || '10:00', it.end || '11:00');
 if (n.startMin === null) continue;
-const ev = new Date(mon); ev.setDate(mon.getDate() + dIdx[it.day]);
+const ev = exactDt || new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + dIdx[it.day]);
 const pfx = t.contourShort[it.pillar.split('.')[0]] || 'Lady Zi';
 const note = lang === 'en' ? it.noteEn || it.noteRu || '' : it.noteRu || it.noteEn || '';
 lines.push('BEGIN:VEVENT', `UID:${escIcs(it.id)}@lady-zi.jupiter`, 'DTSTAMP:20261212T080000Z', `DTSTART:${fmt(ev, n.start)}`, `DTEND:${fmt(ev, n.end)}`, `SUMMARY:${escIcs(`[${pfx}] ${lang === 'en' ? it.en : it.ru}`)}`, `DESCRIPTION:${escIcs([t.goalShort[it.goal] || '', note].filter(Boolean).join(' — '))}`);
 if (it.recurring) lines.push('RRULE:FREQ=WEEKLY');
+if (it.protected || exactDt) lines.push('BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', `DESCRIPTION:${escIcs(lang === 'en' ? it.en : it.ru)}`, 'END:VALARM');
 lines.push('END:VEVENT');
 }
 lines.push('END:VCALENDAR');
 return lines.join('\r\n') + '\r\n';
 }
+function buildGoogleCalendarUrl(it, lang = 'ru', fallbackDateIso = '') {
+const dt = isoToLocalDate(it.dateIso || fallbackDateIso) || new Date();
+const dk = weekdayOfIso(localIsoOf(dt)) || 'MON';
+const n = normalizeInterval(dk, it.start || '10:00', it.end || '11:00');
+const fmt = (d, hm) => `${String(d.getFullYear()).padStart(4, '0')}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}T${(hm || '10:00').replace(':', '')}00`;
+const ttl = lang === 'en' ? (it.en || it.ru) : (it.ru || it.en);
+const nt = lang === 'en' ? (it.noteEn || it.noteRu || '') : (it.noteRu || it.noteEn || '');
+const u = new URL('https://calendar.google.com/calendar/render');
+u.searchParams.set('action', 'TEMPLATE');
+u.searchParams.set('text', ttl);
+u.searchParams.set('dates', `${fmt(dt, n.start)}/${fmt(dt, n.end)}`);
+if (nt) u.searchParams.set('details', nt);
+if (it.recurring) u.searchParams.set('recur', 'RRULE:FREQ=WEEKLY');
+return u.toString();
+}
+function parseIcsEvents(icsText = '') {
+const unfolded = String(icsText || '').replace(/\r?\n[ \t]/g, '');
+const blocks = unfolded.split(/BEGIN:VEVENT/i).slice(1);
+const out = [];
+for (const blk of blocks) {
+const body = blk.split(/END:VEVENT/i)[0] || '';
+const getProp = (name) => {
+const m = body.match(new RegExp(`^${name}(?:;[^:]*)?:(.*)$`, 'im'));
+return m ? unescIcs(m[1].trim()) : '';
+};
+const rawSum = getProp('SUMMARY').replace(/^\[[^\]]+\]\s*/, '').trim();
+if (rawSum.length < 2) continue;
+const dtStart = getProp('DTSTART'), dtEnd = getProp('DTEND'), desc = getProp('DESCRIPTION').slice(0, 220);
+const rrule = getProp('RRULE');
+const dm = dtStart.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2}))?/);
+if (!dm) continue;
+const dateIso = `${dm[1]}-${dm[2]}-${dm[3]}`, dk = weekdayOfIso(dateIso) || 'MON';
+const start = dm[4] ? `${dm[4]}:${dm[5]}` : '10:00';
+const em = dtEnd.match(/T(\d{2})(\d{2})/);
+const end = em ? `${em[1]}:${em[2]}` : '';
+const n = normalizeInterval(dk, start, end);
+const cls = classifyStreamChunk(rawSum);
+const isRec = /FREQ=WEEKLY/i.test(rrule);
+out.push(makeStep({
+id: uid('ics'), pillar: cls.pillar, synergyPillars: cls.synergyPillars || [],
+day: n.day, dateIso: isRec ? '' : dateIso, start: dm[4] ? n.start : '', end: dm[4] ? n.end : '',
+goal: cls.goal, recurring: isRec, protected: Boolean(cls.protected),
+ru: rawSum.slice(0, 200), en: rawSum.slice(0, 200), noteRu: desc, noteEn: desc, delegate: cls.delegate
+}));
+}
+return out;
+}
 function sanitizeItem(raw) {
 if (!raw || typeof raw !== 'object') return null;
 const pillar = PILLAR_KEYS.includes(raw.pillar) ? raw.pillar : 'work.projects';
-const n = normalizeInterval(DAYS.includes(raw.day) ? raw.day : 'FLEX', String(raw.start || ''), String(raw.end || ''));
+const rawIso = isoToLocalDate(raw.dateIso) ? String(raw.dateIso) : '';
+const baseDay = rawIso ? weekdayOfIso(rawIso) : (DAYS.includes(raw.day) ? raw.day : 'FLEX');
+const n = normalizeInterval(baseDay, String(raw.start || ''), String(raw.end || ''));
 const ru = String(raw.ru || raw.en || '').trim().slice(0, 200);
 const en = String(raw.en || raw.ru || '').trim().slice(0, 200);
 if (!ru && !en) return null;
 return makeStep({
 id: String(raw.id || uid('imp')).slice(0, 48), pillar,
 synergyPillars: Array.isArray(raw.synergyPillars) ? raw.synergyPillars.filter((pk) => PILLAR_KEYS.includes(pk) && pk !== pillar).slice(0, 4) : [],
-day: n.day, start: n.start, end: n.end, goal: GOALS.includes(raw.goal) ? raw.goal : 'path',
+day: n.day, dateIso: Boolean(raw.recurring) ? '' : rawIso, start: n.start, end: n.end, goal: GOALS.includes(raw.goal) ? raw.goal : 'path',
 recurring: Boolean(raw.recurring), protected: Boolean(raw.protected), ru: ru || en, en: en || ru,
 noteRu: String(raw.noteRu || '').slice(0, 240), noteEn: String(raw.noteEn || '').slice(0, 240),
 delegate: DELEGATES.includes(raw.delegate) ? raw.delegate : 'me', done: Boolean(raw.done)
@@ -678,6 +751,7 @@ ageGroup: AGE_GROUPS.includes(raw.ageGroup) ? raw.ageGroup : fb.ageGroup || '40_
 tradition: TRADITIONS.includes(raw.tradition) ? raw.tradition : fb.tradition || COUNTRY_DEFAULTS[defCountry] || 'secular',
 supportMode: SUPPORTS.includes(raw.supportMode) ? raw.supportMode : fb.supportMode || 'helpers',
 enableMystic: raw.enableMystic !== undefined ? Boolean(raw.enableMystic) : fb.enableMystic !== false,
+calendarSyncEnabled: Boolean(raw.calendarSyncEnabled),
 birthDate: bpSan ? bpSan.iso : '',
 zodiacSign: bpSan ? zodiacFromMonthDay(bpSan.month, bpSan.day) : (ZODIAC_KEYS.includes(raw.zodiacSign) ? raw.zodiacSign : fb.zodiacSign || 'libra'),
 zodiacChosen: Boolean(bpSan || raw.zodiacChosen),
@@ -735,7 +809,7 @@ if (raw.profiles && typeof raw.profiles === 'object') { for (const k of Object.k
 if (Array.isArray(raw.items)) { b.profiles[b.activeProfileId] = sanitizeProfileData(raw, presets[b.activeProfileId]); return b; }
 return null;
 }
-const ENGINE = { parseMinutes, formatMinutes, normalizeInterval, detectCircadianMode, detectCountryFromTimezone, detectLifeChapterFromText, detectLifeChaptersFromText, parseBirthParts, zodiacFromBirthDate, ageGroupFromBirthDate, parseOnboardingBio, buildFamilyHealthCards, buildDailyHoroscope, buildTarotCard, getTarotDeckMeta, pickDailyTarotIdx, getCircleInitData, recordGentleAction, getConnectionSparks, getContextualViralCards, buildPersonalMemorySummary, buildStoryCardSpec, detectTimeOverlaps, computePillarTrafficLights, getItemSynergies, evaluateCanvasSpotlight, findFreeSlotForWork, resolveFirstOverlap, resolveAllOverlaps, computeReclaimedHours, computeHarmonyScore, parseChaosText, extractFirstName, buildDailyCoachResponse, applyQuickOnboarding, activateTrialSubscription, rolloverWeekItems, generateIcsContent, validateImportedState, buildDefaultAppState };
+const ENGINE = { parseMinutes, formatMinutes, normalizeInterval, weekDatesForOffset, itemMatchesDate, buildGoogleCalendarUrl, parseIcsEvents, detectCircadianMode, detectCountryFromTimezone, detectLifeChapterFromText, detectLifeChaptersFromText, parseBirthParts, zodiacFromBirthDate, ageGroupFromBirthDate, parseOnboardingBio, buildFamilyHealthCards, buildDailyHoroscope, buildTarotCard, getTarotDeckMeta, pickDailyTarotIdx, getCircleInitData, recordGentleAction, getConnectionSparks, getContextualViralCards, buildPersonalMemorySummary, buildStoryCardSpec, detectTimeOverlaps, computePillarTrafficLights, getItemSynergies, evaluateCanvasSpotlight, findFreeSlotForWork, resolveFirstOverlap, resolveAllOverlaps, computeReclaimedHours, computeHarmonyScore, parseChaosText, extractFirstName, buildDailyCoachResponse, applyQuickOnboarding, activateTrialSubscription, rolloverWeekItems, generateIcsContent, validateImportedState, buildDefaultAppState };
 if (typeof window !== 'undefined') window.LADY_ZI_ENGINE = ENGINE;
 if (typeof module !== 'undefined' && module.exports) module.exports = ENGINE;
 if (typeof document === 'undefined') return;
@@ -921,31 +995,93 @@ el.addEventListener('pointerenter', () => { hoverTrace = tr; applySpotlightClass
 el.addEventListener('pointerleave', () => { hoverTrace = null; applySpotlightClasses(); });
 };
 const pctOf = (pfx) => { const l = activeProfile().items.filter((i) => i.pillar.startsWith(pfx)); return l.length ? Math.round((l.filter((i) => i.done).length / l.length) * 100) : 0; };
-let selectedStripDay = '';
+let calWeekOffset = 0, selectedDateIso = '';
+function formatMonthHeader(wDays, lang) {
+const loc = lang === 'en' ? 'en-US' : 'ru-RU';
+const m1 = wDays[0].dt.toLocaleDateString(loc, { month: 'long' }), m2 = wDays[6].dt.toLocaleDateString(loc, { month: 'long' });
+const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : '');
+return m1 === m2 ? `${cap(m1)} ${wDays[0].year}` : `${cap(m1)} – ${cap(m2)} ${wDays[6].year}`;
+}
+function formatShortWeekRange(wDays, lang) {
+const loc = lang === 'en' ? 'en-US' : 'ru-RU';
+const m1 = wDays[0].dt.toLocaleDateString(loc, { month: 'short' }).replace('.', ''), m2 = wDays[6].dt.toLocaleDateString(loc, { month: 'short' }).replace('.', '');
+return m1 === m2 ? `${wDays[0].dayNum}–${wDays[6].dayNum} ${m1}` : `${wDays[0].dayNum} ${m1} – ${wDays[6].dayNum} ${m2}`;
+}
+function formatFullDayTitle(iso, dk, t, lang) {
+const dt = isoToLocalDate(iso);
+if (!dt) return t.days[dk] || dk;
+const loc = lang === 'en' ? 'en-US' : 'ru-RU';
+return `${t.days[dk]}, ${dt.toLocaleDateString(loc, { day: 'numeric', month: 'long' })}`;
+}
+function shiftCalendarWeek(delta) {
+calWeekOffset = Math.max(-52, Math.min(52, calWeekOffset + delta));
+if (selectedDateIso) {
+const w = weekDatesForOffset(calWeekOffset);
+const oldDk = weekdayOfIso(selectedDateIso) || 'MON';
+selectedDateIso = (w.find((x) => x.dk === oldDk) || w[0]).dateIso;
+}
+renderDailyRitualSection();
+renderWeekSection();
+}
 function renderTodayWeekStrip(prof) {
-const t = getT(), wrap = $('todayWeekStrip'), prev = $('todayDayPreviewBar');
-const now = new Date(), jsDay = now.getDay(), todayKey = WEEKDAYS[jsDay === 0 ? 6 : jsDay - 1];
-const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (jsDay === 0 ? -6 : 1 - jsDay));
-const activeDay = WEEKDAYS.includes(selectedStripDay) ? selectedStripDay : todayKey;
+const t = getT(), wrap = $('todayWeekStrip'), prev = $('todayDayPreviewBar'), ul = $('todayDayItemsList');
+const nowIso = localIsoOf(new Date()), wDays = weekDatesForOffset(calWeekOffset);
 const { conflictIds } = detectTimeOverlaps(prof.items);
+$('calPrevWeekBtn').setAttribute('aria-label', t.calPrevWeekAria);
+$('calNextWeekBtn').setAttribute('aria-label', t.calNextWeekAria);
+setTexts({ calMonthRangeLbl: formatMonthHeader(wDays, state.lang), calTodayJumpBtn: t.calTodayJumpBtn });
+$('calTodayJumpBtn').hidden = calWeekOffset === 0 && (!selectedDateIso || selectedDateIso === nowIso);
 wrap.replaceChildren();
-WEEKDAYS.forEach((dk, idx) => {
-const dt = new Date(mon); dt.setDate(mon.getDate() + idx);
-const dItems = prof.items.filter((i) => !i.done && i.day === dk);
+for (const wd of wDays) {
+const dItems = prof.items.filter((i) => !i.done && itemMatchesDate(i, wd.dateIso, wd.dk));
 const hasClash = dItems.some((i) => conflictIds.has(i.id));
-const btn = mkBtn(`today-day-pill${dk === todayKey ? ' is-today' : ''}${dItems.length ? ' has-steps' : ''}${hasClash ? ' has-clash' : ''}`, '', () => {
-selectedStripDay = selectedStripDay === dk ? '' : dk;
+const isSel = selectedDateIso === wd.dateIso;
+const btn = mkBtn(`today-day-pill${wd.dateIso === nowIso ? ' is-today' : ''}${dItems.length ? ' has-steps' : ''}${hasClash ? ' has-clash' : ''}`, '', () => {
+selectedDateIso = isSel ? '' : wd.dateIso;
 renderTodayWeekStrip(prof);
+if (!isSel) $('quickDayInput')?.focus();
 });
-btn.setAttribute('aria-pressed', String(selectedStripDay === dk));
-btn.append(mk('span', 'today-day-lbl', t.daysShort[dk]), mk('span', 'today-day-num', String(dt.getDate())), mk('span', 'today-day-dot'));
+btn.setAttribute('aria-pressed', String(isSel));
+btn.setAttribute('data-date-iso', wd.dateIso);
+btn.append(mk('span', 'today-day-lbl', t.daysShort[wd.dk]), mk('span', 'today-day-num', String(wd.dayNum)), mk('span', 'today-day-dot'));
 wrap.appendChild(btn);
-});
-if (selectedStripDay && WEEKDAYS.includes(selectedStripDay)) {
-const list = prof.items.filter((i) => !i.done && i.day === activeDay);
-const summary = list.length ? `${t.days[activeDay]}: ${list.map(titleOf).slice(0, 2).join(' · ')}` : `${t.days[activeDay]}: ${t.emptyDaySlot}`;
+}
+if (selectedDateIso) {
+const selDk = weekdayOfIso(selectedDateIso) || 'MON';
+const list = prof.items.filter((i) => itemMatchesDate(i, selectedDateIso, selDk)).sort((a, b) => Number(a.done) - Number(b.done) || (parseMinutes(a.start) ?? 9999) - (parseMinutes(b.start) ?? 9999));
 prev.hidden = false;
-setTexts({ todayDayPreviewText: summary, todayOpenWeekBtn: t.todayOpenWeekBtn });
+setTexts({
+todayDayPreviewText: formatFullDayTitle(selectedDateIso, selDk, t, state.lang),
+todayOpenWeekBtn: t.todayOpenWeekBtn,
+quickDaySaveBtn: t.quickDaySaveBtn
+});
+$('quickDayInput').placeholder = t.quickDayPlaceholder;
+$('quickDayFullBtn').setAttribute('aria-label', t.quickDayFullAria);
+ul.replaceChildren();
+if (!list.length) {
+ul.appendChild(mk('li', 'pillar-desc', t.emptyDaySlot));
+} else {
+for (const it of list) {
+const li = mk('li', `day-inline-item${it.done ? ' is-done' : ''}`), left = mk('div', 'day-inline-left');
+const cb = mk('input'), cid = `dchk_${it.id}`;
+cb.type = 'checkbox'; cb.id = cid; cb.checked = Boolean(it.done);
+cb.addEventListener('change', () => { it.done = cb.checked; saveState(); renderAll(); });
+const tm = it.start ? `${it.start} · ` : '';
+const lbl = mk('label', '', `${tm}${titleOf(it)}`); lbl.htmlFor = cid;
+left.append(cb, lbl); li.appendChild(left);
+const right = mk('div', 'day-inline-cal-btns');
+if (prof.calendarSyncEnabled) {
+const gLink = mk('a', 'day-cal-mini-btn', 'Google');
+gLink.href = buildGoogleCalendarUrl(it, state.lang, selectedDateIso);
+gLink.target = '_blank'; gLink.rel = 'noopener noreferrer';
+const aBtn = mkBtn('day-cal-mini-btn', 'Apple', () => downloadBlob(new Blob([generateIcsContent([it], state.lang, ownerOf(), isoToLocalDate(selectedDateIso) || new Date())], { type: 'text/calendar;charset=utf-8' }), `lady-zi-${selectedDateIso}.ics`));
+right.append(aBtn, gLink);
+}
+right.appendChild(mkBtn('day-cal-mini-btn', '✎', () => openItemDialog(it.pillar, it, selectedDateIso), t.editActionLabel));
+li.appendChild(right);
+ul.appendChild(li);
+}
+}
 } else prev.hidden = true;
 }
 const STORY_ICONS = {
@@ -1042,7 +1178,7 @@ renderTodayWeekStrip(prof);
 renderStoriesStrip(prof, hasP);
 $('ritualModeMorningBtn').setAttribute('aria-pressed', String(!isEve));
 $('ritualModeEveningBtn').setAttribute('aria-pressed', String(isEve));
-bindT(t, ['energyLegend', 'ritualTriggersLabel', 'writeToggleLabel', 'ritualInputLabel', 'ritualPersonalizeBtn', 'sparksTitle', 'nextSparkBtn', 'viralBarTitle', 'openCheckinLbl', 'menuLifeStageLbl', 'menuPinLbl']);
+bindT(t, ['energyLegend', 'ritualTriggersLabel', 'writeToggleLabel', 'ritualInputLabel', 'ritualPersonalizeBtn', 'sparksTitle', 'nextSparkBtn', 'viralBarTitle', 'openCheckinLbl', 'menuLifeStageLbl', 'menuPinLbl', 'menuCalSyncLbl']);
 const sparks = getConnectionSparks(state.lang, state.sparkIndex, pOpts);
 setTexts({
 openLifeStageLbl: lifeBadgeTxt,
@@ -1241,8 +1377,12 @@ card.append(top, ftr); grid.appendChild(card);
 }
 function renderWeekSection() {
 const t = getT(), prof = activeProfile(), { conflicts, conflictIds } = detectTimeOverlaps(prof.items);
+const wDays = weekDatesForOffset(calWeekOffset);
 bindT(t, ['timelineTitle', 'timelineSub', 'viewGridBtn', 'viewListBtn', 'rolloverWeekBtn', 'weekMoreLbl', 'icsExportBtn', 'printPlanBtn']);
-setTexts({ simulateConflictBtn: t.simulateBtn, resolveConflictBtn: t.resolveBtn });
+setTexts({ simulateConflictBtn: t.simulateBtn, resolveConflictBtn: t.resolveBtn, weekRangeBadge: formatShortWeekRange(wDays, state.lang), weekTodayBtn: t.calTodayJumpBtn, weekCalSyncBtn: t.menuCalSyncLbl });
+$('weekPrevBtn').setAttribute('aria-label', t.calPrevWeekAria);
+$('weekNextBtn').setAttribute('aria-label', t.calNextWeekAria);
+$('weekTodayBtn').hidden = calWeekOffset === 0;
 $('viewGridBtn').setAttribute('aria-pressed', String(state.timelineView === 'grid'));
 $('viewListBtn').setAttribute('aria-pressed', String(state.timelineView === 'list'));
 $('conflictAlertBox').hidden = !conflicts.length;
@@ -1251,16 +1391,18 @@ for (const c of conflicts) al.appendChild(mk('div', '', t.conflictAlertMsg(t.day
 const wg = $('weekGridContainer'), ul = $('timelineList');
 wg.hidden = state.timelineView !== 'grid'; ul.hidden = state.timelineView !== 'list';
 wg.replaceChildren();
-for (const dk of WEEKDAYS) {
-const dItems = prof.items.filter((i) => i.day === dk).sort((a, b) => (parseMinutes(a.start) ?? 9999) - (parseMinutes(b.start) ?? 9999));
+for (const wd of wDays) {
+const dk = wd.dk;
+const dItems = prof.items.filter((i) => itemMatchesDate(i, wd.dateIso, dk)).sort((a, b) => (parseMinutes(a.start) ?? 9999) - (parseMinutes(b.start) ?? 9999));
 const clash = dItems.some((i) => !i.done && conflictIds.has(i.id));
 const col = mk('div', `day-col${clash ? ' day-has-conflict' : ''}`), hdr = mk('div', 'day-col-header');
-hdr.append(mk('span', '', t.daysShort[dk]), mk('span', 'day-count-dot', clash ? '!' : String(dItems.length)));
+const addDayBtn = mkBtn('circle-mask-switch-btn', `${t.daysShort[dk]} ${wd.dayNum} +`, () => openItemDialog('self.mind', null, wd.dateIso));
+hdr.append(addDayBtn, mk('span', 'day-count-dot', clash ? '!' : String(dItems.length)));
 col.appendChild(hdr);
 if (!dItems.length) col.appendChild(mk('span', 'day-col-empty', t.emptyDaySlot));
 else for (const it of dItems) {
 const ck = it.pillar.split('.')[0], ic = !it.done && conflictIds.has(it.id);
-const chip = mkBtn(`week-slot-chip contour-${ck}${ic ? ' is-conflict' : ''}${it.done ? ' is-done' : ''}`, '', () => openItemDialog(it.pillar, it));
+const chip = mkBtn(`week-slot-chip contour-${ck}${ic ? ' is-conflict' : ''}${it.done ? ' is-done' : ''}`, '', () => openItemDialog(it.pillar, it, wd.dateIso));
 chip.setAttribute('data-item-id', it.id); attachHover(chip, { type: 'item', item: it });
 const top = mk('span', 'slot-chip-top'); top.append(mk('span', '', it.start ? `${it.start}–${it.end}` : t.daysShort.FLEX), mk('span', '', t.contourShort[ck]));
 chip.append(top, mk('span', 'slot-chip-title', titleOf(it))); col.appendChild(chip);
@@ -1837,9 +1979,9 @@ state.lang === 'en'
 (aiTxt) => { if (lastCoachOverride?.data === resp) { resp.empathy = aiTxt; renderDailyRitualSection(); } }
 );
 }
-function openItemDialog(defPillar = 'self.mind', editItem = null) {
+function openItemDialog(defPillar = 'self.mind', editItem = null, prefillDateIso = '') {
 const t = getT(), team = getTeam();
-bindT(t, ['addTitleLabel', 'addNoteLabel', 'addPillarLabel', 'addSynergyLegend', 'addDayLabel', 'addStartLabel', 'addEndLabel', 'addGoalLabel', 'addRecurringLabel', 'addProtectedLabel', 'addDelegateLegend', 'saveItemBtn']);
+bindT(t, ['addTitleLabel', 'addNoteLabel', 'addPillarLabel', 'addSynergyLegend', 'addDateLabel', 'addDayLabel', 'addStartLabel', 'addEndLabel', 'addGoalLabel', 'addRecurringLabel', 'addProtectedLabel', 'addDelegateLegend', 'saveItemBtn']);
 setTexts({ itemDialogTitle: editItem ? t.itemDialogEditTitle : t.itemDialogAddTitle, cancelItemBtn: t.cancelBtn });
 $('addNoteInput').placeholder = t.addNotePlaceholder;
 const fill = (id, list) => { const s = $(id); s.replaceChildren(); for (const [v, l] of list) { const o = mk('option', '', l); o.value = v; s.appendChild(o); } return s; };
@@ -1853,9 +1995,11 @@ renderChoiceList('addDelegateRadios', 'radio-row', 'radio', 'delegate', 'del_rad
 $('itemEditId').value = editItem ? editItem.id : '';
 $('addTitleInput').value = editItem ? titleOf(editItem) : '';
 $('addNoteInput').value = editItem ? noteOf(editItem) : '';
+const effIso = editItem ? (editItem.dateIso || '') : prefillDateIso;
+$('addDateInput').value = effIso;
 pSel.value = editItem ? editItem.pillar : defPillar;
 gSel.value = editItem ? editItem.goal : /soul|traditions/.test(defPillar) ? 'soul' : /mind|kids/.test(defPillar) ? 'mind' : /body|parents/.test(defPillar) ? 'body' : 'path';
-dSel.value = editItem ? editItem.day : 'WED';
+dSel.value = editItem ? editItem.day : (weekdayOfIso(effIso) || 'WED');
 $('addStartInput').value = editItem?.start || '11:00';
 $('addEndInput').value = editItem?.end || '12:00';
 $('addRecurringCheck').checked = Boolean(editItem?.recurring);
@@ -2056,21 +2200,28 @@ saveState(); renderAll(); announceStatus((tr) => tr.rolloverBanner(r.archivedOne
 });
 for (const id of ['icsExportBtn', 'modalIcsBtn', 'footerExportIcsBtn']) click(id, downloadIcsCalendar);
 for (const id of ['printPlanBtn', 'modalPrintBtn', 'footerPrintBtn']) click(id, () => { if ($('bricsDialog').open) $('bricsDialog').close(); window.print(); });
+$('addDateInput').addEventListener('change', (e) => {
+const dk = weekdayOfIso(e.target.value);
+if (dk) $('addDaySelect').value = dk;
+});
 $('itemForm').addEventListener('submit', (e) => {
 e.preventDefault();
 const ttl = $('addTitleInput').value.trim();
 if (ttl.length < 2) return;
 const prof = activeProfile(), editId = $('itemEditId').value, pillar = $('addPillarSelect').value, goal = $('addGoalSelect').value;
-const n = normalizeInterval($('addDaySelect').value, $('addStartInput').value, $('addEndInput').value), nt = $('addNoteInput').value.trim();
-const recurring = $('addRecurringCheck').checked, prot = $('addProtectedCheck').checked, delegate = qVal('delegate', 'me');
+const rawDate = isoToLocalDate($('addDateInput').value) ? $('addDateInput').value : '';
+const recurring = $('addRecurringCheck').checked, dateIso = recurring ? '' : rawDate;
+const effDay = dateIso ? (weekdayOfIso(dateIso) || $('addDaySelect').value) : $('addDaySelect').value;
+const n = normalizeInterval(effDay, $('addStartInput').value, $('addEndInput').value), nt = $('addNoteInput').value.trim();
+const prot = $('addProtectedCheck').checked, delegate = qVal('delegate', 'me');
 const synergyPillars = [...document.querySelectorAll('input[name="synergy_pillars"]:checked')].map((c) => c.value).filter((pk) => pk !== pillar);
 if (editId) {
 const tgt = prof.items.find((x) => x.id === editId);
 if (tgt) {
-Object.assign(tgt, { pillar, synergyPillars, goal, day: n.day, start: n.start, end: n.end, recurring, protected: prot, delegate });
+Object.assign(tgt, { pillar, synergyPillars, goal, day: n.day, dateIso, start: n.start, end: n.end, recurring, protected: prot, delegate });
 if (state.lang === 'en') Object.assign(tgt, { en: ttl, noteEn: nt }); else Object.assign(tgt, { ru: ttl, noteRu: nt });
 }
-} else prof.items.unshift(makeStep({ id: uid('u'), pillar, synergyPillars, day: n.day, start: n.start, end: n.end, goal, recurring, protected: prot, ru: ttl, en: ttl, noteRu: nt, noteEn: nt, delegate }));
+} else prof.items.unshift(makeStep({ id: uid('u'), pillar, synergyPillars, day: n.day, dateIso, start: n.start, end: n.end, goal, recurring, protected: prot, ru: ttl, en: ttl, noteRu: nt, noteEn: nt, delegate }));
 saveState(); $('itemDialog').close(); renderAll();
 });
 $('strategyForm').addEventListener('submit', (e) => {
@@ -2659,8 +2810,166 @@ try { localStorage.setItem(PIN_KEY, code); } catch (_) {}
 $('pinDialog').close();
 });
 
+for (const id of ['calPrevWeekBtn', 'weekPrevBtn']) click(id, () => shiftCalendarWeek(-1));
+for (const id of ['calNextWeekBtn', 'weekNextBtn']) click(id, () => shiftCalendarWeek(1));
+for (const id of ['calTodayJumpBtn', 'weekTodayBtn']) click(id, () => {
+calWeekOffset = 0; selectedDateIso = localIsoOf(new Date()); renderDailyRitualSection(); renderWeekSection();
+});
+function wireHorizontalSwipe(elId) {
+const el = $(elId);
+if (!el) return;
+let sx = 0, sy = 0;
+el.addEventListener('touchstart', (e) => { const t0 = e.changedTouches?.[0]; if (t0) { sx = t0.clientX; sy = t0.clientY; } }, { passive: true });
+el.addEventListener('touchend', (e) => {
+const t1 = e.changedTouches?.[0];
+if (!t1) return;
+const dx = t1.clientX - sx, dy = t1.clientY - sy;
+if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) shiftCalendarWeek(dx < 0 ? 1 : -1);
+}, { passive: true });
+}
+wireHorizontalSwipe('todayCalendarCard');
+wireHorizontalSwipe('weekGridContainer');
+$('quickDayForm').addEventListener('submit', (e) => {
+e.preventDefault();
+const raw = $('quickDayInput').value.trim();
+if (raw.length < 2) { $('quickDayInput').focus(); return; }
+const prof = activeProfile(), iso = selectedDateIso || localIsoOf(new Date()), dk = weekdayOfIso(iso) || 'MON';
+let clean = raw[0].toUpperCase() + raw.slice(1);
+const meta = classifyStreamChunk(clean);
+let st = meta.start, en = meta.end;
+if (!st) {
+const tm = clean.match(/\b([01]?\d|2[0-3]):([0-5]\d)(?:\s*[–-]\s*([01]?\d|2[0-3]):([0-5]\d))?\b/);
+if (tm) {
+st = `${tm[1].padStart(2, '0')}:${tm[2]}`;
+if (tm[3]) en = `${tm[3].padStart(2, '0')}:${tm[4]}`;
+const stripped = clean.replace(tm[0], '').replace(/\s+(?:в|at)\s*$/i, '').replace(/\s{2,}/g, ' ').trim();
+if (stripped.length >= 2) clean = stripped;
+}
+}
+const n = normalizeInterval(dk, st, en);
+prof.items.unshift(makeStep({
+id: uid('qd'), pillar: meta.pillar, synergyPillars: meta.synergyPillars || [],
+day: dk, dateIso: iso, start: n.start, end: n.end, goal: meta.goal,
+recurring: false, protected: Boolean(meta.protected), ru: clean, en: clean, delegate: meta.delegate
+}));
+$('quickDayInput').value = '';
+saveState(); renderAll();
+});
+click('quickDayFullBtn', () => openItemDialog('self.mind', null, selectedDateIso || localIsoOf(new Date())));
+
+const GCAL_TOKEN_KEY = 'lady_zi_gcal_token';
+function setCalSyncNote(msg) {
+const el = $('calSyncStatusNote');
+el.hidden = !msg; el.textContent = msg || '';
+}
+function openCalendarSyncDialog() {
+const t = getT(), prof = activeProfile();
+bindT(t, ['calSyncTitle', 'calSyncSub', 'calSyncToggleLbl', 'calAppleHeading', 'calAppleDesc', 'calAppleExportBtn', 'calGoogleHeading', 'calGoogleDesc', 'calGoogleQuickBtn', 'calGoogleApiSummary', 'calGoogleTokenLbl', 'calGooglePullBtn', 'calGooglePushBtn', 'calImportHeading', 'calImportDesc']);
+setTexts({ calImportIcsTriggerBtn: t.calImportBtn });
+$('calSyncEnableCheck').checked = Boolean(prof.calendarSyncEnabled);
+try { $('calGoogleTokenInput').value = sessionStorage.getItem(GCAL_TOKEN_KEY) || ''; } catch (_) {}
+setCalSyncNote('');
+$('calendarSyncDialog').showModal();
+}
+for (const id of ['menuCalendarSyncBtn', 'weekCalSyncBtn']) click(id, openCalendarSyncDialog);
+$('calSyncEnableCheck').addEventListener('change', (e) => {
+activeProfile().calendarSyncEnabled = e.target.checked;
+saveState(); renderDailyRitualSection();
+});
+click('calAppleExportBtn', () => {
+const w = weekDatesForOffset(calWeekOffset);
+downloadBlob(new Blob([generateIcsContent(activeProfile().items, state.lang, ownerOf(), w[0].dt)], { type: 'text/calendar;charset=utf-8' }), 'lady-zi-apple-calendar.ics');
+setCalSyncNote(`${getT().icsDownloadedBanner}`);
+});
+click('calGoogleQuickBtn', () => {
+const prof = activeProfile(), iso = selectedDateIso || localIsoOf(new Date()), dk = weekdayOfIso(iso) || 'MON';
+const it = prof.items.find((i) => !i.done && itemMatchesDate(i, iso, dk)) || prof.items.find((i) => !i.done) || makeStep({ ru: 'Мой бережный час — Lady Zi', en: 'My Gentle Hour — Lady Zi', day: dk, dateIso: iso, start: '10:00', end: '11:00' });
+window.open(buildGoogleCalendarUrl(it, state.lang, iso), '_blank', 'noopener,noreferrer');
+});
+click('calImportIcsTriggerBtn', () => $('calImportIcsInput').click());
+$('calImportIcsInput').addEventListener('change', async (e) => {
+const f = e.target.files?.[0];
+if (!f) return;
+try {
+const imported = parseIcsEvents(await f.text()), prof = activeProfile();
+const seen = new Set(prof.items.map((x) => `${x.dateIso || x.day}:${fpOf(x.ru)}`));
+let added = 0;
+for (const it of imported) {
+const k = `${it.dateIso || it.day}:${fpOf(it.ru)}`;
+if (!seen.has(k)) { seen.add(k); prof.items.unshift(it); added += 1; }
+}
+saveState(); renderAll();
+setCalSyncNote(`${getT().calSyncDoneMsg} ${added}`);
+} catch (_) { setCalSyncNote(getT().importErrorBanner); }
+e.target.value = '';
+});
+async function syncWithGoogleApi(dir) {
+const tok = $('calGoogleTokenInput').value.trim(), t = getT();
+if (!tok) { $('calGoogleTokenInput').focus(); setCalSyncNote(t.calGoogleErrMsg); return; }
+try { sessionStorage.setItem(GCAL_TOKEN_KEY, tok); } catch (_) {}
+const w = weekDatesForOffset(calWeekOffset), prof = activeProfile();
+try {
+if (dir === 'pull') {
+const tMin = new Date(w[0].dt.getFullYear(), w[0].dt.getMonth(), w[0].dt.getDate(), 0, 0, 0).toISOString();
+const tMax = new Date(w[6].dt.getFullYear(), w[6].dt.getMonth(), w[6].dt.getDate(), 23, 59, 59).toISOString();
+const res = await fetch(`https://www.googleapis.com/calendar/v3/calendars/primary/events?singleEvents=true&orderBy=startTime&timeMin=${encodeURIComponent(tMin)}&timeMax=${encodeURIComponent(tMax)}`, { headers: { Authorization: `Bearer ${tok}` } });
+if (!res.ok) throw new Error('gcal');
+const data = await res.json();
+let count = 0;
+const seen = new Set(prof.items.map((x) => `${x.dateIso || x.day}:${fpOf(x.ru)}`));
+for (const ev of data.items || []) {
+const sum = String(ev.summary || '').trim();
+if (sum.length < 2) continue;
+const stRaw = ev.start?.dateTime || ev.start?.date || '';
+const dm = stRaw.match(/^(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?/);
+if (!dm) continue;
+const iso = dm[1], dk = weekdayOfIso(iso) || 'MON', em = String(ev.end?.dateTime || '').match(/T(\d{2}:\d{2})/);
+const cls = classifyStreamChunk(sum), n = normalizeInterval(dk, dm[2] || '', em ? em[1] : '');
+const key = `${iso}:${fpOf(sum)}`;
+if (!seen.has(key)) {
+seen.add(key); count += 1;
+prof.items.unshift(makeStep({ id: uid('gc'), pillar: cls.pillar, day: dk, dateIso: iso, start: n.start, end: n.end, goal: cls.goal, ru: sum.slice(0, 200), en: sum.slice(0, 200), delegate: cls.delegate }));
+}
+}
+saveState(); renderAll(); setCalSyncNote(`${t.calSyncDoneMsg} ${count}`);
+} else {
+let pushed = 0;
+for (const wd of wDaysOfPush(w, prof)) {
+const body = {
+summary: titleOf(wd.it),
+description: noteOf(wd.it),
+start: { dateTime: `${wd.dateIso}T${wd.start}:00`, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Moscow' },
+end: { dateTime: `${wd.dateIso}T${wd.end}:00`, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Moscow' }
+};
+const res = await fetch('https://www.googleapis.com/calendar/v3/calendars/primary/events', {
+method: 'POST',
+headers: { Authorization: `Bearer ${tok}`, 'Content-Type': 'application/json' },
+body: JSON.stringify(body)
+});
+if (!res.ok) throw new Error('gcal_push');
+pushed += 1;
+}
+setCalSyncNote(`${t.calSyncDoneMsg} ${pushed}`);
+}
+} catch (_) { setCalSyncNote(t.calGoogleErrMsg); }
+}
+function wDaysOfPush(w, prof) {
+const list = [];
+for (const wd of w) {
+for (const it of prof.items) {
+if (!it.done && itemMatchesDate(it, wd.dateIso, wd.dk)) {
+const n = normalizeInterval(wd.dk, it.start || '10:00', it.end || '11:00');
+list.push({ it, dateIso: wd.dateIso, start: n.start || '10:00', end: n.end || '11:00' });
+}
+}
+}
+return list.slice(0, 25);
+}
+click('calGooglePullBtn', () => syncWithGoogleApi('pull'));
+click('calGooglePushBtn', () => syncWithGoogleApi('push'));
+
 if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=11.7').then((r) => r.update()).catch(() => {}); });
+window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=11.8').then((r) => r.update()).catch(() => {}); });
 }
 renderAll();
 const urlParams = new URLSearchParams(window.location.search);

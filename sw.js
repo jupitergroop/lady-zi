@@ -1,10 +1,10 @@
-const CACHE_NAME = 'lady-zi-v11.7';
+const CACHE_NAME = 'lady-zi-v11.8';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=11.7',
-  './data.js?v=11.7',
-  './app.js?v=11.7',
+  './styles.css?v=11.8',
+  './data.js?v=11.8',
+  './app.js?v=11.8',
   './fonts/nunito-cyrillic.woff2',
   './fonts/nunito-latin.woff2',
   './fonts/manrope-cyrillic.woff2',
