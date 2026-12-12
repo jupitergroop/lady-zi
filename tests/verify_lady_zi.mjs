@@ -190,6 +190,10 @@ assert.equal(DATA.getTarotDeckMeta('ru').length, 22, 'Tarot deck must contain 22
 assert.equal(DATA.getTarotDeckMeta('en').length, 22, 'EN Tarot deck must contain 22 Major Arcana cards');
 const horoRu = DATA.buildDailyHoroscope('libra', '2026-12-12', 'ru');
 assert.ok(horoRu.intuition.length > 15 && horoRu.love.length > 15 && horoRu.luck.length > 15);
+assert.ok(htmlIds.has('circleSection') && htmlIds.has('circleRoomsNav') && htmlIds.has('circleModePairBtn') && htmlIds.has('circleModeBeaconBtn'), 'Missing Anonymous Sister Circle elements');
+const circRu = DATA.getCircleInitData('ru');
+assert.equal(circRu.rooms.length, 6, 'Sister Circle must provide 6 core life-situation rooms');
+assert.equal(circRu.masks.length, 8, 'Sister Circle must provide 8 anonymous flower masks');
 assert.equal(/#f6efe9|#c84b39|#ede0d6/i.test(cssNoComments), false, 'Claude beige/terracotta tokens must not remain in styles.css');
 for (const ringId of ['harmonyRingsSvg', 'ringArcFamily', 'ringArcSelf', 'ringArcWork']) {
   assert.ok(htmlIds.has(ringId), `Missing Flo/Apple-Health 3-ring SVG element #${ringId}`);

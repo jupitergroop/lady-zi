@@ -11,9 +11,9 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=7.2" />
-  <script src="./data.js?v=7.2" defer></script>
-  <script src="./app.js?v=7.2" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=7.3" />
+  <script src="./data.js?v=7.3" defer></script>
+  <script src="./app.js?v=7.3" defer></script>
 </head>
 <body>
   <a href="#mainCanvas" class="skip-link visually-hidden">Перейти к пространству</a>
@@ -113,6 +113,7 @@
 
       <nav id="canvasJumpNav" class="jump-nav" aria-label="Навигация по пространству">
         <a href="#dailyRitualSection" id="jumpRitualLink" class="jump-link">Сегодня</a>
+        <a href="#circleSection" id="jumpCircleLink" class="jump-link">Тёплый круг</a>
         <a href="#weekSection" id="jumpWeekLink" class="jump-link">Неделя</a>
         <a href="#contoursSection" id="jumpContoursLink" class="jump-link">Три сферы</a>
         <a href="#healthShieldSection" id="jumpHealthLink" class="jump-link">Щит здоровья</a>
@@ -358,6 +359,69 @@
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- SECTION 0B: Anonymous Women's Support Circle ("Тёплый круг": Groups, 1-on-1 Soul Sister & Rare-Topic Beacons) -->
+      <section id="circleSection" class="canvas-block circle-section">
+        <div class="section-head">
+          <div>
+            <h2 id="circleTitle" class="section-title">Тёплый круг — анонимная женская поддержка без имён</h2>
+            <p id="circleSub" class="section-sub">Обсуди наболевшее без настоящего имени: в общей психологической группе, 1-на-1 со случайной попутчицей или оставь маячок по узкой теме.</p>
+          </div>
+        </div>
+
+        <div class="circle-mask-bar">
+          <div class="circle-mask-info">
+            <span id="circleMaskPrefix" class="micro-kicker">Твоя анонимная маска:</span>
+            <strong id="circleCurrentMask" class="circle-mask-badge">Тихая Камелия</strong>
+            <button type="button" id="nextMaskBtn" class="btn btn-compact btn-subtle">Сменить псевдоним</button>
+          </div>
+          <span id="circleSafeRule" class="pillar-desc">Без настоящих имён, телефонов и осуждения — только бережное плечо.</span>
+        </div>
+
+        <div class="circadian-switch circle-mode-tabs" role="group" aria-labelledby="circleTitle">
+          <button type="button" id="circleModeRoomsBtn" class="circadian-pill" aria-pressed="true">Общие группы (6)</button>
+          <button type="button" id="circleModePairBtn" class="circadian-pill" aria-pressed="false">Попутчица 1-на-1</button>
+          <button type="button" id="circleModeBeaconBtn" class="circadian-pill" aria-pressed="false">Узкая тема · Маячок</button>
+        </div>
+
+        <div id="circleRoomsNav" class="circle-rooms-grid"></div>
+
+        <div id="circlePairBannerBox" class="circle-pair-banner" hidden>
+          <span id="circlePairBannerText"></span>
+          <button type="button" id="rematchPairBtn" class="btn btn-compact btn-subtle">Найти другую попутчицу по теме</button>
+        </div>
+
+        <div id="circleBeaconPanel" class="circle-beacon-panel" hidden>
+          <div class="circle-beacon-intro">
+            <strong id="circleBeaconTitle" class="pillar-name">Если проблема редкая и в чате пока никого нет — зажги Маячок</strong>
+            <p id="circleBeaconSub" class="pillar-desc">Бережный ИИ-психолог поддержит тебя в первую же секунду (пустой тишины не будет), а как только появится женщина с похожей болью — мы соединим вас в мини-круг 2–4 человек.</p>
+          </div>
+          <form id="circleBeaconForm" class="circle-post-form" action="#circleSection" method="post">
+            <label for="circleBeaconInput" class="visually-hidden">Опиши узкую ситуацию</label>
+            <input type="text" id="circleBeaconInput" class="form-input" maxlength="240" placeholder="Опиши узкую ситуацию (например: переезд в новый город после развода с подростком)…" />
+            <button type="submit" id="circleBeaconCreateBtn" class="btn btn-primary btn-compact">Зажечь маячок и получить поддержку</button>
+          </form>
+          <div id="circleBeaconsList" class="circle-beacons-list"></div>
+        </div>
+
+        <div id="circleChatStage" class="circle-chat-stage">
+          <div class="circle-room-header">
+            <div>
+              <strong id="circleActiveRoomTitle" class="pillar-name"></strong>
+              <p id="circleActiveRoomSub" class="pillar-desc"></p>
+            </div>
+            <span id="circleOnlineBadge" class="gentle-days-pill"></span>
+          </div>
+
+          <div id="circleMessagesList" class="circle-messages-list" aria-live="polite"></div>
+
+          <form id="circlePostForm" class="circle-post-form" action="#circleSection" method="post">
+            <label for="circleMsgInput" class="visually-hidden">Сообщение в анонимный круг</label>
+            <textarea id="circleMsgInput" class="capture-textarea" rows="2" maxlength="600" placeholder="Напиши анонимно, что сейчас на душе…"></textarea>
+            <button type="submit" id="circleSendBtn" class="btn btn-primary btn-compact">Отправить анонимно</button>
+          </form>
         </div>
       </section>
 
@@ -786,6 +850,10 @@
       <svg class="mob-nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3"/></svg>
       <span id="mobNavRitualLbl">Сегодня</span>
     </a>
+    <a href="#circleSection" id="mobNavCircleLink" class="mob-nav-item" data-mob-tab="circle">
+      <svg class="mob-nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.7 8.7 0 0 1-3.8-.9L3 20.5l1.6-4.7A8.3 8.3 0 0 1 3 11.5a8.5 8.5 0 0 1 18 0z"/><path d="M12 14.5s-3-1.8-3.2-4c-.1-1.3.8-2.2 1.9-2 .6.1 1.1.5 1.3 1 .2-.5.7-.9 1.3-1 1.1-.2 2 .7 1.9 2-.2 2.2-3.2 4-3.2 4z"/></svg>
+      <span id="mobNavCircleLbl">Круг</span>
+    </a>
     <a href="#weekSection" id="mobNavWeekLink" class="mob-nav-item" data-mob-tab="week">
       <svg class="mob-nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
       <span id="mobNavWeekLbl">Неделя</span>
@@ -793,10 +861,6 @@
     <a href="#contoursSection" id="mobNavContoursLink" class="mob-nav-item" data-mob-tab="balance">
       <svg class="mob-nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><circle cx="8" cy="15" r="4"/><circle cx="16" cy="15" r="4"/></svg>
       <span id="mobNavContoursLbl">Баланс</span>
-    </a>
-    <a href="#healthShieldSection" id="mobNavHealthLink" class="mob-nav-item" data-mob-tab="health">
-      <svg class="mob-nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10.2A4.3 4.3 0 0 1 9.3 6.5c1.5 0 2.7.9 2.7.9s1.2-.9 2.7-.9A4.3 4.3 0 0 1 19 10.8C19 16.6 12 21 12 21z"/><path d="M12 11v4M10 13h4"/></svg>
-      <span id="mobNavHealthLbl">Здоровье</span>
     </a>
     <button type="button" id="mobNavSettingsBtn" class="mob-nav-item">
       <svg class="mob-nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg>
