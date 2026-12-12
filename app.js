@@ -10,7 +10,25 @@ const LEGACY_KEY = 'lady_zi_state_v4';
 const GEMINI_KEY = 'lady_zi_gemini_key';
 const PIN_KEY = 'lady_zi_pin_v1';
 const BODY_STAGES = ['cycle', 'postpartum', 'midlife', 'biorhythm'];
-const LIFE_CHAPTERS = ['steady_life', 'fresh_divorce', 'grief_loss', 'solo_mom', 'back_to_work', 'elder_care', 'new_start'];
+const LIFE_CHAPTERS = ['steady_life', 'fresh_divorce', 'grief_loss', 'solo_mom', 'back_to_work', 'job_loss', 'new_job', 'crisis_couple', 'empty_nest', 'health_recovery', 'elder_care', 'new_start'];
+function detectLifeChapterFromText(raw = '') {
+const low = String(raw || '').toLowerCase();
+if (!low.trim()) return '';
+for (const [id, rx] of [
+['job_loss', /увол|сократ|потерял.*работ|ищу работ|без работ|закрыл.*бизнес|laid off|lost.*job|unemploy|job search/],
+['back_to_work', /из декрет|после декрет|maternity leave/],
+['new_job', /нов.*работ|вышла на работ|повышен|нов.*должност|нов.*проект|своё дело|new job|new role|promot/],
+['grief_loss', /гор[ея]|умер|потер.*близк|утрат|похорон|вдов|grief|bereave|passed away|loss of/],
+['fresh_divorce', /развод|развел|расстал|ушел муж|ушёл муж|divorc|breakup/],
+['crisis_couple', /кризис.*брак|кризис.*пар|на грани развод|измен|marriage crisis|relationship crisis/],
+['solo_mom', /ращу одн|одна.*дет|мать-одиноч|одна с двум|solo mom|single mom/],
+['empty_nest', /выросл.*дет|уехал.*учит|пуст.*гнезд|поступил.*вуз|empty nest|left for college/],
+['health_recovery', /операц|диагноз|лечен|после болезн|выгоран|больниц|surgery|diagnosis|burnout|recover/],
+['elder_care', /боле.*мам|боле.*пап|боле.*родител|инсульт|сиделк|frail parent|sick mom/],
+['new_start', /переезд|переехал|нов.*город|нов.*стран|эмиграц|relocat|moved to/]
+]) if (rx.test(low)) return id;
+return '';
+}
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const WEEKDAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
 const DELEGATES = ['me', 'partner', 'kids', 'caregiver', 'ai'];
@@ -71,6 +89,8 @@ else if (/сама|своими сил|скромн|без нян|соседк|�
 if (/студент|вуз|декрет|домохоз|не работа|пенси|student|homemaker|retired|maternity/.test(low)) { v.workMode = 'home'; f.add('onbFsWork'); }
 else if (/бизнес|своё дело|стартап|ип|основател|founder|business|startup/.test(low)) { v.workMode = 'business'; f.add('onbFsWork'); }
 else if (/врач|учител|работ|офис|найм|менедж|инженер|doctor|teacher|manager|engineer/.test(low)) { v.workMode = 'career'; f.add('onbFsWork'); }
+const detLc = detectLifeChapterFromText(s);
+if (detLc) v.lifeChapter = detLc;
 return { matchedCount: f.size, fields: [...f], values: v };
 }
 const parseMinutes = (s) => {
@@ -355,14 +375,16 @@ const fd = getFloUpgradeData(lang), chMeta = fd.lifeChapters.find((c) => c.id ==
 const symToday = opts.checkin && opts.checkin.date === opts.todayIso && Array.isArray(opts.checkin.symptoms) ? opts.checkin.symptoms : [];
 const firstSym = symToday.length ? fd.symptoms.find((s) => s.id === symToday[0]) : null;
 if (!trimmed) {
-const isGrief = chMeta && chMeta.id === 'grief_loss';
-const eff = isGrief ? 'low' : isSoft && eKey === 'high' ? 'steady' : eKey;
+const isLowMode = chMeta && (chMeta.id === 'grief_loss' || chMeta.id === 'health_recovery');
+const eff = isLowMode ? 'low' : isSoft && eKey === 'high' ? 'steady' : eKey;
 const base = t.coachDefaults[eff];
 const useCh = chMeta && chMeta.id !== 'steady_life' && chMeta.empathy;
+const cNote = String(opts.customLifeNote || '').trim();
 const baseSelf = useCh ? chMeta.self : selfTxt(base.self);
+const empCore = useCh ? `${firstName}, ${chMeta.empathy}` : `${firstName}, ${ritualMode === 'evening' ? t.eveningEmpathy : base.empathy}`;
 return {
-energy: eff, cyclePhase, ritualMode, protectLoad: (isSoft || isGrief) && conflicts.length > 0,
-empathy: useCh ? `${firstName}, ${chMeta.empathy}` : `${firstName}, ${ritualMode === 'evening' ? t.eveningEmpathy : base.empathy}`,
+energy: eff, cyclePhase, ritualMode, protectLoad: (isSoft || isLowMode) && conflicts.length > 0,
+empathy: cNote ? `${empCore} («${cNote}»)` : empCore,
 focus: {
 self: firstSym ? `${baseSelf} (${firstSym.label}: ${firstSym.insight})` : baseSelf,
 family: useCh ? chMeta.family : famFb(base),
@@ -531,6 +553,7 @@ tarotCardIdx: Number.isInteger(raw.tarotCardIdx) && raw.tarotCardIdx >= 0 && raw
 tarotDate: String(raw.tarotDate || '').slice(0, 16),
 bodyStage: BODY_STAGES.includes(raw.bodyStage) ? raw.bodyStage : (raw.trackCycle === false ? 'biorhythm' : fb.bodyStage || 'cycle'),
 lifeChapter: LIFE_CHAPTERS.includes(raw.lifeChapter) ? raw.lifeChapter : fb.lifeChapter || 'steady_life',
+customLifeNote: String(raw.customLifeNote || '').trim().slice(0, 160),
 checkin: {
 date: String(raw.checkin?.date || '').slice(0, 16),
 symptoms: Array.isArray(raw.checkin?.symptoms) ? raw.checkin.symptoms.map((x) => String(x).slice(0, 24)).slice(0, 10) : [],
@@ -574,7 +597,7 @@ if (raw.profiles && typeof raw.profiles === 'object') { for (const k of Object.k
 if (Array.isArray(raw.items)) { b.profiles[b.activeProfileId] = sanitizeProfileData(raw, presets[b.activeProfileId]); return b; }
 return null;
 }
-const ENGINE = { parseMinutes, formatMinutes, normalizeInterval, detectCircadianMode, detectCountryFromTimezone, parseOnboardingBio, buildFamilyHealthCards, buildDailyHoroscope, buildTarotCard, getTarotDeckMeta, pickDailyTarotIdx, getCircleInitData, recordGentleAction, getConnectionSparks, getContextualViralCards, buildPersonalMemorySummary, buildStoryCardSpec, detectTimeOverlaps, computePillarTrafficLights, getItemSynergies, evaluateCanvasSpotlight, findFreeSlotForWork, resolveFirstOverlap, resolveAllOverlaps, computeReclaimedHours, computeHarmonyScore, parseChaosText, extractFirstName, buildDailyCoachResponse, applyQuickOnboarding, activateTrialSubscription, rolloverWeekItems, generateIcsContent, validateImportedState, buildDefaultAppState };
+const ENGINE = { parseMinutes, formatMinutes, normalizeInterval, detectCircadianMode, detectCountryFromTimezone, detectLifeChapterFromText, parseOnboardingBio, buildFamilyHealthCards, buildDailyHoroscope, buildTarotCard, getTarotDeckMeta, pickDailyTarotIdx, getCircleInitData, recordGentleAction, getConnectionSparks, getContextualViralCards, buildPersonalMemorySummary, buildStoryCardSpec, detectTimeOverlaps, computePillarTrafficLights, getItemSynergies, evaluateCanvasSpotlight, findFreeSlotForWork, resolveFirstOverlap, resolveAllOverlaps, computeReclaimedHours, computeHarmonyScore, parseChaosText, extractFirstName, buildDailyCoachResponse, applyQuickOnboarding, activateTrialSubscription, rolloverWeekItems, generateIcsContent, validateImportedState, buildDefaultAppState };
 if (typeof window !== 'undefined') window.LADY_ZI_ENGINE = ENGINE;
 if (typeof module !== 'undefined' && module.exports) module.exports = ENGINE;
 if (typeof document === 'undefined') return;
@@ -817,7 +840,8 @@ const pOpts = profOpts(prof), hasP = pOpts.hasPartner, isCycle = prof.trackCycle
 const mode = getRitualMode(), isEve = mode === 'evening';
 const chObj = fd.lifeChapters.find((c) => c.id === prof.lifeChapter) || fd.lifeChapters[0];
 const bsObj = fd.bodyStages.find((b) => b.id === prof.bodyStage) || fd.bodyStages[0];
-const lifeBadgeTxt = chObj.id !== 'steady_life' ? chObj.title.split(/[/:(]/)[0].trim().slice(0, 20)
+const lifeBadgeTxt = prof.customLifeNote ? prof.customLifeNote.slice(0, 18)
+: chObj.id !== 'steady_life' ? chObj.title.split(/[/:(]/)[0].trim().slice(0, 20)
 : bsObj.id !== 'cycle' ? bsObj.title.split(/[/:(]/)[0].trim().slice(0, 20) : t.openLifeStageLbl;
 renderTodayWeekStrip(prof);
 renderStoriesStrip(prof, hasP);
@@ -849,7 +873,7 @@ for (const [v, id] of [['rise', 'cycleBtnRise'], ['peak', 'cycleBtnPeak'], ['sen
 const trigWrap = $('ritualTriggersWrap'); trigWrap.replaceChildren();
 for (const tr of t.ritualTriggers) trigWrap.appendChild(mkBtn('btn btn-compact btn-subtle ritual-trigger-chip', tr.label, () => { $('ritualInput').value = tr.text; handleRitualDumpSubmit(tr.text); }));
 $('ritualInput').placeholder = t.ritualPlaceholder;
-const coach = lastCoachOverride && lastCoachOverride.lang === state.lang ? lastCoachOverride.data : buildDailyCoachResponse('', energy, state.lang, fn, prof.items, { cyclePhase: cycle, restorePref: prof.restorePref, ritualMode: mode, hasPartner: hasP, supportMode: prof.supportMode, lifeChapter: prof.lifeChapter, checkin: prof.checkin, todayIso: todayIso() });
+const coach = lastCoachOverride && lastCoachOverride.lang === state.lang ? lastCoachOverride.data : buildDailyCoachResponse('', energy, state.lang, fn, prof.items, { cyclePhase: cycle, restorePref: prof.restorePref, ritualMode: mode, hasPartner: hasP, supportMode: prof.supportMode, lifeChapter: prof.lifeChapter, customLifeNote: prof.customLifeNote, checkin: prof.checkin, todayIso: todayIso() });
 $('ritualCoachCard').setAttribute('data-energy-state', coach.energy);
 $('ritualProtectLoadBtn').hidden = !coach.protectLoad;
 $('closeDayBtn').hidden = !isEve;
@@ -1659,6 +1683,7 @@ if (v.hasPartner !== undefined) $('onbHasPartner').checked = v.hasPartner;
 if (v.hasKids !== undefined) $('onbHasKids').checked = v.hasKids;
 if (v.hasParents !== undefined) $('onbHasParents').checked = v.hasParents;
 if (v.workMode) { const r = document.querySelector(`input[name="onb_work_mode"][value="${v.workMode}"]`); if (r) r.checked = true; }
+if (v.lifeChapter) $('onbLifeChapterSelect').value = v.lifeChapter;
 for (const fid of res.fields) $(fid)?.classList.add('is-suggested');
 $('onbSmartBioHint').textContent = res.matchedCount ? t.onbSmartMatchedHint(res.matchedCount) : t.onbSmartBioHint;
 });
@@ -1920,23 +1945,32 @@ const ml = $('circleMessagesList'); if (ml) ml.scrollTop = ml.scrollHeight;
 click('todayOpenWeekBtn', () => setMobView('week'));
 function openLifeStageDialog() {
 const t = getT(), fd = getFloUpgradeData(state.lang), prof = activeProfile();
-bindT(t, ['lifeDialogTitle', 'lifeDialogSub', 'lifeBodyLegend', 'lifeChapterLegend', 'lifeSaveBtn']);
+bindT(t, ['lifeDialogTitle', 'lifeDialogSub', 'lifeBodyLegend', 'lifeChapterLegend', 'lifeCustomLbl', 'lifeSaveBtn']);
 setTexts({ cancelLifeBtn: t.cancelBtn });
-renderChoiceList('lifeBodyContainer', 'diag-opt-row', 'radio', 'life_body', 'lb_rad', fd.bodyStages.map((b) => ({ val: b.id, label: `${b.title} — ${b.sub}` })), (v) => v === (prof.bodyStage || 'cycle'));
-renderChoiceList('lifeChapterContainer', 'diag-opt-row', 'radio', 'life_chapter', 'lc_rad', fd.lifeChapters.map((c) => ({ val: c.id, label: `${c.title} — ${c.sub}` })), (v) => v === (prof.lifeChapter || 'steady_life'));
+$('lifeCustomInput').placeholder = t.lifeCustomPlaceholder;
+$('lifeCustomInput').value = prof.customLifeNote || '';
+renderChoiceList('lifeBodyContainer', 'diag-opt-row', 'radio', 'life_body', 'lb_rad', fd.bodyStages.map((b) => ({ val: b.id, label: b.title })), (v) => v === (prof.bodyStage || 'cycle'));
+renderChoiceList('lifeChapterContainer', 'diag-opt-row', 'radio', 'life_chapter', 'lc_rad', fd.lifeChapters.map((c) => ({ val: c.id, label: c.title })), (v) => v === (prof.lifeChapter || 'steady_life'));
 $('lifeStageDialog').showModal();
 }
+$('lifeCustomInput').addEventListener('input', (e) => {
+const hit = detectLifeChapterFromText(e.target.value);
+if (hit) { const r = document.querySelector(`input[name="life_chapter"][value="${hit}"]`); if (r) r.checked = true; }
+});
 for (const id of ['openLifeStageBtn', 'menuLifeStageBtn']) click(id, openLifeStageDialog);
 click('cancelLifeBtn', () => $('lifeStageDialog').close());
 $('lifeStageForm').addEventListener('submit', (e) => {
 e.preventDefault();
-const prof = activeProfile(), bs = qVal('life_body', 'cycle'), lc = qVal('life_chapter', 'steady_life');
+const prof = activeProfile(), bs = qVal('life_body', 'cycle'), customTxt = $('lifeCustomInput').value.trim().slice(0, 160);
+const autoHit = detectLifeChapterFromText(customTxt);
+const lc = qVal('life_chapter', autoHit || 'steady_life');
 prof.bodyStage = BODY_STAGES.includes(bs) ? bs : 'cycle';
 prof.lifeChapter = LIFE_CHAPTERS.includes(lc) ? lc : 'steady_life';
+prof.customLifeNote = customTxt;
 prof.trackCycle = prof.bodyStage !== 'biorhythm';
 if (prof.bodyStage === 'midlife' && ['18_29', '30_39'].includes(prof.ageGroup)) prof.ageGroup = '40_49';
 if (prof.lifeChapter === 'fresh_divorce' || prof.lifeChapter === 'solo_mom') prof.hasPartner = false;
-if (prof.lifeChapter === 'grief_loss') prof.energy = 'low';
+if (prof.lifeChapter === 'grief_loss' || prof.lifeChapter === 'health_recovery') prof.energy = 'low';
 const ch = getFloUpgradeData(state.lang).lifeChapters.find((c) => c.id === prof.lifeChapter);
 if (ch?.room) ensureCircleState().roomId = ch.room;
 lastCoachOverride = null; saveState(); $('lifeStageDialog').close(); renderAll();
@@ -2156,7 +2190,7 @@ $('pinDialog').close();
 });
 
 if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=11.1').then((r) => r.update()).catch(() => {}); });
+window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=11.2').then((r) => r.update()).catch(() => {}); });
 }
 renderAll();
 const urlParams = new URLSearchParams(window.location.search);

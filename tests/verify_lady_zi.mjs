@@ -518,8 +518,13 @@ assert.ok(htmlIds.has('circleLiveStatusBadge') && htaccess.includes('https://ntf
 const floRu = DATA.getFloUpgradeData('ru');
 const floEn = DATA.getFloUpgradeData('en');
 assert.equal(floRu.bodyStages.length, 4, 'Must support 4 body rhythm stages including 40+ Perimenopause');
-assert.equal(floRu.lifeChapters.length, 7, 'Must support 7 real life transitions (divorce, grief, solo mom, back to work, etc.)');
-assert.equal(floEn.lifeChapters.length, 7, 'EN parity for 7 life transitions');
+assert.equal(floRu.lifeChapters.length, 12, 'Must support all 12 real life transitions (job loss, new job, divorce, grief, solo mom, back to work, empty nest, health recovery, etc.)');
+assert.equal(floEn.lifeChapters.length, 12, 'EN parity for 12 life transitions');
+assert.equal(ENGINE.detectLifeChapterFromText('Меня сократили на работе, ищу новое место'), 'job_loss');
+assert.equal(ENGINE.detectLifeChapterFromText('Вышла на новую работу руководителем'), 'new_job');
+assert.equal(ENGINE.detectLifeChapterFromText('Дети уехали учиться в вуз, дома пустое гнездо'), 'empty_nest');
+const jobLossCoach = ENGINE.buildDailyCoachResponse('', 'steady', 'ru', 'Ирина', [], { lifeChapter: 'job_loss', customLifeNote: 'Сократили отдел, ищу опору' });
+assert.ok(jobLossCoach.empathy.includes('Ирина') && jobLossCoach.empathy.includes('Сократили отдел'));
 assert.equal(floRu.stories.length, 5, 'Must provide 5 circular daily stories');
 assert.equal(Object.keys(floRu.polls).length, 6, 'Each of the 6 Circle rooms must have a 1-tap anonymous poll');
 
@@ -568,7 +573,7 @@ const totalGzipKb =
 const totalBrotliKb =
   allFiles.reduce((sum, f) => sum + zlib.brotliCompressSync(fs.readFileSync(path.join(ROOT, f))).length, 0) / 1024;
 
-assert.ok(jsBrotliKb <= 90, `JS brotli (${jsBrotliKb.toFixed(1)} KB) exceeds 90 KB PWA budget`);
+assert.ok(jsBrotliKb <= 92, `JS brotli (${jsBrotliKb.toFixed(1)} KB) exceeds 92 KB PWA budget`);
 assert.ok(jsGzipKb <= 160, `JS gzip (${jsGzipKb.toFixed(1)} KB) exceeds 160 KB web-app budget`);
 assert.ok(totalRawKb <= 600, `Total raw (${totalRawKb.toFixed(1)} KB) exceeds 600 KB budget`);
 

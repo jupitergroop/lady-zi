@@ -11,9 +11,9 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=11.1" />
-  <script src="./data.js?v=11.1" defer></script>
-  <script src="./app.js?v=11.1" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=11.2" />
+  <script src="./data.js?v=11.2" defer></script>
+  <script src="./app.js?v=11.2" defer></script>
 </head>
 <body>
   <a href="#mainCanvas" class="skip-link visually-hidden">Перейти к пространству</a>
@@ -1481,11 +1481,15 @@
       <form id="lifeStageForm" action="#dailyRitualSection" method="post" aria-labelledby="lifeDialogTitle">
         <fieldset class="radio-fieldset onb-clean-fieldset">
           <legend id="lifeBodyLegend" class="radio-group-legend">1. Телесный ритм</legend>
-          <div id="lifeBodyContainer" class="diag-options-list"></div>
+          <div id="lifeBodyContainer" class="diag-options-list life-grid-2col"></div>
         </fieldset>
         <fieldset class="radio-fieldset onb-clean-fieldset">
           <legend id="lifeChapterLegend" class="radio-group-legend">2. Переход или ситуация жизни сейчас</legend>
-          <div id="lifeChapterContainer" class="diag-options-list"></div>
+          <div class="form-field life-custom-field">
+            <label id="lifeCustomLbl" for="lifeCustomInput">Или опиши свой переход одной фразой (по желанию):</label>
+            <input type="text" id="lifeCustomInput" class="form-input" maxlength="160" placeholder="Например: сократили на работе, меняю профессию в 42 года…" />
+          </div>
+          <div id="lifeChapterContainer" class="diag-options-list life-grid-2col"></div>
         </fieldset>
         <div class="dialog-footer">
           <button type="button" id="cancelLifeBtn" class="btn btn-subtle">Отмена</button>
