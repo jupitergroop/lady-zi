@@ -24,12 +24,12 @@ const TRADITIONS = ['secular', 'sunday', 'friday', 'eastern', 'dharma'];
 const SUPPORTS = ['kin', 'helpers'];
 const QUIZ_KEYS = ['q_ai', 'q_strategy', 'q_soul', 'q_care', 'q_income'];
 const STORY_THEMES = {
-rose: ['#fff9f5', '#fde9e3', '#231f20', '#6b5c55', '#c84b39', '#fde9e3', '#9e3526'],
-sage: ['#eef5f0', '#dcebe2', '#222b25', '#5c6860', '#2f6f52', '#eaf3ee', '#23573f'],
-sky: ['#eef4fb', '#dce8f8', '#1b2430', '#596575', '#2463a6', '#e9f1fa', '#1b4d82'],
-sand: ['#f6f1ea', '#ebe2d4', '#241f1a', '#665d53', '#6b4f35', '#f2ece4', '#523b26'],
-lavender: ['#f2f0f8', '#e3dff3', '#1e1b29', '#5d586e', '#4f427a', '#eeecf7', '#3b305e'],
-paper: ['#f7f7f5', '#ecece8', '#18181b', '#5e5e66', '#2f4a73', '#edf1f6', '#213656']
+rose: ['#fcf5f8', '#ffe6ef', '#181b26', '#636b7e', '#d9325e', '#ffeaf0', '#9e1c3f'],
+sage: ['#f0faf6', '#d8f5ea', '#14221e', '#556b64', '#147a63', '#e2f7f1', '#0e5e4c'],
+sky: ['#f1f6fd', '#dcebff', '#161e2e', '#58657a', '#245ee6', '#e8f0ff', '#1b49b8'],
+sand: ['#fdf6f7', '#fce4ea', '#221820', '#6e5c67', '#a84458', '#fce8ec', '#873243'],
+lavender: ['#f5f4fd', '#e6e2ff', '#1a182b', '#5f5b78', '#5544c4', '#edeaff', '#4132a0'],
+paper: ['#f5f6fa', '#e6ebf5', '#161821', '#5e6373', '#243b6b', '#eaeff8', '#192a4f']
 };
 function detectCountryFromTimezone(tz = '') {
 const z = String(tz || (typeof Intl !== 'undefined' ? Intl.DateTimeFormat().resolvedOptions().timeZone : '') || '').toLowerCase();
@@ -767,12 +767,25 @@ ritualProtectLoadBtn: t.protectLoadBtn,
 closeDayBtn: prof.dayClosedDate === todayIso() ? t.closeDayDoneBtn : t.closeDayBtn
 });
 const viralWrap = $('viralCardsContainer'); viralWrap.replaceChildren();
+const vIcons = {
+sos_husband: 'M12 20s-7-4.3-7.5-9.8C4.1 7 6.4 5 9 5.3c1.4.2 2.5 1.1 3 2.1.5-1 1.6-1.9 3-2.1 2.6-.3 4.9 1.7 4.5 4.9C19 15.7 12 20 12 20z',
+friend_warmth: 'M17 8h1a3 3 0 0 1 0 6h-1M5 8h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V8zM7 4v2M11 4v2',
+kid_warmth: 'M12 3l2.6 5.4L20 9.3l-4 3.9.9 5.6L12 16.2 7.1 18.8 8 13.2 4 9.3l5.4-.9L12 3z',
+friend_gift: 'M20 12v8H4v-8M2 7h20v5H2V7zM12 20V7M12 7H8.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h3.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z'
+};
 for (const vc of getContextualViralCards(state.lang, profOpts(prof))) {
 const b = mkBtn('viral-card-btn', '', () => openShareModal({ ru: vc.task, en: vc.task, day: 'FLEX', start: '', end: '', delegate: 'partner' }, vc.scenario, vc.title));
 b.setAttribute('data-viral-id', vc.id);
-b.append(mk('span', 'viral-card-badge', vc.badge), mk('strong', 'viral-card-title', vc.title));
+const dot = mk('span', 'viral-icon-dot'), ic = svgEl('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' });
+ic.appendChild(svgEl('path', { d: vIcons[vc.id] || vIcons.sos_husband })); dot.appendChild(ic);
+const top = mk('span', 'viral-card-top'); top.append(dot, mk('span', 'viral-card-badge', vc.badge));
+b.append(top, mk('strong', 'viral-card-title', vc.title));
 viralWrap.appendChild(b);
 }
+const setRing = (id, r, pct) => { const c = 2 * Math.PI * r, f = Math.max(0.32, Math.min(0.96, 0.34 + (pct / 100) * 0.62)); $(id)?.setAttribute('stroke-dasharray', `${(c * f).toFixed(1)} ${c.toFixed(1)}`); };
+setRing('ringArcFamily', 98, pctOf('family.'));
+setRing('ringArcSelf', 85, pctOf('self.'));
+setRing('ringArcWork', 72, pctOf('work.'));
 }
 function renderHeaderAndRadar() {
 const t = getT(), prof = activeProfile(), owner = ownerOf(prof);
@@ -1395,7 +1408,7 @@ document.addEventListener('click', (e) => { if (menu?.open && !menu.contains(e.t
 for (const b of menu.querySelectorAll('button, a')) b.addEventListener('click', () => { if (!['paletteBtn', 'langBtn', 'themeBtn'].includes(b.id)) menu.open = false; });
 for (const [lk, dr] of [['jumpStrategyLink', 'strategyDrawer'], ['jumpRadarLink', 'strategyDrawer'], ['jumpIndexLink', 'bricsDrawer'], ['jumpGrantsLink', 'bricsDrawer'], ['jumpAdvisorBtn', 'bricsDrawer']]) click(lk, () => { $(dr).open = true; });
 if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=6.3').then((r) => r.update()).catch(() => {}); });
+window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=7.0').then((r) => r.update()).catch(() => {}); });
 }
 renderAll();
 })();

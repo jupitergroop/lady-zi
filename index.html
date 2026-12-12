@@ -5,31 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
   <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch(_){}</script>
-  <meta name="theme-color" content="#c84b39" />
+  <meta name="theme-color" content="#d9325e" />
   <meta name="description" content="Lady Zi — бережная ИИ-помощница женского баланса и семьи: 60-секундная голосовая разгрузка, культурные уклады 10 стран БРИКС+, семейный щит здоровья (ОМС и чекапы) и живая неделя. Автор системы: Зинаида Юпитер, DBA." />
   <title>Lady Zi — Бережный баланс женщины и семьи</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=6.3" />
-  <script src="./data.js?v=6.3" defer></script>
-  <script src="./app.js?v=6.3" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=7.0" />
+  <script src="./data.js?v=7.0" defer></script>
+  <script src="./app.js?v=7.0" defer></script>
 </head>
 <body>
   <a href="#mainCanvas" class="skip-link visually-hidden">Перейти к пространству</a>
 
   <div class="app-shell">
-    <!-- Serene Minimalist Sanctuary Header (Only 3 Top Actions + Clean Popover Menu) -->
+    <!-- Flo / Apple Health Minimalist Frosted iOS App Bar -->
     <header class="top-header">
       <div class="header-main-row">
         <div class="brand-row">
-          <div class="brand-monogram" aria-hidden="true">Zi</div>
+          <div class="brand-monogram" aria-hidden="true">
+            <svg class="brand-lotus-svg" viewBox="0 0 28 28" aria-hidden="true">
+              <path d="M14 5.5c2.4 3.2 3.4 6.5 2.4 9.7-1.1-1.9-2.4-2.8-2.4-2.8s-1.3.9-2.4 2.8c-1-3.2 0-6.5 2.4-9.7z" fill="currentColor" opacity="0.28"/>
+              <path d="M14 22.5s-7.2-3.9-7.8-9.6c-.4-3.2 1.8-5.4 4.3-5.1 1.6.2 2.8 1.3 3.5 2.5.7-1.2 1.9-2.3 3.5-2.5 2.5-.3 4.7 1.9 4.3 5.1-.6 5.7-7.8 9.6-7.8 9.6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
           <div class="brand-copy">
             <div class="brand-title-line">
               <h1 class="brand-title">Lady Zi</h1>
-              <span id="headerBadge" class="brand-badge">Бережный баланс женщины и семьи</span>
+              <span id="headerBadge" class="brand-badge">Женский баланс и семья</span>
             </div>
-            <p id="headerSubtitle" class="brand-sub">
+            <p id="headerSubtitle" class="visually-hidden">
               Я · Семья · Дело — в едином живом ритме (автор: Зинаида Юпитер, DBA)
             </p>
           </div>
@@ -38,12 +43,12 @@
         <div class="header-actions">
           <div id="tgBackdropBar" class="tg-backdrop-bar" role="group" aria-labelledby="tgBackdropAria">
             <span id="tgBackdropAria" class="visually-hidden">Подложка фона</span>
-            <button type="button" class="tg-swatch tg-sw-rose" data-set-palette="rose" aria-label="Тёплый персик" aria-pressed="true"></button>
-            <button type="button" class="tg-swatch tg-sw-sage" data-set-palette="sage" aria-label="Шалфей Telegram" aria-pressed="false"></button>
-            <button type="button" class="tg-swatch tg-sw-sky" data-set-palette="sky" aria-label="Небо Telegram" aria-pressed="false"></button>
-            <button type="button" class="tg-swatch tg-sw-sand" data-set-palette="sand" aria-label="Тёплый песок" aria-pressed="false"></button>
-            <button type="button" class="tg-swatch tg-sw-lavender" data-set-palette="lavender" aria-label="Вечерняя дымка" aria-pressed="false"></button>
-            <button type="button" class="tg-swatch tg-sw-paper" data-set-palette="paper" aria-label="Чистый лист" aria-pressed="false"></button>
+            <button type="button" class="tg-swatch tg-sw-rose" data-set-palette="rose" aria-label="Подложка: Цветение Flo" aria-pressed="true"></button>
+            <button type="button" class="tg-swatch tg-sw-sage" data-set-palette="sage" aria-label="Подложка: Аква-Спа" aria-pressed="false"></button>
+            <button type="button" class="tg-swatch tg-sw-sky" data-set-palette="sky" aria-label="Подложка: Утреннее небо" aria-pressed="false"></button>
+            <button type="button" class="tg-swatch tg-sw-sand" data-set-palette="sand" aria-label="Подложка: Розовое шампанское" aria-pressed="false"></button>
+            <button type="button" class="tg-swatch tg-sw-lavender" data-set-palette="lavender" aria-label="Подложка: Шёлковый ирис" aria-pressed="false"></button>
+            <button type="button" class="tg-swatch tg-sw-paper" data-set-palette="paper" aria-label="Подложка: Чистый снег" aria-pressed="false"></button>
           </div>
 
           <button type="button" id="openAddModalBtn" class="btn btn-primary btn-compact">
@@ -65,7 +70,7 @@
                 <span id="profileBtnLabel">Профиль: Зинаида Юпитер, DBA</span>
               </button>
               <button type="button" id="paletteBtn" class="menu-item-btn">
-                <span id="paletteBtnLabel">Подложка: Персик</span>
+                <span id="paletteBtnLabel">Подложка: Цветение Flo</span>
               </button>
               <div class="menu-inline-pair">
                 <button type="button" id="langBtn" class="menu-item-btn" aria-label="Switch language / Переключить язык">English</button>
@@ -78,7 +83,7 @@
               <button type="button" id="openPaywallBtn" class="menu-item-btn">
                 <span id="paywallBtnLabel">Lady Zi Plus</span>
               </button>
-              <a href="./brandbook.html?v=6.3" id="brandbookLink" class="menu-item-btn">
+              <a href="./brandbook.html?v=7.0" id="brandbookLink" class="menu-item-btn">
                 <span id="brandbookBtnLabel">Брендбук</span>
               </a>
               <button type="button" id="openBricsBtn" class="menu-item-btn">
@@ -145,10 +150,18 @@
         </div>
 
         <div class="ritual-hero-grid">
-          <!-- Left Centerpiece: Living Breathing Voice Orb + 30s Calm Exhale Pacer -->
+          <!-- Left Centerpiece: Apple-Health / Flo 3-Ring Harmony Halo + Luminous Breathing Sphere -->
           <div class="ritual-orb-stage">
             <div id="voiceOrbWrap" class="voice-orb-wrap">
               <span class="voice-orb-halo" aria-hidden="true"></span>
+              <svg id="harmonyRingsSvg" class="harmony-rings-svg" viewBox="0 0 220 220" aria-hidden="true">
+                <circle class="h-ring-track" cx="110" cy="110" r="98" />
+                <circle class="h-ring-track" cx="110" cy="110" r="85" />
+                <circle class="h-ring-track" cx="110" cy="110" r="72" />
+                <circle id="ringArcFamily" class="h-ring-arc arc-family" cx="110" cy="110" r="98" stroke-dasharray="430 620" />
+                <circle id="ringArcSelf" class="h-ring-arc arc-self" cx="110" cy="110" r="85" stroke-dasharray="360 540" />
+                <circle id="ringArcWork" class="h-ring-arc arc-work" cx="110" cy="110" r="72" stroke-dasharray="295 460" />
+              </svg>
               <span class="voice-orb-ring" aria-hidden="true"></span>
               <button type="button" id="ritualVoiceBtn" class="voice-orb-btn" aria-pressed="false">
                 <svg class="voice-orb-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -199,21 +212,36 @@
             <p id="ritualCoachEmpathy" class="ritual-empathy-text"></p>
             <div class="ritual-focus-grid">
               <div class="ritual-focus-item focus-self">
-                <strong id="ritualFocusSelfTitle">Для себя · Я</strong>
-                <span id="ritualFocusSelfText"></span>
+                <span class="focus-medallion med-self" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 4c3 3.5 4.5 7 3 10.5-1.5-2-3-3-3-3s-1.5 1-3 3C7.5 11 9 7.5 12 4zM6 19c3.5-1.5 8.5-1.5 12 0"/></svg>
+                </span>
+                <div class="focus-copy">
+                  <strong id="ritualFocusSelfTitle">Для себя · Я</strong>
+                  <span id="ritualFocusSelfText"></span>
+                </div>
               </div>
               <div class="ritual-focus-item focus-family">
-                <strong id="ritualFocusFamilyTitle">Тепло дома · Мы</strong>
-                <span id="ritualFocusFamilyText"></span>
+                <span class="focus-medallion med-family" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7.5-9.8C4.1 7 6.4 5 9 5.3c1.4.2 2.5 1.1 3 2.1.5-1 1.6-1.9 3-2.1 2.6-.3 4.9 1.7 4.5 4.9C19 15.7 12 20 12 20z"/></svg>
+                </span>
+                <div class="focus-copy">
+                  <strong id="ritualFocusFamilyTitle">Тепло дома · Мы</strong>
+                  <span id="ritualFocusFamilyText"></span>
+                </div>
               </div>
               <div class="ritual-focus-item focus-work">
-                <strong id="ritualFocusWorkTitle">В деле · с ИИ</strong>
-                <span id="ritualFocusWorkText"></span>
+                <span class="focus-medallion med-work" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4L20 11l-5.4 2.6L12 19l-2.6-5.4L4 11l5.4-2.6L12 3z"/></svg>
+                </span>
+                <div class="focus-copy">
+                  <strong id="ritualFocusWorkTitle">В деле · с ИИ</strong>
+                  <span id="ritualFocusWorkText"></span>
+                </div>
               </div>
             </div>
             <p id="ritualMemoryText" class="ritual-memory-line"></p>
             <div class="ritual-coach-actions">
-              <button type="button" id="ritualSosBtn" class="btn btn-subtle btn-compact">Тёплая весточка мужу</button>
+              <button type="button" id="ritualSosBtn" class="btn btn-primary btn-compact">Тёплая весточка мужу</button>
               <button type="button" id="ritualProtectLoadBtn" class="btn btn-subtle btn-compact" hidden>Разгрузить накладку бережно</button>
               <button type="button" id="closeDayBtn" class="btn btn-subtle btn-compact" hidden>Отпустить день до утра (+1 в копилку)</button>
               <button type="button" id="ritualPersonalizeBtn" class="btn btn-subtle btn-compact">Настроить под мою семью</button>

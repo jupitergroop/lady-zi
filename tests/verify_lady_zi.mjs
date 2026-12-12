@@ -167,9 +167,13 @@ function contrastRatio(h1, h2) {
   const l2 = relLum(h2);
   return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
-for (const [palName, accentHex] of [['rose', '#c84b39'], ['sage', '#2f6f52'], ['sky', '#2463a6'], ['sand', '#6b4f35'], ['lavender', '#4f427a'], ['paper', '#2f4a73']]) {
+for (const [palName, accentHex] of [['rose', '#d9325e'], ['sage', '#147a63'], ['sky', '#245ee6'], ['sand', '#a84458'], ['lavender', '#5544c4'], ['paper', '#243b6b']]) {
   const cr = contrastRatio(accentHex, '#ffffff');
   assert.ok(cr >= 4.5, `Palette ${palName} accent ${accentHex} fails WCAG AA 4.5:1 (${cr.toFixed(2)}:1)`);
+}
+assert.equal(/#f6efe9|#c84b39|#ede0d6/i.test(cssNoComments), false, 'Claude beige/terracotta tokens must not remain in styles.css');
+for (const ringId of ['harmonyRingsSvg', 'ringArcFamily', 'ringArcSelf', 'ringArcWork']) {
+  assert.ok(htmlIds.has(ringId), `Missing Flo/Apple-Health 3-ring SVG element #${ringId}`);
 }
 
 // Verify self-hosted SIL OFL fonts (Nunito + Manrope) & Brandbook assets

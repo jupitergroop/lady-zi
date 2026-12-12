@@ -1,17 +1,17 @@
 :root {
   --font-display: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-  --bg-paired: #fff9f5;
+  --bg-blossom: #fcf6f9;
   --surface: #ffffff;
-  --fg: #231f20;
-  --fg-muted: #6b5c55;
-  --accent-paired: #c84b39;
-  --accent-paired-soft: #fde9e3;
-  --bg-finch: #faf6ee;
-  --accent-finch: #357555;
-  --accent-finch-soft: #e6f3ec;
-  --honey-finch: #f9f0da;
-  --bg-oura: #f7f1e8;
-  --accent-oura: #2f4a73;
-  --night-cacao: #181412;
+  --fg: #181b26;
+  --fg-muted: #636b7e;
+  --accent-coral: #d9325e;
+  --accent-coral-soft: #ffeaf0;
+  --bg-aqua: #f0faf6;
+  --accent-aqua: #147a63;
+  --accent-aqua-soft: #e6f8f3;
+  --bg-iris: #f5f4fd;
+  --accent-iris: #5544c4;
+  --accent-sky: #245ee6;
+  --night-slate: #11131c;
 }

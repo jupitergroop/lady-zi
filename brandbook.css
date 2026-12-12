@@ -34,24 +34,24 @@
 :root {
   --font-display: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-  --bg: #fff9f5;
+  --bg: #fcf6f9;
   --surface: #ffffff;
-  --fg: #231f20;
-  --muted: #6b5c55;
-  --border: #ede0d6;
-  --peony: #c84b39;
-  --peony-deep: #a93b2b;
-  --peony-soft: #fde9e3;
-  --sage: #357555;
-  --sage-soft: #e6f3ec;
-  --apricot: #b34332;
-  --apricot-soft: #fdf0eb;
-  --lavender: #2f4a73;
-  --lavender-soft: #e5ecf5;
-  --iris: #8a5a1e;
-  --iris-soft: #fbf4e4;
-  --gold: #c9963b;
-  --night: #181412;
+  --fg: #181b26;
+  --muted: #636b7e;
+  --border: #eceef5;
+  --peony: #d9325e;
+  --peony-deep: #b8234b;
+  --peony-soft: #ffeaf0;
+  --sage: #147a63;
+  --sage-soft: #e6f8f3;
+  --apricot: #a84458;
+  --apricot-soft: #fce8ec;
+  --lavender: #5544c4;
+  --lavender-soft: #edeaff;
+  --iris: #245ee6;
+  --iris-soft: #e8f0ff;
+  --gold: #f0a22e;
+  --night: #11131c;
 }
 
 *, *::before, *::after {
