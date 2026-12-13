@@ -2978,6 +2978,28 @@ if ('serviceWorker' in navigator && window.location.protocol.startsWith('http'))
 window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=11.9').then((r) => r.update()).catch(() => {}); });
 }
 renderAll();
+(() => {
+let idleAnimTimer = null;
+const pauseIdleAnims = () => {
+if (!breathTimer) document.documentElement.setAttribute('data-anim-paused', '1');
+};
+const resumeIdleAnims = () => {
+document.documentElement.removeAttribute('data-anim-paused');
+clearTimeout(idleAnimTimer);
+if (!document.hidden) idleAnimTimer = setTimeout(pauseIdleAnims, 45000);
+};
+document.addEventListener('visibilitychange', () => {
+if (document.hidden) { clearTimeout(idleAnimTimer); pauseIdleAnims(); }
+else resumeIdleAnims();
+});
+window.addEventListener('blur', () => { clearTimeout(idleAnimTimer); idleAnimTimer = setTimeout(pauseIdleAnims, 10000); });
+window.addEventListener('focus', resumeIdleAnims);
+for (const ev of ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'wheel']) {
+window.addEventListener(ev, resumeIdleAnims, { passive: true });
+}
+if (document.hidden || !document.hasFocus()) idleAnimTimer = setTimeout(pauseIdleAnims, 10000);
+else resumeIdleAnims();
+})();
 const urlParams = new URLSearchParams(window.location.search);
 if (urlParams.get('partner') === '1') {
 if (urlParams.get('l') === 'en' || urlParams.get('l') === 'ru') { state.lang = urlParams.get('l'); renderAll(); }
