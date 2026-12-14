@@ -616,9 +616,16 @@ assert.equal(virgoBdaySt.profiles.personal_clean.zodiacSign, 'virgo', 'Birth dat
 assert.equal(virgoBdaySt.profiles.personal_clean.zodiacChosen, true, 'Birth date must mark zodiacChosen=true so Today ring displays Virgo emblem');
 assert.equal(virgoBdaySt.profiles.personal_clean.ageGroup, '40_49', 'Birth date 1982 must auto-detect 40_49 age group for OMS checkups');
 
-for (const id11 of ['todayWeekStrip', 'storiesStrip', 'lifeStageDialog', 'checkinDialog', 'storyViewerDialog', 'partnerDialog', 'doctorDialog', 'pinDialog', 'circlePollBox', 'paywallTimelineBox']) {
-  assert.ok(htmlIds.has(id11), `Missing v11.0 Flo-grade UI element #${id11}`);
+for (const id11 of ['todayWeekStrip', 'storiesStrip', 'lifeStageDialog', 'checkinDialog', 'storyViewerDialog', 'partnerDialog', 'doctorDialog', 'pinDialog', 'circlePollBox', 'paywallTimelineBox', 'installMacCard', 'familyClinicDrawer', 'fcPremsGrid', 'docVisitModeSelect']) {
+  assert.ok(htmlIds.has(id11), `Missing v12.0 UI element #${id11}`);
 }
+for (const iconPng of ['icon-192.png', 'icon-512.png', 'apple-touch-icon.png']) {
+  const ip = path.join(ROOT, iconPng);
+  assert.ok(fs.existsSync(ip) && fs.statSync(ip).size > 2000, `Missing desktop/mobile PWA icon ${iconPng}`);
+}
+const manifestObj = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8'));
+assert.equal(/омс|дмс/i.test(manifestObj.description), false, 'manifest.webmanifest must have zero OMS/DMS labels');
+assert.ok(manifestObj.icons.some((ic) => ic.sizes === '512x512' && ic.type === 'image/png'), 'manifest must have 512x512 PNG for Mac Chrome install');
 
 console.log('✓ [6/8] Live Engine, B2C Funnel, Top-20 Mechanics, v6.2 Health Shield, v10.0 Polish & v11.0 Flo+LifeChapters passed');
 

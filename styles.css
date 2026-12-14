@@ -4904,6 +4904,45 @@ margin-block-end: 0.75rem;
 .cal-api-drawer {
 margin-block-start: 0.45rem;
 }
+@media (min-width: 580px) {
+.install-mac-card { grid-column: 1 / -1; }
+}
+.fc-clinic-drawer { margin-block: 1rem 0.75rem; }
+.fc-clinic-body { display: flex; flex-direction: column; gap: 0.9rem; }
+.fc-rights-card, .fc-prems-box {
+background: var(--surface-subtle);
+border-radius: 1.1rem;
+padding: 1rem 1.1rem;
+display: flex;
+flex-direction: column;
+gap: 0.55rem;
+}
+.fc-prems-head, .doc-mode-row {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 0.6rem;
+}
+.doc-mode-row { margin-block-end: 0.75rem; }
+.doc-mode-select { max-width: 100%; }
+.fc-prems-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr));
+gap: 0.5rem;
+}
+.fc-prems-item {
+display: flex;
+align-items: center;
+gap: 0.55rem;
+padding: 0.55rem 0.75rem;
+border-radius: 0.85rem;
+background: var(--surface);
+font-size: 0.85rem;
+line-height: 1.35;
+cursor: pointer;
+}
+.fc-prems-item input { accent-color: var(--accent); flex-shrink: 0; }
 html[data-anim-paused="1"] *,
 html[data-anim-paused="1"] *::before,
 html[data-anim-paused="1"] *::after {

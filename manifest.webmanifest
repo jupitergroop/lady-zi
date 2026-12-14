@@ -1,18 +1,38 @@
 {
+  "id": "./index.html",
   "name": "Lady Zi — Женский баланс и семья",
   "short_name": "Lady Zi",
-  "description": "Бережная ИИ-помощница женского баланса и семьи: 60-секундная разгрузка, культурные уклады 10 стран БРИКС+, семейный щит здоровья (ОМС и чекапы) и живая неделя. Автор системы: Зинаида Юпитер, DBA.",
+  "description": "Бережная ИИ-помощница женского баланса и семьи: 60-секундная голосовая разгрузка, этапы жизни, семейноцентричный календарь здоровья и живая неделя. Автор системы: Зинаида Юпитер, DBA.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#fcf6f9",
-  "theme_color": "#d9325e",
-  "orientation": "portrait-primary",
+  "background_color": "#fcf8ff",
+  "theme_color": "#7e22ce",
+  "orientation": "any",
   "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
     {
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

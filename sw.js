@@ -1,10 +1,10 @@
-const CACHE_NAME = 'lady-zi-v11.9';
+const CACHE_NAME = 'lady-zi-v12.0';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=11.9',
-  './data.js?v=11.9',
-  './app.js?v=11.9',
+  './styles.css?v=12.0',
+  './data.js?v=12.0',
+  './app.js?v=12.0',
   './fonts/nunito-cyrillic.woff2',
   './fonts/nunito-latin.woff2',
   './fonts/manrope-cyrillic.woff2',
@@ -12,7 +12,10 @@ const ASSETS = [
   './brandbook.html',
   './brandbook.css?v=6.2',
   './manifest.webmanifest',
-  './icon.svg'
+  './icon.svg',
+  './icon-192.png',
+  './icon-512.png',
+  './apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (event) => {

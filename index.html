@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
   <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch(_){}</script>
-<meta name="theme-color" content="#cf2d68" />
+<meta name="theme-color" content="#7e22ce" />
 <meta name="description" content="Lady Zi — бережная ИИ-помощница женского баланса и семьи: 60-секундная голосовая разгрузка, этапы жизни, календарь возрастных чекапов здоровья и живая неделя. Автор системы: Зинаида Юпитер, DBA." />
 <title>Lady Zi — Бережный баланс женщины и семьи</title>
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="./icon.svg" />
-<link rel="stylesheet" href="./styles.css?v=11.9" />
-<script src="./data.js?v=11.9" defer></script>
-<script src="./app.js?v=11.9" defer></script>
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+<link rel="stylesheet" href="./styles.css?v=12.0" />
+<script src="./data.js?v=12.0" defer></script>
+<script src="./app.js?v=12.0" defer></script>
 </head>
 <body>
 <a href="#mainCanvas" class="skip-link visually-hidden">Перейти к пространству</a>
@@ -40,7 +40,7 @@
 <div class="header-actions">
 <button type="button" id="openInstallBtn" class="btn btn-subtle btn-compact">
 <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4M12 7v6M9.5 10.5L12 13l2.5-2.5"/></svg>
-<span id="installHeaderBtn">На телефон</span>
+<span id="installHeaderBtn">Скачать</span>
 </button>
 <button type="button" id="openAddModalBtn" class="btn btn-primary btn-compact">
 <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -93,7 +93,7 @@
 </div>
 <hr class="menu-divider" />
 <button type="button" id="menuInstallBtn" class="menu-item-btn">
-<span id="menuInstallLbl">Установить на телефон и подруге</span>
+<span id="menuInstallLbl">Установить на компьютер и телефон</span>
 </button>
 <button type="button" id="openPaywallBtn" class="menu-item-btn">
 <span id="paywallBtnLabel">Lady Zi Plus</span>
@@ -593,6 +593,31 @@ placeholder="Напиши всё, что крутится в голове: ус�
 </div>
 </div>
 <div id="healthCardsGrid" class="health-shield-grid"></div>
+<details id="familyClinicDrawer" class="sanctuary-drawer fc-clinic-drawer">
+<summary class="sanctuary-drawer-summary">
+<div class="drawer-sum-text">
+<strong id="fcSummaryTitle" class="drawer-sum-title">Семейный визит к врачу: права мамы, шпаргалка папе и 8 точек комфорта клиники</strong>
+<span id="fcSummarySub" class="drawer-sum-sub">По стандарту семейноцентричности Минздрава РФ (№ 747н и № 15-0/5301 нацпроекта «Семья») и СП 59.13330.2020</span>
+</div>
+<span class="capture-chevron" aria-hidden="true">▾</span>
+</summary>
+<div class="sanctuary-drawer-body fc-clinic-body">
+<div class="fc-rights-card">
+<strong id="fcRightsTitle" class="pillar-name">Мои права и комфорт в клинике (беременная и мама с малышом)</strong>
+<p id="fcRightsBody" class="pillar-desc">По СП 59.13330.2020 беременная женщина и родитель с коляской по закону относятся к маломобильным гражданам, а по стандарту Минздрава № 15-0/5301 («Служба здоровья») положены безбарьерный вход, крытая колясочная, пеленальная, детская зона, вода, удобный санузел и доброжелательный допуск мужа/отца.</p>
+<div class="health-actions-row">
+<button type="button" id="fcDadShareBtn" class="btn btn-compact btn-primary">Шпаргалка мужу: «Папа идёт к врачу»</button>
+</div>
+</div>
+<div class="fc-prems-box">
+<div class="fc-prems-head">
+<strong id="fcPremsTitle" class="pillar-name">Оцени свою ЖК / поликлинику за 30 сек (8 точек Минздрава · PREMs):</strong>
+<span id="fcPremsScoreBadge" class="gentle-days-pill">0 / 8</span>
+</div>
+<div id="fcPremsGrid" class="fc-prems-grid" role="group" aria-labelledby="fcPremsTitle"></div>
+</div>
+</div>
+</details>
 <p id="healthDisclaimer" class="health-disclaimer">Общие медицинские рекомендации по возрасту на основе национальных клинических нормативов (индивидуальные назначения делает врач).</p>
 </section>
 <details id="strategyDrawer" class="sanctuary-drawer">
@@ -1300,19 +1325,24 @@ placeholder="Например: В школьном чате олимпиада �
 <dialog id="installDialog" closedby="any" aria-labelledby="installDialogTitle">
 <div class="dialog-body">
 <div class="dialog-head">
-<h2 id="installDialogTitle" class="dialog-title">Установить Lady Zi на телефон и поделиться с подругой</h2>
+<h2 id="installDialogTitle" class="dialog-title">Установить Lady Zi на компьютер и телефон</h2>
 <form method="dialog">
 <button type="submit" value="close" class="icon-btn" aria-label="Закрыть окно">✕</button>
 </form>
 </div>
 <p id="installDialogSub" class="pillar-desc">
-Приложение работает прямо с экрана телефона без адресной строки браузера, а все твои записи хранятся приватно на твоём устройстве.
+Отдельная иконка Lady Zi в Dock на твоём Mac или на экране телефона — открывается в собственном чистом окне без адресной строки.
 </p>
 <div id="installStandaloneNote" class="active-lens-banner" role="status" hidden></div>
 <button type="button" id="installNativeBtn" class="btn btn-primary" hidden>
-Установить на телефон в 1 касание
+Установить приложение в 1 клик
 </button>
 <div class="install-steps-grid">
+<div id="installMacCard" class="install-os-card install-mac-card">
+<strong id="installMacTitle" class="pillar-name">На компьютер (Mac и Windows — 5 секунд):</strong>
+<p id="installMacStep1" class="install-step-line">1. В Chrome / Яндекс Браузере: нажми «Установить приложение в 1 клик» выше или значок экрана со стрелкой справа в адресной строке → «Установить».</p>
+<p id="installMacStep2" class="install-step-line">2. В Safari на Mac: верхнее меню «Файл» → «Добавить в Dock…» → «Добавить» (иконка Lady Zi сразу появится внизу экрана Mac).</p>
+</div>
 <div class="install-os-card">
 <strong id="installIosTitle" class="pillar-name">На iPhone (через Safari — 10 секунд):</strong>
 <p id="installIosStep1" class="install-step-line">1. Нажми значок «Поделиться» (квадрат со стрелкой вверх) внизу экрана Safari.</p>
@@ -1462,6 +1492,10 @@ placeholder="Например: В школьном чате олимпиада �
 </form>
 </div>
 <p id="doctorDialogSub" class="pillar-desc">Готовая сводка твоего возраста, этапа, симптомов, сна и рекомендуемых обследований — чтобы на приёме за 10 минут ничего не забыть.</p>
+<div class="doc-mode-row">
+<label id="docVisitModeLbl" for="docVisitModeSelect" class="settings-theme-label">Формат визита (семейноцентричный сценарий):</label>
+<select id="docVisitModeSelect" class="health-mini-select doc-mode-select"></select>
+</div>
 <div id="doctorReportBody" class="doctor-report-box"></div>
 <div class="dialog-footer">
 <button type="button" id="doctorCopyBtn" class="btn btn-subtle">Скопировать текст</button>

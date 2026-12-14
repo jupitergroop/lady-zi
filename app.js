@@ -1512,7 +1512,26 @@ const t = getT(), prof = activeProfile(), ho = prof.healthOpts || { me: true };
 if (!COUNTRIES.includes(prof.country)) prof.country = detectCountryFromTimezone();
 const bAg = ageGroupFromBirthDate(prof.birthDate, todayIso());
 if (bAg) prof.ageGroup = bAg;
-bindT(t, ['healthShieldTitle', 'healthShieldSub', 'hlthOptMeLbl', 'hlthOptKidsLbl', 'hlthOptPartnerLbl', 'hlthOptParentsLbl', 'hlthAgeLbl', 'doctorOpenBtn', 'healthDisclaimer']);
+bindT(t, ['healthShieldTitle', 'healthShieldSub', 'hlthOptMeLbl', 'hlthOptKidsLbl', 'hlthOptPartnerLbl', 'hlthOptParentsLbl', 'hlthAgeLbl', 'doctorOpenBtn', 'healthDisclaimer', 'fcSummaryTitle', 'fcSummarySub', 'fcRightsTitle', 'fcRightsBody']);
+$('fcDadShareBtn').textContent = t.fcDadBtn;
+$('fcPremsTitle').textContent = t.fcPremsTitle;
+const premsKeys = ['fcPt1', 'fcPt2', 'fcPt3', 'fcPt4', 'fcPt5', 'fcPt6', 'fcPt7', 'fcPt8'];
+if (!Array.isArray(prof.clinicPrems)) prof.clinicPrems = [];
+const pGrid = $('fcPremsGrid'); pGrid.replaceChildren();
+const updPremsScore = () => { $('fcPremsScoreBadge').textContent = `${prof.clinicPrems.length} / 8`; };
+updPremsScore();
+for (const pk of premsKeys) {
+const row = mk('label', 'fc-prems-item'), cb = mk('input');
+cb.type = 'checkbox'; cb.checked = prof.clinicPrems.includes(pk);
+cb.addEventListener('change', () => {
+const set = new Set(prof.clinicPrems);
+if (cb.checked) set.add(pk); else set.delete(pk);
+prof.clinicPrems = [...set]; saveState(); updPremsScore();
+});
+row.append(cb, mk('span', '', t[pk]));
+pGrid.appendChild(row);
+}
+if (activeChaptersOf(prof).includes('baby_expecting') || normalizeBodyStages(prof.bodyStages, prof.bodyStage, prof.trackCycle).includes('baby')) $('familyClinicDrawer').open = true;
 setTexts({ hlthAutoLocBadge: `${t.hlthStdPrefix} ${t.countries[prof.country] || prof.country}` });
 $('hlthOptMe').checked = ho.me !== false;
 $('hlthOptKids').checked = Boolean(ho.kids);
@@ -2292,7 +2311,7 @@ let deferredPrompt = null;
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; if ($('installDialog').open) $('installNativeBtn').hidden = false; });
 function openInstallDialog() {
 const t = getT(), isStandalone = window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true;
-bindT(t, ['installDialogTitle', 'installDialogSub', 'installNativeBtn', 'installIosTitle', 'installIosStep1', 'installIosStep2', 'installAndroidTitle', 'installAndroidStep1', 'installAndroidStep2', 'inviteFriendTitle', 'inviteFriendSub', 'inviteShareBtn', 'inviteCopyBtn']);
+bindT(t, ['installDialogTitle', 'installDialogSub', 'installNativeBtn', 'installMacTitle', 'installMacStep1', 'installMacStep2', 'installIosTitle', 'installIosStep1', 'installIosStep2', 'installAndroidTitle', 'installAndroidStep1', 'installAndroidStep2', 'inviteFriendTitle', 'inviteFriendSub', 'inviteShareBtn', 'inviteCopyBtn']);
 const note = $('installStandaloneNote');
 note.hidden = !isStandalone; note.textContent = isStandalone ? t.installInstalledNote : '';
 $('installNativeBtn').hidden = !deferredPrompt || isStandalone;
@@ -2720,6 +2739,13 @@ function openStoryViewer(idx = 0) { renderStorySlide(idx); $('storyViewerDialog'
 click('storyPrevBtn', () => { forceHoroPicker = false; renderStorySlide(activeStoryIdx - 1); });
 click('storyNextBtn', () => { forceHoroPicker = false; renderStorySlide(activeStoryIdx + 1); });
 
+const DOC_VISIT_MODES = ['solo', 'pregnant', 'stroller', 'arms', 'partner'];
+function defaultDocVisitMode(prof) {
+if (DOC_VISIT_MODES.includes(prof.docVisitMode)) return prof.docVisitMode;
+if (activeChaptersOf(prof).includes('baby_expecting')) return 'pregnant';
+if (normalizeBodyStages(prof.bodyStages, prof.bodyStage, prof.trackCycle).includes('baby')) return 'arms';
+return 'solo';
+}
 function buildDoctorSummaryLines() {
 const t = getT(), fd = getFloUpgradeData(state.lang), prof = activeProfile();
 const bsTitles = normalizeBodyStages(prof.bodyStages, prof.bodyStage, prof.trackCycle).map((id) => fd.bodyStages.find((b) => b.id === id)?.title).filter(Boolean).join(' + ');
@@ -2728,24 +2754,37 @@ const chStr = chs.length ? chs.join(' · ') : fd.lifeChapters[0].title;
 const ci = prof.checkin || {}, syms = fd.symptoms.filter((s) => (ci.symptoms || []).includes(s.id)).map((s) => s.label);
 const sl = fd.sleepOpts.find((s) => s.id === ci.sleep)?.label || '7–8 ч';
 const cards = buildFamilyHealthCards(prof, state.lang);
+const vm = defaultDocVisitMode(prof);
+const vmNotes = { solo: t.docModeNoteSolo, pregnant: t.docModeNotePregnant, stroller: t.docModeNoteStroller, arms: t.docModeNoteArms, partner: t.docModeNotePartner };
 return [
 [`${t.onbAgeLbl}: ${t.ageGroups[prof.ageGroup] || prof.ageGroup}`, `${bsTitles} · ${chStr} · ${t.countries[prof.country] || prof.country}`],
+[t.docVisitModeLbl, vmNotes[vm] || t.docModeNoteSolo],
 [t.checkinSymLegend, `${syms.length ? syms.join(', ') : '—'} · ${t.checkinSleepLbl} ${sl} · ${t.checkinWaterLbl} ${ci.water ?? 5}/8`],
 [t.healthShieldTitle, cards.map((c) => `${c.done ? '✓' : '•'} ${c.title}: ${c.freeText}`).join('\n')],
 [t.doctorQsHeading, fd.doctorQs.map((q, i) => `${i + 1}. ${q}`).join('\n')]
 ];
 }
-function openDoctorDialog() {
-const t = getT(), box = $('doctorReportBody');
-bindT(t, ['doctorDialogTitle', 'doctorDialogSub', 'doctorCopyBtn', 'doctorPrintBtn']);
-box.replaceChildren();
+function renderDoctorReportBody() {
+const box = $('doctorReportBody'); box.replaceChildren();
 for (const [hd, txt] of buildDoctorSummaryLines()) {
 const sec = mk('div', 'doctor-sec-card');
 sec.append(mk('strong', 'pillar-kicker', hd), mk('p', 'partner-tip-text', txt));
 box.appendChild(sec);
 }
+}
+function openDoctorDialog() {
+const t = getT(), prof = activeProfile();
+bindT(t, ['doctorDialogTitle', 'doctorDialogSub', 'docVisitModeLbl', 'doctorCopyBtn', 'doctorPrintBtn']);
+fillSel('docVisitModeSelect', { solo: t.docModeSolo, pregnant: t.docModePregnant, stroller: t.docModeStroller, arms: t.docModeArms, partner: t.docModePartner }, defaultDocVisitMode(prof));
+renderDoctorReportBody();
 $('doctorDialog').showModal();
 }
+$('docVisitModeSelect').addEventListener('change', (e) => { activeProfile().docVisitMode = e.target.value; saveState(); renderDoctorReportBody(); });
+click('fcDadShareBtn', async () => {
+const t = getT();
+if (typeof navigator.share === 'function') { try { await navigator.share({ title: 'Lady Zi', text: t.fcDadText }); return; } catch (_) {} }
+try { await navigator.clipboard.writeText(t.fcDadText); $('fcDadShareBtn').textContent = t.copiedBtn; setTimeout(() => { $('fcDadShareBtn').textContent = getT().fcDadBtn; }, 1800); announceStatus((tr) => tr.fcDadCopied); } catch (_) {}
+});
 click('openDoctorReportBtn', openDoctorDialog);
 click('doctorCopyBtn', async () => {
 const plain = buildDoctorSummaryLines().map(([h, b]) => `${h}\n${b}`).join('\n\n');
@@ -2975,7 +3014,7 @@ click('calGooglePullBtn', () => syncWithGoogleApi('pull'));
 click('calGooglePushBtn', () => syncWithGoogleApi('push'));
 
 if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=11.9').then((r) => r.update()).catch(() => {}); });
+window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=12.0').then((r) => r.update()).catch(() => {}); });
 }
 renderAll();
 (() => {
