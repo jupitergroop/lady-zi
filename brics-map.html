@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Карта потребностей БРИКС+ (2026–2030) · Профицит ↔ Дефицит · BRICS WOMEN FUTURE</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --content: #f1f5f9;
+      --fg: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --primary: #2563eb;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+      --map-land: rgba(15, 23, 42, 0.085);
+      --map-stroke: rgba(15, 23, 42, 0.2);
+      --map-grid: rgba(15, 23, 42, 0.06);
+    }
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --content: #1e293b;
+      --fg: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --card-border: #1e293b;
+      --primary: #60a5fa;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      --map-land: rgba(248, 250, 252, 0.09);
+      --map-stroke: rgba(248, 250, 252, 0.22);
+      --map-grid: rgba(248, 250, 252, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    @media (min-width: 768px) { .wrap { padding: 24px; gap: 22px; } }
+    .rainbow-bar {
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg, #DC2626 0%, #D97706 18%, #2563EB 36%, #0D9488 52%, #059669 68%, #EA580C 82%, #BE123C 100%);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .hero-inner {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--content);
+      border: 1px solid var(--border);
+      color: var(--fg);
+    }
+    h1 {
+      margin: 8px 0 6px;
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 780px;
+    }
+    .theme-btn {
+      flex: none;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--fg);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .block-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .block-row::-webkit-scrollbar { display: none; }
+    .block-btn {
+      position: relative;
+      flex: none;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .block-btn[aria-pressed="true"] {
+      border-color: var(--bc, var(--primary));
+      background: color-mix(in oklab, var(--bc, var(--primary)) 13%, var(--card));
+    }
+    .block-btn[aria-pressed="true"]::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 0;
+      border-bottom: 3px solid var(--bc, var(--primary));
+      border-radius: 2px;
+    }
+    .block-banner {
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
+      background: var(--content);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .banner-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .banner-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .banner-desc {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .kpi-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+    .kpi-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    @media (min-width: 1024px) {
+      .main-grid { grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr); }
+    }
+    .map-pad {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--content);
+      padding: 3px;
+      gap: 3px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--card);
+      color: var(--fg);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .svg-box {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 14px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      padding: 8px;
+    }
+    .svg-box svg {
+      width: 100%;
+      min-width: 520px;
+      height: auto;
+      display: block;
+    }
+    .node-g { cursor: pointer; transition: opacity 0.18s ease; }
+    .pulse-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: mapPulse 2.2s ease-out infinite;
+    }
+    @keyframes mapPulse {
+      0% { transform: scale(1); opacity: 0.85; }
+      100% { transform: scale(1.68); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-ring { animation: none; opacity: 0.55; }
+    }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--fg);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .legend-chip .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      flex: none;
+    }
+    .spot-inner {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      height: 100%;
+    }
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .metric-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .metric-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: var(--content);
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+    .info-box {
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      font-size: 13px;
+      line-height: 1.42;
+    }
+    .info-box strong.lbl {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    .box-plus {
+      border-left: 4px solid #059669;
+      background: color-mix(in oklab, #059669 8%, var(--card));
+    }
+    .box-minus {
+      border-left: 4px solid #DC2626;
+      background: color-mix(in oklab, #DC2626 8%, var(--card));
+    }
+    .box-link {
+      border-left: 4px solid #2563EB;
+      background: color-mix(in oklab, #2563EB 8%, var(--card));
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .syn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .syn-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .syn-route {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .syn-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--content);
+      border: 1px solid var(--border);
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .c-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .c-card:hover { transform: translateY(-2px); }
+    .c-card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+    .table-wrap {
+      overflow: auto;
+      max-height: 70vh;
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card);
+    }
+    table.matrix {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13px;
+    }
+    table.matrix thead { position: sticky; top: 0; z-index: 3; }
+    table.matrix thead th {
+      background: var(--content);
+      color: var(--fg);
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+    table.matrix tbody th {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: var(--card);
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--card-border);
+      min-width: 170px;
+      vertical-align: top;
+    }
+    table.matrix tbody td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--card-border);
+      vertical-align: top;
+      min-width: 195px;
+    }
+    @container (width < 700px) {
+      table.matrix, table.matrix thead, table.matrix tbody,
+      table.matrix tr, table.matrix th, table.matrix td { display: block; }
+      table.matrix thead { display: none; }
+      table.matrix tbody tr { margin: 10px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+      table.matrix tbody th { position: sticky; top: 0; background: var(--content); min-width: 0; }
+      table.matrix tbody td { min-width: 0; }
+      table.matrix tbody td:nth-child(2)::before { content: "Статус: "; font-weight: 700; color: var(--muted); }
+      table.matrix tbody td:nth-child(3)::before { content: "Цифры блока: "; font-weight: 700; color: var(--muted); }
+      table.matrix tbody td:nth-child(4)::before { content: "Профицит (+): "; font-weight: 700; color: #059669; }
+      table.matrix tbody td:nth-child(5)::before { content: "Дефицит (−): "; font-weight: 700; color: #DC2626; }
+      table.matrix tbody td:nth-child(6)::before { content: "Взаимодополнение: "; font-weight: 700; color: #2563EB; }
+      table.matrix tbody td:nth-child(7)::before { content: "Вход 9 + 1 ИИ = 10: "; font-weight: 700; color: var(--muted); }
+    }
+    .footer {
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    button:focus-visible, .node-g:focus-visible, .c-card:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="card">
+      <div class="rainbow-bar"></div>
+      <div class="hero-inner">
+        <div class="hero-top">
+          <div>
+            <span class="eyebrow">🌍 Интерактивный атлас · БРИКС+ 2026–2030</span>
+            <h1>Карта потребностей, цифр и взаимодополнения БРИКС+</h1>
+            <p class="subtitle">
+              Переключайте любой из <strong>6 блоков</strong> и кликайте по любой стране: синхронно перестраиваются подсветка карты, направленные стрелки <strong>Профицит ➔ Дефицит</strong>, цифры, цепочки взаимодополнения, все 11 карточек и сравнительная матрица. Модель <strong>BRICS WOMEN FUTURE (9 + 1 ИИ = 10)</strong> · архитектор <strong>Зинаида Юпитер, DBA</strong>.
+            </p>
+          </div>
+          <button type="button" id="themeBtn" class="theme-btn" aria-label="Переключить светлую или тёмную тему">🌙 Тёмная тема</button>
+        </div>
+
+        <nav id="blockRow" class="block-row" aria-label="Тематические блоки карты БРИКС+"></nav>
+
+        <div id="blockBanner" class="block-banner"></div>
+      </div>
+    </header>
+
+    <section class="main-grid">
+      <div class="card map-pad">
+        <div class="toolbar">
+          <div>
+            <strong style="font-size:15px;">Интерактивная карта коридоров и узлов</strong>
+            <div class="muted" style="font-size:12px;">Кликните любую страну — стрелки покажут, кто её дополняет и кого дополняет она.</div>
+          </div>
+          <div class="seg" role="group" aria-label="Режим раскраски карты">
+            <button type="button" class="seg-btn" id="modeBrand" aria-pressed="true">🎨 Цвета стран</button>
+            <button type="button" class="seg-btn" id="modeBalance" aria-pressed="false">⚖️ Профицит ↔ Дефицит</button>
+          </div>
+        </div>
+
+        <div class="svg-box">
+          <svg id="mapSvg" viewBox="0 0 880 340" role="img" aria-label="Интерактивная карта стран БРИКС+ и стрелок взаимодополнения">
+            <defs>
+              <marker id="arrOut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+              </marker>
+              <marker id="arrIn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626" />
+              </marker>
+              <marker id="arrBoth" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB" />
+              </marker>
+            </defs>
+            <g stroke="var(--map-grid)" stroke-width="1">
+              <line x1="0" y1="85" x2="880" y2="85" />
+              <line x1="0" y1="170" x2="880" y2="170" />
+              <line x1="0" y1="255" x2="880" y2="255" />
+              <line x1="176" y1="0" x2="176" y2="340" />
+              <line x1="352" y1="0" x2="352" y2="340" />
+              <line x1="528" y1="0" x2="528" y2="340" />
+              <line x1="704" y1="0" x2="704" y2="340" />
+            </g>
+            <g fill="var(--map-land)" stroke="var(--map-stroke)" stroke-width="1.1">
+              <path d="M58,28 L168,20 L212,52 L192,94 L156,132 L126,162 L114,182 L98,166 L88,128 L48,94 L34,58 Z" />
+              <path d="M138,184 L188,176 L242,202 L276,242 L256,288 L222,318 L196,332 L176,296 L160,256 L132,222 Z" />
+              <path d="M358,68 L402,38 L468,24 L554,18 L666,22 L772,36 L838,58 L818,100 L768,126 L724,152 L678,148 L624,142 L572,130 L522,138 L464,128 L416,120 L374,114 L354,92 Z" />
+              <path d="M472,138 L538,134 L598,138 L646,134 L724,140 L768,160 L754,200 L708,218 L674,220 L638,232 L606,256 L584,248 L570,210 L530,218 L498,216 L474,190 L462,160 Z" />
+              <path d="M660,264 L696,256 L720,270 L688,282 Z M728,266 L772,262 L794,276 L750,284 Z" />
+              <path d="M372,140 L434,136 L478,150 L498,188 L508,224 L484,268 L452,314 L420,318 L402,276 L390,232 L356,206 L348,170 Z" />
+              <path d="M726,292 L796,284 L832,308 L806,332 L742,326 Z" />
+            </g>
+            <g id="arrowLayer"></g>
+            <g id="nodeLayer"></g>
+          </svg>
+        </div>
+
+        <div id="mapLegend" class="legend-row"></div>
+        <div class="legend-row" style="font-size:12px; color:var(--muted); border-top:1px solid var(--card-border); padding-top:8px;">
+          <span><strong style="color:#059669;">🟢 Профицит (+)</strong> — донор ресурса</span>
+          <span>·</span>
+          <span><strong style="color:#DC2626;">🔴 Дефицит (−)</strong> — острый запрос</span>
+          <span>·</span>
+          <span><strong style="color:#2563EB;">🔵 Мост ⇄</strong> — и даёт, и берёт</span>
+          <span style="margin-left:auto;">Размер круга ≈ ВВП ППС</span>
+        </div>
+      </div>
+
+      <aside id="spotlightCard" class="card"></aside>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2 id="synHeading">Цепочки взаимодополнения (Профицит ➔ Дефицит)</h2>
+        <span id="synBadge" class="eyebrow"></span>
+      </div>
+      <div id="synGrid" class="syn-grid"></div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2 id="cardsHeading">Все 11 стран в выбранном блоке</h2>
+        <div class="seg" role="group" aria-label="Фильтр по роли страны">
+          <button type="button" class="seg-btn" data-role="all" aria-pressed="true">Все (11)</button>
+          <button type="button" class="seg-btn" data-role="surplus" aria-pressed="false">🟢 Профицит</button>
+          <button type="button" class="seg-btn" data-role="deficit" aria-pressed="false">🔴 Дефицит</button>
+          <button type="button" class="seg-btn" data-role="hub" aria-pressed="false">🔵 Мост ⇄</button>
+        </div>
+      </div>
+      <div id="cardsGrid" class="cards-grid"></div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2 id="matrixHeading">Сводная матрица (11 × 6)</h2>
+        <span class="muted" style="font-size:12px;">Перестраивается целиком при смене блока выше</span>
+      </div>
+      <div tabindex="0" role="region" aria-labelledby="matrixHeading" class="table-wrap">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>Страна и вес</th>
+              <th>Статус</th>
+              <th>Цифры блока</th>
+              <th>🟢 Профицит (+)</th>
+              <th>🔴 Дефицит (−)</th>
+              <th>🔗 Взаимодополнение</th>
+              <th>🔑 Вход 9 + 1 ИИ = 10</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Источники: ИСАА МГУ (доклад проф. А. А. Маслова, 15.12.2026) · World Bank WBL 2026 · Cherie Blair Foundation / Intuit 2026 · MSCI Women on Boards 2025 · NSO India TUS 2024 · Росстат · IBGE · NBS China · ILO Care Work · НАФИ · HBS (McGinn; Dell’Acqua) · Columbia Univ. (Picard)</span>
+      <span>BRICS WOMEN FUTURE · 9 + 1 ИИ = 10 · Зинаида Юпитер, DBA</span>
+    </footer>
+  </div>
+
+  <script>
+    const DATA = {"meta": {"title": "Атлас потребностей стран БРИКС+ (2026–2030)", "subtitle": "Матрица «Профицит ↔ Дефицит» по 6 стратегическим блокам · модель BRICS WOMEN FUTURE (9 + 1 ИИ = 10)", "sources": "ИСАА МГУ (доклад проф. А. А. Маслова, 15.12.2026) · World Bank WBL 2026 · Cherie Blair Foundation / Intuit 2026 · MSCI Women on Boards 2025 · NSO India TUS 2024 · Росстат · IBGE · NBS China · ILO Care Work · НАФИ · HBS (McGinn; Dell’Acqua) · Columbia Univ. (Picard)"}, "blocks": [{"id": "overview", "short": "Общий баланс", "label": "🌐 Общий баланс", "color": "#1D4ED8", "headline": "Суммарная карта силы и узких мест 10 держав БРИКС+ и пояса партнёров", "summary": "БРИКС+ объединяет 3,94 млрд человек и ~$82 трлн ВВП по ППС (против $63 трлн у G7). Внутри блока — 54-кратный разброс душевого ВВП ($933–$50 274). Именно эта полярность создаёт идеальную комплементарность: то, чего избыток у одной страны, остро нужно другой.", "kpis": [{"value": "~$82 трлн", "label": "ВВП по ППС блока БРИКС+", "note": "против ~$63 трлн у G7 (ИСАА МГУ, 12.2026)", "color": "#DC2626"}, {"value": "3,94 млрд", "label": "Население стран БРИКС+", "note": "47,9% жителей Земли + 300+ млн пояс партнёров", "color": "#2563EB"}, {"value": "+20% ВВП", "label": "Резерв женской экономики", "note": "$12–28 трлн к мировому ВВП (World Bank / McKinsey)", "color": "#059669"}, {"value": "54×", "label": "Разброс душевого ВВП", "note": "от $933 (Эфиопия) до $50 274 (ОАЭ) — база роялти", "color": "#D97706"}], "synergies": [{"from": ["ru", "cn"], "to": ["in", "id", "br", "za"], "title": "Технологии и ИИ-методы ➔ Гигантские рынки", "desc": "У России и Китая — избыток сильных математических, инженерных и ИИ-решений при закрытых западных рынках. У Индии, Индонезии и Бразилии — сотни миллионов растущих потребителей и малых предприятий."}, {"from": ["in", "ir"], "to": ["ae", "ru", "eu"], "title": "STEM-таланты ➔ Капитал и международные кафедры", "desc": "Индия (44,8% девушек в STEM) и Иран (>55% выпускниц вузов) имеют профицит образованных женщин-учёных, а ОАЭ и корпоративный сектор испытывают острый дефицит R&D-кадров."}, {"from": ["ae", "in"], "to": ["ru", "br", "eg", "et", "za"], "title": "Инвестхабы и CSR 2% ➔ Прикладные проекты", "desc": "Капитал Залива (family offices) и обязательный индийский корпоративный бюджет CSR ($4,8 млрд/год) способны финансировать проверенные женские проекты всех 10 стран."}, {"from": ["ru"], "to": ["cn", "in"], "title": "Нейтральный узел доверия ➔ Ось КНР ↔ Индия", "desc": "Китай и Индия формируют ~75% веса блока, но избегают прямой зависимости друг от друга. Россия выступает равноправным академическим и деловым интегратором."}]}, {"id": "family", "short": "Семья и баланс", "label": "👨‍👩‍👧‍👦 Семья и баланс", "color": "#BE123C", "headline": "Демография, бюджет времени женщин и модель «карьера + семья без выгорания»", "summary": "Главная скрытая боль БРИКС+ — двойная смена: женщины тратят 3–6 часов в день на неоплачиваемый дом и уход, что повышает энергозатраты клеток на +60%. При этом рождаемость поляризована от 1,05 (КНР) до 4,0 (Эфиопия). Просемейный ИИ и гибридные десятки 9 + 1 ИИ = 10 снимают ложный выбор «семья или лидерство».", "kpis": [{"value": "3–6 ч/день", "label": "Неоплачиваемый быт и уход", "note": "Индия 426 мин · Египет ~305 · Бразилия 270 · РФ 200–259 (ILO/NSO)", "color": "#BE123C"}, {"value": "+60%", "label": "Клеточная цена стресса", "note": "рост базового энергорасхода при хронической перегрузке (Picard)", "color": "#EA580C"}, {"value": "1,05 → 4,0", "label": "Полярность рождаемости (СКР)", "note": "спад в КНР/РФ/Бразилии против волны в Индии/Египте/Эфиопии", "color": "#2563EB"}, {"value": "100 000+", "label": "Межпоколенческий эффект", "note": "29 стран (HBS): дочери выше по карьере, сыновья — заботливые отцы", "color": "#059669"}], "synergies": [{"from": ["ru", "cn"], "to": ["in", "ir", "eg"], "title": "ИИ-разгрузка и гибкий труд ➔ Высвобождение мам", "desc": "У РФ и КНР — сильные наработки по превентивной медицине, защите материнства и ИИ-автоматизации рутины. Дистанционные гибридные десятки 9 + 1 ИИ = 10 возвращают в экономику миллионы образованных женщин Индии, Ирана и Египта, запертых дома бытом (4,5–5,3 ч/день)."}, {"from": ["in", "plus", "id"], "to": ["ru", "cn", "br"], "title": "Многопоколенная семья ➔ Против демографического спада", "desc": "Страны с высокой культурой родственной взаимопомощи и семейного МСП (до 70% занятости) делятся моделями устойчивой семьи со странами с низким СКР (КНР 1,05; РФ 1,41; Бразилия 1,61) и высокой долей одиноких мам (Бразилия 48%, ЮАР 42%)."}, {"from": ["ae", "ru"], "to": ["br", "za", "et", "in"], "title": "Медтех-капитал + Стандарты чекапов ➔ Care Economy", "desc": "Союз инвестиционного ресурса ОАЭ и российской методологии семейноцентричной профилактики позволяет масштабировать цифровые сервисы заботы о детях и старших родителях по всему БРИКС+."}]}, {"id": "ai", "short": "ИИ и кадры", "label": "🤖 ИИ и кадры", "color": "#2563EB", "headline": "Переход от «попробовала чат-бот» к ИИ в ядре управления и роста выработки", "summary": "По докладу Всемирного банка (03.2026), доля женщин в бизнесе развивающихся стран, использующих ИИ, взлетела с 38% до 82% за год — но почти только для текстов. Полевые опыты HBS доказали: без стратегии ИИ даёт просадку до −10%, а обученная команда с ИИ ускоряет результат в 2–3 раза.", "kpis": [{"value": "38% → 82%", "label": "ИИ у женщин-предпринимателей", "note": "Adopted, not embedded — без встраивания в ядро (ВБ, 2026)", "color": "#2563EB"}, {"value": "−10% vs +15%", "label": "Поляризация эффекта ИИ", "note": "просадка без обучения против роста у системных лидеров (HBS)", "color": "#DC2626"}, {"value": "15–20%", "label": "Гендерный разрыв в frontier-ИИ", "note": "мета-анализ 300 000+ человек в 100+ странах (HBS / Berkeley)", "color": "#D97706"}, {"value": "2–3×", "label": "Эффект ИИ-сокомандника", "note": "один специалист с ИИ заменяет отдел (HBS, P&G, 776 чел.)", "color": "#059669"}], "synergies": [{"from": ["ru", "cn"], "to": ["br", "id", "za", "eg", "et"], "title": "Школы алгоритмов и ИИ-агенты ➔ Малый бизнес Глобального Юга", "desc": "У РФ и КНР — зрелые школы прикладного ИИ и управленческой автоматизации. Миллионам женских МСП Индонезии, Бразилии, Африки нужны готовые понятные инструменты без найма штата программистов."}, {"from": ["ae"], "to": ["ru", "in", "ir"], "title": "Капитал и дата-центры ➔ Математики и R&D-кадры", "desc": "ОАЭ инвестируют миллиарды в AI Strategy 2031 при остром дефиците собственных исследователей; РФ, Индия и Иран обладают избытком сильных STEM-женщин."}, {"from": ["in"], "to": ["plus", "eg", "za"], "title": "IT-экосистема Индии ➔ Цифровые навыки партнёров", "desc": "Индийские IT-кластеры и англоязычные тренеры в паре с российской методологией закрывают базовый голод на ИИ-компетенции в странах с молодым населением."}]}, {"id": "edu", "short": "Вузы и ДПО", "label": "🎓 Вузы и ДПО", "color": "#D97706", "headline": "Международные образовательные мосты и единый сертификат ДПО БРИКС+", "summary": "Этап базового образования в ключевых странах БРИКС+ пройден: доля девушек в STEM Индии достигла 44,8%, выпускниц вузов в Иране — >55%, в ОАЭ — ~70%. Но после ухода западных аккредитаций (AMBA/PMI) образовался огромный вакуум взаимного признания коротких управленческих программ ДПО.", "kpis": [{"value": "44,8%", "label": "Доля студенток в STEM Индии", "note": "Иран >55% всех выпускниц вузов · РФ ~40%+ в науке", "color": "#D97706"}, {"value": "0", "label": "Единых аккредитаций ДПО БРИКС+", "note": "ниша свободна после ухода западных брендов AMBA и PMI", "color": "#DC2626"}, {"value": "60–90 дн.", "label": "Срок запуска совместного модуля", "note": "273-ФЗ РФ · NEP 2020 Индия · Lei 9.394 Бразилия (от 16 ч)", "color": "#059669"}, {"value": "16 000+", "label": "Кампус Banasthali Vidyapith", "note": "подписан рамочный MoU с крупнейшим женским вузом Индии", "color": "#2563EB"}], "synergies": [{"from": ["ru", "in"], "to": ["eg", "et", "id", "plus"], "title": "Вузовский консорциум РФ + Индия ➔ Короткое ДПО для Глобального Юга", "desc": "Связка Бауманки, МГУ, транспортного альянса вузов БРИКС+ и Банастхали запускает взаимно признаваемые QR-сертификаты для стран, где западное MBA стоит неподъёмно (ППС 3,5–6,5×)."}, {"from": ["ru", "in"], "to": ["ir"], "title": "Открытые научные журналы и модули ➔ Прорыв блокады Ирана", "desc": "Блестящие иранские женщины-учёные получают доступ к совместным публикациям, двойным модулям ДПО и международным конференциям в РФ и Индии."}, {"from": ["ru"], "to": ["cn"], "title": "Русская фундаментальная физмат-школа ➔ Запрос китайских семей", "desc": "На фоне закрытия вузов США и Европы китайские семьи ищут сильное, безопасное академическое образование уровня МГУ и МГУ-ППИ в Шэньчжэне."}]}, {"id": "trade", "short": "Рынки и роялти", "label": "🤝 Рынки и роялти", "color": "#059669", "headline": "Преодоление ловушки микробизнеса: CSR 2%, венчур и лицензии по роялти", "summary": "В советах директоров Китая лишь ~14% женщин, в Бразилии 16%, в Индии 19%, а в РФ 98% женских компаний заперты в микроформате. При этом в Индии закон требует отдавать 2% прибыли корпораций на CSR ($4,8 млрд/год), а разброс ППС в 54 раза делает модель роялти (10–20%) идеальным мостом вместо сложных СП.", "kpis": [{"value": "14–19%", "label": "Женщины в советах директоров", "note": "КНР 14% · Бразилия 16% · Индия 19% (MSCI 2025; мир 28,3%)", "color": "#059669"}, {"value": "$4,8 млрд", "label": "Обязательный CSR Индии в год", "note": "Section 135: 2% чистой прибыли на навыки и женщин", "color": "#D97706"}, {"value": "98%", "label": "Микробизнес среди женщин РФ", "note": "острый запрос на выход за пределы локального рынка (НАФИ)", "color": "#2563EB"}, {"value": "10–20%", "label": "Рабочая модель роялти БРИКС+", "note": "запуск на местном юрлице/облаке без тяжёлой бюрократии", "color": "#0369A1"}], "synergies": [{"from": ["cn", "in", "id"], "to": ["ru", "br", "za"], "title": "Растущие рынки и фабрики ➔ Экспорт методик и брендов", "desc": "Сшивка производств и 3-миллиардной аудитории Азии с сильными российскими, бразильскими и африканскими продуктами через локальных дистрибьюторов внутри проверенных десяток."}, {"from": ["plus"], "to": ["ru", "ir", "cn", "in"], "title": "IP- и расчётные хабы ЕАЭС ➔ Бесшовное роялти", "desc": "Юрисдикции ЕАЭС (Казахстан, Кыргызстан, Беларусь) снимают санкционные и валютные трения, превращая трансграничное лицензирование ИИ/EdTech в простой договор."}, {"from": ["ae", "in"], "to": ["ru", "br", "eg", "et", "ir"], "title": "Фонды Залива + Индийский CSR ➔ Финансирование пилотов", "desc": "Инвестиционный капитал ОАЭ (family offices, $50,3 тыс./чел.) и обязательные 2% CSR Индии закрывают дефицит стартовых денег на масштабирование."}]}, {"id": "cq", "short": "Медиация и CQ", "label": "⚖️ Медиация и CQ", "color": "#EA580C", "headline": "Культура сохранения лица, доверие вместо холодных контрактов и щит сделок", "summary": "Все 10 держав БРИКС+ — высококонтекстные цивилизации личного доверия. То, что на Западе решает жёсткий юрист, здесь держится на Guanxi, Dharma, Taarof, Wasta и Ubuntu. Без культурного интеллекта (CQ) и досудебной медиации срывается до 60–70% кросс-бордер сделок.", "kpis": [{"value": "10 / 10", "label": "Высококонтекстных культур", "note": "личные отношения и «лицо» важнее холодного контракта", "color": "#EA580C"}, {"value": "60–70%", "label": "Риск срыва сделок без CQ", "note": "главная скрытая причина потерь на рынках Азии и Юга", "color": "#DC2626"}, {"value": "2,5×", "label": "Сила женской двойной сети", "note": "плотный круг равных + внешние мосты (PNAS, Uzzi)", "color": "#2563EB"}, {"value": "5 законов", "label": "Правовой фундамент медиации", "note": "193-ФЗ РФ · Mediation Act 2023 Индия · Lei 13.140 Бразилия · Tiaojie · Sulh", "color": "#059669"}], "synergies": [{"from": ["ru"], "to": ["cn", "in"], "title": "Дипломатическое доверие РФ ➔ Перевод смыслов КНР ↔ Индия", "desc": "Россия обладает редким профицитом равного уважения и с Пекином, и с Нью-Дели, и с Тегераном — выступая естественным фасилитатором многосторонних консорциумов."}, {"from": ["br", "ae", "ir"], "to": ["ru", "cn"], "title": "Культура тепла и поручительства ➔ Долгие союзы", "desc": "Интеграция латиноамериканской теплоты (Relacionamento), арабского Majlis и персидского этикета (Taarof) смягчает избыточную прямоту делового стиля РФ и ускоряет сделки."}, {"from": ["in", "ru"], "to": ["za", "et", "id", "plus"], "title": "Равноправное соавторство (Ubuntu) ➔ Сеть доверия", "desc": "Отстройка от западного тона «учителя сверху вниз»: каждая страна в гибридной десятке 9 + 1 ИИ = 10 участвует как равный соавтор со своим культурным кодом."}]}], "countries": [{"id": "cn", "code": "КНР", "flag": "🇨🇳", "name": "Китай", "badge": "Председатель БРИКС–2027", "color": "#DC2626", "x": 678, "y": 136, "r": 22, "gdp": "$41,26 трлн", "pop": "1 407 млн", "gdpPc": "$13 862", "blocks": {"overview": {"role": "surplus", "metrics": ["ВВП ППС: $41,3 трлн (50% блока)", "Советы директоров: ~14% женщин", "Председательство БРИКС: 2027"], "surplus": "Гигантская промышленная база, капитализация технобрендов, госпрограмма «AI Plus» и главная сцена БРИКС–2027.", "deficit": "Закрытие рынков и вузов США/ЕС, дефицит дружественных каналов сбыта и недоверие к прямому западному/индийскому доминированию.", "complement": "Сшивается с РФ (наука и нейтральное доверие), Индией/Индонезией/Бразилией (рынки) и ЕАЭС (логистика и расчёты).", "partners": [{"to": "ru", "dir": "both", "label": "ИИ + Наука"}, {"to": "id", "dir": "out", "label": "Техно-рынки"}, {"to": "br", "dir": "out", "label": "Инвестиции"}], "solution": "Занять пустую нишу женского прикладного ИИ-оператора под повестку председательства КНР в БРИКС–2027 и мост Шэньчжэнь — Москва."}, "family": {"role": "hub", "metrics": ["СКР: ~1,05 (резкий спад)", "Быт женщин: ~3 ч/день (в 3× > мужчин)", "Брак удваивает бытовую нагрузку"], "surplus": "Высокая цифровая инфраструктура быта (суперприложения, доставка, умный дом), развитый рынок EdTech и семейного саморазвития.", "deficit": "Острый демографический кризис (СКР 1,05), выгорание от гонки neijuan, страх потери карьеры после рождения ребёнка.", "complement": "Обменивается цифровыми сервисами быта с Индией/Египтом и учится просемейным мерам поддержки с РФ и ЕАЭС.", "partners": [{"to": "ru", "dir": "both", "label": "Семья + ИИ"}, {"to": "in", "dir": "out", "label": "Быт-сервисы"}], "solution": "Концепция «AI-солопренёр + мама» (тренд Xiaohongshu): ролевая модель гибридной десятки 9 + 1 ИИ = 10 без выгорания."}, "ai": {"role": "surplus", "metrics": ["Стратегия: AI Plus (ИИ+)", "5 инициатив Си по ИИ (09.2026)", "50%+ мировой ИИ-фабрики"], "surplus": "Мировой лидер внедрения ИИ в торговлю, сервисы, логистику и открытые большие модели; огромный пул инженерных решений.", "deficit": "В пяти инициативах Си по ИИ на 2027 год отсутствует отдельный женский управленческий трек для МСП.", "complement": "Экспортирует ИИ-практики в ЮВА, Африку и Бразилию; опирается на фундаментальную математику и методологию РФ.", "partners": [{"to": "id", "dir": "out", "label": "AI-коммерция"}, {"to": "br", "dir": "out", "label": "Автоматизация"}, {"to": "ru", "dir": "both", "label": "Ядро ИИ"}], "solution": "Предложить женскую прикладную ИИ-программу как дополнение к открытым учебным курсам КНР по ИИ в 2027 году."}, "edu": {"role": "hub", "metrics": ["90% без загранпаспорта", "Высокий спрос на STEM/МГУ", "Фокус КНР: альянс инженеров"], "surplus": "Мощные технологические кампусы (Шэньчжэнь, Пекин, Сиань) и развитая культура онлайн-обучения.", "deficit": "Закрытие западных университетов и дефицит доверенных зарубежных площадок для фундаментальной науки и лидерства детей.", "complement": "Стыкуется с фундаментальной школой РФ (МГУ, Бауманка, МГУ-ППИ) и открывает онлайн-мосты для тех, кто не выезжал из КНР.", "partners": [{"to": "ru", "dir": "in", "label": "Физмат-школа"}, {"to": "plus", "dir": "out", "label": "Мобильность"}], "solution": "Двусторонние короткие программы ДПО и школьно-родительские мосты по линии МГУ-ППИ в Шэньчжэне."}, "trade": {"role": "surplus", "metrics": ["Экспорт: №1 в мире", "Советы директоров: ~14%", "Госполитика: торговля услугами"], "surplus": "Избыток производственных мощностей, товарных брендов и платёжных супер-экосистем (WeChat Pay / Alipay).", "deficit": "Острый поиск новых дружественных рынков сбыта и проверенных локальных партнёров после тарифов США и ЕС.", "complement": "Выходит на рынки РФ, Индонезии, Бразилии, Африки через доверенные женские бизнес-десятки и лицензии роялти.", "partners": [{"to": "ru", "dir": "out", "label": "Бренды/СП"}, {"to": "za", "dir": "out", "label": "Рынок Африки"}, {"to": "plus", "dir": "both", "label": "Шлюз ВЭД"}], "solution": "Сделки по модели роялти и кросс-маркетинг через локальных партнёров внутри закрытой сети доверия."}, "cq": {"role": "hub", "metrics": ["Код: Guanxi + Mianzi", "Медиация: Tiaojie / CCPIT", "Высокий контекст общения"], "surplus": "Древняя культура долгосрочных отношений, стратегического терпения и внесудебного примирения (Tiaojie).", "deficit": "Нетерпимость к прямолинейной западной критике и острый дефицит доверительных переводчиков смыслов с Индией и ЛАТАМ.", "complement": "Россия выступает бережным медиативным мостом между Китаем и Индией/Бразилией с сохранением лица сторон.", "partners": [{"to": "ru", "dir": "both", "label": "Медиация"}, {"to": "in", "dir": "in", "label": "Мост доверия"}], "solution": "Обязательный модуль этикета Mianzi и медиативная оговорка при запуске любых совместных проектов с КНР."}}}, {"id": "in", "code": "ИНД", "flag": "🇮🇳", "name": "Индия", "badge": "Председатель БРИКС–2026", "color": "#D97706", "x": 588, "y": 190, "r": 18, "gdp": "$17,20 трлн", "pop": "1 464 млн", "gdpPc": "$2 702 (ППС 4,3×)", "blocks": {"overview": {"role": "hub", "metrics": ["Рост ВВП: 7,8% (№1 среди крупных)", "Студентки в STEM: 44,8%", "CSR-бюджеты: ~$4,8 млрд/год"], "surplus": "Гигантская англоязычная STEM-молодёжь, IT-услуги, обязательный корпоративный бюджет CSR 2% и доктрина Women-Led Development.", "deficit": "Массовый уход образованных женщин с рынка после брака, 426 мин/день быта и ухода, нехватка международных лифтов вне Запада.", "complement": "Идеально дополняет ОАЭ (капитал), РФ (нейтральная наука и ИИ-методика) и Африку (доступный IT/EdTech).", "partners": [{"to": "ru", "dir": "both", "label": "MoU Банастхали"}, {"to": "ae", "dir": "out", "label": "IT-кадры"}, {"to": "ir", "dir": "out", "label": "Наука"}], "solution": "Опора на действующий MoU с Banasthali Vidyapith, линия ICSSR, сертификаты ДПО и гибридные десятки 9 + 1 ИИ = 10."}, "family": {"role": "deficit", "metrics": ["СКР: ~2,0 (баланс поколений)", "Быт+уход: 426 мин/день (7,1 ч!)", "81,5% женщин vs 27,1% мужчин"], "surplus": "Профицит крепкой многопоколенной семьи, нравственного уважения к родителям и высокой ценности образования детей.", "deficit": "Рекордная перегрузка женщин (NSO 2024: 289 мин быта + 137 мин ухода ежедневно), из-за чего выпускницы вузов уходят из экономики (PLFS).", "complement": "Делится семейной устойчивостью с РФ/КНР/Бразилией, а получает гибкий формат работы с ИИ-разгрузкой рутины.", "partners": [{"to": "ru", "dir": "in", "label": "ИИ-разгрузка"}, {"to": "cn", "dir": "in", "label": "Быт-сервисы"}, {"to": "br", "dir": "out", "label": "Модель семьи"}], "solution": "Программа «Career Comeback» через ИИ и гибридные десятки: карьера международного уровня из дома рядом с семьёй."}, "ai": {"role": "hub", "metrics": ["5+ млн IT-специалистов", "STEM-выпускницы: 44,8%", "В ИТ-кадрах лишь ~18–20% женщин"], "surplus": "Крупнейший англоязычный кадровый резерв мира в разработке ПО, данных и цифровых сервисах.", "deficit": "Поверхностное внедрение ИИ в малом женском бизнесе и разрыв между дипломом инженера и руководящей ролью.", "complement": "Объединяет свой кадровый масштаб с российской управленческой методологией ИИ и капиталом Залива.", "partners": [{"to": "ru", "dir": "both", "label": "ИИ-управление"}, {"to": "ae", "dir": "out", "label": "Инженеры"}, {"to": "eg", "dir": "out", "label": "Обучение"}], "solution": "Прикладной модуль «AI in Core Management» на базе Центра ИИ Банастхали и совместные хакатоны."}, "edu": {"role": "surplus", "metrics": ["Кампус Banasthali: 16 000+ девушек", "Реформа NEP 2020 / ABC-кредиты", "Культ международных сертификатов"], "surplus": "Сильнейшие женские университеты мира, англоязычное образование и гибкая национальная система кредитов NEP 2020.", "deficit": "Спрос на безопасное, доступное зарубежное образование (медицина, инженерия, физика) и международные дипломы вне ЕС/США.", "complement": "Опорный восточный полюс консорциума ДПО БРИКС+ вместе с вузами РФ (Бауманка, МГУ) — донор программ для Африки и Ирана.", "partners": [{"to": "ru", "dir": "both", "label": "QR-ДПО"}, {"to": "et", "dir": "out", "label": "Онлайн-модули"}, {"to": "ir", "dir": "out", "label": "Совместная наука"}], "solution": "Единый реестр микроквалификаций ДПО и совместное исследование 5+ стран с ICSSR Минобрнауки Индии."}, "trade": {"role": "surplus", "metrics": ["CSR 2% (закон): ~$4,8 млрд/год", "Советы директоров: 19%", "Индекс ППС/номинал: 4,3×"], "surplus": "Единственный в БРИКС+ законодательный поток корпоративных бюджетов CSR (Section 135) на навыки и женское предпринимательство + рост ВВП 7,8%.", "deficit": "Сложный валютный контроль (FEMA / FCRA) и нехватка проверенных покупателей IT, фармы и дизайна в Евразии.", "complement": "Финансирует образовательные и женские треки внутри Индии за счёт CSR; экспортирует IT/текстиль/аюрведу в РФ и ЕАЭС.", "partners": [{"to": "ru", "dir": "both", "label": "Экспорт + Роялти"}, {"to": "id", "dir": "out", "label": "Фарма/IT"}], "solution": "Привлечение индийского CSR через партнёров (Banasthali, фонд Ahvaan) без нагрузки на российский бюджет."}, "cq": {"role": "hub", "metrics": ["Код: Dharma + доверие к семье", "Закон: Mediation Act 2023", "Высокое уважение к статусу"], "surplus": "Свежий сильный закон Mediation Act 2023, традиция панчаятов и искреннее тепло при личном знакомстве.", "deficit": "Сдержанность и настороженность в прямом деловом диалоге с Китаем; неприятие сухого технократизма без ценности отношений.", "complement": "Доверяет России как дружественному партнёру с советских времён; нуждается в бережной синхронизации сроков и обязательств.", "partners": [{"to": "ru", "dir": "both", "label": "Сшивка смыслов"}, {"to": "cn", "dir": "in", "label": "Нейтральный мост"}], "solution": "Длинные доверительные связки внутри десяток и зеркальная индийско-российская медиативная оговорка."}}}, {"id": "ru", "code": "РФ", "flag": "🇷🇺", "name": "Россия", "badge": "Интегратор и архитектор стандартов", "color": "#2563EB", "x": 518, "y": 76, "r": 16, "gdp": "$7,24 трлн", "pop": "143,5 млн", "gdpPc": "$17 547", "blocks": {"overview": {"role": "surplus", "metrics": ["ВВП ППС: $7,24 трлн", "Женщины в науке: ~40%+", "98% женского бизнеса — микро"], "surplus": "Фундаментальная наука, зрелая школа прикладного ИИ, сильная система ДПО (273-ФЗ) и уникальный статус нейтрального интегратора.", "deficit": "Демографический вызов, нехватка масштаба у женских МСП (98% микро) и потребность в новых внешних рынках.", "complement": "Главный архитектор всей сети: соединяет КНР ↔ Индию, Иран ↔ Индию, Залив ↔ научные школы.", "partners": [{"to": "cn", "dir": "both", "label": "Ось 2027"}, {"to": "in", "dir": "both", "label": "MoU"}, {"to": "ir", "dir": "out", "label": "Наука"}, {"to": "br", "dir": "both", "label": "Медиация"}], "solution": "Штаб BRICS WOMEN FUTURE (эталонная десятка №1), мост Совет ЕЖФ / «Сенеж» / РАНХиГС навстречу V ЕЖФ (09.2027)."}, "family": {"role": "hub", "metrics": ["СКР: ~1,41 (приоритет страны)", "Быт+уход: 200–259 мин/день", "Декрет до 3 лет + Золотой стандарт"], "surplus": "Мощная госзащита материнства (до 3 лет, нацпроект «Семья»), сильная педиатрия/превентивный стандарт и «Золотой стандарт демографии» (05.2026).", "deficit": "Низкая рождаемость (СКР 1,41), «двойная смена» работающих мам (занятость ~75%) и страх увольнения после декрета.", "complement": "Экспортирует превентивные медстандарты и ИИ-разгрузку в Индию/Египет; перенимает культуру большой семьи у ЦА и Индии.", "partners": [{"to": "in", "dir": "out", "label": "ИИ-баланс"}, {"to": "plus", "dir": "in", "label": "Большая семья"}, {"to": "ae", "dir": "both", "label": "Care Economy"}], "solution": "Гибридная команда 9 + 1 ИИ = 10 и приложение Lady Zi как практический ответ на тезис «семья и карьера одновременно»."}, "ai": {"role": "surplus", "metrics": ["Топ-5 стран по ИИ-школам", "Лидерство в корпоративном ИИ", "Нацпроект «Экономика данных»"], "surplus": "Сильнейшие математики, собственные модели и практические методики внедрения ИИ в управление для топ-команд.", "deficit": "Острый дефицит управленческих ИИ-компетенций в регионах и малых командах + закрытый экспорт на Запад.", "complement": "Поставляет прикладные ИИ-методики в Бразилию, Индию, Индонезию и Африку; привлекает капитал Залива.", "partners": [{"to": "br", "dir": "out", "label": "ИИ-методики"}, {"to": "id", "dir": "out", "label": "EdTech ИИ"}, {"to": "za", "dir": "out", "label": "Обучение"}, {"to": "ae", "dir": "in", "label": "Капитал"}], "solution": "Переход от «базового чата» к ИИ-агентам в ядре управления (кейс Люси как 10-го члена команды)."}, "edu": {"role": "surplus", "metrics": ["Закон: 273-ФЗ (ст. 76, 105)", "Бренды: МГУ, Бауманка, ПГУПС", "Запрос: приток иностранцев"], "surplus": "Высшее качество фундаментального физмат- и инженерного образования, готовая правовая база короткого ДПО от 16 часов.", "deficit": "Жёсткий KPI ректоров по привлечению иностранных слушателей и нехватка международной оболочки взамен AMBA/PMI.", "complement": "Экспортирует программы ДПО в КНР, Индию, Иран, Египет и Эфиопию, получая входящий поток слушателей и публикаций.", "partners": [{"to": "cn", "dir": "out", "label": "Физмат/МГУ"}, {"to": "in", "dir": "both", "label": "QR-ДПО"}, {"to": "ir", "dir": "out", "label": "Публикации"}, {"to": "eg", "dir": "out", "label": "Курсы"}], "solution": "Единый QR-реестр ДПО БРИКС+ и партнёрство с ведущими вузами РФ (контур Бауманки и А. Ю. Панычева)."}, "trade": {"role": "deficit", "metrics": ["Женский микробизнес: ~98%", "Развитие ЭКГ-рейтинга", "Налоговый вычет: ст. 264/265 НК"], "surplus": "Большая корпоративная емкость спонсоров (ЭКГ-рейтинг, налоговые льготы на обучение и СОНКО) и зрелые продукты.", "deficit": "Санкционное давление на расчёты, 98% женского бизнеса заперты внутри локального микромасштаба без экспорта.", "complement": "Опирается на хабы ЕАЭС (расчёты/роялти), рынки Азии/ЛАТАМ и финансовый перекрёсток ОАЭ.", "partners": [{"to": "plus", "dir": "both", "label": "Шлюз роялти"}, {"to": "ae", "dir": "out", "label": "Инвестхаб"}, {"to": "in", "dir": "both", "label": "Сбыт/CSR"}], "solution": "Выход российских методик и продуктов в БРИКС+ через лицензирование/роялти без дорогих зарубежных филиалов."}, "cq": {"role": "surplus", "metrics": ["Закон: № 193-ФЗ о медиации", "Доверие КНР, Индии, Ирана", "Центр примирения: АКО"], "surplus": "Редкий дипломатический капитал: одинаково высокий уровень доверия одновременно с Китаем, Индией, Ираном и Глобальным Югом.", "deficit": "Склонность к излишней прямоте в переговорах с Азией, где важен неконфликтный этикет сохранения лица.", "complement": "Переводит деловые позиции между полюсами БРИКС+, сшивая жёсткую конкретику с восточной дипломатией.", "partners": [{"to": "cn", "dir": "both", "label": "Мост доверия"}, {"to": "in", "dir": "both", "label": "Мост доверия"}, {"to": "br", "dir": "both", "label": "Медиация"}], "solution": "Собственный модуль CQ и досудебной медиации (Ксения Тихомирова) внутри всех гибридных десяток."}}}, {"id": "id", "code": "ИНДН", "flag": "🇮🇩", "name": "Индонезия", "badge": "Ворота в АСЕАН", "color": "#0D9488", "x": 716, "y": 260, "r": 14, "gdp": "$5,05 трлн", "pop": "285,7 млн", "gdpPc": "$5 060 (ППС 3,5×)", "blocks": {"overview": {"role": "deficit", "metrics": ["4-я экономика БРИКС+ ($5,05 трлн)", "65 млн МСП (>60% женские)", "Индекс ППС: 3,5×"], "surplus": "Колоссальная предпринимательская энергия женщин и растущий 286-миллионный рынок Юго-Восточной Азии.", "deficit": "Нехватка системного управления, прикладного ИИ для микробизнеса и международных сертификатов.", "complement": "Ворота в АСЕАН для Китая, Индии и России в обмен на цифровое обучение и экспорт халяль-брендов.", "partners": [{"to": "cn", "dir": "in", "label": "AI-коммерция"}, {"to": "ru", "dir": "in", "label": "Методики"}], "solution": "Мобильные модули прикладного ИИ и лицензирование EdTech-решений по доступной ППС-модели роялти."}, "family": {"role": "surplus", "metrics": ["СКР: ~2,15 (устойчивый)", "Культура Gotong Royong", "Семейный МСП — основа экономики"], "surplus": "Молодое население и сильная общинно-семейная взаимопомощь, позволяющая растить детей внутри семейного бизнеса.", "deficit": "Неравномерный доступ женщин за пределами Явы к современной медицине, превентивной заботе и гибким цифровым профессиям.", "complement": "Делится опытом массового семейного бизнеса с РФ/КНР, получает цифровые сервисы здоровья и образования детей.", "partners": [{"to": "ru", "dir": "out", "label": "Семейный МСП"}, {"to": "in", "dir": "both", "label": "Традиции"}], "solution": "Партнёрские карточки семейного баланса и бизнес-обучение из дома без отрыва от детей."}, "ai": {"role": "deficit", "metrics": ["65 млн МСП без глубокого ИИ", "Бум мобильного интернета", "Стратегия: Golden Indonesia 2045"], "surplus": "Быстрое принятие соцсетей, мобильной торговли и готовность молодёжи учиться прямо со смартфона.", "deficit": "Острый дефицит системных ИИ-архитекторов и прикладных управленческих программ на локальном языке.", "complement": "Получает технологии от КНР, РФ и Индии, давая гигантскую пользовательскую базу для тестирования продуктов.", "partners": [{"to": "cn", "dir": "in", "label": "E-com ИИ"}, {"to": "ru", "dir": "in", "label": "Управленч. ИИ"}], "solution": "Короткие мобильные практикумы «ИИ для продаж и управления малым бизнесом» с автопереводом."}, "edu": {"role": "deficit", "metrics": ["Население 285,7 млн (молодое)", "Разброс 17 000 островов", "Нужен онлайн-формат ДПО"], "surplus": "Высокая мотивация молодёжи и женщин к повышению квалификации ради дохода и статуса.", "deficit": "Географическая раздробленность архипелага и нехватка сильных международных дипломов по разумной цене (ППС 3,5×).", "complement": "Идеальный потребитель онлайн-модулей ДПО консорциума РФ — Индия.", "partners": [{"to": "in", "dir": "in", "label": "EdTech"}, {"to": "ru", "dir": "in", "label": "STEM/ДПО"}], "solution": "Подключение индонезийских университетов и женских ассоциаций в общую сеть QR-сертификации БРИКС+."}, "trade": {"role": "hub", "metrics": ["Рынок халяль-экономики: топ-1", "Женский МСП: >60% бизнеса", "Роль: мост к АСЕАН"], "surplus": "Крупнейший рынок ЮВА, мощный креативный и халяль-сектор (мода, косметика, продукты, ремёсла).", "deficit": "Запертость женских брендов на внутреннем рынке, нехватка сертификации и партнёров в Евразии и Заливе.", "complement": "Экспортирует халяль-бренды в ОАЭ, РФ и Египет; закупает EdTech и технологии у КНР и РФ.", "partners": [{"to": "ae", "dir": "out", "label": "Халяль-рынок"}, {"to": "ru", "dir": "both", "label": "Обмен брендов"}], "solution": "Вывод локальных лидеров в смешанные десятки 9 + 1 ИИ = 10 с доступом к Евразии и Заливу."}, "cq": {"role": "hub", "metrics": ["Код: Gotong Royong", "Этика мягкого согласия", "Неприятие агрессии в торгах"], "surplus": "Удивительная дипломатическая мягкость, уважение к старшим и культура общинного консенсуса.", "deficit": "Склонность избегать прямого «нет», что часто вводит в заблуждение жёстких переговорщиков.", "complement": "Отлично стыкуется с медиативной культурой БРИКС+ и неформальными тёплыми форматами общения.", "partners": [{"to": "ru", "dir": "both", "label": "CQ-адаптация"}], "solution": "Мягкий вход через рекомендации доверенных партнёров и уважительный протокол внутри десяток."}}}, {"id": "br", "code": "БРА", "flag": "🇧🇷", "name": "Бразилия", "badge": "Мост в Латинскую Америку", "color": "#059669", "x": 220, "y": 256, "r": 14, "gdp": "$4,99 трлн", "pop": "212,8 млн", "gdpPc": "$10 713", "blocks": {"overview": {"role": "hub", "metrics": ["ВВП ППС: $4,99 трлн", "Советы директоров: ~16%", "Неоплачиваемый уход: 11% ВВП"], "surplus": "Выход на весь рынок ЛАТАМ, био- и агроиндустрии, сильное право медиации (Lei 13.140) и женские бизнес-сети.", "deficit": "Географическая оторванность от Евразии, 4–5 ч/день нагрузки по уходу и дефицит ИИ-автоматизации в малых командах.", "complement": "Дополняет Азию и РФ био-/креативными индустриями и культурой тепла (Calor Humano).", "partners": [{"to": "ru", "dir": "both", "label": "Медиация + ИИ"}, {"to": "za", "dir": "both", "label": "Южный мост"}, {"to": "cn", "dir": "in", "label": "Инвестиции"}], "solution": "Латиноамериканская ветка гибридных десяток с правовым и медиативным узлом в Рио-де-Жанейро."}, "family": {"role": "deficit", "metrics": ["СКР: ~1,61 (снижение)", "Уход: 4–5 ч/день (~11% ВВП!)", "48% домохозяйств ведёт женщина"], "surplus": "Тёплая культура взаимопомощи, яркие женские движения поддержки предпринимательниц (Grupo Mulheres do Brasil).", "deficit": "Почти половина семей опирается на одну женщину; 4–5 ч/день быта и ухода (IBGE) резко ограничивают рост доходов.", "complement": "Острый запрос на ИИ-разгрузку рутины и гибкие дистанционные модели заработка (РФ, КНР).", "partners": [{"to": "ru", "dir": "in", "label": "ИИ-баланс"}, {"to": "in", "dir": "in", "label": "Опыт семьи"}], "solution": "Модель «2 человека + ИИ = мини-бизнес» и цифровые сервисы семейной разгрузки."}, "ai": {"role": "deficit", "metrics": ["STEM-выпускницы: 30–35%", "Бум микроуслуг (Sebrae)", "Почти весь ИИ — только тексты"], "surplus": "Креативность, развитый рынок финтеха (Pix) и сильные цифровые привычки в городах.", "deficit": "Низкое проникновение управленческого ИИ в миллионы малых женских сервисных компаний.", "complement": "Перенос прикладных ИИ-методик и автоматизации из РФ и Китая на португалоязычный рынок ЛАТАМ.", "partners": [{"to": "ru", "dir": "in", "label": "ИИ-архитектура"}, {"to": "cn", "dir": "in", "label": "Автоматизация"}], "solution": "Локализация коротких ИИ-модулей по модели роялти с переводом на португальский."}, "edu": {"role": "hub", "metrics": ["Закон: Lei 9.394 (extensão)", "STEM: 30–35% женщин", "Мощный запрос на БРИКС-обмены"], "surplus": "Удобный правовой механизм быстрых университетских программ (cursos de extensão) и сильные бизнес-сообщества.", "deficit": "Мало прямых образовательных мостов с Россией, Индией и Ираном (доминирование США/ЕС в головах).", "complement": "Выступает ключом входа для совместных академических модулей в Латинскую Америку.", "partners": [{"to": "ru", "dir": "both", "label": "ДПО-обмены"}, {"to": "za", "dir": "both", "label": "Юг — Юг"}], "solution": "Подключение бразильских вузов в общий реестр микроквалификаций БРИКС+ (60–90 дней запуска)."}, "trade": {"role": "hub", "metrics": ["Программы: Sebrae Delas", "Советы директоров: 16%", "Платежи: мгновенный Pix"], "surplus": "Уникальные эко-, агро-, био- и креативные бренды (красота, мода, питание) с высоким потенциалом экспорта.", "deficit": "Нехватка прямых проверенных покупателей и партнёров в Евразии и на Ближнем Востоке.", "complement": "Открывает континент ЛАТАМ для партнёров БРИКС+ в обмен на сбыт своих брендов в РФ, КНР и ОАЭ.", "partners": [{"to": "cn", "dir": "out", "label": "Агро/Био"}, {"to": "ru", "dir": "both", "label": "Бренды/Услуги"}], "solution": "Экспортно-партнёрские десятки с правовой поддержкой сделок (эксперт из Рио Джулия Алексим)."}, "cq": {"role": "surplus", "metrics": ["Код: Calor Humano / Relacionamento", "Закон: Lei 13.140/2015", "Сердечный контакт до цифр"], "surplus": "Эталонная культура эмпатичного лидерства, развитый институт коммерческой медиации и радостного соавторства.", "deficit": "Излишне эмоциональное затягивание решений при работе с жёсткими техническими командами.", "complement": "Обогащает сеть тёплым человеческим стандартом, а в ответ получает системную дисциплину трекинга.", "partners": [{"to": "ru", "dir": "both", "label": "Тепло + Система"}], "solution": "Синтез бразильского доверия в отношениях и чёткого протокола встреч гибридных десяток."}}}, {"id": "eg", "code": "ЕГИ", "flag": "🇪🇬", "name": "Египет", "badge": "Арабский Север Африки", "color": "#EA580C", "x": 442, "y": 174, "r": 12, "gdp": "$2,39 трлн", "pop": "118,4 млн", "gdpPc": "$3 086 (ППС 6,5×)", "blocks": {"overview": {"role": "deficit", "metrics": ["Индекс ППС/номинал: 6,5× (макс.!)", "Население: 118,4 млн (молодое)", "Выход на 400+ млн арабоязычных"], "surplus": "Огромная арабоязычная аудитория, логистика Суэца и высокий уровень университетского образования молодёжи.", "deficit": "Острый дефицит валютно-доступных международных программ и формальных рабочих мест для женщин.", "complement": "Получает доступные онлайн-программы ИИ и ДПО от РФ/Индии; даёт ворота в арабский мир.", "partners": [{"to": "ru", "dir": "in", "label": "Доступн. ДПО"}, {"to": "in", "dir": "in", "label": "IT-навыки"}], "solution": "Микроподписки и короткие онлайн-треки под поправку ППС 6,5× с международным сертификатом БРИКС+."}, "family": {"role": "deficit", "metrics": ["СКР: ~2,8 (высокий)", "Быт+уход: ~305 мин/день (в 7× > мужчин)", "Запрос на работу из дома"], "surplus": "Высочайшая ценность семьи, уважение к материнству и сильная поддержка внутри расширенной родни.", "deficit": "Огромный разрыв бытовой нагрузки (в 6–7 раз выше мужчин по замерам ILO/CAPMAS) мешает очной занятости мам.", "complement": "Прямой запрос на дистанционные цифровые профессии с ИИ-помощником и безопасную женскую среду.", "partners": [{"to": "ru", "dir": "in", "label": "ИИ из дома"}, {"to": "ae", "dir": "in", "label": "Модель Залива"}], "solution": "Онлайн-десятки, позволяющие женщинам Египта зарабатывать на экспорте цифровых услуг рядом с семьёй."}, "ai": {"role": "deficit", "metrics": ["Вуз-выпускницы без IT-дохода", "Целевой вектор: IT-аутсорсинг", "Валютный барьер западных курсов"], "surplus": "Двуязычная (арабский + английский) талантливая молодёжь в Каире и Александрии.", "deficit": "Нехватка доступных прикладных курсов ИИ для экспорта удалённых услуг и роста доходов.", "complement": "Идеальная аудитория для переподготовки по стандарту ИИ-грамотности РФ и Индии.", "partners": [{"to": "in", "dir": "in", "label": "IT-курсы"}, {"to": "ru", "dir": "in", "label": "ИИ-навыки"}], "solution": "Бюджетные прикладные онлайн-интенсивы с возможностью работать с арабскими рынками Залива."}, "edu": {"role": "deficit", "metrics": ["ППС 6,5×: западный MBA закрыт", "Приоритет: Egypt Vision 2030", "Мост на 400+ млн арабоязычных"], "surplus": "Давняя историческая симпатия к российским инженерным и медицинским школам.", "deficit": "Высокая цена зарубежных сертификаций при валютных ограничениях страны.", "complement": "Совместные доступные модули ДПО РФ + Индия с взаимным признанием.", "partners": [{"to": "ru", "dir": "in", "label": "ДПО/Наука"}, {"to": "et", "dir": "out", "label": "Афро-мост"}], "solution": "Демократичная тарифная сетка QR-сертификатов консорциума для африканских стран."}, "trade": {"role": "hub", "metrics": ["Узел: Суэц / Север Африки", "Спрос на экспорт услуг", "Культура: арабский мир"], "surplus": "Стратегическое положение между Африкой, Азией и Ближним Востоком; сильный туризм, текстиль, агро.", "deficit": "Нехватка валютной выручки и прямых выходов женского бизнеса на крупные рынки БРИКС+.", "complement": "Торговый и сервисный мост между Россией/Индией и странами Северной Африки.", "partners": [{"to": "ae", "dir": "both", "label": "Араб. хаб"}, {"to": "ru", "dir": "both", "label": "Услуги/Туризм"}], "solution": "Экспорт цифровых, переводческих и туристических услуг через доверенные международные десятки."}, "cq": {"role": "hub", "metrics": ["Традиция согласия: Sulh", "Статус + личная рекомендация", "Уважение к семье и вере"], "surplus": "Глубокое уважение к старшим, академическим титулам и семейным традициям.", "deficit": "Недоверие к анонимным онлайн-площадкам без авторитетного поручителя.", "complement": "Вход через официальный зонтик университетов, посольств и «Русских домов».", "partners": [{"to": "ae", "dir": "both", "label": "Majlis/Sulh"}], "solution": "Строгий уважительный этикет и вход через проверенные государственные и вузовские каналы."}}}, {"id": "ir", "code": "ИРН", "flag": "🇮🇷", "name": "Иран", "badge": "Научно-инженерный мост «Север — Юг»", "color": "#0284C7", "x": 508, "y": 156, "r": 12, "gdp": "$1,82 трлн", "pop": "92,4 млн", "gdpPc": "$3 924 (ППС 5,0×)", "blocks": {"overview": {"role": "hub", "metrics": ["Выпускницы вузов: >55%!", "Коридор «Север — Юг» (РФ–ИНД)", "Индекс ППС/номинал: 5,0×"], "surplus": "Выдающийся научный, инженерный, медицинский и STEM-потенциал женщин (>55% всех выпускниц вузов).", "deficit": "Внешняя санкционная изоляция от западных научных журналов, платежей и международных акселераторов.", "complement": "Связывает Россию и Индию по коридору «Север — Юг»; остро нуждается в совместной науке и рынках.", "partners": [{"to": "ru", "dir": "both", "label": "STEM-наука"}, {"to": "in", "dir": "both", "label": "Коридор Юг"}], "solution": "Живое участие в ядре Команды №1 (д-р Сепиде Юсефванд), общие публикации и программы без санкционных барьеров."}, "family": {"role": "deficit", "metrics": ["СКР: ~1,68 (снижение)", "Высшее образование >55%", "Формальная занятость низкая"], "surplus": "Глубокое уважение к семье, образованности матери и культурному воспитанию детей.", "deficit": "Острый разрыв между высочайшей образованностью женщин и барьерами их трудового включения в экономику.", "complement": "Гибридная работа в международных академических и онлайн-проектах снимает конфликт семьи и самореализации.", "partners": [{"to": "ru", "dir": "in", "label": "Гибрид 9+1"}, {"to": "in", "dir": "in", "label": "Карьера онлайн"}], "solution": "Вовлечение иранских учёных и преподавательниц в дистанционные научные и экспертные десятки."}, "ai": {"role": "surplus", "metrics": ["Сильная школа математики/ИИ", "Импортозамещение софта", "Высокая доля женщин в IT/нано"], "surplus": "Самодостаточные сильные математики, инженеры и исследователи ИИ, нано- и биотехнологий.", "deficit": "Ограниченный доступ к мировым облакам, публикации и коммерциализации за пределами страны.", "complement": "Естественная синергия с российскими научными центрами (Бауманка, РАН) и рынком Индии.", "partners": [{"to": "ru", "dir": "both", "label": "Совместн. R&D"}, {"to": "in", "dir": "both", "label": "IT-обмен"}], "solution": "Совместные научные статьи, исследовательские лаборатории и ИИ-практикумы БРИКС+."}, "edu": {"role": "surplus", "metrics": ["Доля женщин в вузах: >55%", "Острая жажда публикаций", "Сильные тех. университеты"], "surplus": "Один из самых высоких в мире процентов женщин с инженерными, научными и медицинскими степенями.", "deficit": "Блокировка доступа к западным академическим сетям, стажировкам и международным дипломам.", "complement": "РФ и Индия дают полноценную международную научную трибуну и взаимно признаваемые сертификаты.", "partners": [{"to": "ru", "dir": "in", "label": "Публикации"}, {"to": "in", "dir": "in", "label": "Обмены"}], "solution": "Включение иранских университетов в консорциум ДПО БРИКС+ и совместное полевое исследование."}, "trade": {"role": "deficit", "metrics": ["Санкционные барьеры ВЭД", "Индекс ППС: 5,0×", "Роль: транзит к Индийскому океану"], "surplus": "Сильное производство в фарме, медицине, ремёслах, инженерном сервисе и агропродуктах.", "deficit": "Отрезанность от SWIFT и мировых маркетплейсов; потребность в дружественных расчётных шлюзах.", "complement": "Коридор РФ — Иран — Индия и IP-юрисдикции ЕАЭС открывают безопасный выход на рынки.", "partners": [{"to": "plus", "dir": "in", "label": "Расчёт. шлюз"}, {"to": "ru", "dir": "both", "label": "Север–Юг"}], "solution": "Нефинансовые академические и сервисные партнёрства + лицензирование через дружественные контуры."}, "cq": {"role": "surplus", "metrics": ["Код: Taarof (высокий этикет)", "Уважение к чести и науке", "Цивилизация 3 000+ лет"], "surplus": "Высочайшая культура дипломатии, вежливости и личного достоинства; колоссальная эрудиция.", "deficit": "Тонкий код Taarof требует чуткости — грубая поспешность отталкивает сильных иранских экспертов.", "complement": "Прекрасно совпадает с уважительной академической культурой России и Индии.", "partners": [{"to": "ru", "dir": "both", "label": "Уважит. диалог"}], "solution": "Профессиональная культура общения с соблюдением этикета и статусов внутри Команды №1 и новых десяток."}}}, {"id": "za", "code": "ЮАР", "flag": "🇿🇦", "name": "ЮАР", "badge": "Деловые ворота Юга Африки", "color": "#65A30D", "x": 442, "y": 296, "r": 11.5, "gdp": "$1,03 трлн", "pop": "64,7 млн", "gdpPc": "$6 598", "blocks": {"overview": {"role": "hub", "metrics": ["ВВП ППС: $1,03 трлн", "Безработица: 30%+", "Корп. стандарт: King IV / WECONA"], "surplus": "Развитое корпоративное право, сильные университеты, квоты WECONA и вход на весь Юг Африки.", "deficit": "Высочайшая безработица и острый дефицит быстрых прикладных ИИ-инструментов для малого бизнеса.", "complement": "Связывает Латинскую Америку, РФ и Индию с рынком Африки на принципах равного партнёрства (Ubuntu).", "partners": [{"to": "br", "dir": "both", "label": "Юг — Юг"}, {"to": "in", "dir": "in", "label": "IT/Навыки"}, {"to": "ru", "dir": "in", "label": "ИИ-практики"}], "solution": "Предпринимательские десятки 9 + 1 ИИ = 10 и обмен практиками социального предпринимательства."}, "family": {"role": "deficit", "metrics": ["СКР: ~2,2", "42%+ семей возглавляют женщины", "Традиция взаимопомощи: Stokvels"], "surplus": "Сильные женские общинные круги взаимопомощи (Stokvels) и традиция поддержки детей сообществом.", "deficit": "Высокая доля матерей-одиночек и безработица среди молодёжи усиливают финансовое давление на женщину.", "complement": "Ищет прикладные инструменты самозанятости и образовательные маршруты для детей (в т.ч. с РФ).", "partners": [{"to": "br", "dir": "both", "label": "Опыт одиноких мам"}, {"to": "ru", "dir": "in", "label": "Образование"}], "solution": "Встраивание кругов Stokvels в формат международных десяток с выходом на новые источники дохода."}, "ai": {"role": "deficit", "metrics": ["Сильные топ-вузы (Кейптаун)", "Слабая ИИ-грамотность в МСП", "Высокая цена западного софта"], "surplus": "Передовой финансовый и юридический сектор среди стран Африки.", "deficit": "Нехватка доступных коробочных решений и тренингов ИИ для женских компаний и НКО.", "complement": "Получает прикладные ИИ-инструменты от РФ и Индии под нужды локальных сообществ.", "partners": [{"to": "ru", "dir": "in", "label": "ИИ-методики"}, {"to": "cn", "dir": "in", "label": "Инфра"}], "solution": "Короткие прикладные онлайн-лаборатории ИИ для женщин-лидеров и соцпредпринимателей."}, "edu": {"role": "hub", "metrics": ["Система квалификаций: SAQA/NQF", "Англоязычная наука", "Партнёры: детские центры РФ–ЮАР"], "surplus": "Прозрачная национальная рамка квалификаций (NQF), сильные университеты и англоязычная среда.", "deficit": "Потребность в совместных детских, молодёжных и лидерских программах с БРИКС+.", "complement": "Хорошо стыкуется с образовательным контуром РФ (детские проекты БРИКС) и Индии.", "partners": [{"to": "ru", "dir": "both", "label": "Детск./вуз. мост"}, {"to": "et", "dir": "out", "label": "Афро-опыт"}], "solution": "Подключение академических и детских центров ЮАР к единому стандарту ДПО и обмена практиками."}, "trade": {"role": "hub", "metrics": ["Квоты: WECONA (цепочки поставок)", "Доля в советах: высокая в Африке", "Индекс ППС: 2,4×"], "surplus": "Госпрограмма включения женских компаний в закупки крупных корпораций (WECONA) и мощный банковский сектор.", "deficit": "Нехватка каналов экспорта локальных эко-, агро- и ремесленных брендов в Азию и Евразию.", "complement": "Служит деловым и правовым плацдармом для входа партнёров БРИКС+ в Африку.", "partners": [{"to": "cn", "dir": "in", "label": "Инвест/Торговля"}, {"to": "br", "dir": "both", "label": "Эко-бренды"}], "solution": "Кросс-страновые бизнес-десятки для выхода женских компаний в международные цепочки поставок."}, "cq": {"role": "surplus", "metrics": ["Код: Ubuntu", "«Я есть, потому что мы есть»", "Восстановительные круги"], "surplus": "Красивейшая философия коллективного достоинства Ubuntu и равноправного диалога.", "deficit": "Болезненная историческая реакция на любой патернализм или позицию «старшего партнёра».", "complement": "Идеально ложится на философию равного соавторства BRICS WOMEN FUTURE.", "partners": [{"to": "ru", "dir": "both", "label": "Равный диалог"}], "solution": "Закрепить принцип Ubuntu (равенство голосов всех стран) в хартии гибридных десяток."}}}, {"id": "ae", "code": "ОАЭ", "flag": "🇦🇪", "name": "ОАЭ", "badge": "Финансово-технологический хаб Залива", "color": "#B45309", "x": 500, "y": 192, "r": 11, "gdp": "$872 млрд", "pop": "11,5 млн", "gdpPc": "$50 274 (№1 в БРИКС+)", "blocks": {"overview": {"role": "surplus", "metrics": ["Душевой ВВП: $50 274 (№1!)", "Выпускницы вузов: ~70%!", "Цель: AI Strategy 2031"], "surplus": "Огромный инвесткапитал, family offices, финхаб без визовых и платёжных трений и мировые амбиции в ИИ.", "deficit": "Острый дефицит собственных глубоких научных школ, R&D-кадров и зрелых технологических методик.", "complement": "Привлекает мозги и школы из РФ, Индии и Ирана; даёт капитал, площадки и глобальный перекрёсток.", "partners": [{"to": "ru", "dir": "in", "label": "Наука/ИИ"}, {"to": "in", "dir": "in", "label": "IT-кадры"}, {"to": "eg", "dir": "both", "label": "Араб. хаб"}], "solution": "Зимние инвестиционные и executive-сессии, партнёрство с женскими советами ОАЭ и венчурный мост."}, "family": {"role": "surplus", "metrics": ["Безопасность и сервис: топ мира", "Долголетие / медтех-капитал", "Господдержка нац. семей"], "surplus": "Выдающийся уровень безопасности, инфраструктуры для семей с детьми, капитала в медицине и здоровом долголетии.", "deficit": "Вызов сохранения традиционных ценностей и культурной идентичности детей в сверхглобальной цифровой среде.", "complement": "Готовы инвестировать в премиальные образовательные и Care Economy решения (связка с РФ).", "partners": [{"to": "ru", "dir": "both", "label": "Care Economy"}, {"to": "eg", "dir": "out", "label": "Опыт Залива"}], "solution": "Сотрудничество по гуманитарным и семейноцентричным сервисам заботы и долголетия."}, "ai": {"role": "deficit", "metrics": ["UAE AI Strategy 2031", "Деньги есть, R&D-кадров мало", "Профиль: AI-хаб мира"], "surplus": "Гигантские вложения в инфраструктуру, дата-центры и создание профильного министерства ИИ.", "deficit": "Своих фундаментальных научных школ и зрелых прикладных ИИ-методик катастрофически не хватает.", "complement": "Идеальный покупатель экспертизы, школ и проектов из РФ, Индии и Китая.", "partners": [{"to": "ru", "dir": "in", "label": "Архитекторы ИИ"}, {"to": "in", "dir": "in", "label": "STEM-команды"}], "solution": "Executive-программы по управленческому ИИ для арабских женщин-руководителей и фондов."}, "edu": {"role": "deficit", "metrics": ["~70% выпускников вузов — женщины", "Спрос на executive-уровень", "Хаб кампусов со всего мира"], "surplus": "Стремление стать мировой витриной передового образования и самые амбициозные выпускницы региона.", "deficit": "Зависимость от импортных западных программ и поиск сильных незападных альтернатив.", "complement": "Готовый заказчик совместных программ с ведущими университетами РФ и Индии.", "partners": [{"to": "ru", "dir": "in", "label": "Executive ДПО"}], "solution": "Выездные международные модули консорциума в Дубае и Абу-Даби."}, "trade": {"role": "surplus", "metrics": ["Капитал: family offices и фонды", "Женские квоты в советах", "ППС/номинал: 1,6×"], "surplus": "Ключевой финансовый и инвестиционный перекрёсток между РФ, Азией, Африкой и миром.", "deficit": "Острый голод на по-настоящему качественные, проверенные женские и семейноцентричные стартапы ранней стадии.", "complement": "Финансирует лучшие проекты, прошедшие доверительный фильтр наших десяток 9 + 1 ИИ = 10.", "partners": [{"to": "ru", "dir": "both", "label": "Инвестмост"}, {"to": "id", "dir": "in", "label": "Халяль-рынки"}], "solution": "Отбор проверенных стартапов на международный Venture Demo Day (август 2027) и выход в фонды ОАЭ."}, "cq": {"role": "surplus", "metrics": ["Код: Majlis + Wasta", "Личное поручительство обязательно", "Примирение: Sulh"], "surplus": "Исключительно высокий уровень гостеприимства, скорости решений и уважения к статусу после установления доверия.", "deficit": "Закрытость для захода «с улицы» без поручительства авторитетного лица или института.", "complement": "Открывается через зонтик Совета ЕЖФ СФ, ТПП и личные мосты участниц (контур Саломеи Гагуа).", "partners": [{"to": "eg", "dir": "both", "label": "Араб. этикет"}, {"to": "ru", "dir": "both", "label": "Поручительство"}], "solution": "Вход только по рекомендациям уровня Совета ЕЖФ и деловых советов женщин ОАЭ."}}}, {"id": "et", "code": "ЭФИ", "flag": "🇪🇹", "name": "Эфиопия", "badge": "Дипломатическая столица Афросоюза", "color": "#BE123C", "x": 468, "y": 234, "r": 10.5, "gdp": "$491 млрд", "pop": "135,5 млн", "gdpPc": "$933 (ППС 3,9×)", "blocks": {"overview": {"role": "deficit", "metrics": ["Население: 135,5 млн (оч. молодое)", "Душевой ВВП: $933 (ППС 3,9×)", "Штаб Афросоюза (55 стран)"], "surplus": "Дипломатическая столица всей Африки (Аддис-Абеба) и колоссальный демографический ресурс будущего.", "deficit": "Нехватка базовой цифровой, управленческой, медицинской и педагогической инфраструктуры для женщин.", "complement": "Получает готовые образовательные и гуманитарные модули от РФ и Индии; открывает выход на 55 стран Афросоюза.", "partners": [{"to": "in", "dir": "in", "label": "EdTech/Медицина"}, {"to": "ru", "dir": "in", "label": "Образование"}], "solution": "Гуманитарно-образовательные онлайн-треки и включение дипломатов/лидеров в международные десятки."}, "family": {"role": "surplus", "metrics": ["СКР: ~4,0 (демограф. лидер!)", "Традиция взаимопомощи: Equb", "Уважение к семье и материнству"], "surplus": "Самая высокая рождаемость и жизненная энергия среди стран БРИКС+; крепчайшая общинно-семейная солидарность.", "deficit": "Острый дефицит системных программ охраны материнства, детской медицины и времени на образование мам.", "complement": "Нуждается в доступных семейноцентричных медстандартах и образовательных программах «под ключ».", "partners": [{"to": "ru", "dir": "in", "label": "Медстандарты"}, {"to": "eg", "dir": "in", "label": "Афро-обмен"}], "solution": "Включение семейно-образовательных памяток и гуманитарных обменов в партнёрский контур БРИКС+."}, "ai": {"role": "deficit", "metrics": ["Стратегия: Digital Ethiopia", "Низкая база ИИ в регионах", "Молодёжь — 60%+ страны"], "surplus": "Быстрый рост мобильной связи и огромный запрос молодёжи на цифровые профессии как социальный лифт.", "deficit": "Дефицит преподавателей ИИ, методик и доступной инфраструктуры обучения.", "complement": "Нужны готовые, сверхпростые мобильные курсы от РФ и Индии.", "partners": [{"to": "in", "dir": "in", "label": "Базовый ИТ"}], "solution": "Партнёрские просветительские модули с ИИ-автопереводом и стипендиальными местами."}, "edu": {"role": "deficit", "metrics": ["Огромный запрос на стипендии", "Нехватка педагогов/инженеров", "Ось: Аддис-Абеба — 55 стран"], "surplus": "Высший политический приоритет образования в повестке Agenda 2063 Африканского союза.", "deficit": "Нехватка мест в сильных вузах и международных программ подготовки кадров.", "complement": "Получает онлайн-модули ДПО и стипендии от консорциума РФ и Индии.", "partners": [{"to": "in", "dir": "in", "label": "Онлайн-ДПО"}, {"to": "ru", "dir": "in", "label": "Инженерные вузы"}], "solution": "Квоты для эфиопских женщин-педагогов и госслужащих в программах платформы."}, "trade": {"role": "deficit", "metrics": ["ППС 3,9× (бюджетные форматы)", "Фокус: агротех, лёгпром, текстиль", "Выход на рынок 55 стран"], "surplus": "Природные ресурсы, кофе/агро, быстрорастущая молодая рабочая сила и статус столицы Афросоюза.", "deficit": "Низкая капитализация женского бизнеса и зависимость от импорта технологий.", "complement": "Дипломатический вход для проектов БРИКС+ на весь континент в обмен на передачу компетенций.", "partners": [{"to": "ru", "dir": "in", "label": "Технологии"}, {"to": "za", "dir": "both", "label": "Континент"}], "solution": "Грантовые и спонсорские (CSR) пилоты без коммерческой нагрузки на участниц."}, "cq": {"role": "surplus", "metrics": ["Никогда не была колонией", "Глубокая гордость и суверенитет", "Общинные кассы: Equb"], "surplus": "Сильное чувство национального достоинства, историческая близость культур и традиционных ценностей с РФ.", "deficit": "Категорическое отторжение снисходительных «благотворительных» форматов с позиции силы.", "complement": "Прекрасно откликается на равное дипломатическое уважение и диалог культур.", "partners": [{"to": "ru", "dir": "both", "label": "Равный диалог"}], "solution": "Вовлечение эфиопских лидеров на правах равноправных соавторов континентальной повестки."}}}, {"id": "plus", "code": "ЕАЭС+", "flag": "🌐", "name": "Партнёры БРИКС+", "badge": "ЕАЭС · ЦА · Малайзия · Вьетнам", "color": "#0369A1", "x": 564, "y": 120, "r": 11.5, "gdp": "Транзит", "pop": "300+ млн", "gdpPc": "Хабы Евразии", "blocks": {"overview": {"role": "surplus", "metrics": ["Рынок пояса: 300+ млн чел.", "Женский МСП: до 70–75% занятости", "IP- и расчётные шлюзы ЕАЭС"], "surplus": "Гибкие платёжные, торговые и IP-юрисдикции, отсутствие языкового барьера и быстрая логистика между РФ, КНР и Индией.", "deficit": "Узкие внутренние рынки — малому бизнесу нужен выход в большие коридоры БРИКС+ и современные ИИ-компетенции.", "complement": "Работает бесшовным связующим шлюзом роялти и ВЭД между всеми крупными полюсами БРИКС+.", "partners": [{"to": "ru", "dir": "both", "label": "Шлюз роялти"}, {"to": "cn", "dir": "both", "label": "Транзит"}, {"to": "ir", "dir": "out", "label": "Расчёты"}], "solution": "Узел ВЭД (Екатерина Тарануха), международный контур роялти в ЕАЭС и смешанные евразийские десятки."}, "family": {"role": "surplus", "metrics": ["СКР: ~2,4–3,1 (ЦА/КР/УЗ)", "Крепкая многопоколенная семья", "70%+ занятости — семейный МСП"], "surplus": "Сохранившаяся культура большой семьи, поддержки старших и семейного предпринимательства.", "deficit": "Перегрузка бытом и нехватка цифровых инструментов для вывода семейных дел на масштаб.", "complement": "Делится устойчивой семейной культурой с РФ/КНР, получает ИИ-инструменты и внешние рынки.", "partners": [{"to": "ru", "dir": "out", "label": "Культура семьи"}], "solution": "Вовлечение семейных предпринимательниц ЕАЭС и ЦА в гибридные десятки 9 + 1 ИИ = 10."}, "ai": {"role": "hub", "metrics": ["Общий русский + англ. язык", "Бум IT-хабов (Astana/ПВТ)", "Высокая восприимчивость к ИИ"], "surplus": "Динамичные IT-парки, лёгкое тестирование продуктов и двуязычные специалисты.", "deficit": "Нехватка глубоких фундаментальных научных школ и крупных собственных рынков для окупаемости ИИ.", "complement": "Идеальный полигон адаптации и перепродажи ИИ-решений между РФ, КНР и Индией.", "partners": [{"to": "ru", "dir": "both", "label": "Адаптация ИИ"}, {"to": "cn", "dir": "in", "label": "Технологии"}], "solution": "Пилотные корпоративные и образовательные запуски на базе русскоязычного ЕАЭС."}, "edu": {"role": "hub", "metrics": ["Единое образоват. пространство", "Филиалы вузов РФ и КНР", "Спрос на международный сертификат"], "surplus": "Свободный русский язык, открытость к программам двойных дипломов и быстрая академическая стыковка.", "deficit": "Желание выйти за рамки региональных дипломов на уровень международного консорциума БРИКС+.", "complement": "Мост между российскими вузами и партнёрами из Китая, Индии, Малайзии и Вьетнама.", "partners": [{"to": "ru", "dir": "both", "label": "ДПО ЕАЭС"}, {"to": "cn", "dir": "both", "label": "Обмены"}], "solution": "Региональные узлы набора слушателей в единый реестр ДПО БРИКС+."}, "trade": {"role": "surplus", "metrics": ["Лёгкие IP-контуры и лицензии", "Роялти без санкц. трений", "Транзит: РФ ↔ КНР ↔ ИНД"], "surplus": "Удобнейшие правовые и финансовые шлюзы для сбора лицензионных платежей, роялти и ВЭД-сделок.", "deficit": "Зависимость от колебаний внешних гигантов и нехватка собственных глобальных брендов.", "complement": "Решает главную боль экспорта продуктов РФ, Ирана и партнёров через модель лицензий и роялти.", "partners": [{"to": "ru", "dir": "both", "label": "IP/Роялти"}, {"to": "ir", "dir": "out", "label": "ВЭД-шлюз"}, {"to": "cn", "dir": "both", "label": "Торговля"}], "solution": "Использование дружественного IP-хаба ЕАЭС для прозрачных лицензионных контрактов БРИКС+."}, "cq": {"role": "surplus", "metrics": ["Двухкультурный мост", "Понимание РФ и Востока", "Уважение к слову и семье"], "surplus": "Естественная кросс-культурная чуткость: одинаково свободно понимают русскую прямоту и восточный этикет.", "deficit": "Иногда не хватает собственного институционального веса без опоры на большой консорциум.", "complement": "Незаменимые фасилитаторы и переводчики деловой культуры в сделках РФ ↔ КНР ↔ Азия.", "partners": [{"to": "ru", "dir": "both", "label": "Перевод кодов"}, {"to": "cn", "dir": "both", "label": "Восточный код"}], "solution": "Ключевые участники евразийских гибридных десяток как медиаторы сделок."}}}]};
+    const ROLE_META = {"surplus": {"label": "Профицит (донор)", "badge": "🟢 Профицит", "color": "#059669", "short": "+"}, "deficit": {"label": "Дефицит (запрос)", "badge": "🔴 Дефицит", "color": "#DC2626", "short": "−"}, "hub": {"label": "Двусторонний мост", "badge": "🔵 Мост ⇄", "color": "#2563EB", "short": "⇄"}};
+
+    let activeBlock = "family";
+    let selectedId = "in";
+    let mapMode = "brand"; // brand | balance
+    let roleFilter = "all";
+
+    const byId = Object.fromEntries(DATA.countries.map(c => [c.id, c]));
+    const blockById = Object.fromEntries(DATA.blocks.map(b => [b.id, b]));
+
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const next = isDark ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      themeBtn.textContent = next === "dark" ? "☀️ Светлая тема" : "🌙 Тёмная тема";
+    });
+
+    document.getElementById("modeBrand").addEventListener("click", () => { mapMode = "brand"; renderAll(); });
+    document.getElementById("modeBalance").addEventListener("click", () => { mapMode = "balance"; renderAll(); });
+
+    document.querySelectorAll("[data-role]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        roleFilter = btn.getAttribute("data-role");
+        renderAll();
+      });
+    });
+
+    function svgEl(tag, attrs) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      return el;
+    }
+
+    function renderBlocks() {
+      const row = document.getElementById("blockRow");
+      row.innerHTML = "";
+      DATA.blocks.forEach(b => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "block-btn";
+        btn.style.setProperty("--bc", b.color);
+        btn.setAttribute("aria-pressed", String(activeBlock === b.id));
+        btn.textContent = b.label;
+        btn.addEventListener("click", () => {
+          activeBlock = b.id;
+          renderAll();
+        });
+        row.appendChild(btn);
+      });
+
+      const b = blockById[activeBlock];
+      const banner = document.getElementById("blockBanner");
+      banner.style.borderTop = `4px solid ${b.color}`;
+      banner.innerHTML = `
+        <div class="banner-head">
+          <div>
+            <h2 class="banner-title" style="color:${b.color};">${b.label} — ${b.headline}</h2>
+            <p class="banner-desc">${b.summary}</p>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          ${b.kpis.map(k => `
+            <div class="kpi" style="border-top:3px solid ${k.color};">
+              <div class="kpi-val" style="color:${k.color};">${k.value}</div>
+              <div class="kpi-lbl">${k.label}</div>
+              <div class="kpi-note">${k.note}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderMap() {
+      document.getElementById("modeBrand").setAttribute("aria-pressed", String(mapMode === "brand"));
+      document.getElementById("modeBalance").setAttribute("aria-pressed", String(mapMode === "balance"));
+
+      const arrowLayer = document.getElementById("arrowLayer");
+      const nodeLayer = document.getElementById("nodeLayer");
+      const legend = document.getElementById("mapLegend");
+      arrowLayer.innerHTML = "";
+      nodeLayer.innerHTML = "";
+      legend.innerHTML = "";
+
+      const sel = byId[selectedId];
+      const selData = sel.blocks[activeBlock];
+      const activePartners = new Set((selData.partners || []).map(p => p.to));
+
+      // Draw directional synergy arrows for selected country (and soft bg arcs)
+      (selData.partners || []).forEach(p => {
+        const target = byId[p.to];
+        if (!target) return;
+        const x1 = p.dir === "in" ? target.x : sel.x;
+        const y1 = p.dir === "in" ? target.y : sel.y;
+        const x2 = p.dir === "in" ? sel.x : target.x;
+        const y2 = p.dir === "in" ? sel.y : target.y;
+        const mx = (x1 + x2) / 2;
+        const my = (y1 + y2) / 2 - Math.min(48, Math.hypot(x2 - x1, y2 - y1) * 0.22);
+        const col = p.dir === "out" ? "#059669" : (p.dir === "in" ? "#DC2626" : "#2563EB");
+        const mk = p.dir === "out" ? "url(#arrOut)" : (p.dir === "in" ? "url(#arrIn)" : "url(#arrBoth)");
+
+        const path = svgEl("path", {
+          d: `M${x1},${y1} Q${mx},${my} ${x2},${y2}`,
+          fill: "none",
+          stroke: col,
+          "stroke-width": "2.6",
+          "stroke-dasharray": p.dir === "both" ? "0" : "6 4",
+          "marker-end": mk,
+          "marker-start": p.dir === "both" ? mk : "",
+          opacity: "0.9"
+        });
+        arrowLayer.appendChild(path);
+
+        const lx = 0.25 * x1 + 0.5 * mx + 0.25 * x2;
+        const ly = 0.25 * y1 + 0.5 * my + 0.25 * y2 - 6;
+        const pill = svgEl("text", {
+          x: lx, y: ly, "text-anchor": "middle",
+          fill: "var(--fg)", "font-size": "11", "font-weight": "700",
+          "paint-order": "stroke", stroke: "var(--content)", "stroke-width": "4px"
+        });
+        pill.textContent = p.label;
+        arrowLayer.appendChild(pill);
+      });
+
+      const offsets = {
+        cn: { dx: 0, dy: -29, anchor: "middle" },
+        in: { dx: 0, dy: 31, anchor: "middle" },
+        ru: { dx: 0, dy: -23, anchor: "middle" },
+        id: { dx: 0, dy: 27, anchor: "middle" },
+        br: { dx: 0, dy: 28, anchor: "middle" },
+        eg: { dx: -17, dy: 4, anchor: "end" },
+        ir: { dx: -16, dy: -8, anchor: "end" },
+        za: { dx: 0, dy: 25, anchor: "middle" },
+        ae: { dx: 16, dy: 5, anchor: "start" },
+        et: { dx: -15, dy: 5, anchor: "end" },
+        plus: { dx: 17, dy: -2, anchor: "start" }
+      };
+
+      DATA.countries.forEach(c => {
+        const d = c.blocks[activeBlock];
+        const rm = ROLE_META[d.role];
+        const isSel = c.id === selectedId;
+        const matchRole = roleFilter === "all" || d.role === roleFilter;
+        const isPartner = activePartners.has(c.id);
+        const fillColor = mapMode === "brand" ? c.color : rm.color;
+        const op = isSel || isPartner ? 1 : (matchRole ? 0.85 : 0.22);
+
+        const g = svgEl("g", {
+          class: "node-g", tabindex: "0", role: "button",
+          "aria-label": `${c.name} — ${rm.label}`,
+          "aria-pressed": String(isSel),
+          style: `opacity:${op}`
+        });
+
+        if (isSel) {
+          g.appendChild(svgEl("circle", {
+            class: "pulse-ring", cx: c.x, cy: c.y, r: c.r + 3,
+            fill: "none", stroke: fillColor, "stroke-width": "2.8"
+          }));
+        }
+        if (isPartner && !isSel) {
+          g.appendChild(svgEl("circle", {
+            cx: c.x, cy: c.y, r: c.r + 4,
+            fill: "none", stroke: fillColor, "stroke-width": "1.8", "stroke-dasharray": "3 3"
+          }));
+        }
+
+        g.appendChild(svgEl("circle", {
+          cx: c.x, cy: c.y, r: isSel ? c.r + 2 : c.r,
+          fill: fillColor, stroke: "var(--card)", "stroke-width": isSel ? "3" : "2"
+        }));
+
+        const inner = svgEl("text", {
+          x: c.x, y: c.y + 4.5, "text-anchor": "middle", fill: "#fff",
+          "font-size": "12", "font-weight": "800", "pointer-events": "none"
+        });
+        inner.textContent = mapMode === "balance" ? rm.short : (c.r >= 14 ? c.code.slice(0, 2) : c.flag);
+        g.appendChild(inner);
+
+        const off = offsets[c.id] || { dx: 0, dy: c.r + 14, anchor: "middle" };
+        const lbl = svgEl("text", {
+          x: c.x + off.dx, y: c.y + off.dy, "text-anchor": off.anchor,
+          fill: "var(--fg)", "font-size": "12", "font-weight": isSel || isPartner ? "800" : "500",
+          "pointer-events": "none"
+        });
+        lbl.textContent = c.name;
+        g.appendChild(lbl);
+
+        const select = () => { selectedId = c.id; renderAll(); };
+        g.addEventListener("click", select);
+        g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(); } });
+        nodeLayer.appendChild(g);
+
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "legend-chip";
+        chip.style.borderColor = isSel ? fillColor : "var(--border)";
+        chip.style.background = isSel ? `color-mix(in oklab, ${fillColor} 14%, var(--card))` : "var(--content)";
+        chip.innerHTML = `<span class="dot" style="background:${fillColor}"></span><span>${c.flag} ${c.name}</span>`;
+        chip.addEventListener("click", select);
+        legend.appendChild(chip);
+      });
+    }
+
+    function renderSpotlight() {
+      const c = byId[selectedId];
+      const b = blockById[activeBlock];
+      const d = c.blocks[activeBlock];
+      const rm = ROLE_META[d.role];
+
+      document.getElementById("spotlightCard").innerHTML = `
+        <div style="height:6px; background:${c.color};"></div>
+        <div class="spot-inner">
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span style="font-size:26px; line-height:1;">${c.flag}</span>
+                  <h3 style="margin:0; font-size:21px; font-weight:800;">${c.name}</h3>
+                </div>
+                <div style="font-size:12px; font-weight:600; color:${c.color}; margin-top:2px;">${c.badge}</div>
+              </div>
+              <span class="role-badge" style="color:${rm.color}; background:color-mix(in oklab, ${rm.color} 13%, var(--card)); border:1px solid color-mix(in oklab, ${rm.color} 40%, transparent);">${rm.badge}</span>
+            </div>
+
+            <div class="metric-chips">
+              <span class="metric-chip">${c.gdp}</span>
+              <span class="metric-chip">${c.pop}</span>
+              ${d.metrics.map(m => `<span class="metric-chip" style="border-color:color-mix(in oklab, ${b.color} 40%, transparent);">${m}</span>`).join("")}
+            </div>
+
+            <div class="info-box box-plus">
+              <strong class="lbl" style="color:#059669;">🟢 Профицит — что даёт другим странам (${b.short})</strong>
+              ${d.surplus}
+            </div>
+            <div class="info-box box-minus">
+              <strong class="lbl" style="color:#DC2626;">🔴 Дефицит — в чём острая потребность (${b.short})</strong>
+              ${d.deficit}
+            </div>
+            <div class="info-box box-link">
+              <strong class="lbl" style="color:#2563EB;">🔗 Кто дополняет и с кем идеальная сшивка</strong>
+              ${d.complement}
+            </div>
+          </div>
+
+          <div class="info-box" style="border:1px solid ${c.color}; background:color-mix(in oklab, ${c.color} 10%, var(--card));">
+            <strong class="lbl" style="color:${c.color};">🔑 Практический вход BRICS WOMEN FUTURE (9 + 1 ИИ = 10)</strong>
+            ${d.solution}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSynergies() {
+      const b = blockById[activeBlock];
+      document.getElementById("synHeading").textContent = `Цепочки взаимодополнения · ${b.label}`;
+      document.getElementById("synBadge").textContent = `${b.synergies.length} ключевые связки`;
+      document.getElementById("synGrid").innerHTML = b.synergies.map(s => `
+        <article class="syn-card" style="border-top:4px solid ${b.color};">
+          <div class="syn-route">
+            ${s.from.map(id => byId[id] ? `<span class="syn-pill">${byId[id].flag} ${byId[id].name}</span>` : "").join("")}
+            <span style="color:${b.color}; font-size:15px;">➔</span>
+            ${s.to.map(id => byId[id] ? `<span class="syn-pill">${byId[id].flag} ${byId[id].name}</span>` : `<span class="syn-pill">🌍 Весь БРИКС+</span>`).join("")}
+          </div>
+          <div style="font-size:14px; font-weight:800;">${s.title}</div>
+          <div style="font-size:13px; color:var(--muted);">${s.desc}</div>
+        </article>
+      `).join("");
+    }
+
+    function renderCardsAndMatrix() {
+      const b = blockById[activeBlock];
+      document.querySelectorAll("[data-role]").forEach(btn => {
+        btn.setAttribute("aria-pressed", String(btn.getAttribute("data-role") === roleFilter));
+      });
+      const filtered = DATA.countries.filter(c => roleFilter === "all" || c.blocks[activeBlock].role === roleFilter);
+      document.getElementById("cardsHeading").textContent = `Все страны в блоке «${b.short}» (показано: ${filtered.length} из 11)`;
+      document.getElementById("matrixHeading").textContent = `Сводная матрица · ${b.label}`;
+
+      const grid = document.getElementById("cardsGrid");
+      grid.innerHTML = "";
+      filtered.forEach(c => {
+        const d = c.blocks[activeBlock];
+        const rm = ROLE_META[d.role];
+        const isSel = c.id === selectedId;
+        const card = document.createElement("article");
+        card.className = "c-card";
+        card.tabIndex = 0;
+        card.style.borderColor = isSel ? c.color : "var(--border)";
+        card.innerHTML = `
+          <div style="height:5px; background:${mapMode === "brand" ? c.color : rm.color};"></div>
+          <div class="c-card-body">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <div style="font-size:16px; font-weight:800;">${c.flag} ${c.name}</div>
+                <div style="font-size:12px; font-weight:600; color:${c.color};">${c.badge}</div>
+              </div>
+              <span class="role-badge" style="color:${rm.color}; background:color-mix(in oklab, ${rm.color} 12%, var(--card));">${rm.badge}</span>
+            </div>
+            <div class="metric-chips">
+              ${d.metrics.map(m => `<span class="metric-chip">${m}</span>`).join("")}
+            </div>
+            <div style="font-size:12.5px; line-height:1.42; display:flex; flex-direction:column; gap:6px;">
+              <div><strong style="color:#059669;">+ Профицит:</strong> ${d.surplus}</div>
+              <div><strong style="color:#DC2626;">− Дефицит:</strong> ${d.deficit}</div>
+              <div><strong style="color:#2563EB;">⇄ Связка:</strong> ${d.complement}</div>
+            </div>
+          </div>
+        `;
+        const pick = () => {
+          selectedId = c.id;
+          renderAll();
+          document.getElementById("spotlightCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        };
+        card.addEventListener("click", pick);
+        card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+        grid.appendChild(card);
+      });
+
+      document.getElementById("matrixBody").innerHTML = filtered.map(c => {
+        const d = c.blocks[activeBlock];
+        const rm = ROLE_META[d.role];
+        return `
+          <tr>
+            <th style="border-left:4px solid ${c.color};">
+              <div style="font-weight:800;">${c.flag} ${c.name}</div>
+              <div class="muted" style="font-size:12px; margin-top:2px;">${c.gdp} · ${c.pop}</div>
+            </th>
+            <td><span class="role-badge" style="color:${rm.color}; background:color-mix(in oklab, ${rm.color} 12%, var(--card));">${rm.badge}</span></td>
+            <td style="font-variant-numeric:tabular-nums;">${d.metrics.join("<br>")}</td>
+            <td>${d.surplus}</td>
+            <td>${d.deficit}</td>
+            <td>${d.complement}</td>
+            <td>${d.solution}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      renderBlocks();
+      renderMap();
+      renderSpotlight();
+      renderSynergies();
+      renderCardsAndMatrix();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
