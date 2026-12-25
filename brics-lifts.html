@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Женские социальные лифты БРИКС+: исследование и живая нейронная сфера · BRICS WOMEN FUTURE</title>
+  <title>Супергипотеза 2,5×: круг доверия женщин и широкие мосты · BRICS WOMEN FUTURE</title>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -12,7 +12,6 @@
       --fg: #0f172a;
       --muted: #475569;
       --line: #cbd5e1;
-      --line-soft: #e2e8f0;
       --accent: #0284c7;
       --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
     }
@@ -23,7 +22,6 @@
       --fg: #f8fafc;
       --muted: #cbd5e1;
       --line: rgba(125, 211, 252, 0.25);
-      --line-soft: rgba(148, 163, 184, 0.16);
       --accent: #38bdf8;
       --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
     }
@@ -35,180 +33,58 @@
       line-height: 1.54;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 18px 16px 48px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      box-shadow: var(--shadow);
-    }
-    .hero {
-      padding: 20px;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 4px;
-      background: linear-gradient(90deg, #FB7185 0%, #A78BFA 20%, #34D399 40%, #38BDF8 60%, #F59E0B 82%, #2DD4BF 100%);
-    }
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 18px 16px 48px; display: flex; flex-direction: column; gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+    .hero { padding: 20px; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 12px; }
+    .hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, #FB7185 0%, #A78BFA 20%, #34D399 40%, #38BDF8 60%, #F59E0B 82%, #2DD4BF 100%); }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
     .btn-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .pill-btn, .link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--fg);
-      border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.14s ease;
-    }
+    .pill-btn, .link-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 999px; padding: 7px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: none; transition: all 0.14s ease; }
     .pill-btn:hover, .link-btn:hover { border-color: var(--accent); }
-    .pill-btn[aria-pressed="true"] {
-      background: #0284c7;
-      border-color: #38bdf8;
-      color: #ffffff;
-    }
-    .link-btn.primary {
-      background: linear-gradient(90deg, #0284c7, #2563eb);
-      border-color: #38bdf8;
-      color: #ffffff;
-    }
-    .eyebrow {
-      font-size: 11.2px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-    h1 { font-size: clamp(22px, 3vw, 32px); line-height: 1.18; font-weight: 900; letter-spacing: -0.02em; }
+    .pill-btn[aria-pressed="true"] { background: #0284c7; border-color: #38bdf8; color: #ffffff; }
+    .link-btn.primary { background: linear-gradient(90deg, #059669, #0284c7); border-color: #38bdf8; color: #ffffff; }
+    .eyebrow { font-size: 11.2px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+    h1 { font-size: clamp(22px, 3vw, 31px); line-height: 1.18; font-weight: 900; letter-spacing: -0.02em; }
     .subtitle { font-size: 14.4px; color: var(--muted); max-width: 980px; }
+    .formula-banner {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-left: 5px solid #34D399;
+      background: linear-gradient(120deg, color-mix(in oklab, #059669 14%, var(--card)), color-mix(in oklab, #0284c7 12%, var(--card)));
+    }
+    .formula-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .f-pill { font-size: 13px; font-weight: 800; padding: 7px 13px; border-radius: 999px; border: 1.5px solid var(--fc, #38BDF8); background: color-mix(in oklab, var(--fc, #38BDF8) 18%, var(--card)); color: var(--fg); }
+    .f-op { font-size: 16px; font-weight: 900; color: #f59e0b; }
+    .formula-banner p { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
     .interactive-card { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
     .mode-bar { display: flex; flex-wrap: wrap; gap: 8px; }
-    .mode-btn {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--fg);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.14s ease;
-    }
-    .mode-btn[aria-pressed="true"] {
-      background: var(--mc, #0284c7);
-      border-color: var(--mc, #38bdf8);
-      color: #060f20;
-    }
-    .canvas-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      align-items: center;
-    }
-    @media (min-width: 960px) {
-      .canvas-grid { grid-template-columns: minmax(0, 1.75fr) minmax(290px, 1fr); }
-    }
-    .canvas-wrap {
-      position: relative;
-      border-radius: 16px;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      background: #060f20;
-      overflow: hidden;
-    }
+    .mode-btn { border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.14s ease; }
+    .mode-btn[aria-pressed="true"] { background: var(--mc, #059669); border-color: var(--mc, #34D399); color: #060f20; }
+    .canvas-grid { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: center; }
+    @media (min-width: 960px) { .canvas-grid { grid-template-columns: minmax(0, 1.75fr) minmax(290px, 1fr); } }
+    .canvas-wrap { position: relative; border-radius: 16px; border: 1px solid rgba(52, 211, 153, 0.4); background: #060f20; overflow: hidden; }
     #sphereCanvas { display: block; width: 100%; height: 390px; touch-action: none; cursor: grab; }
     #sphereCanvas:active { cursor: grabbing; }
     @media (max-width: 600px) { #sphereCanvas { height: 310px; } }
-    .canvas-hint {
-      position: absolute;
-      top: 10px;
-      left: 12px;
-      font-size: 12px;
-      color: #bae6fd;
-      background: rgba(6, 15, 32, 0.78);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 999px;
-      padding: 3px 10px;
-      pointer-events: none;
-    }
-    .readout-box {
-      border-radius: 16px;
-      border: 1px solid var(--line);
-      border-left: 5px solid #38bdf8;
-      background: var(--surface);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .canvas-hint { position: absolute; top: 10px; left: 12px; font-size: 12px; color: #d1fae5; background: rgba(6, 15, 32, 0.8); border: 1px solid rgba(52, 211, 153, 0.45); border-radius: 999px; padding: 3px 10px; pointer-events: none; }
+    .readout-box { border-radius: 16px; border: 1px solid var(--line); border-left: 5px solid #34D399; background: var(--surface); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
     .readout-box h2 { font-size: 17px; line-height: 1.28; font-weight: 800; }
     .readout-box p { font-size: 13.6px; color: var(--muted); line-height: 1.54; }
-    .hub-pill {
-      display: inline-flex;
-      width: fit-content;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 4px 11px;
-    }
+    .hub-pill { display: inline-flex; width: fit-content; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; }
     .poster-card { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
     .poster-img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); }
     .sec-title { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-    .lift-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-top: 4px solid var(--lc, #38bdf8);
-      border-radius: 14px;
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
+    .lift-card { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--lc, #38bdf8); border-radius: 14px; padding: 15px; display: flex; flex-direction: column; gap: 5px; }
     .lift-card strong { font-size: 14.8px; }
     .lift-card p { font-size: 13px; color: var(--muted); line-height: 1.48; }
     .three-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
     .info-card { padding: 18px; display: flex; flex-direction: column; gap: 8px; }
     .info-card h2 { font-size: 16.5px; font-weight: 800; }
     .info-card ul { padding-left: 18px; font-size: 13.3px; color: var(--muted); line-height: 1.6; }
-    .footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 12.5px;
-      color: var(--muted);
-      border-top: 1px solid var(--line);
-      padding-top: 12px;
-    }
+    .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
   </style>
 </head>
 <body>
@@ -225,11 +101,15 @@
           <a class="link-btn" href="./brics-map.html">🗺️ <span id="atlasLinkTxt"></span></a>
         </div>
       </div>
-
       <span class="eyebrow" id="eyebrowEl"></span>
       <h1 id="titleEl"></h1>
       <p class="subtitle" id="subtitleEl"></p>
     </header>
+
+    <section class="card formula-banner">
+      <div class="formula-row" id="formulaRow"></div>
+      <p id="formulaNote"></p>
+    </section>
 
     <section class="card interactive-card">
       <div class="mode-bar" id="modeBar" role="group"></div>
@@ -253,10 +133,10 @@
           <h2 style="font-size:18px; font-weight:800;" id="posterHeading"></h2>
           <p style="font-size:13px; color:var(--muted);" id="posterSub"></p>
         </div>
-        <a class="link-btn primary" href="./brics-lifts.png" download="BRICS_Women_Social_Lifts_2026.png" id="downloadBtn"></a>
+        <a class="link-btn primary" href="./brics-lifts.png" download="BRICS_Women_Superhypothesis_2_5x.png" id="downloadBtn"></a>
       </div>
       <a href="./brics-lifts.png" target="_blank" rel="noopener">
-        <img class="poster-img" src="./brics-lifts.png" alt="Женские социальные лифты БРИКС+: исследование и живая нейронная сфера" />
+        <img class="poster-img" src="./brics-lifts.png" alt="Супергипотеза 2,5×: круг доверия женщин, широкие мосты и живая нейронная сфера" />
       </a>
     </section>
 
@@ -266,7 +146,7 @@
     </section>
 
     <section class="three-col">
-      <article class="card info-card" style="border-left:5px solid #38bdf8;">
+      <article class="card info-card" style="border-left:5px solid #34d399;">
         <h2 id="resTitle"></h2>
         <ul id="resList"></ul>
       </article>
@@ -289,128 +169,140 @@
   <script>
     const COPY = {
       ru: {
-        pageTitle: "Женские социальные лифты БРИКС+: исследование и живая нейронная сфера · BRICS WOMEN FUTURE",
-        eyebrow: "BRICS WOMEN FUTURE · Международное исследование и сферическая система",
-        title: "Женские социальные лифты БРИКС+: исследование и живая нейронная сфера",
-        subtitle: "«Семья как команда. Команда как семья.» — единая живая система: орбита Индекса БРИКС+ обнимает 3D-сферу, а 6 женских лифтов замкнуты петлями вокруг ядра «Я + ИИ». Старт возможен уже одной с ИИ; семья и команда любого размера усиливают рост по желанию.",
+        pageTitle: "Супергипотеза 2,5×: круг доверия женщин и широкие мосты · BRICS WOMEN FUTURE",
+        eyebrow: "BRICS WOMEN FUTURE · Научная супергипотеза и сферическая система БРИКС+",
+        title: "Супергипотеза 2,5×: круг доверия женщин, широкие мосты и живая нейронная сфера",
+        subtitle: "«Семья как команда. Команда как семья.» — почему мужская стратегия широкого нетворкинга не работает для женщин в одиночку и как двойная сеть даёт рост в 2,5 раза без выгорания и переезда.",
+        formulaPills: [
+          { t: "① Плотный круг доверия женщин", c: "#34D399", op: "✕" },
+          { t: "② Широкие дальние мосты", c: "#38BDF8", op: "+" },
+          { t: "③ ИИ и Семья-команда", c: "#FB7185", op: "=" },
+          { t: "Лифт 2,5× без переезда", c: "#F59E0B", op: "" }
+        ],
+        formulaNote: "Мужчинам для выхода на верхние позиции статистически хватает широты слабых связей. Женщинам (по анализу 4,5 млн рабочих коммуникаций и 21 млрд социальных связей) рост в 2,5 раза открывает только одновременная связка плотного круга доверия и широких дальних мостов — в странах БРИКС+ мы впервые проверяем эту формулу на живых когортах в связке с ИИ и семьёй.",
         dlPng: "Открыть схему PNG (2880×1920)",
         atlasLink: "Атлас БРИКС+",
         themeDark: "🌙 Тёмная тема",
         themeLight: "☀️ Светлая тема",
-        hint: "Покрутите сферу · нажмите на любой лифт или страну",
-        rhythm: "Два контура приватности: внутренний чат команды полностью закрыт; во внешнюю сферу выходят только открытые участницей запросы. Такт каждой петли: 60–90 дней.",
-        posterHeading: "Единая схема для презентаций и пересылки (2880×1920)",
+        hint: "① Круг доверия ✕ ② Широкие мосты = 2,5× · покрутите сферу",
+        rhythm: "Два контура приватности: внутри круга доверия знания полностью защищены; по широким мостам во внешнюю сферу выходят только открытые участницей запросы. Такт проверки гипотезы: 60–90 дней.",
+        posterHeading: "Единая схема супергипотезы 2,5× для презентаций и пересылки (2880×1920)",
         posterSub: "Нажмите на изображение, чтобы открыть на весь экран, или скачайте одним нажатием.",
         downloadBtn: "⬇️ Скачать схему PNG",
-        liftsHeading: "6 женских социальных лифтов как орбитальные петли сферы",
+        liftsHeading: "6 женских социальных лифтов, встроенных в формулу 2,5×",
         lifts: [
-          { t: "1. Семейный усилитель", d: "Супруг и близкие дают тыл и смысл — сфера возвращает в дом доход и вузовские мосты детям. Без семьи опорой служит команда и ИИ.", c: "#FB7185" },
-          { t: "2. Лифт жизненных переходов", d: "Материнство и забота без обнуления: ритм 2–4 часа в неделю, ИИ хранит память и удерживает роль и статус.", c: "#A78BFA" },
-          { t: "3. Гибридный микро-штаб", d: "Уже «1 женщина + ИИ» работает как отдел, а команда соавторов любого размера умножает рост в 2,5 раза.", c: "#34D399" },
-          { t: "4. Лифт поручительства", d: "Двери к ректорам вузов, деловым союзам и фондам открывает ручательство круга соавторов, а не борьба в одиночку.", c: "#10B981" },
-          { t: "5. Сквозной региональный лифт", d: "Прямой выход сквозь сферу за 1 шаг на заказы и науку БРИКС+ с возвратом дохода и технологий в свой город.", c: "#38BDF8" },
-          { t: "6. Лифт создательницы", d: "Запуск своих гибридных команд в компании, университете и родительском совете школы с возвратом опыта в ядро.", c: "#2DD4BF" }
+          { t: "1. Семейный усилитель", d: "Тыл супруга и близких снимает риск развода (2×) и открывает вузовские мосты детям. Без семьи опорой служит круг доверия и ИИ.", c: "#FB7185" },
+          { t: "2. Лифт жизненных переходов", d: "Материнство без обнуления: круг доверия и память ИИ держат высоту при ритме 2–4 часа в неделю.", c: "#A78BFA" },
+          { t: "3. Гибридный микро-штаб", d: "Старт уже от «1 женщина + ИИ» как отдел, а плотный круг доверия соавторов включает ускорение 2,5×.", c: "#34D399" },
+          { t: "4. Лифт поручительства", d: "Широкий мост к ректорам вузов, деловым союзам и фондам через ручательство круга доверия.", c: "#10B981" },
+          { t: "5. Сквозной региональный лифт", d: "Широкие дальние мосты БРИКС+ из родного города с возвратом контракта и дохода домой.", c: "#38BDF8" },
+          { t: "6. Лифт создательницы", d: "Пучкование новых кругов доверия с ИИ в компании, университете и родительском совете школы.", c: "#2DD4BF" }
         ],
-        resTitle: "Исследование и Ежегодный Индекс БРИКС+",
+        resTitle: "Ежегодный Индекс БРИКС+ (проверка 2,5×)",
         resItems: [
-          "Бюджет времени и двойная бытовая нагрузка (3–7 часов ухода).",
-          "Роль семьи и супруга в устойчивом росте женщины.",
-          "Переход малого дела из микромасштаба к устойчивым контрактам.",
-          "Искусственный интеллект и короткие модули 16–36 часов.",
-          "Выход региона на заказы и вузы стран БРИКС+ без переезда."
+          "Плотность и защищённость женского круга доверия.",
+          "Широта и результативность дальних мостов между странами.",
+          "Бюджет времени и двойная бытовая нагрузка (3–7 часов).",
+          "Роль семьи и супруга в устойчивости роста.",
+          "Освоение ИИ (модули 16–36 часов) и рост без переезда."
         ],
-        factsTitle: "3 исходных факта",
+        factsTitle: "3 доказанных факта",
         facts: [
+          "2,5× рост даёт связка круга доверия женщин и широких дальних мостов (4,5 млн коммуникаций и 21 млрд связей).",
           "Рост женщины поднимает детей и экономику (+20%), но рывок одиночки удваивает риск развода (2× за 3 года).",
-          "Дипломы уже есть (45–70% выпускников вузов), но тормозят быт (стресс +60%) и микромасштаб (98%).",
-          "Рост в 2,5 раза даёт связка доверенной команды и дальних мостов при опоре на семью (65–75%)."
+          "Дипломы уже есть (45–70%), но тормозят быт (стресс +60%) и микромасштаб (98%)."
         ],
-        oldTitle: "Вместо старого лифта 24/7",
+        oldTitle: "Почему старая модель ломается",
         oldItems: [
-          "Старый лифт строился под линейную гонку 24/7 без родов и двойной смены.",
-          "Пауза ради ребёнка или старших сбрасывала вниз.",
-          "Переезд в столицу и одиночная борьба заменены живой сферой соавторов."
+          "Широкий нетворкинг в одиночку без круга доверия упирается в стеклянный потолок.",
+          "Линейная гонка 24/7 без родов и быта сбрасывает женщину на паузах.",
+          "Переезд в столицу заменяется широкими дальними мостами из родного города."
         ],
         footerLeft: "BRICS WOMEN FUTURE · Программа «Женщина-лидер. БРИКС» · Автор концепции: Зинаида Юпитер, доктор делового администрирования",
-        footerRight: "Исследование и Индекс БРИКС+ ⇄ 6 женских лифтов · такт 60–90 дней",
+        footerRight: "① Круг доверия ✕ ② Широкие мосты = 2,5× · Индекс БРИКС+",
         modes: [
-          { id: "all", label: "🌐 Нейросфера", color: "#38BDF8", title: "Живая нейросфера БРИКС+, Индекс и 6 женских лифтов", desc: "Единая система: орбита Индекса обнимает 3D-сферу, а 6 лифтов замкнуты петлями вокруг ядра «Я + ИИ». Нажмите на любой лифт или страну." },
-          { id: "elevators", label: "🚺 6 лифтов", color: "#34D399", title: "6 новых социальных лифтов как орбитальные петли", desc: "Все 6 лифтов нарисованы прямо вокруг 3D-сферы и возвращают энергию, заказы и устойчивость обратно в ядро." },
-          { id: "research", label: "🔬 Индекс БРИКС+", color: "#F59E0B", title: "Международное исследование и Ежегодный Индекс БРИКС+", desc: "Орбита исследования (Россия · Индия · Иран) настраивает лифты по 5 осям, а когорты за 60–90 дней возвращают живые замеры." },
-          { id: "family", label: "🏠 Семья", color: "#FB7185", title: "«Семья как команда. Команда как семья.»", desc: "Розово-золотая петля: супруг и близкие дают тыл и смысл, ИИ снимает быт, а сфера возвращает доход и образовательные мосты детям." },
-          { id: "privacy", label: "🔒 Приватность", color: "#A78BFA", title: "Два контура приватности ИИ и такт 60–90 дней", desc: "Пунктирный щит защищает внутренний диалог команды; во внешнюю сферу выходят только открытые участницей запросы." }
+          { id: "formula", label: "⚡ Формула 2,5×", color: "#34D399", title: "Супергипотеза 2,5×: круг доверия женщин ✕ широкие мосты", desc: "Изумрудное кольцо вокруг «Я + ИИ» — плотный круг доверия женщин. Золотисто-голубые двойные лучи — широкие дальние мосты в страны БРИКС+. Вместе они дают эффект 2,5×." },
+          { id: "elevators", label: "🚺 6 лифтов", color: "#38BDF8", title: "6 женских лифтов, встроенных в формулу 2,5×", desc: "Нажмите на любой лифт вокруг сферы, чтобы увидеть, как он опирается на круг доверия и широкие мосты." },
+          { id: "research", label: "🔬 Индекс БРИКС+", color: "#F59E0B", title: "Международное исследование и Индекс БРИКС+", desc: "Орбита исследования (Россия · Индия · Иран) проверяет супергипотезу на когортах за цикл 60–90 дней." },
+          { id: "family", label: "🏠 Семья", color: "#FB7185", title: "«Семья как команда. Команда как семья.»", desc: "Супруг и близкие снимают риск развода (2×) при росте, ИИ разгружает быт, а сфера возвращает доход и мосты детям." },
+          { id: "privacy", label: "🔒 Приватность", color: "#A78BFA", title: "Два контура приватности круга доверия", desc: "Пунктирный щит защищает непубличные знания внутри круга доверия; по широким мостам идут только открытые запросы." }
         ],
-        satLabels: ["Семья", "Переходы", "Я + ИИ", "Поручительство", "Сквозь сферу", "Создательница"],
-        resTags: ["Время 3–7 ч", "Семья", "Малое дело", "ИИ 16–36 ч", "Без переезда"],
+        satLabels: ["Семья", "Переходы", "Я + ИИ", "Поручительство", "Широкие мосты", "Создательница"],
+        resTags: ["Доверие + мосты 2,5×", "Быт 3–7 ч", "Семья", "ИИ 16–36 ч", "Без переезда"],
+        bTop: "② Широкие мосты", bBot: "① Круг доверия",
         coreTxt: "Я + ИИ",
-        footIn: "«Семья как команда. Команда как семья.» · такт 60–90 дней",
+        footIn: "«Семья как команда. Команда как семья.» · нажмите на лифт или страну",
         footRes: "🔬 Орбита Индекса БРИКС+ (Россия · Индия · Иран) · такт 60–90 дней"
       },
       en: {
-        pageTitle: "BRICS+ Women's Social Elevators: Research & Living Neural Sphere · BRICS WOMEN FUTURE",
-        eyebrow: "BRICS WOMEN FUTURE · International Research & Spherical System",
-        title: "BRICS+ Women's Social Elevators: Research & Living Neural Sphere",
-        subtitle: "\"Family as a Team. Team as a Family.\" — one unified system: the BRICS+ Index orbit embraces the 3D sphere while 6 women's elevators loop directly around the Me + AI core. Start even as 1 woman + AI; family and a team of any size amplify growth optionally.",
+        pageTitle: "2.5× Super-Hypothesis: Women's Trust Circle & Wide Bridges · BRICS WOMEN FUTURE",
+        eyebrow: "BRICS WOMEN FUTURE · Scientific Super-Hypothesis & BRICS+ Spherical System",
+        title: "2.5× Super-Hypothesis: Women's Trust Circle, Wide Bridges & Neural Sphere",
+        subtitle: "\"Family as a Team. Team as a Family.\" — why broad solo networking alone hits a glass ceiling for women and how the dual network unlocks a 2.5× breakthrough without burnout or relocation.",
+        formulaPills: [
+          { t: "① Dense Women's Trust Circle", c: "#34D399", op: "✕" },
+          { t: "② Wide Distant Bridges", c: "#38BDF8", op: "+" },
+          { t: "③ AI & Family-Team", c: "#FB7185", op: "=" },
+          { t: "2.5× Lift, No Relocation", c: "#F59E0B", op: "" }
+        ],
+        formulaNote: "Statistically, broad weak ties alone suffice for men to reach top seats. For women (across 4.5M workplace interactions and 21B social ties), a 2.5× breakthrough occurs only when a dense trusted peer circle combines with wide distant bridges — across BRICS+ we test this formula live alongside AI and family alignment.",
         dlPng: "Open PNG poster (2880×1920)",
         atlasLink: "BRICS+ Atlas",
         themeDark: "🌙 Dark theme",
         themeLight: "☀️ Light theme",
-        hint: "Drag to rotate · tap any elevator or country hub",
-        rhythm: "Two-contour AI privacy: internal team chat stays fully private; only member-approved queries enter the wider sphere. Every loop cycles in 60–90 days.",
-        posterHeading: "Unified Poster for Presentations & Sharing (2880×1920)",
+        hint: "① Trust Circle ✕ ② Wide Bridges = 2.5× · drag to rotate",
+        rhythm: "Two-contour privacy: non-public knowledge stays safe inside the Trust Circle; only member-approved requests travel across Wide Bridges. Validation cycle: 60–90 days.",
+        posterHeading: "Unified 2.5× Super-Hypothesis Poster for Presentations & Sharing (2880×1920)",
         posterSub: "Tap the image to view full screen or download with one click.",
         downloadBtn: "⬇️ Download PNG Poster",
-        liftsHeading: "6 Women's Social Elevators as Orbital Loops",
+        liftsHeading: "6 Women's Social Elevators Powered by the 2.5× Formula",
         lifts: [
-          { t: "1. Family Amplifier", d: "Spouse and family anchor meaning while the sphere returns income and university bridges for children. Optional — team and AI support solo starters.", c: "#FB7185" },
-          { t: "2. Life-Transition Elevator", d: "Motherhood and caregiving without reset: 2–4 hours weekly, AI retains memory and keeps role and standing intact.", c: "#A78BFA" },
-          { t: "3. Hybrid Micro-HQ", d: "Even 1 woman + AI works like a full unit; adding co-authors of any comfortable size multiplies mobility by 2.5×.", c: "#34D399" },
-          { t: "4. Collective Sponsorship", d: "Doors to rectors, business unions, and funds are opened by peer sponsorship rather than solo self-promotion.", c: "#10B981" },
-          { t: "5. Regional Cross-Sphere", d: "Direct 1-step access through the sphere to BRICS+ orders and science, returning income and tech to your hometown.", c: "#38BDF8" },
-          { t: "6. Creator Elevator", d: "Launch hybrid teams inside companies, universities, and schools while feeding living lessons back into the core.", c: "#2DD4BF" }
+          { t: "1. Family Amplifier", d: "Spouse alignment lowers solo-climb divorce risk (2×) and opens university bridges for kids. Optional — Trust Circle & AI support solo starters.", c: "#FB7185" },
+          { t: "2. Life-Transition Elevator", d: "Motherhood without reset: Trust Circle and AI memory preserve standing at 2–4 hours weekly.", c: "#A78BFA" },
+          { t: "3. Hybrid Micro-HQ", d: "Starts right from 1 woman + AI; adding co-authors in your Trust Circle activates the 2.5× multiplier.", c: "#34D399" },
+          { t: "4. Collective Sponsorship", d: "Wide bridges to rectors, business unions, and funds opened through peer endorsement.", c: "#10B981" },
+          { t: "5. Regional Cross-Sphere", d: "Wide distant BRICS+ bridges from your hometown returning contracts and income home.", c: "#38BDF8" },
+          { t: "6. Creator Elevator", d: "Launch new Trust Circles with AI in companies, universities, and schools.", c: "#2DD4BF" }
         ],
-        resTitle: "Research & Annual BRICS+ Index",
+        resTitle: "Annual BRICS+ Index (Testing 2.5×)",
         resItems: [
-          "Time budgets and unpaid care loads (3–7 hours daily).",
-          "Role of spouse and family alignment in sustaining leadership.",
-          "Scaling micro-firms into resilient contracts.",
-          "AI adoption and short practical modules (16–36 hours).",
-          "Regional growth and BRICS+ partnerships without relocation."
+          "Density and safety of women's Trust Circles.",
+          "Reach and conversion of Wide Bridges across countries.",
+          "Care time budgets and double shift (3–7 hours daily).",
+          "Role of spouse and family alignment.",
+          "AI adoption (16–36 h modules) and growth without relocation."
         ],
-        factsTitle: "3 Foundational Facts",
+        factsTitle: "3 Proven Facts",
         facts: [
-          "Women's advancement lifts children and GDP (+20%), yet a solo climb doubles divorce risk (2× in 3 years).",
-          "Higher education is already achieved (45–70% of graduates), yet care loads (+60% stress) and micro-scale (98%) block growth.",
-          "A 2.5× breakthrough comes from trusted peers + distant bridges while honoring family (65–75%)."
+          "2.5× breakthrough comes from combining a women's Trust Circle with Wide Bridges (4.5M interactions & 21B social ties).",
+          "Women's advancement lifts GDP (+20%), yet a solo climb doubles divorce risk (2× in 3 years).",
+          "Degrees are achieved (45–70%), yet care loads (+60% stress) and micro-scale (98%) block growth."
         ],
-        oldTitle: "Replacing the 24/7 Linear Shaft",
+        oldTitle: "Why the Old Model Fails",
         oldItems: [
-          "Built for a linear 24/7 climb without childbirth or caregiving.",
-          "Stepping back for children or elders dropped women down.",
-          "Mandatory relocation and solo rivalry are replaced by a living sphere."
+          "Broad solo networking without a Trust Circle hits a glass ceiling.",
+          "A linear 24/7 climb drops women on caregiving pauses.",
+          "Mandatory relocation is replaced by wide bridges from home."
         ],
         footerLeft: "BRICS WOMEN FUTURE · Women-Leaders BRICS Program · Concept architect: Zinaida Jupiter, DBA",
-        footerRight: "BRICS+ Research & Index ⇄ 6 Women's Elevators · 60–90 day cycle",
+        footerRight: "① Trust Circle ✕ ② Wide Bridges = 2.5× · BRICS+ Index",
         modes: [
-          { id: "all", label: "🌐 Neural Sphere", color: "#38BDF8", title: "Living BRICS+ Sphere, Index Orbit & 6 Elevators", desc: "One unified system: the Index orbit embraces the 3D sphere while 6 women's elevators loop around the Me + AI core. Tap any node to explore." },
-          { id: "elevators", label: "🚺 6 Elevators", color: "#34D399", title: "6 New Women's Social Elevators as Orbital Loops", desc: "All 6 elevators connect directly to the 3D sphere and return energy, orders, and standing back to the core." },
-          { id: "research", label: "🔬 BRICS+ Index", color: "#F59E0B", title: "International Research & Annual BRICS+ Index", desc: "The research orbit (Russia · India · Iran) calibrates elevators across 5 axes while 60–90 day cohorts return live evidence." },
-          { id: "family", label: "🏠 Family", color: "#FB7185", title: "\"Family as a Team. Team as a Family.\"", desc: "Rose-gold loop: spouse and family anchor meaning, AI relieves routine, and the sphere returns income and bridges for children." },
-          { id: "privacy", label: "🔒 Privacy", color: "#A78BFA", title: "Two-Contour AI Privacy & 60–90 Day Cycle", desc: "The dashed shield protects internal team dialogue; only member-approved queries enter the wider sphere." }
+          { id: "formula", label: "⚡ 2.5× Formula", color: "#34D399", title: "2.5× Super-Hypothesis: Trust Circle ✕ Wide Bridges", desc: "The emerald ring around Me + AI is the dense women's Trust Circle. The bold gold-cyan rails are Wide Bridges across BRICS+. Together they deliver 2.5× mobility." },
+          { id: "elevators", label: "🚺 6 Elevators", color: "#38BDF8", title: "6 Women's Elevators Built on the 2.5× Formula", desc: "Tap any orbital elevator to see how it uses the Trust Circle and Wide Bridges." },
+          { id: "research", label: "🔬 BRICS+ Index", color: "#F59E0B", title: "International Research & BRICS+ Index", desc: "Testing the super-hypothesis across live 60–90 day cohorts in Russia, India, and Iran." },
+          { id: "family", label: "🏠 Family", color: "#FB7185", title: "\"Family as a Team. Team as a Family.\"", desc: "Spouse alignment reduces divorce risk (2×), AI relieves routine, and the sphere returns income and bridges for children." },
+          { id: "privacy", label: "🔒 Privacy", color: "#A78BFA", title: "Two-Contour Privacy Inside the Trust Circle", desc: "The dashed shield protects non-public dialogue; only approved requests travel across Wide Bridges." }
         ],
-        satLabels: ["Family", "Transitions", "Me + AI", "Sponsorship", "Cross-Sphere", "Creator"],
-        resTags: ["Care 3–7 h", "Family", "Micro-firm", "AI 16–36 h", "No relocation"],
+        satLabels: ["Family", "Transitions", "Me + AI", "Sponsorship", "Wide Bridges", "Creator"],
+        resTags: ["Trust + Bridges 2.5×", "Care 3–7 h", "Family", "AI 16–36 h", "No relocation"],
+        bTop: "② Wide Bridges", bBot: "① Trust Circle",
         coreTxt: "Me + AI",
-        footIn: "\"Family as a Team. Team as a Family.\" · 60–90 day cycle",
+        footIn: "\"Family as a Team. Team as a Family.\" · tap any elevator or hub",
         footRes: "🔬 BRICS+ Index Orbit (Russia · India · Iran) · 60–90 day cycle"
       }
     };
 
-    const STARS = Array.from({ length: 56 }, (_, i) => ({
-      x: ((i * 73 + 17) % 100) / 100, y: ((i * 41 + 29) % 100) / 100,
-      r: (i % 3 === 0 ? 1.45 : 0.9), a: 0.22 + ((i * 19) % 45) / 100
-    }));
-
+    const STARS = Array.from({ length: 56 }, (_, i) => ({ x: ((i*73+17)%100)/100, y: ((i*41+29)%100)/100, r: (i%3===0?1.45:0.9), a: 0.22+((i*19)%45)/100 }));
     const HUBS = [
       { id: "ru", name: { ru: "Москва · Урал · Сибирь", en: "Moscow · Urals · Siberia" }, short: { ru: "Россия", en: "Russia" }, lat: 30, lon: -24, color: "#38BDF8" },
       { id: "in", name: { ru: "Дели · Банастхали", en: "Delhi · Banasthali" }, short: { ru: "Индия", en: "India" }, lat: -4, lon: 24, color: "#F59E0B" },
@@ -423,7 +315,7 @@
       { id: "id", name: { ru: "Джакарта", en: "Jakarta" }, short: { ru: "Индонезия", en: "Indonesia" }, lat: -24, lon: 58, color: "#2DD4BF" },
       { id: "et", name: { ru: "Аддис-Абеба", en: "Addis Ababa" }, short: { ru: "Эфиопия", en: "Ethiopia" }, lat: -12, lon: 118, color: "#FB7185" }
     ];
-    const CHORDS = [["ru","in"],["ru","cn"],["ru","ir"],["in","br"],["ae","ru"]];
+    const BRIDGES = ["ru","in","cn","br","ae"];
     const SATS = [
       { id: "l1", idx: 0, side: -1, row: -1, emoji: "🏠", color: "#FB7185" },
       { id: "l2", idx: 1, side: -1, row: 0,  emoji: "🌊", color: "#A78BFA" },
@@ -433,7 +325,7 @@
       { id: "l6", idx: 5, side: 1,  row: 1,  emoji: "🌱", color: "#2DD4BF" }
     ];
 
-    let lang = "ru", activeMode = "all", selectedHub = "ru", selectedSat = null;
+    let lang = "ru", activeMode = "formula", selectedHub = "ru", selectedSat = null;
     let yaw = 1.54, pitch = 0.08, tPhase = 0;
     let isDragging = false, lastX = 0, lastY = 0, downPos = null, lastProjected = [], lastSatPos = [];
     const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -444,8 +336,7 @@
     function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
     function renderPageText() {
       const c = C();
-      document.documentElement.lang = lang;
-      document.title = c.pageTitle;
+      document.documentElement.lang = lang; document.title = c.pageTitle;
       document.getElementById("langRu").setAttribute("aria-pressed", String(lang === "ru"));
       document.getElementById("langEn").setAttribute("aria-pressed", String(lang === "en"));
       const dark = document.documentElement.getAttribute("data-theme") === "dark";
@@ -453,6 +344,8 @@
       document.getElementById("eyebrowEl").textContent = c.eyebrow;
       document.getElementById("titleEl").textContent = c.title;
       document.getElementById("subtitleEl").textContent = c.subtitle;
+      document.getElementById("formulaRow").innerHTML = c.formulaPills.map(p => `<span class="f-pill" style="--fc:${p.c};">${esc(p.t)}</span>${p.op ? `<span class="f-op">${p.op}</span>` : ""}`).join("");
+      document.getElementById("formulaNote").textContent = c.formulaNote;
       document.getElementById("dlPngTxt").textContent = c.dlPng;
       document.getElementById("atlasLinkTxt").textContent = c.atlasLink;
       document.getElementById("canvasHintEl").textContent = c.hint;
@@ -474,16 +367,10 @@
       const bar = document.getElementById("modeBar");
       bar.innerHTML = c.modes.map(m => `<button type="button" class="mode-btn" style="--mc:${m.color};" data-mode="${m.id}" aria-pressed="${m.id === activeMode}">${esc(m.label)}</button>`).join("");
       bar.querySelectorAll("[data-mode]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeMode = btn.getAttribute("data-mode");
-          selectedSat = null;
-          renderPageText(); draw();
-        });
+        btn.addEventListener("click", () => { activeMode = btn.getAttribute("data-mode"); selectedSat = null; renderPageText(); draw(); });
       });
-
       if (selectedSat !== null) {
-        const sat = SATS.find(s => s.id === selectedSat);
-        const lObj = c.lifts[sat.idx];
+        const sat = SATS.find(s => s.id === selectedSat), lObj = c.lifts[sat.idx];
         document.getElementById("readoutBox").style.borderLeftColor = sat.color;
         document.getElementById("infoTitle").textContent = lObj.t;
         document.getElementById("infoDesc").textContent = lObj.d;
@@ -494,7 +381,7 @@
         document.getElementById("infoTitle").textContent = mo.title;
         document.getElementById("infoDesc").textContent = mo.desc;
         const hub = HUBS.find(x => x.id === selectedHub);
-        document.getElementById("hubLabelEl").textContent = activeMode === "research" ? (lang === "ru" ? "Такт 60–90 дн." : "60–90 day cycle") : (hub ? hub.name[lang] : "");
+        document.getElementById("hubLabelEl").textContent = activeMode === "formula" ? (lang === "ru" ? "Эффект 2,5×" : "2.5× Effect") : (activeMode === "research" ? (lang === "ru" ? "Такт 60–90 дн." : "60–90 days") : (hub ? hub.name[lang] : ""));
       }
     }
 
@@ -508,8 +395,7 @@
       return { x: cx + x1*p, y: cy + y2*p, z: z2 };
     }
     function sizeCanvas() {
-      const r = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const r = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = Math.max(260, Math.round(r.width)), h = Math.max(280, Math.round(r.height));
       if (canvas.width !== w*dpr || canvas.height !== h*dpr) { canvas.width = w*dpr; canvas.height = h*dpr; }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -523,144 +409,122 @@
       const bg = ctx.createRadialGradient(w/2, h/2, 20, w/2, h/2, Math.max(w, h)*0.62);
       bg.addColorStop(0, "#133260"); bg.addColorStop(0.55, "#0B1D3B"); bg.addColorStop(1, "#060F20");
       ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
-
-      STARS.forEach((st, idx) => {
-        const tw = 0.7 + 0.3 * Math.sin(tPhase * 1.5 + idx);
-        ctx.fillStyle = `rgba(224,242,254,${(st.a * tw).toFixed(2)})`;
-        ctx.beginPath(); ctx.arc(st.x*w, st.y*h, st.r, 0, Math.PI*2); ctx.fill();
-      });
+      STARS.forEach((st, idx) => { const tw = 0.7 + 0.3*Math.sin(tPhase*1.5+idx); ctx.fillStyle = `rgba(224,242,254,${(st.a*tw).toFixed(2)})`; ctx.beginPath(); ctx.arc(st.x*w, st.y*h, st.r, 0, Math.PI*2); ctx.fill(); });
 
       const cx = w/2, cy = h/2 + 4;
-      const R = Math.min(w*0.18, h*0.31, 118);
+      const R = Math.min(w*0.185, h*0.32, 124);
       const orbitR = R + 24;
+      const trustR = Math.round(R * 0.36);
 
-      const halo = ctx.createRadialGradient(cx, cy, R*0.2, cx, cy, R+76);
-      halo.addColorStop(0, activeMode==="research" ? "rgba(245,158,11,0.3)" : "rgba(56,189,248,0.28)");
-      halo.addColorStop(1, "rgba(6,15,32,0)");
-      ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, cy, R+76, 0, Math.PI*2); ctx.fill();
+      const halo = ctx.createRadialGradient(cx, cy, R*0.2, cx, cy, R+78);
+      halo.addColorStop(0, activeMode==="research" ? "rgba(245,158,11,0.3)" : "rgba(52,211,153,0.22)");
+      halo.addColorStop(0.5, "rgba(56,189,248,0.16)"); halo.addColorStop(1, "rgba(6,15,32,0)");
+      ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, cy, R+78, 0, Math.PI*2); ctx.fill();
 
-      // Golden-Cyan Research Orbital Ring
       ctx.save();
-      ctx.globalAlpha = activeMode==="research" ? 0.96 : (activeMode==="all" ? 0.72 : 0.32);
+      ctx.globalAlpha = activeMode==="research" ? 0.96 : (activeMode==="formula" ? 0.72 : 0.32);
       ctx.strokeStyle = "#F59E0B"; ctx.lineWidth = activeMode==="research" ? 2.8 : 1.7; ctx.setLineDash([9, 5]);
       ctx.beginPath(); ctx.arc(cx, cy, orbitR, 0, Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
-      ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 1.3;
-      ctx.beginPath(); ctx.arc(cx, cy, orbitR-8, 0, Math.PI*2); ctx.stroke();
-      for (let i=0; i<3; i++) {
-        const ang = tPhase*0.52 + i*Math.PI*2/3;
-        ctx.fillStyle = i%2===0 ? "#FCD34D" : "#38BDF8";
-        ctx.beginPath(); ctx.arc(cx+Math.cos(ang)*orbitR, cy+Math.sin(ang)*orbitR, 4, 0, Math.PI*2); ctx.fill();
-      }
+      ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(cx, cy, orbitR-8, 0, Math.PI*2); ctx.stroke();
+      for (let i=0; i<3; i++) { const ang = tPhase*0.52 + i*Math.PI*2/3; ctx.fillStyle = i%2===0 ? "#FCD34D" : "#38BDF8"; ctx.beginPath(); ctx.arc(cx+Math.cos(ang)*orbitR, cy+Math.sin(ang)*orbitR, 4, 0, Math.PI*2); ctx.fill(); }
       ctx.restore();
 
       if (activeMode === "research") {
-        ctx.save(); ctx.font = "700 11.5px -apple-system, sans-serif";
+        ctx.save(); ctx.font = "700 11.2px -apple-system, sans-serif";
         c.resTags.forEach((tag, i) => {
-          const ang = -Math.PI/2 + i*Math.PI*2/c.resTags.length + Math.sin(tPhase*0.2)*0.05;
-          const tx = cx + Math.cos(ang)*(orbitR + 46), ty = cy + Math.sin(ang)*(orbitR + 18);
+          const ang = -Math.PI/2 + i*Math.PI*2/c.resTags.length + Math.sin(tPhase*0.2)*0.04;
+          const tx = cx + Math.cos(ang)*(orbitR+46), ty = cy + Math.sin(ang)*(orbitR+18);
           const tw = ctx.measureText(tag).width + 18;
           ctx.fillStyle = "rgba(14,71,110,0.88)"; ctx.strokeStyle = "rgba(125,211,252,0.72)"; ctx.lineWidth = 1.2;
           ctx.beginPath(); ctx.roundRect(tx-tw/2, ty-11, tw, 22, 11); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = "#E0F2FE"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          ctx.fillText(tag, tx, ty+0.5);
+          ctx.fillStyle = "#E0F2FE"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(tag, tx, ty+0.5);
         });
         ctx.textBaseline = "alphabetic"; ctx.restore();
       }
 
-      // 6 Orbital Elevator Satellites
-      const satXOff = Math.min(w*0.35, Math.max(158, R + 114));
-      const satYStep = Math.min(96, h * 0.26);
+      const satXOff = Math.min(w*0.35, Math.max(158, R + 114)), satYStep = Math.min(96, h * 0.26);
       const posList = [];
       SATS.forEach(sat => {
-        const sx = cx + sat.side * satXOff, sy = cy + sat.row * satYStep;
-        const ex = cx + sat.side * orbitR * (sat.row===0 ? 1 : 0.78);
-        const ey = cy + sat.row * orbitR * 0.62;
-        const cpY = (sy + ey)/2 + (sat.row===0 ? -20 : sat.row*18);
-        const isSel = selectedSat === sat.id;
-        const isFoc = activeMode==="elevators" || isSel || (activeMode==="family" && sat.id==="l1");
-        const alpha = activeMode==="research" ? 0.24 : (activeMode==="family" && sat.id!=="l1" ? 0.26 : (activeMode==="privacy" ? 0.26 : (isFoc ? 1 : 0.74)));
+        const sx = cx + sat.side*satXOff, sy = cy + sat.row*satYStep;
+        const ex = cx + sat.side*orbitR*(sat.row===0?1:0.78), ey = cy + sat.row*orbitR*0.62;
+        const cpY = (sy+ey)/2 + (sat.row===0?-20:sat.row*18);
+        const isSel = selectedSat===sat.id, isFoc = activeMode==="elevators" || isSel || (activeMode==="family" && sat.id==="l1");
+        const alpha = activeMode==="research" ? 0.24 : (activeMode==="family" && sat.id!=="l1" ? 0.26 : (activeMode==="privacy" ? 0.26 : (isFoc ? 1 : 0.72)));
         posList.push({ sat, x: sx, y: sy });
 
         ctx.save(); ctx.globalAlpha = alpha;
         ctx.beginPath(); ctx.strokeStyle = sat.color; ctx.lineWidth = isFoc ? 2.6 : 1.7;
-        ctx.moveTo(sx - sat.side*18, sy-5); ctx.quadraticCurveTo((sx+ex)/2, cpY-16, ex, ey-4); ctx.stroke();
+        ctx.moveTo(sx-sat.side*18, sy-5); ctx.quadraticCurveTo((sx+ex)/2, cpY-16, ex, ey-4); ctx.stroke();
         ctx.beginPath(); ctx.strokeStyle = (sat.id==="l1"||sat.id==="l5") ? "#F59E0B" : sat.color;
         ctx.lineWidth = isFoc ? 2 : 1.3; ctx.setLineDash([5,4]);
-        ctx.moveTo(ex, ey+5); ctx.quadraticCurveTo((sx+ex)/2, cpY+16, sx - sat.side*18, sy+6); ctx.stroke(); ctx.setLineDash([]);
-
-        if (isFoc || activeMode==="all") {
+        ctx.moveTo(ex, ey+5); ctx.quadraticCurveTo((sx+ex)/2, cpY+16, sx-sat.side*18, sy+6); ctx.stroke(); ctx.setLineDash([]);
+        if (isFoc || activeMode==="formula") {
           const u = (tPhase*0.44 + sat.idx*0.18)%1;
-          const bx = (1-u)*(1-u)*(sx-sat.side*18) + 2*(1-u)*u*((sx+ex)/2) + u*u*ex;
-          const by = (1-u)*(1-u)*(sy-5) + 2*(1-u)*u*(cpY-16) + u*u*(ey-4);
-          ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(bx, by, 3.2, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc((1-u)*(1-u)*(sx-sat.side*18)+2*(1-u)*u*((sx+ex)/2)+u*u*ex, (1-u)*(1-u)*(sy-5)+2*(1-u)*u*(cpY-16)+u*u*(ey-4), 3.1, 0, Math.PI*2); ctx.fill();
         }
         if (activeMode !== "research") {
-          const lbl = c.satLabels[sat.idx];
-          ctx.font = "700 11.8px -apple-system, sans-serif";
-          const tw = ctx.measureText(lbl).width, pw = tw + 40, ph = 31;
-          const px = sat.side===-1 ? sx - pw + 16 : sx - 16, py = sy - ph/2;
-          ctx.fillStyle = isSel ? sat.color : "rgba(12,29,58,0.92)";
-          ctx.strokeStyle = sat.color; ctx.lineWidth = isSel ? 2.4 : 1.6;
+          const lbl = c.satLabels[sat.idx]; ctx.font = "700 11.6px -apple-system, sans-serif";
+          const tw = ctx.measureText(lbl).width, pw = tw+40, ph = 31;
+          const px = sat.side===-1 ? sx-pw+16 : sx-16, py = sy-ph/2;
+          ctx.fillStyle = isSel ? sat.color : "rgba(12,29,58,0.92)"; ctx.strokeStyle = sat.color; ctx.lineWidth = isSel ? 2.4 : 1.6;
           ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 15.5); ctx.fill(); ctx.stroke();
-          ctx.textAlign = "left"; ctx.textBaseline = "middle";
-          ctx.font = "13.5px sans-serif"; ctx.fillText(sat.emoji, px+9, sy+0.5);
-          ctx.font = "700 11.5px -apple-system, sans-serif";
-          ctx.fillStyle = isSel ? "#060F20" : "#F1F5F9"; ctx.fillText(lbl, px+28, sy+0.5);
+          ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.font = "13.5px sans-serif"; ctx.fillText(sat.emoji, px+9, sy+0.5);
+          ctx.font = "700 11.4px -apple-system, sans-serif"; ctx.fillStyle = isSel ? "#060F20" : "#F1F5F9"; ctx.fillText(lbl, px+28, sy+0.5);
           ctx.textBaseline = "alphabetic";
         }
         ctx.restore();
       });
       lastSatPos = posList;
 
-      // Volumetric 3D Sphere
       const sg = ctx.createRadialGradient(cx-R*0.34, cy-R*0.34, R*0.08, cx, cy, R);
-      sg.addColorStop(0, "rgba(56,189,248,0.62)"); sg.addColorStop(0.32, "rgba(30,64,175,0.64)");
-      sg.addColorStop(0.74, "rgba(12,35,75,0.9)"); sg.addColorStop(1, "rgba(4,11,26,0.98)");
+      sg.addColorStop(0, "rgba(56,189,248,0.52)"); sg.addColorStop(0.32, "rgba(30,64,175,0.62)");
+      sg.addColorStop(0.74, "rgba(12,35,75,0.92)"); sg.addColorStop(1, "rgba(4,11,26,0.98)");
       ctx.beginPath(); ctx.fillStyle = sg; ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.fill();
       ctx.strokeStyle = "rgba(125,211,252,0.72)"; ctx.lineWidth = 1.8; ctx.stroke();
 
-      ctx.save(); ctx.strokeStyle = "rgba(186,230,253,0.18)"; ctx.lineWidth = 0.9;
+      ctx.save(); ctx.strokeStyle = "rgba(186,230,253,0.14)"; ctx.lineWidth = 0.85;
       [-45,-15,15,45].forEach(lat => { ctx.beginPath(); for (let lon=-180; lon<=180; lon+=12) { const q = proj(s2v(lat, lon, R), cx, cy, R); if (lon===-180) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y); } ctx.stroke(); });
       for (let lon=0; lon<180; lon+=45) { ctx.beginPath(); for (let a=0; a<=360; a+=12) { const q = proj({ x:R*Math.cos(d2r(a))*Math.cos(d2r(lon)), y:R*Math.sin(d2r(a)), z:R*Math.cos(d2r(a))*Math.sin(d2r(lon)) }, cx, cy, R); if (a===0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y); } ctx.stroke(); }
       ctx.restore();
 
-      const hMap = {}, vMap = {};
-      HUBS.forEach(h0 => { const v = s2v(h0.lat, h0.lon, R); vMap[h0.id] = v; hMap[h0.id] = { hub: h0, v, p: proj(v, cx, cy, R) }; });
+      const hMap = {};
+      HUBS.forEach(h0 => { const v = s2v(h0.lat, h0.lon, R); hMap[h0.id] = { hub: h0, v, p: proj(v, cx, cy, R) }; });
 
-      CHORDS.forEach(([f,t], idx) => {
-        const a = vMap[f], b = vMap[t], pa = hMap[f].p, pb = hMap[t].p;
-        const mi = proj({ x:(a.x+b.x)*0.25, y:(a.y+b.y)*0.25, z:(a.z+b.z)*0.25 }, cx, cy, R);
-        ctx.save(); ctx.globalAlpha = activeMode==="privacy" ? (idx===0?0.95:0.15) : (idx<2?0.86:0.4);
-        ctx.beginPath(); ctx.strokeStyle = activeMode==="privacy"&&idx===0 ? "#34D399" : "#38BDF8";
-        ctx.lineWidth = idx<2 ? 2.5 : 1.6;
-        ctx.moveTo(pa.x, pa.y); ctx.quadraticCurveTo(mi.x, mi.y, pb.x, pb.y); ctx.stroke();
-        if (activeMode !== "privacy") {
-          const sx=a.x+b.x, sy=a.y+b.y, sz=a.z+b.z, sl=Math.hypot(sx,sy,sz)||1;
-          const mo = proj({ x:sx/sl*R*1.15, y:sy/sl*R*1.15, z:sz/sl*R*1.15 }, cx, cy, R);
-          ctx.beginPath(); ctx.setLineDash([5,4]); ctx.strokeStyle = "#F59E0B"; ctx.lineWidth = 1.6;
-          ctx.moveTo(pb.x, pb.y); ctx.quadraticCurveTo(mo.x, mo.y, pa.x, pa.y); ctx.stroke(); ctx.setLineDash([]);
-          const u = (tPhase*0.35 + idx*0.21)%1;
-          ctx.fillStyle = "#E0F2FE"; ctx.beginPath(); ctx.arc((1-u)*(1-u)*pa.x+2*(1-u)*u*mi.x+u*u*pb.x, (1-u)*(1-u)*pa.y+2*(1-u)*u*mi.y+u*u*pb.y, 3.3, 0, Math.PI*2); ctx.fill();
-        }
+      // Wide Bridges
+      BRIDGES.forEach((id, idx) => {
+        const hp = hMap[id].p, dx = hp.x-cx, dy = hp.y-cy, dist = Math.hypot(dx, dy)||1;
+        const sx = cx + (dx/dist)*trustR, sy = cy + (dy/dist)*trustR;
+        ctx.save();
+        const baseA = activeMode==="privacy" ? (idx===0?0.95:0.14) : (activeMode==="formula" ? 0.94 : 0.56);
+        ctx.strokeStyle = idx%2===0 ? "#38BDF8" : "#F59E0B"; ctx.lineWidth = activeMode==="formula" ? 9 : 5; ctx.globalAlpha = baseA * 0.3;
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(hp.x, hp.y); ctx.stroke();
+        ctx.globalAlpha = baseA; ctx.strokeStyle = idx%2===0 ? "#7DD3FC" : "#FCD34D"; ctx.lineWidth = activeMode==="formula" ? 2.4 : 1.7;
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(hp.x, hp.y); ctx.stroke();
+        if (activeMode !== "privacy") { const u = (tPhase*0.42+idx*0.2)%1; ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(sx+(hp.x-sx)*u, sy+(hp.y-sy)*u, 3.2, 0, Math.PI*2); ctx.fill(); }
         ctx.restore();
       });
 
-      // Glowing Core
+      // Circle of Trust
       ctx.save();
-      const cg = ctx.createRadialGradient(cx, cy, 4, cx, cy, 40);
-      cg.addColorStop(0, "rgba(56,189,248,0.58)"); cg.addColorStop(1, "rgba(56,189,248,0)");
-      ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(cx, cy, 40, 0, Math.PI*2); ctx.fill();
-      ctx.beginPath(); ctx.setLineDash([4,3]);
-      ctx.strokeStyle = activeMode==="privacy" ? "#FB7185" : "rgba(251,113,133,0.65)";
-      ctx.lineWidth = activeMode==="privacy" ? 2.6 : 1.3;
-      ctx.arc(cx, cy, 34, 0, Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = "#081A38"; ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.arc(cx, cy, 26, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+      const tg = ctx.createRadialGradient(cx, cy, 10, cx, cy, trustR+16);
+      tg.addColorStop(0, "rgba(52,211,153,0.34)"); tg.addColorStop(1, "rgba(52,211,153,0)");
+      ctx.fillStyle = tg; ctx.beginPath(); ctx.arc(cx, cy, trustR+16, 0, Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.setLineDash([4,3]); ctx.strokeStyle = activeMode==="privacy" ? "#FB7185" : "rgba(251,113,133,0.68)";
+      ctx.lineWidth = activeMode==="privacy" ? 2.7 : 1.3; ctx.arc(cx, cy, trustR+7, 0, Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = "rgba(5,150,105,0.18)"; ctx.strokeStyle = "#34D399"; ctx.lineWidth = (activeMode==="formula"||activeMode==="privacy") ? 2.6 : 1.9;
+      ctx.beginPath(); ctx.arc(cx, cy, trustR, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+      const peers = [];
+      for (let i=0; i<6; i++) { const ang = i*Math.PI*2/6 + tPhase*0.24; peers.push({ x: cx+Math.cos(ang)*trustR, y: cy+Math.sin(ang)*trustR }); }
+      ctx.strokeStyle = "rgba(110,231,183,0.48)"; ctx.lineWidth = 1;
+      for (let i=0; i<peers.length; i++) { const j = (i+2)%peers.length; ctx.beginPath(); ctx.moveTo(peers[i].x, peers[i].y); ctx.lineTo(peers[j].x, peers[j].y); ctx.stroke(); }
+      peers.forEach(p => { ctx.fillStyle = "#ECFDF5"; ctx.strokeStyle = "#34D399"; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(p.x, p.y, 4.2, 0, Math.PI*2); ctx.fill(); ctx.stroke(); });
+
+      ctx.fillStyle = "#081C3E"; ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(cx, cy, 23, 0, Math.PI*2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.font = "800 10.6px -apple-system, sans-serif"; ctx.fillText(c.coreTxt, cx, cy+0.5);
+      ctx.font = "800 10px -apple-system, sans-serif"; ctx.fillText(c.coreTxt, cx, cy+0.5);
       ctx.textBaseline = "alphabetic"; ctx.restore();
 
-      // Depth-sorted hubs
       const sorted = Object.values(hMap).sort((a,b) => a.p.z - b.p.z);
       lastProjected = sorted;
       sorted.forEach(it => {
@@ -669,51 +533,51 @@
         if (isSel) { ctx.beginPath(); ctx.strokeStyle = "#FCD34D"; ctx.lineWidth = 2; ctx.arc(hp.x, hp.y, 11, 0, Math.PI*2); ctx.stroke(); }
         ctx.fillStyle = hub.color; ctx.beginPath(); ctx.arc(hp.x, hp.y, isSel?5.6:4.2, 0, Math.PI*2); ctx.fill();
         ctx.strokeStyle = "#060F20"; ctx.lineWidth = 1.4; ctx.stroke();
-        if (hp.z > 6 || isSel) {
-          ctx.font = isSel ? "700 11.2px -apple-system, sans-serif" : "600 10.4px -apple-system, sans-serif";
-          ctx.textAlign = "center";
-          const lbl = hub.short[lang], tw = ctx.measureText(lbl).width;
-          ctx.fillStyle = "rgba(6,15,32,0.74)"; ctx.fillRect(hp.x-tw/2-4, hp.y-20, tw+8, 13);
+        if (hp.z > 14 || isSel) {
+          ctx.font = isSel ? "700 10.8px -apple-system, sans-serif" : "600 10.2px -apple-system, sans-serif";
+          ctx.textAlign = "center"; const lbl = hub.short[lang], tw = ctx.measureText(lbl).width;
+          ctx.fillStyle = "rgba(6,15,32,0.78)"; ctx.fillRect(hp.x-tw/2-4, hp.y-20, tw+8, 13);
           ctx.fillStyle = isSel ? "#FDE68A" : "#E2E8F0"; ctx.fillText(lbl, hp.x, hp.y-10);
         }
         ctx.restore();
       });
 
-      ctx.fillStyle = "rgba(186,230,253,0.76)"; ctx.textAlign = "center";
+      if (activeMode === "formula") {
+        ctx.save(); ctx.font = "800 10.2px -apple-system, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        const tw1 = ctx.measureText(c.bTop).width + 16;
+        ctx.fillStyle = "rgba(7,34,68,0.95)"; ctx.strokeStyle = "#FCD34D"; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.roundRect(cx-tw1/2, cy-trustR-31, tw1, 19, 9.5); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#FEF3C7"; ctx.fillText(c.bTop, cx, cy-trustR-21);
+        const tw2 = ctx.measureText(c.bBot).width + 16;
+        ctx.fillStyle = "rgba(6,58,48,0.95)"; ctx.strokeStyle = "#34D399"; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.roundRect(cx-tw2/2, cy+trustR+12, tw2, 19, 9.5); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#D1FAE5"; ctx.fillText(c.bBot, cx, cy+trustR+22);
+        ctx.textBaseline = "alphabetic"; ctx.restore();
+      }
+
+      ctx.fillStyle = "rgba(254,243,199,0.82)"; ctx.textAlign = "center";
       ctx.font = "600 11.2px -apple-system, sans-serif";
-      ctx.fillText(activeMode==="research" ? c.footRes : c.footIn, cx, h - 12);
+      ctx.fillText(activeMode==="research" ? c.footRes : c.footIn, cx, h-12);
     }
 
-    function animate() {
-      if (!isDragging && !reduced) { yaw += 0.0026; tPhase += 0.02; }
-      draw();
-      if (!reduced) requestAnimationFrame(animate);
-    }
-
+    function animate() { if (!isDragging && !reduced) { yaw += 0.0026; tPhase += 0.02; } draw(); if (!reduced) requestAnimationFrame(animate); }
     canvas.addEventListener("pointerdown", e => { isDragging=true; lastX=e.clientX; lastY=e.clientY; downPos={x:e.clientX,y:e.clientY}; canvas.setPointerCapture(e.pointerId); });
     canvas.addEventListener("pointermove", e => { if (!isDragging) return; yaw += (e.clientX-lastX)*0.009; pitch = Math.max(-1, Math.min(1, pitch+(e.clientY-lastY)*0.008)); lastX=e.clientX; lastY=e.clientY; if (reduced) draw(); });
     canvas.addEventListener("pointerup", e => {
       isDragging = false;
       if (downPos && Math.hypot(e.clientX-downPos.x, e.clientY-downPos.y)<6) {
         const r = canvas.getBoundingClientRect(), px = e.clientX-r.left, py = e.clientY-r.top;
-        let hitSat = null;
-        lastSatPos.forEach(sp => { if (Math.abs(py-sp.y)<20 && Math.abs(px-sp.x)<108) hitSat = sp.sat.id; });
+        let hitSat = null; lastSatPos.forEach(sp => { if (Math.abs(py-sp.y)<20 && Math.abs(px-sp.x)<108) hitSat = sp.sat.id; });
         if (hitSat && activeMode!=="research") { selectedSat = selectedSat===hitSat ? null : hitSat; renderPageText(); if (reduced) draw(); return; }
         let hit=null, best=26; lastProjected.forEach(it => { const d=Math.hypot(it.p.x-px, it.p.y-py); if (d<best){best=d; hit=it.hub.id;} });
         if (hit) { selectedSat=null; selectedHub=hit; renderPageText(); if (reduced) draw(); }
       }
       downPos = null;
     });
-
     document.getElementById("langRu").addEventListener("click", () => { lang="ru"; renderPageText(); draw(); });
     document.getElementById("langEn").addEventListener("click", () => { lang="en"; renderPageText(); draw(); });
-    document.getElementById("themeBtn").addEventListener("click", () => {
-      const next = document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      renderPageText(); draw();
-    });
+    document.getElementById("themeBtn").addEventListener("click", () => { const next = document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark"; document.documentElement.setAttribute("data-theme", next); renderPageText(); draw(); });
     window.addEventListener("resize", draw);
-
     renderPageText(); animate();
   </script>
 </body>
