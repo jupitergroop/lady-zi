@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Женское лидерство стран БРИКС+ в эпоху ИИ — рабочая концепция и принципы</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("brics_transitions_theme");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="color-scheme"]').content = theme === "light" ? "light dark" : "dark light";
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root, html[data-theme="dark"] {
+      --bg: #07111f;
+      --bg-soft: #0d1b30;
+      --card: #10213a;
+      --surface: #152a48;
+      --fg: #f8fafc;
+      --muted: #9fb2cc;
+      --line: rgba(148, 163, 184, 0.22);
+      --accent: #38bdf8;
+      --emerald: #34d399;
+      --rose: #fb7185;
+      --gold: #f59e0b;
+      --violet: #a78bfa;
+      --shadow: 0 18px 42px rgba(2, 8, 20, 0.45);
+    }
+    html[data-theme="light"] {
+      --bg: #f3f6fb;
+      --bg-soft: #e8eef7;
+      --card: #ffffff;
+      --surface: #f8fafd;
+      --fg: #0f172a;
+      --muted: #475569;
+      --line: rgba(15, 23, 42, 0.14);
+      --accent: #0284c7;
+      --emerald: #059669;
+      --rose: #e11d48;
+      --gold: #b45309;
+      --violet: #6d28d9;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(1200px 540px at 85% -10%, rgba(245, 158, 11, 0.12), transparent 60%),
+                  radial-gradient(900px 480px at 10% 0%, rgba(56, 189, 248, 0.11), transparent 60%),
+                  var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 18px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+    .hero {
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill-btn, .action-link {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--fg);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .pill-btn:hover, .action-link:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .pill-btn[aria-pressed="true"] {
+      background: var(--gold);
+      color: #091322;
+      border-color: transparent;
+    }
+    .action-link.primary {
+      background: linear-gradient(135deg, #0284c7, #059669);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.34);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    h1 {
+      font-size: clamp(24px, 3.1vw, 37px);
+      line-height: 1.17;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      font-size: clamp(15px, 1.45vw, 17.5px);
+      color: var(--muted);
+      max-width: 980px;
+    }
+    .author-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding-top: 4px;
+    }
+    .badge {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--fg);
+    }
+    .badge.gold {
+      border-color: rgba(245, 158, 11, 0.45);
+      color: var(--gold);
+    }
+    .section-pad {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      content-visibility: auto;
+      contain-intrinsic-size: auto none auto 520px;
+    }
+    h2 {
+      font-size: clamp(19px, 2.2vw, 24px);
+      font-weight: 850;
+      letter-spacing: -0.015em;
+    }
+    .sec-sub {
+      font-size: 13.8px;
+      color: var(--muted);
+      max-width: 920px;
+    }
+
+    /* Paradox & Historical Timeline */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 900px) {
+      .timeline-grid { grid-template-columns: 1.2fr 1fr; }
+    }
+    .tl-col {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .tl-col.brics { border-top: 4px solid var(--emerald); }
+    .tl-col.west { border-top: 4px solid var(--rose); }
+    .tl-kicker {
+      font-size: 11.5px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .tl-col.brics .tl-kicker { color: var(--emerald); }
+    .tl-col.west .tl-kicker { color: var(--rose); }
+    .tl-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      list-style: none;
+    }
+    .tl-item {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      font-size: 13.1px;
+      line-height: 1.45;
+    }
+    .tl-year {
+      font-weight: 900;
+      font-size: 13.5px;
+      color: var(--gold);
+    }
+
+    .countries-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 12px;
+    }
+    .c-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--cc, var(--accent));
+      border-radius: 14px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .c-card strong { font-size: 14.5px; }
+    .c-card p { font-size: 12.9px; color: var(--muted); line-height: 1.46; }
+
+    /* 9 Principles Interactive Grid */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .f-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--fg);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .f-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: #061322;
+      border-color: transparent;
+    }
+    .p9-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 13px;
+    }
+    .p9-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--pc, var(--gold));
+      border-radius: 15px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .p9-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .p9-num {
+      font-size: 11.5px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--pc, var(--gold));
+    }
+    .p9-axis {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .p9-card h3 {
+      font-size: 15.8px;
+      font-weight: 850;
+      line-height: 1.28;
+    }
+    .p9-desc {
+      font-size: 13.3px;
+      line-height: 1.48;
+    }
+    .p9-shift {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+      font-size: 12.3px;
+      color: var(--muted);
+      line-height: 1.42;
+    }
+
+    /* West vs BRICS+ Comparison */
+    .shared-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 11px;
+    }
+    .shared-pill {
+      background: var(--surface);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .shared-pill strong {
+      display: block;
+      color: var(--emerald);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 3px;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      background: var(--surface);
+      font-size: 13.2px;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      line-height: 1.46;
+    }
+    th {
+      background: var(--card);
+      font-size: 12px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    th.col-west { color: var(--rose); }
+    th.col-brics { color: var(--emerald); }
+    td.axis-cell {
+      font-weight: 800;
+      width: 20%;
+      color: var(--gold);
+    }
+
+    .poster-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .poster-box img {
+      width: 100%;
+      display: block;
+      border-radius: 12px;
+      background: #06101e;
+    }
+
+    .questions-box {
+      border-radius: 16px;
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      background: linear-gradient(125deg, rgba(245, 158, 11, 0.08), rgba(5, 150, 105, 0.08));
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .questions-box h3 { font-size: 17px; font-weight: 850; }
+    .questions-box ol {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.8px;
+    }
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="card hero">
+      <div class="topbar">
+        <div class="btn-row">
+          <button type="button" class="pill-btn" id="btnRu" aria-pressed="true">🇷🇺 Русский</button>
+          <button type="button" class="pill-btn" id="btnEn" aria-pressed="false">🇬🇧 English</button>
+          <button type="button" class="pill-btn" id="btnTheme">🌓 Тема</button>
+        </div>
+        <div class="btn-row">
+          <a class="action-link primary" href="./brics-transitions.html">↔ <span data-i18n="btnPart1">Часть I: 7 переходов и лифты БРИКС+</span></a>
+          <a class="action-link" href="./brics-leadership.png" target="_blank" rel="noopener">🖼️ <span data-i18n="btnPng">Рисунок-схема (PNG)</span></a>
+        </div>
+      </div>
+
+      <span class="eyebrow" data-i18n="eyebrow">Часть II научной архитектуры · Субъектная модель XXI века вместо корпоративной опеки</span>
+      <h1 data-i18n="h1">Женское лидерство стран БРИКС+ в эпоху ИИ: историческая фора и 9 субъектных принципов</h1>
+      <p class="lead" data-i18n="lead">В реальной истории страны сегодняшнего БРИКС+ на 40–60 лет раньше Запада открыли женщинам науку, инженерию, космос, медицину и государственное управление. Но из-за отсутствия общей научной сборки в 1990–2010-е годы доминировали переводные западные стандарты корпоративной опеки и квот (UN WEPs 2010, DEI), написанные ещё до прихода ИИ. Ниже — рабочая концепция собственного стандарта женского лидерства стран БРИКС+.</p>
+
+      <div class="author-bar">
+        <span class="badge gold" data-i18n="authorBadge">Автор рабочей концепции: Зинаида Юпитер, DBA</span>
+        <span class="badge" data-i18n="statusBadge">Материал для научного и методологического обсуждения · BRICS WOMEN FUTURE</span>
+      </div>
+    </header>
+
+    <section class="card section-pad">
+      <div>
+        <h2 data-i18n="histTitle">1. Исторический парадокс: живая практика БРИКС+ опередила Запад на полвека, но не была оформлена в общую теорию</h2>
+        <p class="sec-sub" data-i18n="histSub">Разрыв возник не в реальном участии женщин в созидании, а в научной упаковке: каждая страна БРИКС+ шла внутри своей традиции, тогда как Запад упаковал свою позднюю борьбу за права в универсальные корпоративные регламенты.</p>
+      </div>
+
+      <div class="timeline-grid" id="timelineGrid"></div>
+      <div class="countries-grid" id="countriesGrid"></div>
+    </section>
+
+    <section class="card section-pad">
+      <div>
+        <h2 data-i18n="p9Title">2. Девять принципов женского лидерства стран БРИКС+ в эпоху ИИ</h2>
+        <p class="sec-sub" data-i18n="p9Sub">Каждый пункт сформулирован как принцип действия женщины-созидателя (в науке, бизнесе, управлении, образовании и общественной жизни) без искусственного потолка старых корпоративных деклараций.</p>
+      </div>
+
+      <div class="filter-bar" id="filterBar"></div>
+      <div class="p9-grid" id="p9Grid"></div>
+    </section>
+
+    <section class="card section-pad">
+      <div>
+        <h2 data-i18n="compTitle">3. Научная сверка: что совпадает с мировыми стандартами, а в чём фундаментальное отличие от UN WEPs (2010), квот ЕС и DEI</h2>
+        <p class="sec-sub" data-i18n="compSub">Три прикладные точки здорового совпадения и шесть осей, по которым модель БРИКС+ шагает из доцифровой корпоративной опеки в когнитивную эпоху шестого → седьмого уклада.</p>
+      </div>
+
+      <div class="shared-row" id="sharedRow"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="thAxis">Ось сравнения</th>
+              <th class="col-west" data-i18n="thWest">Западные стандарты (UN WEPs 2010, Директива ЕС 2022/2381, DEI)</th>
+              <th class="col-brics" data-i18n="thBrics">Принципы женского лидерства БРИКС+ (модель 2027)</th>
+            </tr>
+          </thead>
+          <tbody id="compBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card section-pad">
+      <div class="poster-box">
+        <h2 data-i18n="posterTitle">4. Сводный рисунок-схема концепции женского лидерства БРИКС+</h2>
+        <a href="./brics-leadership.png" target="_blank" rel="noopener">
+          <img src="./brics-leadership.png" alt="Женское лидерство стран БРИКС+ в эпоху ИИ: фора и 9 принципов" loading="lazy" />
+        </a>
+      </div>
+
+      <div class="questions-box" id="questionsBox"></div>
+    </section>
+
+    <footer class="footer">
+      <span data-i18n="footLeft">Авторская рабочая концепция: Зинаида Юпитер, DBA · BRICS WOMEN FUTURE (2026–2027)</span>
+      <span data-i18n="footRight">Сверка источников: UN WEPs (2010), EU Directive 2022/2381, ЮНЕСКО (2024), Hurun Global Rich List, WIPO, ЖДА БРИКС</span>
+    </footer>
+  </div>
+
+  <script>
+    const DATA = {
+      ru: {
+        btnPart1: "Часть I: 7 переходов и лифты БРИКС+",
+        btnPng: "Рисунок-схема (PNG)",
+        eyebrow: "Часть II научной архитектуры · Субъектная модель XXI века вместо корпоративной опеки",
+        h1: "Женское лидерство стран БРИКС+ в эпоху ИИ: историческая фора и 9 субъектных принципов",
+        lead: "В реальной истории страны сегодняшнего БРИКС+ на 40–60 лет раньше Запада открыли женщинам науку, инженерию, космос, медицину и государственное управление. Но из-за отсутствия общей научной сборки в 1990–2010-е годы доминировали переводные западные стандарты корпоративной опеки и квот (UN WEPs 2010, DEI), написанные ещё до прихода ИИ. Ниже — рабочая концепция собственного стандарта женского лидерства стран БРИКС+.",
+        authorBadge: "Автор рабочей концепции: Зинаида Юпитер, DBA",
+        statusBadge: "Материал для научного и методологического обсуждения · BRICS WOMEN FUTURE",
+        histTitle: "1. Исторический парадокс: живая практика БРИКС+ опередила Запад на полвека, но не была оформлена в общую теорию",
+        histSub: "Разрыв возник не в реальном участии женщин в созидании, а в научной упаковке: каждая страна БРИКС+ шла внутри своей традиции, тогда как Запад упаковал свою позднюю борьбу за права в универсальные корпоративные регламенты.",
+        tlBricsKicker: "Реальная практика стран сегодняшнего БРИКС+ (ранний прорыв)",
+        tlWestKicker: "Западная правовая и корпоративная хронология (догоняющая опека)",
+        tlBrics: [
+          ["1917", "Россия: избирательное право и первая в мире женщина-министр; с 1923 г. — первая женщина-посол."],
+          ["1935", "Индия: основан женский университет Банастхали Видьяпит с собственной моделью пятигранного лидерства Panchmukhi Shiksha."],
+          ["1950-е", "СССР и КНР: массовый приход женщин в инженерию, науку, медицину и управление производством."],
+          ["1963", "Валентина Терешкова в космосе — за 20 лет до полёта первой американской женщины-астронавта (1983)."],
+          ["1966", "Индира Ганди возглавила правительство Индии (за 13 лет до Маргарет Тэтчер в Великобритании)."],
+          ["2020-е", "КНР даёт >60% всех self-made женщин-миллиардеров мира (Hurun), Индия — 43% выпускников STEM, РФ — 39% исследователей."]
+        ],
+        tlWest: [
+          ["1965", "Франция: замужним женщинам впервые разрешили устраиваться на работу и открывать счёт в банке без согласия мужа."],
+          ["1971", "Швейцария: женщинам предоставлено федеральное избирательное право."],
+          ["1974", "США: принят Equal Credit Opportunity Act, запретивший банкам отказывать женщине в кредите без подписи мужа."],
+          ["2010", "Приняты 7 принципов UN WEPs — доцифровой стандарт корпоративной опеки сверху вниз (ноль упоминаний ИИ)."],
+          ["2026", "Директива ЕС 2022/2381 (квота 40% в советах) на фоне кризиса и сворачивания программ DEI в корпорациях."]
+        ],
+        countries: [
+          { name: "Россия", color: "#38bdf8", text: "Вековая школа женщин в фундаментальной науке, медицине и инженерии: 39% исследователей и одна из самых высоких в мире долей женщин в руководстве финансов и бизнеса." },
+          { name: "Индия", color: "#f59e0b", text: "43% выпускников STEM (один из мировых рекордов), руководство космическими миссиями ISRO, государственный курс Women-Led Development и школа Panchmukhi Shiksha." },
+          { name: "Китай", color: "#fb7185", text: "Свыше 60% мировых женщин-миллиардеров, создавших бизнес с нуля (Hurun), 45,8% научно-технических кадров и нобелевская научная традиция (Ту Юю)." },
+          { name: "Бразилия и НБР БРИКС", color: "#34d399", text: "Опыт руководства государством и Новым банком развития БРИКС, государственный закон о национальной политике экономики заботы (Lei 15.069, 2024)." },
+          { name: "ЮАР, ОАЭ, Индонезия, Иран, Эфиопия", color: "#a78bfa", text: "34,9% женщин в советах директоров ЮАР (философия Ubuntu), руководство марсианской миссией ОАЭ (Hope Probe), >60% МСП у женщин в Индонезии, >55% выпускников вузов в Иране." }
+        ],
+        p9Title: "2. Девять принципов женского лидерства стран БРИКС+ в эпоху ИИ",
+        p9Sub: "Каждый пункт сформулирован как принцип действия женщины-созидателя (в науке, бизнесе, управлении, образовании и общественной жизни) без искусственного потолка старых корпоративных деклараций.",
+        filters: [
+          ["all", "Все 9 принципов"],
+          ["tech", "ИИ, наука и дело"],
+          ["society", "Семья, партнёрство и баланс"],
+          ["brics", "Мосты БРИКС+, суверенитет и преемственность"]
+        ],
+        principles: [
+          {
+            num: "Принцип 1", cat: "tech", axis: "Технологии и системы", color: "#38bdf8",
+            title: "ИИ как усилитель человека, дела, бизнеса и систем",
+            desc: "Использовать искусственный интеллект и цифровые компетенции для освобождения от рутины и кратного усиления человека, команды, предприятия и целых отраслевых систем — оставляя смысл, этику и ответственность за человеком.",
+            shift: "Сдвиг от 2010 г.: в западных принципах UN WEPs искусственный интеллект и экономика данных отсутствуют полностью."
+          },
+          {
+            num: "Принцип 2", cat: "tech", axis: "Наука и инновации", color: "#0ea5e9",
+            title: "Авторство женщин в науке и новых технологиях",
+            desc: "Переходить от позиции пользователей чужих цифровых платформ к роли исследователей, изобретателей, архитекторов алгоритмов и основателей технологических компаний, опираясь на фору стран БРИКС+ в STEM.",
+            shift: "Сдвиг: закрытие обрыва между высокой долей выпускниц STEM (35–45%+) и низкой долей в патентах (18,1%) и техстартапах."
+          },
+          {
+            num: "Принцип 3", cat: "society", axis: "Семья и поколения", color: "#f59e0b",
+            title: "Укрепление семьи и связи поколений через рост лидера",
+            desc: "Профессиональный, научный и предпринимательский рост женщины выстраивается так, чтобы усиливать устойчивость её семьи, уважение между поколениями и образовательный старт детей, а не разрушать дом ради карьеры.",
+            shift: "Сдвиг: семья рассматривается как фундаментальная опора и мультипликатор двух поколений, а не как «частная помеха карьере»."
+          },
+          {
+            num: "Принцип 4", cat: "society", axis: "Созидание без войны полов", color: "#34d399",
+            title: "Созидательное партнёрство с мужчинами, обществом и государством",
+            desc: "Развивать женское лидерство через уважительный управленческий, научный и семейный тандем с мужчинами и институтами развития — без гендерной конфронтации и игры с нулевой суммой.",
+            shift: "Сдвиг: отказ от конфликтной риторики «борьбы за перераспределение власти» в пользу совместного созидания."
+          },
+          {
+            num: "Принцип 5", cat: "brics", axis: "Сообщества и сеть", color: "#a78bfa",
+            title: "Рост через круги доверия, сообщества и прямые мосты между странами",
+            desc: "Опираться на живые профессиональные сообщества новой цифровой скорости и прямую кооперацию женщин-лидеров стран БРИКС+ в науке, образовании и бизнесе без внешних посредников и без необходимости эмиграции.",
+            shift: "Сдвиг: горизонтальные мосты «Юг — Юг» вместо одиночной конкуренции внутри замкнутой корпоративной лестницы."
+          },
+          {
+            num: "Принцип 6", cat: "brics", axis: "Суверенитет и культура", color: "#f43f5e",
+            title: "Уважение культурного кода и суверенитета каждой страны",
+            desc: "Строить международные программы на равноправии цивилизационных, религиозных и семейных традиций стран БРИКС+ при строгом хранении персональных данных граждан внутри национальных юрисдикций.",
+            shift: "Сдвиг: полицентричное уважение к культурному коду вместо навязывания единого идеологического шаблона."
+          },
+          {
+            num: "Принцип 7", cat: "tech", axis: "Меритократия дела", color: "#10b981",
+            title: "Видеть реальность и созидать проверяемую пользу",
+            desc: "Трезво опираться на факты и измерять лидерство работающим продуктом, научным результатом, устойчивым делом и реальной пользой людям и экономике, а не формальным статусом или отчётной долей.",
+            shift: "Сдвиг: признание по результату («сито дела» П. А. Сорокина) вместо стигмы назначения по гендерной квоте."
+          },
+          {
+            num: "Принцип 8", cat: "society", axis: "Жизненный цикл", color: "#fb923c",
+            title: "Свой баланс на каждом жизненном переходе без работы на износ",
+            desc: "Право женщины самой настраивать ритм и формат реализации на каждом этапе жизни (учёба, брак, рождение детей, забота о близких, зрелость 45+, активное долголетие), сохраняя здоровье и энергию.",
+            shift: "Сдвиг: адаптация среды под реальный женский жизненный цикл вместо требования мужского линейного режима 24/7."
+          },
+          {
+            num: "Принцип 9", cat: "brics", axis: "Преемственность", color: "#eab308",
+            title: "Преемственность и наставничество («возвращённый лифт»)",
+            desc: "Каждая женщина-лидер, поднявшаяся на новую ступень в науке, управлении или своём деле, открывает знания, контакты и возможности для следующих поколений женщин.",
+            shift: "Сдвиг: превращение личного успеха и опыта зрелых лидеров 45+ и 55+ в постоянно действующий общественный лифт."
+          }
+        ],
+        compTitle: "3. Научная сверка: что совпадает с мировыми стандартами, а в чём фундаментальное отличие от UN WEPs (2010), квот ЕС и DEI",
+        compSub: "Три прикладные точки здорового совпадения и шесть осей, по которым модель БРИКС+ шагает из доцифровой корпоративной опеки в когнитивную эпоху шестого → седьмого уклада.",
+        shared: [
+          ["Общее 1 · Непрерывное обновление навыков", "Признание того, что без регулярного прикладного дообучения профессиональная мобильность останавливается (WEP 4 ↔ модульные программы БРИКС+)."],
+          ["Общее 2 · Наставничество и передача опыта", "Механика Pay-It-Forward / Mentoring, где состоявшиеся лидеры открывают дорогу следующим (WEP 4/6 ↔ наш принцип «Возвращённый лифт»)."],
+          ["Общее 3 · Доступ к рынкам и метрики", "Фокус на прямом доступе женских предприятий к контрактам и проверке прогресса измеримыми показателями, а не декларациями (WEP 5/7)."]
+        ],
+        thAxis: "Ось сравнения",
+        thWest: "Западные стандарты (UN WEPs 2010, квоты ЕС, DEI)",
+        thBrics: "Принципы женского лидерства БРИКС+ (модель 2027)",
+        compRows: [
+          ["1. Кто субъект", "Корпорация сверху вниз («обеспечьте, защитите, отчитайтесь»). Женщина выступает объектом опеки работодателя.", "Сама женщина-лидер как субъект и автор в науке, своём деле, управлении и обществе."],
+          ["2. Эпоха ИИ и знаний", "Написаны в 2010 г. под доцифровой офис: ноль упоминаний ИИ и экономики знаний как актива.", "Рождены в 6–7 укладе: ИИ — усилитель человека, бизнеса и систем; женщина — автор технологий."],
+          ["3. Механизм роста", "Законодательные гендерные квоты (40% в советах ЕС) и отчётность DEI, вызывающие стигму «взяли по квоте».", "Признание по реальному делу, защищённому результату и проверяемой пользе."],
+          ["4. Семья и демография", "Индивидуалистическая рамка: рождение детей и уход за старшими трактуются как помеха карьере.", "Семья и связь поколений — источник устойчивости; рост лидера укрепляет семью и старт детей."],
+          ["5. Отношение к мужчинам", "Конфликтное перераспределение власти (игра с нулевой суммой).", "Созидательное партнёрство с мужчинами, обществом и государством без гендерной конфронтации."],
+          ["6. Культура, данные и ритм", "Универсальный идеологический шаблон и линейный карьерный стандарт.", "Уважение культурного кода, национальный суверенитет данных и свой баланс на всех 7 жизненных переходах."]
+        ],
+        posterTitle: "4. Сводный рисунок-схема концепции женского лидерства БРИКС+",
+        questionsTitle: "Открытые вопросы для научного диалога",
+        questions: [
+          "Достаточно ли этих 9 принципов, чтобы точно выразить общее ядро женского лидерства всех 10 стран БРИКС+ без потери национальной специфики?",
+          "Как точнее соединить в единой научной публикации историческую фору стран БРИКС+ в женском лидерстве и новую модель 7 жизненных переходов к 100-летию П. А. Сорокина?",
+          "Какие эмпирические индикаторы лучше всего покажут переход от модели «корпоративной опеки и квот» к субъектному лидерству реального дела в эпоху ИИ?"
+        ],
+        footLeft: "Авторская рабочая концепция: Зинаида Юпитер, DBA · BRICS WOMEN FUTURE (2026–2027)",
+        footRight: "Сверка источников: UN WEPs (2010), EU Directive 2022/2381, ЮНЕСКО (2024), Hurun Global Rich List, WIPO, ЖДА БРИКС"
+      },
+      en: {
+        btnPart1: "Part I: 7 Life Transitions & BRICS+ Elevators",
+        btnPng: "Summary Diagram (PNG)",
+        eyebrow: "Part II of Scientific Architecture · 21st-Century Agency Model Beyond Corporate Tutelage",
+        h1: "BRICS+ Women's Leadership in the AI Era: Historical Head Start & 9 Agency Principles",
+        lead: "In real historical practice, today's BRICS+ nations opened science, engineering, spaceflight, medicine, and state leadership to women 40–60 years earlier than the West. Yet lacking a unified international theory, universities and corporations in the 1990s–2010s imported pre-AI Western corporate tutelage and quota frameworks (UN WEPs 2010, DEI). Below is a working framework for an indigenous BRICS+ standard.",
+        authorBadge: "Working Concept Author: Zinaida Jupiter, DBA",
+        statusBadge: "For Scientific & Methodological Discussion · BRICS WOMEN FUTURE",
+        histTitle: "1. The Historical Paradox: BRICS+ Practice Outpaced the West by Half a Century Without Codified Theory",
+        histSub: "The gap emerged not in real female achievement, but in theoretical packaging: BRICS+ countries advanced within national traditions while the West exported its later corporate compliance templates globally.",
+        tlBricsKicker: "Real Historical Practice Across BRICS+ Nations (Early Breakthroughs)",
+        tlWestKicker: "Western Legal & Corporate Chronology (Catch-up Tutelage)",
+        tlBrics: [
+          ["1917", "Russia: full suffrage and world's first female cabinet minister; first female ambassador in 1923."],
+          ["1935", "India: Banasthali Vidyapith founded with its indigenous five-fold leadership model (Panchmukhi Shiksha)."],
+          ["1950s", "USSR & China: mass entry of women into engineering, fundamental science, medicine, and industrial management."],
+          ["1963", "Valentina Tereshkova's solo spaceflight — 20 years ahead of the first American woman in space (1983)."],
+          ["1966", "Indira Gandhi becomes Prime Minister of India (13 years before Margaret Thatcher in the UK)."],
+          ["2020s", "China accounts for >60% of the world's self-made female billionaires (Hurun), India 43% of STEM graduates, Russia 39% of researchers."]
+        ],
+        tlWest: [
+          ["1965", "France: married women first allowed to take employment and open a bank account without husband's consent."],
+          ["1971", "Switzerland: federal voting rights granted to women."],
+          ["1974", "USA: Equal Credit Opportunity Act bars banks from requiring a husband's co-signature on women's credit."],
+          ["2010", "UN WEPs (7 corporate principles) launched — pre-digital top-down employer tutelage with zero AI dimension."],
+          ["2026", "EU Directive 2022/2381 (40% board quota) amid widespread corporate DEI backlash and quota stigma."]
+        ],
+        countries: [
+          { name: "Russia", color: "#38bdf8", text: "Century-long tradition in science, medicine, and engineering: 39% of researchers and one of the world's highest shares of women in executive & financial leadership." },
+          { name: "India", color: "#f59e0b", text: "43% of STEM graduates globally, women leading ISRO space missions, state policy of Women-Led Development, and Panchmukhi Shiksha heritage." },
+          { name: "China", color: "#fb7185", text: "Over 60% of the world's self-made women billionaires (Hurun), 45.8% of S&T personnel, and Nobel scientific leadership (Tu Youyou)." },
+          { name: "Brazil & BRICS NDB", color: "#34d399", text: "Presidential leadership and presidency of the BRICS New Development Bank, plus the National Care Policy Law (Lei 15.069, 2024)." },
+          { name: "South Africa, UAE, Indonesia, Iran, Ethiopia", color: "#a78bfa", text: "34.9% female board seats in South Africa (Ubuntu), UAE Mars Mission scientific lead (Hope Probe), >60% women-led SMEs in Indonesia, >55% university graduates in Iran." }
+        ],
+        p9Title: "2. Nine Agency-Driven Principles of BRICS+ Women's Leadership in the AI Era",
+        p9Sub: "Each item is formulated as an active principle for a woman creator across science, enterprise, governance, education, and society — free of artificial legacy caps.",
+        filters: [
+          ["all", "All 9 Principles"],
+          ["tech", "AI, Science & Real Utility"],
+          ["society", "Family, Partnership & Balance"],
+          ["brics", "BRICS+ Bridges, Sovereignty & Continuity"]
+        ],
+        principles: [
+          {
+            num: "Principle 1", cat: "tech", axis: "Technology & Systems", color: "#38bdf8",
+            title: "AI as an Amplifier of the Person, Work, Business, and Systems",
+            desc: "Deploy artificial intelligence and digital fluency to eliminate routine and multiply the capacity of individuals, enterprises, and entire systems — keeping meaning, ethics, and judgment in human hands.",
+            shift: "Shift from 2010: UN WEPs contain zero reference to AI or knowledge as a productive balance-sheet asset."
+          },
+          {
+            num: "Principle 2", cat: "tech", axis: "Science & Innovation", color: "#0ea5e9",
+            title: "Women's Authorship in Science and Emerging Technologies",
+            desc: "Advance from passive consumers of external platforms to researchers, patent creators, algorithm architects, and deep-tech founders, converting BRICS+ STEM strength into innovation.",
+            shift: "Shift: bridging the gap between 35–45%+ STEM graduates and 18.1% international patent inventors."
+          },
+          {
+            num: "Principle 3", cat: "society", axis: "Family & Generations", color: "#f59e0b",
+            title: "Strengthening Family and Intergenerational Ties Through Growth",
+            desc: "Shape professional, scientific, and entrepreneurial advancement so that it reinforces family resilience, intergenerational respect, and children's developmental start.",
+            shift: "Shift: family recognized as a two-generation multiplier rather than an obstacle to corporate tenure."
+          },
+          {
+            num: "Principle 4", cat: "society", axis: "Zero-Confrontation Co-Creation", color: "#34d399",
+            title: "Constructive Partnership with Men, Society, and the State",
+            desc: "Build leadership through respectful executive, scientific, and family tandem with men and public institutions — rejecting gender confrontation and zero-sum power struggles.",
+            shift: "Shift: collaborative co-creation instead of adversarial ideological polarization."
+          },
+          {
+            num: "Principle 5", cat: "brics", axis: "Trust Networks", color: "#a78bfa",
+            title: "Growth Through Trust Circles, Communities, and Direct Cross-Border Bridges",
+            desc: "Leverage high-velocity digital peer communities and direct South–South cooperation across BRICS+ nations in science, education, and business without intermediaries or brain-drain emigration.",
+            shift: "Shift: horizontal cross-border bridges instead of isolated climbing inside a single corporate pyramid."
+          },
+          {
+            num: "Principle 6", cat: "brics", axis: "Sovereignty & Culture", color: "#f43f5e",
+            title: "Respect for National Cultural Codes and Data Sovereignty",
+            desc: "Anchor international programs in equal respect for civilizational, spiritual, and family traditions while storing citizens' personal data strictly inside each nation's jurisdiction.",
+            shift: "Shift: polycentric cultural sovereignty instead of one-size-fits-all ideological templates."
+          },
+          {
+            num: "Principle 7", cat: "tech", axis: "Merit of Real Work", color: "#10b981",
+            title: "Seeing Reality Clearly and Creating Verifiable Utility",
+            desc: "Ground decisions in empirical reality and measure leadership by working products, scientific breakthroughs, sustainable enterprises, and tangible public value rather than formal quotas.",
+            shift: "Shift: meritocratic validation ('Sorokin's sieve of results') instead of quota-appointment stigma."
+          },
+          {
+            num: "Principle 8", cat: "society", axis: "Life-Course Rhythm", color: "#fb923c",
+            title: "Own Balance Across Every Life Transition Without Burnout",
+            desc: "Protect vital energy by adapting pace and work architecture across all 7 female life transitions (study, marriage, childbirth, multi-child care, eldercare, 45+ peak, active longevity).",
+            shift: "Shift: life-course adaptability instead of linear 24/7 'greedy work' attrition."
+          },
+          {
+            num: "Principle 9", cat: "brics", axis: "Intergenerational Lift", color: "#eab308",
+            title: "Continuity and Mentorship ('Sending the Elevator Back')",
+            desc: "Every woman leader who reaches a new rung in science, governance, or enterprise opens knowledge, networks, and opportunities to the next cohort of women.",
+            shift: "Shift: turning 45+ and 55+ mastery into a permanent self-renewing social elevator."
+          }
+        ],
+        compTitle: "3. Scientific Audit: Shared Ground vs. Fundamental Divergence from UN WEPs (2010), EU Quotas & DEI",
+        compSub: "Three healthy practical overlaps and six structural axes where the BRICS+ model moves beyond pre-digital corporate tutelage into the 6th → 7th cognitive paradigm.",
+        shared: [
+          ["Shared 1 · Continuous Skill Renewal", "Recognition that upward mobility stalls without regular applied upskilling (WEP 4 ↔ BRICS+ short modular elevators)."],
+          ["Shared 2 · Mentorship & Pay-It-Forward", "Experienced leaders opening pathways for emerging cohorts (WEP 4/6 ↔ Principle 9 'Sending the Elevator Back')."],
+          ["Shared 3 · Market Access & Measurable Metrics", "Direct access for women-led firms to contracts and transparent outcome tracking rather than slogans (WEP 5/7)."]
+        ],
+        thAxis: "Comparison Axis",
+        thWest: "Western Frameworks (UN WEPs 2010, EU Directive 2022/2381, DEI)",
+        thBrics: "BRICS+ Women's Leadership Principles (2027 Model)",
+        compRows: [
+          ["1. Primary Subject", "Top-down corporation ('ensure, protect, report'). Woman treated as an object of employer tutelage.", "The woman leader herself as active creator across science, enterprise, governance, and society."],
+          ["2. AI & Knowledge Asset Era", "Written in 2010 for pre-digital offices: zero mention of AI or data/knowledge as productive assets.", "Born in the 6th–7th paradigm: AI amplifies people, businesses, and systems; women author technology."],
+          ["3. Advancement Mechanism", "Statutory gender quotas (40% EU boards) and DEI reporting, often triggering quota stigma.", "Validation through real work, defended outcomes, and verifiable utility."],
+          ["4. Family & Demography", "Atomized individual frame: childbearing and eldercare treated as private career friction.", "Family and intergenerational bond as a source of strength and two-generation multiplier."],
+          ["5. Stance Toward Men", "Adversarial power redistribution (zero-sum gender framing).", "Constructive partnership with men, society, and the state without gender confrontation."],
+          ["6. Culture, Data & Life Course", "Uniform ideological template and uninterrupted linear career norm.", "Respect for cultural code, national personal-data sovereignty, and own balance across 7 life transitions."]
+        ],
+        posterTitle: "4. Summary Visual Architecture: BRICS+ Women's Leadership in the AI Era",
+        questionsTitle: "Open Questions for Scientific Dialogue",
+        questions: [
+          "Do these 9 principles capture the shared core of women's leadership across all 10 BRICS+ nations while respecting national specificity?",
+          "How can we best integrate BRICS+ historical leadership primacy with the 7 female life transitions model for P. A. Sorokin's 2027 centennial?",
+          "Which empirical indicators most rigorously measure the shift from corporate quota tutelage to agency-driven leadership in the AI era?"
+        ],
+        footLeft: "Working Concept Author: Zinaida Jupiter, DBA · BRICS WOMEN FUTURE (2026–2027)",
+        footRight: "Sources audited: UN WEPs (2010), EU Directive 2022/2381, UNESCO (2024), Hurun Global Rich List, WIPO, BRICS WBA"
+      }
+    };
+
+    let lang = "ru";
+    let filter = "all";
+
+    function render() {
+      const d = DATA[lang];
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (d[k]) el.textContent = d[k];
+      });
+
+      document.getElementById("timelineGrid").innerHTML = `
+        <div class="tl-col brics">
+          <div class="tl-kicker">${d.tlBricsKicker}</div>
+          <ul class="tl-list">
+            ${d.tlBrics.map(r => `<li class="tl-item"><span class="tl-year">${r[0]}</span><span>${r[1]}</span></li>`).join("")}
+          </ul>
+        </div>
+        <div class="tl-col west">
+          <div class="tl-kicker">${d.tlWestKicker}</div>
+          <ul class="tl-list">
+            ${d.tlWest.map(r => `<li class="tl-item"><span class="tl-year">${r[0]}</span><span>${r[1]}</span></li>`).join("")}
+          </ul>
+        </div>
+      `;
+
+      document.getElementById("countriesGrid").innerHTML = d.countries.map(c => `
+        <article class="c-card" style="--cc:${c.color}">
+          <strong>${c.name}</strong>
+          <p>${c.text}</p>
+        </article>
+      `).join("");
+
+      document.getElementById("filterBar").innerHTML = d.filters.map(f => `
+        <button type="button" class="f-btn" data-cat="${f[0]}" aria-pressed="${filter === f[0]}">${f[1]}</button>
+      `).join("");
+      document.querySelectorAll("#filterBar .f-btn").forEach(b => {
+        b.onclick = () => { filter = b.dataset.cat; render(); };
+      });
+
+      const list = filter === "all" ? d.principles : d.principles.filter(p => p.cat === filter);
+      document.getElementById("p9Grid").innerHTML = list.map(p => `
+        <article class="p9-card" style="--pc:${p.color}">
+          <div class="p9-head">
+            <span class="p9-num">${p.num}</span>
+            <span class="p9-axis">${p.axis}</span>
+          </div>
+          <h3>${p.title}</h3>
+          <p class="p9-desc">${p.desc}</p>
+          <div class="p9-shift">${p.shift}</div>
+        </article>
+      `).join("");
+
+      document.getElementById("sharedRow").innerHTML = d.shared.map(s => `
+        <div class="shared-pill"><strong>${s[0]}</strong>${s[1]}</div>
+      `).join("");
+
+      document.getElementById("compBody").innerHTML = d.compRows.map(r => `
+        <tr>
+          <td class="axis-cell">${r[0]}</td>
+          <td>${r[1]}</td>
+          <td>${r[2]}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("questionsBox").innerHTML = `
+        <h3>${d.questionsTitle}</h3>
+        <ol>${d.questions.map(q => `<li>${q}</li>`).join("")}</ol>
+      `;
+    }
+
+    document.getElementById("btnRu").onclick = () => {
+      lang = "ru";
+      document.getElementById("btnRu").setAttribute("aria-pressed", "true");
+      document.getElementById("btnEn").setAttribute("aria-pressed", "false");
+      render();
+    };
+    document.getElementById("btnEn").onclick = () => {
+      lang = "en";
+      document.getElementById("btnEn").setAttribute("aria-pressed", "true");
+      document.getElementById("btnRu").setAttribute("aria-pressed", "false");
+      render();
+    };
+    document.getElementById("btnTheme").onclick = () => {
+      const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+      document.documentElement.dataset.theme = next;
+      document.querySelector('meta[name="color-scheme"]').content = next === "light" ? "light dark" : "dark light";
+      try { localStorage.setItem("brics_transitions_theme", next); } catch (e) {}
+    };
+
+    render();
+  </script>
+</body>
+</html>
