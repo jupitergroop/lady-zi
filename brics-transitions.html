@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      const saved = localStorage.getItem("bwf-transitions-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>Женские жизненные переходы и новые социальные лифты БРИКС+ (1927 → 2027) · Зинаида Юпитер, DBA</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f5f7fb, #06101f);
+      --card: light-dark(#ffffff, #0c1b33);
+      --surface: light-dark(#eef2f8, #122646);
+      --surface-2: light-dark(#e2e8f0, #183159);
+      --fg: light-dark(#0f172a, #f8fafc);
+      --muted: light-dark(#475569, #cbd5e1);
+      --line: light-dark(#cbd5e1, rgba(148, 163, 184, 0.24));
+      --accent: light-dark(#0369a1, #38bdf8);
+      --gold: light-dark(#b45309, #fbbf24);
+      --emerald: light-dark(#047857, #34d399);
+      --rose: light-dark(#be123c, #fb7185);
+      --violet: light-dark(#6d28d9, #a78bfa);
+      --shadow: light-dark(0 12px 32px rgba(15, 23, 42, 0.07), 0 16px 40px rgba(0, 0, 0, 0.45));
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      line-height: 1.56;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+    .hero {
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, #fb7185 0%, #f59e0b 25%, #34d399 52%, #38bdf8 78%, #a78bfa 100%);
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill-btn, .action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--fg);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12.8px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.15s ease, transform 0.12s ease, background 0.15s ease;
+    }
+    .pill-btn:hover, .action-link:hover {
+      border-color: var(--accent);
+    }
+    .pill-btn[aria-pressed="true"] {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+    .action-link.primary {
+      background: linear-gradient(90deg, #059669, #0284c7);
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    h1 {
+      font-size: clamp(23px, 3.1vw, 34px);
+      line-height: 1.16;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      max-width: 1040px;
+    }
+    .lead {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 980px;
+    }
+    .author-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding-top: 4px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .badge.gold {
+      border-color: rgba(245, 158, 11, 0.5);
+      color: var(--gold);
+    }
+
+    /* 4 Gaps Strip */
+    .gaps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+    .gap-card {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--gc, #38bdf8);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .gap-num {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gc, var(--accent));
+    }
+    .gap-card h3 {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .gap-card p {
+      font-size: 13.2px;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    /* Interactive Canvas Section */
+    .stage-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      content-visibility: auto;
+      contain-intrinsic-size: auto none auto 620px;
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .sec-head h2 {
+      font-size: clamp(19px, 2.2vw, 24px);
+      font-weight: 850;
+      letter-spacing: -0.015em;
+    }
+    .sec-sub {
+      font-size: 13.8px;
+      color: var(--muted);
+      max-width: 820px;
+    }
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .mode-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--fg);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12.8px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mode-btn[aria-pressed="true"] {
+      background: var(--mc, #0284c7);
+      border-color: var(--mc, #38bdf8);
+      color: #ffffff;
+    }
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    @media (min-width: 980px) {
+      .stage-grid {
+        grid-template-columns: minmax(0, 1.85fr) minmax(310px, 1fr);
+      }
+    }
+    .canvas-box {
+      position: relative;
+      border-radius: 16px;
+      background: #071326;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      overflow: hidden;
+      min-height: 410px;
+    }
+    #transitionCanvas {
+      display: block;
+      width: 100%;
+      height: 430px;
+      cursor: pointer;
+    }
+    @media (max-width: 640px) {
+      #transitionCanvas { height: 340px; }
+      .canvas-box { min-height: 340px; }
+    }
+    .step-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .step-chip {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--fg);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 12.3px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .step-chip[aria-selected="true"] {
+      background: linear-gradient(135deg, #0284c7, #059669);
+      border-color: #34d399;
+      color: #ffffff;
+    }
+    .detail-panel {
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--emerald);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      justify-content: space-between;
+    }
+    .detail-tag {
+      display: inline-flex;
+      width: fit-content;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--accent);
+    }
+    .detail-panel h3 {
+      font-size: 18px;
+      font-weight: 850;
+      line-height: 1.26;
+    }
+    .detail-block {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      font-size: 13.1px;
+      line-height: 1.48;
+    }
+    .detail-block strong {
+      display: block;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 3px;
+    }
+    .detail-block.old strong { color: var(--rose); }
+    .detail-block.new strong { color: var(--emerald); }
+    .detail-block.stat strong { color: var(--gold); }
+
+    /* All 7 Transitions Cards Grid */
+    .section-pad {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .trans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .t-card {
+      border-radius: 15px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .t-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .t-card.active {
+      border-color: #34d399;
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.25);
+    }
+    .t-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .t-idx {
+      font-size: 11.5px;
+      font-weight: 850;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #0284c7;
+      color: #ffffff;
+    }
+    .t-age {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .t-card h4 {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .t-card p {
+      font-size: 12.9px;
+      color: var(--muted);
+      line-height: 1.46;
+    }
+    .t-lift {
+      margin-top: auto;
+      padding-top: 7px;
+      border-top: 1px dashed var(--line);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+
+    /* 4 Clean Architectural Layers */
+    .layers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 14px;
+    }
+    .layer-box {
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--lc, #38bdf8);
+      background: var(--surface);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .layer-kicker {
+      font-size: 11px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--lc, var(--accent));
+    }
+    .layer-box h3 {
+      font-size: 16px;
+      font-weight: 850;
+    }
+    .layer-box p, .layer-box li {
+      font-size: 13.2px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .layer-box ul {
+      padding-left: 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Video & Poster Showcase */
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 900px) {
+      .media-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .media-item {
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .media-item h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+    .media-item video, .media-item img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #06101f;
+      display: block;
+    }
+
+    /* 9 Principles & Research Questions */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 10px;
+    }
+    .p-item {
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .p-item strong {
+      font-size: 14px;
+      color: var(--fg);
+    }
+    .p-item span {
+      font-size: 12.8px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .questions-box {
+      border-radius: 16px;
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      background: linear-gradient(125deg, rgba(2, 132, 199, 0.09), rgba(5, 150, 105, 0.09));
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .questions-box h3 {
+      font-size: 17px;
+      font-weight: 850;
+    }
+    .questions-box ol {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.8px;
+    }
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="card hero">
+      <div class="topbar">
+        <div class="btn-row">
+          <button type="button" class="pill-btn" id="btnRu" aria-pressed="true">🇷🇺 Русский</button>
+          <button type="button" class="pill-btn" id="btnEn" aria-pressed="false">🇬🇧 English</button>
+          <button type="button" class="pill-btn" id="btnTheme">🌓 Тема</button>
+        </div>
+        <div class="btn-row">
+          <a class="action-link primary" href="./brics-transitions.mp4" target="_blank" rel="noopener">🎬 <span data-i18n="btnVideo">Видео-схема (MP4)</span></a>
+          <a class="action-link" href="./brics-transitions.png" target="_blank" rel="noopener">🖼️ <span data-i18n="btnPng">Рисунок-схема (PNG)</span></a>
+        </div>
+      </div>
+
+      <span class="eyebrow" data-i18n="eyebrow">К 100-летию «Социальной мобильности» П. А. Сорокина (1927 → 2027) · Шестой → седьмой технологический уклад</span>
+      <h1 data-i18n="h1">Не только социальные лифты, а главное — жизненные переходы женщины: рабочая модель БРИКС+ в эпоху ИИ</h1>
+      <p class="lead" data-i18n="lead">Классическая теория мобильности 1927 года строилась под линейную мужскую биографию без репродуктивных и семейных пауз. Женская траектория проходит через 7 специфических жизненных и физиологических переходов: именно на стыках между этапами старые лифты теряли женщин — и именно здесь включаются обновлённые каналы, сквозные ускорители ИИ и доступная международность БРИКС+ без эмиграции.</p>
+
+      <div class="author-bar">
+        <span class="badge gold" data-i18n="authorBadge">Автор рабочей концепции: Зинаида Юпитер, DBA</span>
+        <span class="badge" data-i18n="statusBadge">Материал для научного и методологического обсуждения · BRICS WOMEN FUTURE</span>
+      </div>
+    </header>
+
+    <section class="gaps-grid" id="gapsGrid"></section>
+
+    <section class="card stage-card" id="canvasSection">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="stageTitle">Интерактивная карта 7 женских переходов: обрывы модели 1927 г. и пересадки 2027 г.</h2>
+          <p class="sec-sub" data-i18n="stageSub">Нажимайте на точки П1–П7 на графике или кнопки ниже, чтобы увидеть, почему старый канал сбрасывал женщину вниз и какой механизм удерживает и поднимает её в новой архитектуре.</p>
+        </div>
+        <div class="mode-bar">
+          <button type="button" class="mode-btn" data-mode="both" style="--mc:#0284c7" aria-pressed="true" data-i18n="mBoth">Сравнение 1927 vs 2027</button>
+          <button type="button" class="mode-btn" data-mode="old" style="--mc:#be123c" aria-pressed="false" data-i18n="mOld">1927: обрывы на переходах</button>
+          <button type="button" class="mode-btn" data-mode="new" style="--mc:#059669" aria-pressed="false" data-i18n="mNew">2027: пересадки + ИИ</button>
+          <button type="button" class="mode-btn" id="btnPlayTour" style="--mc:#7c3aed" aria-pressed="false" data-i18n="mTour">▶ Автопроход П1→П7</button>
+        </div>
+      </div>
+
+      <div class="step-strip" id="stepStrip" role="tablist"></div>
+
+      <div class="stage-grid">
+        <div class="canvas-box">
+          <canvas id="transitionCanvas"></canvas>
+        </div>
+        <div class="detail-panel" id="detailPanel"></div>
+      </div>
+    </section>
+
+    <section class="card section-pad">
+      <div>
+        <h2 data-i18n="allTransTitle">Все 7 жизненных и физиологических переходов женщины (которых нет в мужской линейной модели)</h2>
+        <p class="sec-sub" data-i18n="allTransSub">Главная научная гипотеза: наибольшие потери женского потенциала в странах БРИКС+ происходят не внутри канала, а на переходах между жизненными этапами.</p>
+      </div>
+      <div class="trans-grid" id="transGrid"></div>
+    </section>
+
+    <section class="card section-pad">
+      <div>
+        <h2 data-i18n="layersTitle">Методологическое разделение слоёв (чтобы не смешивать переходы, лифты, ускорители и международность)</h2>
+        <p class="sec-sub" data-i18n="layersSub">Опора на строгую социологию мобильности (П. А. Сорокин, гл. VIII–IX), теорию структурных дыр (Р. Бёрт, 2004), мостового капитала (Р. Четти, 2022) и концепцию «жадной работы» (К. Голдин).</p>
+      </div>
+      <div class="layers-grid" id="layersGrid"></div>
+    </section>
+
+    <section class="card section-pad">
+      <div>
+        <h2 data-i18n="mediaTitle">Наглядный рисунок-схема и короткое видео по концепции</h2>
+        <p class="sec-sub" data-i18n="mediaSub">Сводная визуализация переходов и архитектуры новых социальных лифтов для быстрого просмотра с телефона или компьютера.</p>
+      </div>
+      <div class="media-grid">
+        <div class="media-item">
+          <h3 data-i18n="videoCap">🎬 Короткий видео-разбор: 7 переходов и новые лифты (30 сек.)</h3>
+          <video controls playsinline preload="metadata" poster="./brics-transitions.png">
+            <source src="./brics-transitions.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="media-item">
+          <h3 data-i18n="pngCap">🖼️ Сводный рисунок-схема модели 1927 → 2027 (высокое разрешение)</h3>
+          <a href="./brics-transitions.png" target="_blank" rel="noopener">
+            <img src="./brics-transitions.png" alt="Схема 7 женских жизненных переходов и социальных лифтов БРИКС+" loading="lazy" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card section-pad">
+      <div>
+        <h2 data-i18n="prinTitle">Принципы женского лидерства стран БРИКС+ в эпоху ИИ (смена западной модели корпоративной опеки 2010 г.)</h2>
+        <p class="sec-sub" data-i18n="prinSub">В реальной истории страны БРИКС+ десятилетиями опережали Запад по участию женщин в науке, космосе, медицине и управлении, но в теории доминировали западные стандарты опеки и квот (UN WEPs 2010, DEI). Ниже — 9 субъектных принципов действия для новой эпохи.</p>
+      </div>
+      <div class="principles-grid" id="principlesGrid"></div>
+
+      <div class="questions-box" id="questionsBox"></div>
+    </section>
+
+    <footer class="footer">
+      <span data-i18n="footLeft">Авторская рабочая концепция: Зинаида Юпитер, DBA · BRICS WOMEN FUTURE (2026–2027)</span>
+      <span data-i18n="footRight">Первоисточники: П. А. Сорокин (1927), МОТ WP140 (2025), ЮНЕСКО (2024), К. Голдин (2021), Р. Бёрт (2004), Mayo Clinic / The Lancet (2024)</span>
+    </footer>
+  </div>
+
+  <script>
+    const DATA = {
+      ru: {
+        btnVideo: "Видео-схема (MP4)",
+        btnPng: "Рисунок-схема (PNG)",
+        eyebrow: "К 100-летию «Социальной мобильности» П. А. Сорокина (1927 → 2027) · Шестой → седьмой технологический уклад",
+        h1: "Не только социальные лифты, а главное — жизненные переходы женщины: рабочая модель БРИКС+ в эпоху ИИ",
+        lead: "Классическая теория мобильности 1927 года строилась под линейную мужскую биографию без репродуктивных и семейных пауз. Женская траектория проходит через 7 специфических жизненных и физиологических переходов: именно на стыках между этапами старые лифты теряли женщин — и именно здесь включаются обновлённые каналы, сквозные ускорители ИИ и доступная международность БРИКС+ без эмиграции.",
+        authorBadge: "Автор рабочей концепции: Зинаида Юпитер, DBA",
+        statusBadge: "Материал для научного и методологического обсуждения · BRICS WOMEN FUTURE",
+        stageTitle: "Интерактивная карта 7 женских переходов: обрывы модели 1927 г. и пересадки 2027 г.",
+        stageSub: "Нажимайте на узлы П1–П7 на схеме или кнопки ниже, чтобы увидеть, почему старый канал сбрасывал женщину вниз и какой механизм удерживает и поднимает её в новой архитектуре.",
+        mBoth: "Сравнение 1927 vs 2027",
+        mOld: "1927: обрывы на переходах",
+        mNew: "2027: пересадки + ИИ",
+        mTour: "▶ Автопроход П1→П7",
+        mStop: "⏸ Стоп",
+        allTransTitle: "Все 7 жизненных и физиологических переходов женщины (которых нет в мужской линейной модели)",
+        allTransSub: "Главная научная гипотеза: наибольшие потери женского потенциала в странах БРИКС+ происходят не внутри канала, а на переходах между жизненными этапами.",
+        layersTitle: "Методологическое разделение слоёв (чтобы не смешивать переходы, лифты, ускорители и международность)",
+        layersSub: "Опора на строгую социологию мобильности (П. А. Сорокин, гл. VIII–IX), теорию структурных дыр (Р. Бёрт, 2004), мостового капитала (Р. Четти, 2022) и концепцию «жадной работы» (К. Голдин).",
+        mediaTitle: "Наглядный рисунок-схема и короткое видео по концепции",
+        mediaSub: "Сводная визуализация переходов и архитектуры новых социальных лифтов для быстрого просмотра с телефона или компьютера.",
+        videoCap: "🎬 Короткий видео-разбор: 7 переходов и новые лифты (28 сек.)",
+        pngCap: "🖼️ Сводный рисунок-схема модели 1927 → 2027 (высокое разрешение)",
+        prinTitle: "Принципы женского лидерства стран БРИКС+ в эпоху ИИ (смена западной модели корпоративной опеки 2010 г.)",
+        prinSub: "В реальной истории страны БРИКС+ десятилетиями опережали Запад по участию женщин в науке, космосе, медицине и управлении, но в теории доминировали западные стандарты опеки и квот (UN WEPs 2010, DEI). Ниже — 9 субъектных принципов действия для новой эпохи.",
+        footLeft: "Авторская рабочая концепция: Зинаида Юпитер, DBA · BRICS WOMEN FUTURE (2026–2027)",
+        footRight: "Первоисточники: П. А. Сорокин (1927), МОТ WP140 (2025), ЮНЕСКО (2024), К. Голдин (2021), Р. Бёрт (2004), Mayo Clinic / The Lancet (2024)",
+        lblOld: "Что происходило в старой линейной модели",
+        lblNew: "Механизм удержания и пересадки (модель 2027)",
+        lblStat: "Проверенный факт исследований",
+        axisYTop: "Высокая автономия, масштаб дела / науки",
+        axisYBot: "Стартовая ступень / выпадение из траектории",
+        legendOld: "Линейная модель 1927 (обрывы на женских переходах)",
+        legendNew: "Пересадочная модель БРИКС+ 2027 (удержание + ускорители ИИ)",
+        gaps: [
+          { num: "Разрыв 1 · Технологический уклад", color: "#38bdf8", title: "Устарели классические каналы 1927 г.", text: "Мир перешёл из индустриальной эпохи в шестой технологический уклад с выходом к седьмому (когнитивному): данные и знания стали полноценным производственным активом на балансе («новой нефтью и новым электричеством»), а образование сжимается в короткие прикладные модули." },
+          { num: "Разрыв 2 · Жизненный цикл", color: "#fb7185", title: "Не было адаптации под переходы женщины", text: "Модели строились под непрерывный мужской стаж без учёта замужества, беременности, каскада материнств, ухода за старшими, менопаузы в 45–55 лет и активного долголетия." },
+          { num: "Разрыв 3 · Опыт стран БРИКС+", color: "#f59e0b", title: "Практика опережала Запад, а своей теории не было", text: "В науке, космосе и управлении страны БРИКС+ десятилетиями шли впереди, но в учебниках доминировала западная корпоративная опека и квоты 2010 г. Своего свода принципов БРИКС нет до сих пор." },
+          { num: "Разрыв 4 · Когнитивная эра ИИ", color: "#34d399", title: "ИИ вымывает рутину и усиливает системы", text: "Риск автоматизации стартовых женских офисных ролей вдвое выше мужских (4,7% против 2,4%, МОТ 2025), но одновременно ИИ становится усилителем человека, дела, бизнеса и целых систем." }
+        ],
+        transitions: [
+          {
+            code: "П1", age: "20–25 лет", short: "Диплом / STEM → старт",
+            title: "Переход 1. Выход из диплома и STEM в профессию",
+            old: "Осторожность работодателей («фильтр ожидания декрета») и вымывание младших офисных ролей генеративным ИИ.",
+            new: "Короткий прикладной модуль (16–72 ч.) с реальным заказчиком + ИИ-инструменты и защита рабочего кейса («сито» Сорокина).",
+            stat: "Женщины дают 35–45%+ выпускников STEM в странах БРИКС+, но на первом повышении получают 87 назначений на 100 мужских (сломанная ступенька).",
+            oldY: 0.34, newY: 0.38
+          },
+          {
+            code: "П2", age: "Брак и уклад", short: "Замужество и переезд",
+            title: "Переход 2. Замужество, смена города или семейного уклада",
+            old: "Переезд за мужем или вход в большую семью обрывает локальную привязку к офису ещё до рождения детей.",
+            new: "Цифровые компетенции, горизонтальные сообщества и дистанционные проекты БРИКС+ сохраняют профессию из любой точки.",
+            stat: "В ряде стран Азии и БРИКС+ занятость женщин снижается на 12–20 п.п. уже в момент вступления в брак из-за географической привязки труда.",
+            oldY: 0.27, newY: 0.46
+          },
+          {
+            code: "П3", age: "Рождение", short: "Беременность и роды",
+            title: "Переход 3. Беременность, роды и восстановление",
+            old: "Неделегируемый физиологический этап. Система «жадной работы 24/7» (К. Голдин) выбрасывает женщину из кадрового резерва.",
+            new: "Щадящий проектный такт: ИИ-помощники забирают операционную рутину, сохраняя контакт с профессиональной средой.",
+            stat: "У мужчин рождение ребёнка статистически даёт «премию за отцовство», у женщин в старой системе — мгновенный штраф в стаже.",
+            oldY: 0.18, newY: 0.52
+          },
+          {
+            code: "П4", age: "25–45 лет", short: "Каскад материнств",
+            title: "Переход 4. Период нескольких материнств и взросления детей",
+            old: "Это не «одна пауза на год», а 10–20 лет рождения и развития 1–3 детей. Возврат в старый найм часто отбрасывает на низовые позиции.",
+            new: "Пересадка без отката вниз: опора семьи, короткий апгрейд навыков с ИИ и запуск гибкой экспертной практики или своего дела.",
+            stat: "Разрыв занятости в репродуктивном пике достигает 20–28 п.п. (МОТ, мировой атлас Х. Клевена по 134 странам).",
+            oldY: 0.22, newY: 0.63
+          },
+          {
+            code: "П5", age: "38–52 года", short: "Двойная забота",
+            title: "Переход 5. «Сэндвич-период»: дети-подростки и стареющие родители",
+            old: "Пик профессиональной зрелости сталкивается с уходом за старшим поколением; хронический дефицит времени блокирует выход в топ-управление.",
+            new: "Сервисы экономики заботы + ролевой баланс семьи + ИИ-автоматизация процессов бизнеса и управления освобождают часы жизни.",
+            stat: "Женщины несут 76,2% мирового неоплачиваемого ухода — от 3,5 до 5+ часов ежедневно в странах БРИКС+ (МОТ, нацстатистика).",
+            oldY: 0.26, newY: 0.73
+          },
+          {
+            code: "П6", age: "45–55 лет", short: "Менопауза на пике опыта",
+            title: "Переход 6. Перименопауза и менопауза на вершине квалификации",
+            old: "Скрытый физиологический удар ровно в возрасте высшего опыта (45+): жёсткий корпоративный режим без адаптации ведёт к тихому уходу лидеров.",
+            new: "Пересадка в высшую автономию: собственное технологическое или консалтинговое дело с ИИ, руководство наукой, советы директоров и медиа.",
+            stat: "Средний возраст самых успешных основателей — 45 лет (MIT), но в старом найме 10% женщин уходят с работы в менопаузу и до 25% отказываются от повышения (Mayo Clinic, Lancet).",
+            oldY: 0.19, newY: 0.85
+          },
+          {
+            code: "П7", age: "55–75+ лет", short: "Активное долголетие",
+            title: "Переход 7. Вторая вершина и активное долголетие",
+            old: "Дети выросли, накоплен максимальный социальный капитал, но кадровые лифты закрыты возрастными барьерами.",
+            new: "Лифт наставничества, экспертных и общественных советов, межстрановых образовательных программ БРИКС+ («возвращённый лифт»).",
+            stat: "Впереди 20–25 лет активной созидательной жизни (в РФ женщины живут на 10–11 лет дольше мужчин) — золотой фонд наставников и соавторов.",
+            oldY: 0.15, newY: 0.94
+          }
+        ],
+        layers: [
+          {
+            kicker: "Слой 1 · Ресурсное основание", color: "#f59e0b",
+            title: "Что удерживает женщину на переходе",
+            items: [
+              "Свободные часы жизни за счёт сервисов экономики заботы (5R МОТ).",
+              "Поддержка семьи и измеримый ролевой баланс близких.",
+              "Внешние «мостовые контакты» (bridging ties) за пределами замкнутого круга."
+            ]
+          },
+          {
+            kicker: "Слой 2 · Социальные лифты (каналы)", color: "#38bdf8",
+            title: "Обновлённые и новые каналы подъёма",
+            items: [
+              "Профессия, инженерия и наука в организациях (удержание женщин из STEM в R&D и управлении).",
+              "Своё дело и технологическое предпринимательство (по устойчивой выручке, а не формальной регистрации).",
+              "Новые каналы XXI века (гипотеза): профессиональные сообщества и экспертные медиа."
+            ]
+          },
+          {
+            kicker: "Слой 3 · Сквозные ускорители", color: "#34d399",
+            title: "Двигатели пересадки между этапами",
+            items: [
+              "ИИ как усилитель человека, дела, бизнеса и систем (мотор скорости, дверь в смежную сферу, ядро продукта).",
+              "Короткие прикладные программы (16–72 ч.) под конкретный жизненный переход.",
+              "Обновлённое «сито» Сорокина: защита реального проекта + проверка суждения без ИИ."
+            ]
+          },
+          {
+            kicker: "Слой 4 · Пространство БРИКС+", color: "#a78bfa",
+            title: "Доступная международность без эмиграции",
+            items: [
+              "Горизонтальный мультипликатор на стыке культур, вузов и рынков БРИКС+ (Р. Бёрт, 2004).",
+              "Сквозная петля без «утечки мозгов»: выход на партнёров 10 стран, оставаясь в своей стране и семье.",
+              "Национальный суверенитет персональных данных при общей научной методологии."
+            ]
+          }
+        ],
+        principles: [
+          ["1. ИИ как усилитель систем", "Передавать ИИ рутину, усиливая человека, дело, бизнес и системы; смысл и решения остаются за человеком."],
+          ["2. Авторство в науке и технологиях", "Переходить от роли пользователей чужих платформ к роли создателей науки, технологий и техбизнеса."],
+          ["3. Укрепление семьи через рост", "Успех женщины-лидера усиливает её семью, связь поколений и стартовые возможности детей."],
+          ["4. Созидательное партнёрство", "Работа в уважительном тандеме с мужчинами, обществом и государством без гендерной конфронтации."],
+          ["5. Круги доверия и прямые мосты", "Рост через сообщества взаимной поддержки и прямое сотрудничество между странами БРИКС+."],
+          ["6. Культурный код и суверенитет", "Равноправие традиций, права и хранение персональных данных строго внутри национальной юрисдикции."],
+          ["7. Реальное дело и польза", "Трезво видеть реальность и измерять лидерство работающим результатом и пользой, а не должностью."],
+          ["8. Свой баланс на каждом этапе", "Беречь жизненную энергию и самой настраивать ритм между созиданием, близкими и собой без износа."],
+          ["9. «Возвращённый лифт»", "Поднявшись на новую ступень, открывать дорогу, знания и возможности следующей женщине."]
+        ],
+        questionsTitle: "Открытая методологическая развилка для научного обсуждения",
+        questions: [
+          "На каких именно из 7 жизненных переходов потери женского потенциала в странах БРИКС+ максимальны и как измерить их единым индексом?",
+          "Где проходит строгая граница между новыми самостоятельными лифтами XXI века (техпредпринимательство, сообщества, медиа) и сквозными ускорителями переходов (ИИ и короткие модули 16–72 ч.)?",
+          "Как методологически точнее описать «доступную международность БРИКС+ без эмиграции» — как отдельный трансграничный канал мобильности или как горизонтальное расширение на стыке культур?"
+        ]
+      },
+      en: {
+        btnVideo: "Video Walkthrough (MP4)",
+        btnPng: "Visual Diagram (PNG)",
+        eyebrow: "Centennial of P. A. Sorokin's Social Mobility (1927 → 2027) · 6th → 7th Technological Paradigm",
+        h1: "Beyond Social Elevators — Focus on Women's Life Transitions: A Working BRICS+ Model in the AI Era",
+        lead: "Classical 1927 mobility theory assumed a linear male biography without reproductive or caregiving transitions. A woman's trajectory moves across 7 distinct life and physiological transitions: traditional channels dropped women at these junctions, whereas our updated model activates transfer bridges, AI system amplifiers, and accessible BRICS+ internationality without emigration.",
+        authorBadge: "Working Concept Author: Zinaida Jupiter, DBA",
+        statusBadge: "For Scientific & Methodological Discussion · BRICS WOMEN FUTURE",
+        stageTitle: "Interactive Map of 7 Female Life Transitions: 1927 Drop-offs vs. 2027 Transfers",
+        stageSub: "Click nodes T1–T7 on the chart or the tabs below to inspect why linear channels dropped women and how the 2027 transfer architecture sustains upward momentum.",
+        mBoth: "Compare 1927 vs 2027",
+        mOld: "1927: Transition Drop-offs",
+        mNew: "2027: Transfers + AI",
+        mTour: "▶ Auto-Tour T1→T7",
+        mStop: "⏸ Pause",
+        allTransTitle: "All 7 Female Life & Physiological Transitions (Absent from Linear Male Models)",
+        allTransSub: "Core scientific hypothesis: the steepest losses of female human capital across BRICS+ occur at the transitions between life stages rather than inside a single channel.",
+        layersTitle: "Clean Methodological Layers (Separating Transitions, Elevators, Accelerators & Internationality)",
+        layersSub: "Grounded in P. A. Sorokin (Ch. VIII–IX), R. Burt's structural holes (2004), R. Chetty's bridging capital (2022), and C. Goldin's 'greedy work' framework.",
+        mediaTitle: "Summary Diagram & Animated Video Brief",
+        mediaSub: "High-resolution infographic and 28-second visual walkthrough for mobile and desktop review.",
+        videoCap: "🎬 Short Video Walkthrough: 7 Transitions & New Elevators (28 sec)",
+        pngCap: "🖼️ Full Architecture Diagram 1927 → 2027 (High-Res PNG)",
+        prinTitle: "Principles of BRICS+ Women's Leadership in the AI Era (Beyond 2010 Western Corporate Tutelage)",
+        prinSub: "Historically, BRICS+ nations outpaced the West for decades in women's participation in science, space, medicine, and leadership, yet theory relied on Western quota/tutelage frameworks (UN WEPs 2010). Below are 9 agency-driven principles.",
+        footLeft: "Working Concept Author: Zinaida Jupiter, DBA · BRICS WOMEN FUTURE (2026–2027)",
+        footRight: "Sources: P. A. Sorokin (1927), ILO WP140 (2025), UNESCO (2024), C. Goldin (2021), R. Burt (2004), Mayo Clinic / The Lancet (2024)",
+        lblOld: "Outcome in the Classical Linear Model",
+        lblNew: "Retention & Transfer Mechanism (2027 Model)",
+        lblStat: "Verified Research Evidence",
+        axisYTop: "High Autonomy, Enterprise / Scientific Scale",
+        axisYBot: "Entry Rung / Trajectory Drop-off",
+        legendOld: "1927 Linear Model (drop-offs at female transitions)",
+        legendNew: "2027 BRICS+ Transfer Model (retention + AI amplifiers)",
+        gaps: [
+          { num: "Gap 1 · Technological Paradigm", color: "#38bdf8", title: "1927 Classical Channels Are Outdated", text: "The economy has shifted from industrial society to the 6th technological paradigm approaching the 7th (cognitive). Education compresses into short applied modules." },
+          { num: "Gap 2 · Female Life Course", color: "#fb7185", title: "No Adaptation for Women's Transitions", text: "Linear male career models ignored marriage relocation, pregnancy, multiple maternities, eldercare, menopause at peak experience (45–55), and active longevity." },
+          { num: "Gap 3 · BRICS+ Historical Experience", color: "#f59e0b", title: "Strong Practice Without Sovereign Theory", text: "BRICS+ countries led in female STEM and leadership for decades, yet textbooks imported pre-AI Western corporate tutelage and quotas. No codified BRICS principles exist yet." },
+          { num: "Gap 4 · Cognitive AI Era", color: "#34d399", title: "AI Erodes Routine & Amplifies Systems", text: "Clerical automation exposure is 2× higher for women (4.7% vs 2.4%, ILO 2025), while AI simultaneously becomes an amplifier of individuals, businesses, and entire systems." }
+        ],
+        transitions: [
+          {
+            code: "T1", age: "Ages 20–25", short: "STEM / Degree → Entry",
+            title: "Transition 1. From University & STEM Degree into Profession",
+            old: "Employer 'maternity anticipation filter' plus AI erosion of junior clerical roles.",
+            new: "Short applied module (16–72h) with real client project + AI judgment training ('Sorokin's sieve').",
+            stat: "Women represent 35–45%+ of STEM graduates across BRICS+, yet only 87 women are promoted per 100 men at the first rung.",
+            oldY: 0.34, newY: 0.38
+          },
+          {
+            code: "T2", age: "Marriage", short: "Marriage & Relocation",
+            title: "Transition 2. Marriage & Shift in Household / Geography",
+            old: "Relocating with spouse or entering an extended household breaks office-bound employment even before children.",
+            new: "Digital fluency, peer trust communities, and cross-border BRICS+ projects preserve career portability.",
+            stat: "In several Asian/BRICS+ economies, female labor participation drops 12–20 pp at marriage due to location-locked jobs.",
+            oldY: 0.27, newY: 0.46
+          },
+          {
+            code: "T3", age: "Childbirth", short: "Pregnancy & Birth",
+            title: "Transition 3. Pregnancy, Childbirth & Postpartum Recovery",
+            old: "Non-delegable physiological transition; '24/7 greedy work' (C. Goldin) ejects women from leadership tracks.",
+            new: "Flexible project cadence where AI systems handle operational routine while preserving professional ties.",
+            stat: "Parenthood statistically yields a 'fatherhood premium' for men vs. an immediate tenure penalty for women.",
+            oldY: 0.18, newY: 0.52
+          },
+          {
+            code: "T4", age: "Ages 25–45", short: "Multiple Maternities",
+            title: "Transition 4. Multi-Child Maternity Wave & Child Development",
+            old: "Not a single brief pause, but 10–20 years across 1–3 children; re-entry often resets women to entry-level pay.",
+            new: "Lateral-upward transfer: family role balance + 36–72h AI skill upgrade into autonomous practice or tech venture.",
+            stat: "Prime-age employment gap reaches 20–28 pp (ILO; H. Kleven's Child Penalty Atlas across 134 countries).",
+            oldY: 0.22, newY: 0.63
+          },
+          {
+            code: "T5", age: "Ages 38–52", short: "Sandwich Caregiving",
+            title: "Transition 5. 'Sandwich Period': Adolescents + Aging Parents",
+            old: "Executive readiness collides with eldercare; acute time poverty blocks C-suite and scientific advancement.",
+            new: "Care economy services + AI business automation reclaim weekly hours for leadership and scaling.",
+            stat: "Women perform 76.2% of unpaid care globally — 3.5 to 5+ hours/day across BRICS+ economies (ILO).",
+            oldY: 0.26, newY: 0.73
+          },
+          {
+            code: "T6", age: "Ages 45–55", short: "Menopause at Peak Mastery",
+            title: "Transition 6. Perimenopause & Menopause at Peak Experience",
+            old: "Unaccommodated physiological transition right at peak competence (45+) drives silent executive attrition.",
+            new: "Transfer to high autonomy: AI-powered venture ownership, research leadership, corporate boards, and expert media.",
+            stat: "Average founder age of top high-growth firms is 45 (MIT), yet 10% of women leave jobs during menopause and up to 25% pass up promotions (Mayo Clinic, Lancet).",
+            oldY: 0.19, newY: 0.85
+          },
+          {
+            code: "T7", age: "Ages 55–75+", short: "Active Longevity",
+            title: "Transition 7. Second Summit & Active Longevity",
+            old: "Children are grown and wisdom peaks, yet traditional hiring channels close due to ageism.",
+            new: "Mentorship, advisory boards, cross-border BRICS+ educational consortia ('sending the elevator back').",
+            stat: "20–25 active creative years ahead — turning senior women leaders into builders of the next cohort.",
+            oldY: 0.15, newY: 0.94
+          }
+        ],
+        layers: [
+          {
+            kicker: "Layer 1 · Resource Foundation", color: "#f59e0b",
+            title: "What Holds a Woman Through Transitions",
+            items: [
+              "Reclaimed hours via Care Economy infrastructure (ILO 5R).",
+              "Family support and measurable household role balance.",
+              "Cross-class & cross-sector bridging ties beyond closed circles."
+            ]
+          },
+          {
+            kicker: "Layer 2 · Social Elevators (Channels)", color: "#38bdf8",
+            title: "Transformed & New Mobility Channels",
+            items: [
+              "Profession, STEM, R&D, and organizational leadership.",
+              "Entrepreneurship & tech ventures (measured by sustained revenue).",
+              "New 21st-century channels (hypothesis): trust communities and expert media."
+            ]
+          },
+          {
+            kicker: "Layer 3 · Cross-Cutting Accelerators", color: "#34d399",
+            title: "Transfer Engines Across Life Stages",
+            items: [
+              "AI as an amplifier of the person, project, business, and entire systems.",
+              "Short applied modules (16–72h) tailored to each life transition.",
+              "Updated Sorokin's sieve: real project defense + non-AI judgment check."
+            ]
+          },
+          {
+            kicker: "Layer 4 · BRICS+ Horizon", color: "#a78bfa",
+            title: "Accessible Internationality Without Emigration",
+            items: [
+              "Horizontal multiplier across BRICS+ cultures, universities, and markets (R. Burt, 2004).",
+              "Two-way loop without brain drain: scaling across 10 countries while rooted at home.",
+              "Strict national sovereignty of personal data with shared scientific methodology."
+            ]
+          }
+        ],
+        principles: [
+          ["1. AI as a System Amplifier", "Delegate routine to AI to amplify the person, work, business, and systems while human judgment leads."],
+          ["2. Authorship in Science & Tech", "Move from passive users of external platforms to creators of science, new technologies, and tech ventures."],
+          ["3. Strengthening Family Through Growth", "A woman leader's advancement reinforces her family, intergenerational ties, and children's start."],
+          ["4. Constructive Partnership", "Advance in respectful tandem with men, society, and the state without gender confrontation."],
+          ["5. Trust Circles & Direct Bridges", "Grow through peer support communities and horizontal cooperation across BRICS+ nations."],
+          ["6. Cultural Code & Sovereignty", "Respect national traditions and keep personal data strictly inside each country's jurisdiction."],
+          ["7. Real Work & Tangible Utility", "See reality clearly and measure leadership by verified results and public utility rather than title."],
+          ["8. Own Balance Across Life Stages", "Protect vital energy and set one's own rhythm between creation, family, and self without burnout."],
+          ["9. Sending the Elevator Back", "Having risen to a new stage, open doors, knowledge, and opportunities for the next woman."]
+        ],
+        questionsTitle: "Open Methodological Fork for Scientific Discussion",
+        questions: [
+          "At which of the 7 life transitions do BRICS+ economies lose the largest share of female potential, and how should a unified Mobility Index capture them?",
+          "Where lies the rigorous boundary between standalone new 21st-century elevators (tech entrepreneurship, communities, media) and cross-cutting transition accelerators (AI and 16–72h project modules)?",
+          "How is 'accessible BRICS+ internationality without emigration' best conceptualized: as a distinct cross-border mobility channel or a horizontal cultural-brokerage multiplier?"
+        ]
+      }
+    };
+
+    let lang = "ru";
+    let mode = "both";
+    let activeIdx = 0;
+    let tourTimer = null;
+    let pulsePhase = 0;
+    let rafId = null;
+    let canvasVisible = true;
+
+    const canvas = document.getElementById("transitionCanvas");
+    const ctx = canvas.getContext("2d");
+    let hitNodes = [];
+
+    function renderDOM() {
+      const d = DATA[lang];
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (d[k]) el.textContent = d[k];
+      });
+      document.getElementById("btnPlayTour").textContent = tourTimer ? d.mStop : d.mTour;
+
+      // Gaps
+      document.getElementById("gapsGrid").innerHTML = d.gaps.map(g => `
+        <article class="gap-card" style="--gc:${g.color}">
+          <span class="gap-num">${g.num}</span>
+          <h3>${g.title}</h3>
+          <p>${g.text}</p>
+        </article>
+      `).join("");
+
+      // Step chips
+      document.getElementById("stepStrip").innerHTML = d.transitions.map((t, i) => `
+        <button type="button" class="step-chip" role="tab" aria-selected="${i === activeIdx}" data-idx="${i}">
+          ${t.code} · ${t.short}
+        </button>
+      `).join("");
+
+      // Detail panel
+      updateDetailPanel();
+
+      // All 7 cards
+      document.getElementById("transGrid").innerHTML = d.transitions.map((t, i) => `
+        <article class="t-card ${i === activeIdx ? "active" : ""}" data-idx="${i}">
+          <div class="t-head">
+            <span class="t-idx">${t.code}</span>
+            <span class="t-age">${t.age}</span>
+          </div>
+          <h4>${t.title.replace(/^Переход \d+\.\s*|^Transition \d+\.\s*/, "")}</h4>
+          <p>${t.old}</p>
+          <div class="t-lift">↗ ${t.new}</div>
+        </article>
+      `).join("");
+
+      // Layers
+      document.getElementById("layersGrid").innerHTML = d.layers.map(l => `
+        <article class="layer-box" style="--lc:${l.color}">
+          <span class="layer-kicker">${l.kicker}</span>
+          <h3>${l.title}</h3>
+          <ul>${l.items.map(it => `<li>${it}</li>`).join("")}</ul>
+        </article>
+      `).join("");
+
+      // Principles
+      document.getElementById("principlesGrid").innerHTML = d.principles.map(([title, desc]) => `
+        <div class="p-item">
+          <strong>${title}</strong>
+          <span>${desc}</span>
+        </div>
+      `).join("");
+
+      // Questions
+      document.getElementById("questionsBox").innerHTML = `
+        <h3>🔬 ${d.questionsTitle}</h3>
+        <ol>${d.questions.map(q => `<li>${q}</li>`).join("")}</ol>
+      `;
+
+      bindDynamicEvents();
+      drawCanvas();
+    }
+
+    function updateDetailPanel() {
+      const d = DATA[lang];
+      const t = d.transitions[activeIdx];
+      document.getElementById("detailPanel").innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <span class="detail-tag">${t.code} · ${t.age}</span>
+          <h3>${t.title}</h3>
+          <div class="detail-block old">
+            <strong>▼ ${d.lblOld}</strong>
+            ${t.old}
+          </div>
+          <div class="detail-block new">
+            <strong>▲ ${d.lblNew}</strong>
+            ${t.new}
+          </div>
+        </div>
+        <div class="detail-block stat">
+          <strong>📊 ${d.lblStat}</strong>
+          ${t.stat}
+        </div>
+      `;
+    }
+
+    function bindDynamicEvents() {
+      document.querySelectorAll(".step-chip, .t-card").forEach(el => {
+        el.onclick = () => {
+          activeIdx = Number(el.getAttribute("data-idx"));
+          syncSelectionUI();
+        };
+      });
+    }
+
+    function syncSelectionUI() {
+      document.querySelectorAll(".step-chip").forEach((el, i) => {
+        el.setAttribute("aria-selected", String(i === activeIdx));
+      });
+      document.querySelectorAll(".t-card").forEach((el, i) => {
+        el.classList.toggle("active", i === activeIdx);
+      });
+      updateDetailPanel();
+      drawCanvas();
+    }
+
+    function drawCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const W = rect.width;
+      const H = rect.height;
+      const d = DATA[lang];
+      const items = d.transitions;
+
+      // Dark starry architectural backdrop
+      const grad = ctx.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0, "#071428");
+      grad.addColorStop(1, "#0b1f3c");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      const padL = W < 520 ? 28 : 54;
+      const padR = W < 520 ? 22 : 38;
+      const padT = 56;
+      const padB = 68;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      // Horizontal floor bands
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + (plotH * i) / 4;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(W - padR, y);
+        ctx.stroke();
+      }
+
+      // Resource Foundation bar at bottom
+      ctx.fillStyle = "rgba(245, 158, 11, 0.13)";
+      ctx.fillRect(padL, padT + plotH - 18, plotW, 18);
+      ctx.font = "700 11px -apple-system, BlinkMacSystemFont, Inter, sans-serif";
+      ctx.fillStyle = "#fbbf24";
+      ctx.textAlign = "left";
+      ctx.fillText(lang === "ru" ? "РЕСУРСНОЕ ОСНОВАНИЕ: СЕМЬЯ · СЕРВИСЫ ЗАБОТЫ · МОСТОВЫЕ СВЯЗИ" : "RESOURCE FOUNDATION: FAMILY · CARE SERVICES · BRIDGING TIES", padL + 8, padT + plotH - 5);
+
+      // Axis labels
+      ctx.fillStyle = "rgba(203, 213, 225, 0.78)";
+      ctx.font = "600 11.5px -apple-system, BlinkMacSystemFont, Inter, sans-serif";
+      ctx.fillText("▲ " + d.axisYTop, padL, 22);
+
+      // Legend top-right
+      const legY = 22;
+      if (W > 640) {
+        ctx.textAlign = "right";
+        if (mode !== "old") {
+          ctx.fillStyle = "#34d399";
+          ctx.fillText("● " + d.legendNew, W - padR, legY);
+        }
+        if (mode !== "new") {
+          ctx.fillStyle = "#fb7185";
+          ctx.fillText("● " + d.legendOld, W - padR, mode === "both" ? legY + 17 : legY);
+        }
+      }
+
+      const xs = items.map((_, i) => padL + (plotW * i) / (items.length - 1));
+      const yOf = (val) => padT + plotH * (1 - val);
+
+      // Vertical transition columns
+      xs.forEach((x, i) => {
+        const isAct = i === activeIdx;
+        ctx.save();
+        ctx.strokeStyle = isAct ? "rgba(56, 189, 248, 0.55)" : "rgba(148, 163, 184, 0.14)";
+        ctx.lineWidth = isAct ? 2 : 1;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(x, padT);
+        ctx.lineTo(x, padT + plotH);
+        ctx.stroke();
+        ctx.restore();
+
+        if (isAct) {
+          const glow = ctx.createLinearGradient(x - 26, 0, x + 26, 0);
+          glow.addColorStop(0, "rgba(56, 189, 248, 0)");
+          glow.addColorStop(0.5, "rgba(56, 189, 248, 0.13)");
+          glow.addColorStop(1, "rgba(56, 189, 248, 0)");
+          ctx.fillStyle = glow;
+          ctx.fillRect(x - 26, padT, 52, plotH);
+        }
+      });
+
+      // 1927 Old Curve (sawtooth drop-offs)
+      if (mode === "old" || mode === "both") {
+        ctx.save();
+        ctx.strokeStyle = "#fb7185";
+        ctx.lineWidth = 2.6;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        items.forEach((t, i) => {
+          const x = xs[i];
+          const y = yOf(t.oldY);
+          if (i === 0) ctx.moveTo(x, y);
+          else {
+            const prevX = xs[i - 1];
+            const peakY = yOf(Math.min(items[i - 1].oldY + 0.08, 0.42));
+            ctx.lineTo((prevX + x) * 0.5, peakY);
+            ctx.lineTo(x, y);
+          }
+        });
+        ctx.stroke();
+        ctx.restore();
+
+        items.forEach((t, i) => {
+          const x = xs[i];
+          const y = yOf(t.oldY);
+          ctx.beginPath();
+          ctx.arc(x, y, i === activeIdx ? 7 : 5, 0, Math.PI * 2);
+          ctx.fillStyle = "#be123c";
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = "#fda4af";
+          ctx.stroke();
+        });
+      }
+
+      // 2027 New Stepped Transfer Trajectory
+      hitNodes = [];
+      if (mode === "new" || mode === "both") {
+        // Area fill under 2027 curve
+        ctx.save();
+        const areaGrad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+        areaGrad.addColorStop(0, "rgba(52, 211, 153, 0.24)");
+        areaGrad.addColorStop(1, "rgba(2, 132, 199, 0.02)");
+        ctx.fillStyle = areaGrad;
+        ctx.beginPath();
+        items.forEach((t, i) => {
+          const x = xs[i];
+          const y = yOf(t.newY);
+          if (i === 0) ctx.moveTo(x, y);
+          else {
+            const midX = (xs[i - 1] + x) / 2;
+            ctx.bezierCurveTo(midX, yOf(items[i - 1].newY), midX, y, x, y);
+          }
+        });
+        ctx.lineTo(xs[xs.length - 1], padT + plotH);
+        ctx.lineTo(xs[0], padT + plotH);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // Main 2027 line
+        ctx.save();
+        const lineGrad = ctx.createLinearGradient(padL, 0, W - padR, 0);
+        lineGrad.addColorStop(0, "#38bdf8");
+        lineGrad.addColorStop(0.55, "#34d399");
+        lineGrad.addColorStop(1, "#fbbf24");
+        ctx.strokeStyle = lineGrad;
+        ctx.lineWidth = 3.6;
+        ctx.beginPath();
+        items.forEach((t, i) => {
+          const x = xs[i];
+          const y = yOf(t.newY);
+          if (i === 0) ctx.moveTo(x, y);
+          else {
+            const midX = (xs[i - 1] + x) / 2;
+            ctx.bezierCurveTo(midX, yOf(items[i - 1].newY), midX, y, x, y);
+          }
+        });
+        ctx.stroke();
+        ctx.restore();
+
+        // Transfer nodes
+        items.forEach((t, i) => {
+          const x = xs[i];
+          const y = yOf(t.newY);
+          const isAct = i === activeIdx;
+          if (isAct) {
+            const rPulse = 14 + Math.sin(pulsePhase) * 3;
+            ctx.beginPath();
+            ctx.arc(x, y, rPulse, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(52, 211, 153, 0.25)";
+            ctx.fill();
+          }
+          ctx.beginPath();
+          ctx.arc(x, y, isAct ? 8.5 : 6, 0, Math.PI * 2);
+          ctx.fillStyle = isAct ? "#fbbf24" : "#10b981";
+          ctx.fill();
+          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = "#ffffff";
+          ctx.stroke();
+          hitNodes.push({ x, y, idx: i });
+        });
+      } else {
+        items.forEach((t, i) => {
+          hitNodes.push({ x: xs[i], y: yOf(t.oldY), idx: i });
+        });
+      }
+
+      // Vertical gain arrow on active transition in "both" mode
+      if (mode === "both") {
+        const x = xs[activeIdx];
+        const yOld = yOf(items[activeIdx].oldY);
+        const yNew = yOf(items[activeIdx].newY);
+        if (yOld - yNew > 18) {
+          ctx.save();
+          ctx.strokeStyle = "#fbbf24";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(x, yOld - 9);
+          ctx.lineTo(x, yNew + 12);
+          ctx.stroke();
+          ctx.fillStyle = "#fbbf24";
+          ctx.beginPath();
+          ctx.moveTo(x, yNew + 8);
+          ctx.lineTo(x - 5, yNew + 16);
+          ctx.lineTo(x + 5, yNew + 16);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // Bottom labels for P1..P7
+      items.forEach((t, i) => {
+        const x = xs[i];
+        const isAct = i === activeIdx;
+        ctx.textAlign = "center";
+        ctx.font = isAct ? "800 13px -apple-system, BlinkMacSystemFont, Inter, sans-serif" : "700 12px -apple-system, BlinkMacSystemFont, Inter, sans-serif";
+        ctx.fillStyle = isAct ? "#fbbf24" : "#e2e8f0";
+        ctx.fillText(t.code, x, padT + plotH + 22);
+
+        if (W >= 680) {
+          ctx.font = "600 10.8px -apple-system, BlinkMacSystemFont, Inter, sans-serif";
+          ctx.fillStyle = isAct ? "#38bdf8" : "rgba(203, 213, 225, 0.72)";
+          ctx.fillText(t.age, x, padT + plotH + 38);
+        }
+      });
+    }
+
+    function tick() {
+      if (!canvasVisible) {
+        rafId = null;
+        return;
+      }
+      pulsePhase += 0.08;
+      drawCanvas();
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function startAnim() {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }
+    function stopAnim() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    // Pause background work off-screen (Modern Web Guidance)
+    const canvasSec = document.getElementById("canvasSection");
+    if ("contentVisibility" in document.documentElement.style) {
+      canvasSec.addEventListener("contentvisibilityautostatechange", (e) => {
+        canvasVisible = !e.skipped;
+        if (canvasVisible) startAnim();
+        else stopAnim();
+      });
+    } else if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          canvasVisible = en.isIntersecting;
+          if (canvasVisible) startAnim();
+          else stopAnim();
+        });
+      }, { rootMargin: "200px" });
+      io.observe(canvasSec);
+    }
+
+    canvas.addEventListener("click", (e) => {
+      const r = canvas.getBoundingClientRect();
+      const mx = e.clientX - r.left;
+      const my = e.clientY - r.top;
+      let best = -1;
+      let bestDist = 9999;
+      hitNodes.forEach(n => {
+        const dx = Math.abs(mx - n.x);
+        if (dx < bestDist && dx < 46) {
+          bestDist = dx;
+          best = n.idx;
+        }
+      });
+      if (best >= 0) {
+        activeIdx = best;
+        syncSelectionUI();
+      }
+    });
+
+    // Mode buttons
+    document.querySelectorAll(".mode-btn[data-mode]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        mode = btn.getAttribute("data-mode");
+        document.querySelectorAll(".mode-btn[data-mode]").forEach(b => {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        drawCanvas();
+      });
+    });
+
+    // Auto-tour
+    document.getElementById("btnPlayTour").addEventListener("click", () => {
+      const btn = document.getElementById("btnPlayTour");
+      if (tourTimer) {
+        clearInterval(tourTimer);
+        tourTimer = null;
+        btn.setAttribute("aria-pressed", "false");
+        btn.textContent = DATA[lang].mTour;
+      } else {
+        btn.setAttribute("aria-pressed", "true");
+        btn.textContent = DATA[lang].mStop;
+        tourTimer = setInterval(() => {
+          activeIdx = (activeIdx + 1) % DATA[lang].transitions.length;
+          syncSelectionUI();
+        }, 2400);
+      }
+    });
+
+    // Language toggle
+    document.getElementById("btnRu").addEventListener("click", () => {
+      lang = "ru";
+      document.getElementById("btnRu").setAttribute("aria-pressed", "true");
+      document.getElementById("btnEn").setAttribute("aria-pressed", "false");
+      renderDOM();
+    });
+    document.getElementById("btnEn").addEventListener("click", () => {
+      lang = "en";
+      document.getElementById("btnEn").setAttribute("aria-pressed", "true");
+      document.getElementById("btnRu").setAttribute("aria-pressed", "false");
+      renderDOM();
+    });
+
+    // Theme toggle per Modern Web Guidance (<meta name="color-scheme">)
+    document.getElementById("btnTheme").addEventListener("click", () => {
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      const sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const curStored = (meta.content === "dark" || meta.content === "light") ? meta.content : null;
+      const curRendered = curStored ?? (sysDark ? "dark" : "light");
+      const target = curRendered === "dark" ? "light" : "dark";
+      const sysCurrent = sysDark ? "dark" : "light";
+      if (target === sysCurrent) {
+        meta.content = "light dark";
+        try { localStorage.removeItem("bwf-transitions-scheme"); } catch (_) {}
+      } else {
+        meta.content = target;
+        try { localStorage.setItem("bwf-transitions-scheme", target); } catch (_) {}
+      }
+    });
+
+    window.addEventListener("resize", drawCanvas);
+    renderDOM();
+    startAnim();
+  </script>
+</body>
+</html>
