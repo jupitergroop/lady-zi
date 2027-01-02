@@ -103,6 +103,21 @@
       border-color: var(--accent);
       transform: translateY(-1px);
     }
+    :where(.pill-btn, .action-link, .f-btn, a):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .visually-hidden {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
     .pill-btn[aria-pressed="true"] {
       background: var(--gold);
       color: #091322;
@@ -247,7 +262,7 @@
     .c-card strong { font-size: 14.5px; }
     .c-card p { font-size: 12.9px; color: var(--muted); line-height: 1.46; }
 
-    /* 9 Principles Interactive Grid */
+    /* 10 Principles Interactive Grid */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -365,19 +380,20 @@
       vertical-align: top;
       line-height: 1.46;
     }
-    th {
+    thead th {
       background: var(--card);
       font-size: 12px;
       font-weight: 850;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
-    th.col-west { color: var(--rose); }
-    th.col-brics { color: var(--emerald); }
-    td.axis-cell {
+    thead th.col-west { color: var(--rose); }
+    thead th.col-brics { color: var(--emerald); }
+    .axis-cell {
       font-weight: 800;
       width: 20%;
       color: var(--gold);
+      background: transparent;
     }
 
     .poster-box {
@@ -413,14 +429,50 @@
       gap: 6px;
       font-size: 13.8px;
     }
+    .b2b-card {
+      border-radius: 18px;
+      border: 1.5px solid rgba(56, 189, 248, 0.42);
+      background: linear-gradient(130deg, rgba(2, 132, 199, 0.12), rgba(5, 150, 105, 0.10));
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .b2b-card h3 {
+      font-size: clamp(17px, 1.9vw, 20px);
+      font-weight: 850;
+      line-height: 1.28;
+    }
+    .b2b-card p {
+      font-size: 13.8px;
+      color: var(--muted);
+      max-width: 960px;
+      line-height: 1.5;
+    }
+    .b2b-card footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding-top: 2px;
+    }
+    .b2b-card .action-link {
+      min-block-size: 40px;
+      padding: 9px 16px;
+    }
     .footer {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+      padding-top: 8px;
+    }
+    .footer-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 10px;
-      font-size: 12.5px;
-      color: var(--muted);
-      padding-top: 8px;
     }
   </style>
 </head>
@@ -441,14 +493,15 @@
 
       <span class="eyebrow" data-i18n="eyebrow">Часть II научной архитектуры · Субъектная модель XXI века вместо корпоративной опеки</span>
       <h1 data-i18n="h1">Женское лидерство стран БРИКС+ в эпоху ИИ, роботов и новых технологий: историческая фора и 10 субъектных принципов</h1>
-      <p class="lead" data-i18n="lead">В реальной истории страны сегодняшнего БРИКС+ на 40–60 лет раньше Запада открыли женщинам науку, инженерию, космос, медицину и государственное управление. Но из-за отсутствия общей научной сборки в 1990–2010-е годы доминировали переводные западные стандарты корпоративной опеки и квот (UN WEPs 2010, DEI), написанные ещё до прихода ИИ. Ниже — рабочая концепция собственного стандарта женского лидерства стран БРИКС+.</p>
+      <p class="lead" data-i18n="lead">В реальной истории страны сегодняшнего БРИКС+ на 40–60 лет раньше Запада открыли женщинам науку, инженерию, космос, медицину и государственное управление. Но из-за отсутствия общей научной сборки в 1990–2010-е годы доминировали переводные западные стандарты корпоративной опеки сверху вниз и формальной отчётности (UN WEPs 2010, DEI), написанные ещё до прихода ИИ. Ниже — авторская рабочая концепция собственного стандарта женского лидерства стран БРИКС+ (редакция v1.1).</p>
 
       <div class="author-bar">
-        <span class="badge gold" data-i18n="authorBadge">Автор рабочей концепции: Зинаида Юпитер, DBA</span>
-        <span class="badge" data-i18n="statusBadge">Материал для научного и методологического обсуждения · BRICS WOMEN FUTURE</span>
+        <span class="badge gold" data-i18n="authorBadge">© Автор концепции: Зинаида Юпитер, DBA (2026–2027)</span>
+        <span class="badge" data-i18n="statusBadge">Редакция v1.1 · BRICS WOMEN FUTURE · Права: ИП Юпитер В.Ю. (РФ) / Jupiter Group LLC (КР)</span>
       </div>
     </header>
 
+    <main class="wrap-main" style="display:flex;flex-direction:column;gap:22px;">
     <section class="card section-pad">
       <div>
         <h2 data-i18n="histTitle">1. Исторический парадокс: живая практика БРИКС+ опередила Запад на полвека, но не была оформлена в общую теорию</h2>
@@ -479,11 +532,12 @@
 
       <div class="table-wrap">
         <table>
+          <caption class="visually-hidden" data-i18n="compTitle">3. Научная сверка: что совпадает с мировыми стандартами, а в чём фундаментальное отличие от UN WEPs (2010) и корпоративного DEI</caption>
           <thead>
             <tr>
-              <th data-i18n="thAxis">Ось сравнения</th>
-              <th class="col-west" data-i18n="thWest">Западные стандарты (UN WEPs 2010, Директива ЕС 2022/2381, DEI)</th>
-              <th class="col-brics" data-i18n="thBrics">Принципы женского лидерства БРИКС+ (модель 2027)</th>
+              <th scope="col" data-i18n="thAxis">Ось сравнения</th>
+              <th scope="col" class="col-west" data-i18n="thWest">Западные корпоративные стандарты (UN WEPs 2010, box-ticking DEI)</th>
+              <th scope="col" class="col-brics" data-i18n="thBrics">Принципы женского лидерства БРИКС+ (модель 2027)</th>
             </tr>
           </thead>
           <tbody id="compBody"></tbody>
@@ -495,16 +549,29 @@
       <div class="poster-box">
         <h2 data-i18n="posterTitle">4. Сводный рисунок-схема концепции женского лидерства БРИКС+</h2>
         <a href="./brics-leadership.png" target="_blank" rel="noopener">
-          <img src="./brics-leadership.png" alt="Женское лидерство стран БРИКС+ в эпоху ИИ: фора и 9 принципов" loading="lazy" />
+          <img id="posterImg" src="./brics-leadership.png" alt="Женское лидерство стран БРИКС+ в эпоху ИИ: историческая фора и 10 субъектных принципов" loading="lazy" />
         </a>
       </div>
 
       <div class="questions-box" id="questionsBox"></div>
+
+      <article class="b2b-card" id="b2b-pilot">
+        <h3 data-i18n="b2bTitle">5. Внедрение стандарта на практике: 14-дневный B2B-пилот многоязычного ИИ-Штаба «Люси» (МАКС + WhatsApp + Google Meet)</h3>
+        <p data-i18n="b2bDesc">Для университетов, деловых объединений, акселераторов и компаний стран БРИКС+: автоматические двуязычные протоколы встреч, живой трекинг задач команд, многоязычный мост коммуникаций (RU / EN / FA / ZH) и прикладной практикум ДПО (36 ч). Разработка ИП Юпитер В.Ю. (РФ) / Jupiter Group LLC (ОсОО «Юпитер групп», КР).</p>
+        <footer>
+          <a class="action-link primary" href="mailto:iupiter@internet.ru?subject=B2B%20Pilot%2014%20Days%20%E2%80%94%20Multilingual%20AI-HQ%20Lucy%20(BRICS%2B)">🚀 <span data-i18n="b2bBtnPilot">Запросить 14-дневный B2B-пилот ИИ-Штаба «Люси»</span></a>
+          <a class="action-link" href="https://docs.google.com/forms/d/e/1FAIpQLSejMgCIk6CtpH9LqFIqZHW3mpgqHXrzR2xfkQkj6IPmELQnkA/viewform" target="_blank" rel="noopener">📊 <span data-i18n="b2bBtnSurvey">Пройти 4-язычное исследование БРИКС+ (RU/EN/FA/ZH)</span></a>
+          <a class="action-link" href="./index.html">✨ <span data-i18n="b2bBtnLadyZi">Платформа баланса Lady Zi</span></a>
+        </footer>
+      </article>
     </section>
+    </main>
 
     <footer class="footer">
-      <span data-i18n="footLeft">Авторская рабочая концепция: Зинаида Юпитер, DBA · BRICS WOMEN FUTURE (2026–2027)</span>
-      <span data-i18n="footRight">Сверка источников: UN WEPs (2010), EU Directive 2022/2381, ЮНЕСКО (2024), Hurun Global Rich List, WIPO, ЖДА БРИКС</span>
+      <div class="footer-row">
+        <span data-i18n="footLeft">© Зинаида Юпитер (Zinaida Jupiter, DBA), 2026–2027. Все права защищены. Издательские и коммерческие права: ИП Юпитер В.Ю. (РФ) / Jupiter Group LLC (ОсОО «Юпитер групп», КР).</span>
+        <span data-i18n="footRight">Сверка источников: UN WEPs (2010), EU Directive 2022/2381, ЮНЕСКО (2024), Hurun Global Rich List, WIPO, ЖДА БРИКС</span>
+      </div>
     </footer>
   </div>
 
@@ -515,9 +582,9 @@
         btnPng: "Рисунок-схема (PNG)",
         eyebrow: "Часть II научной архитектуры · Субъектная модель XXI века вместо корпоративной опеки",
         h1: "Женское лидерство стран БРИКС+ в эпоху ИИ, роботов и новых технологий: историческая фора и 10 субъектных принципов",
-        lead: "В реальной истории страны сегодняшнего БРИКС+ на 40–60 лет раньше Запада открыли женщинам науку, инженерию, космос, медицину и государственное управление. Но из-за отсутствия общей научной сборки в 1990–2010-е годы доминировали переводные западные стандарты корпоративной опеки и квот (UN WEPs 2010, DEI), написанные ещё до прихода ИИ. Ниже — рабочая концепция собственного стандарта женского лидерства стран БРИКС+.",
-        authorBadge: "Автор рабочей концепции: Зинаида Юпитер, DBA",
-        statusBadge: "Материал для научного и методологического обсуждения · BRICS WOMEN FUTURE",
+        lead: "В реальной истории страны сегодняшнего БРИКС+ на 40–60 лет раньше Запада открыли женщинам науку, инженерию, космос, медицину и государственное управление. Но из-за отсутствия общей научной сборки в 1990–2010-е годы доминировали переводные западные стандарты корпоративной опеки сверху вниз и формальной отчётности (UN WEPs 2010, DEI), написанные ещё до прихода ИИ. Ниже — авторская рабочая концепция собственного стандарта женского лидерства стран БРИКС+ (редакция v1.1).",
+        authorBadge: "© Автор концепции: Зинаида Юпитер, DBA (2026–2027)",
+        statusBadge: "Редакция v1.1 · BRICS WOMEN FUTURE · Права: ИП Юпитер В.Ю. (РФ) / Jupiter Group LLC (КР)",
         histTitle: "1. Исторический парадокс: живая практика БРИКС+ опередила Запад на полвека, но не была оформлена в общую теорию",
         histSub: "Разрыв возник не в реальном участии женщин в созидании, а в научной упаковке: каждая страна БРИКС+ шла внутри своей традиции, тогда как Запад упаковал свою позднюю борьбу за права в универсальные корпоративные регламенты.",
         tlBricsKicker: "Реальная практика стран сегодняшнего БРИКС+ (ранний прорыв)",
@@ -556,8 +623,8 @@
           {
             num: "Принцип 1", cat: "tech", axis: "ИИ и системы", color: "#38bdf8",
             title: "ИИ как усилитель человека, дела, бизнеса и систем",
-            desc: "Использовать искусственный интеллект и технологии для снятия рутины и кратного усиления человека, команды, предприятия и отраслевых систем — сохраняя главный смысл и решения за человеком.",
-            shift: "Сдвиг от 2010 г.: ответ на вход в экономику нового квазисубъекта (ИИ и роботов), отсутствовавшего в западных принципах UN WEPs."
+            desc: "Использовать искусственный интеллект и технологии для снятия рутины и кратного усиления человека, команды, предприятия и отраслевых систем — сохраняя главный смысл, проверку достоверности, этическую ответственность и права на созданный результат за человеком.",
+            shift: "Сдвиг от 2010 г.: ответ на вход в экономику нового квазисубъекта (ИИ и роботов) при твёрдой ответственности человека за результат."
           },
           {
             num: "Принцип 2", cat: "tech", axis: "Знания и инновации", color: "#0ea5e9",
@@ -567,9 +634,9 @@
           },
           {
             num: "Принцип 3", cat: "tech", axis: "Реальность и польза", color: "#10b981",
-            title: "Опора на реальность и созидание пользы для людей и общества",
-            desc: "Трезво видеть реальность, опираться на факты и измерять лидерство живым результатом и проверяемой пользой для людей, общества и экономики.",
-            shift: "Сдвиг: признание по реальному делу и результату вместо формальных лозунгов и отчётных квот."
+            title: "Опора на реальность, созидание пользы и оценка по живому результату поверх формальной отчётности",
+            desc: "Трезво видеть реальность, опираться на факты и измерять лидерство живым результатом, компетенциями и проверяемой пользой для людей, общества и экономики — дальше и поверх формальной корпоративной отчётности «для галочки».",
+            shift: "Сдвиг: уважая национальные правовые гарантии стран БРИКС+, идти дальше западного корпоративного токенизма (box-ticking DEI) — к признанию по реальному вкладу и созиданию."
           },
           {
             num: "Принцип 4", cat: "tech", axis: "Достоинство любого масштаба", color: "#f59e0b",
@@ -578,10 +645,10 @@
             shift: "Сдвиг: снятие корпоративного снобизма, исключавшего из понятия «лидерство» 95% женщин в малом и семейном деле."
           },
           {
-            num: "Принцип 5", cat: "tech", axis: "Экономическая устойчивость", color: "#22c55e",
-            title: "Перевод компетенций в экономическую устойчивость, доступ к капиталу, рынкам и стратегическим решениям",
-            desc: "Конвертировать высокий образовательный и профессиональный потенциал женщин стран БРИКС+ в финансовую опору, инвестиции, выход на новые рынки и участие в принятии стратегических решений.",
-            shift: "Сдвиг: закрытие разрыва между высоким образованием женщин БРИКС+ и доступом к капиталу и органам управления."
+            num: "Принцип 5", cat: "tech", axis: "Экономика, капитал и ИС", color: "#22c55e",
+            title: "Перевод компетенций и интеллектуальной собственности в экономическую устойчивость, капитал и стратегические решения",
+            desc: "Конвертировать высокий образовательный и научный потенциал женщин стран БРИКС+ в финансовую опору, доступ к инвестициям и рынкам, защищая авторское право и оформляя собственные знания, методики и обезличенные данные в капитализируемый экономический актив.",
+            shift: "Сдвиг: защита интеллектуальной собственности создателя в эпоху ИИ и капитализация знаний как нематериального актива вместо бесплатной отдачи методик."
           },
           {
             num: "Принцип 6", cat: "society", axis: "Семья и поколения", color: "#eab308",
@@ -597,8 +664,8 @@
           },
           {
             num: "Принцип 8", cat: "brics", axis: "Партнёрство, сообщества и мосты", color: "#34d399",
-            title: "Конструктивное партнёрство, культура переговоров, рост через круги доверия, сообщества и прямые мосты между странами",
-            desc: "Выстраивать взаимовыгодные семейные, деловые и научные союзы, владеть культурой переговоров и опираться на сообщества доверия и прямую кооперацию между странами БРИКС+ без посредников и эмиграции.",
+            title: "Конструктивное партнёрство, рост через круги доверия, сообщества и прямые мосты между странами",
+            desc: "Выстраивать взаимовыгодные семейные, деловые и научные союзы, опираться на профессиональные сообщества доверия и прямую кооперацию между странами БРИКС+ без посредников и эмиграции.",
             shift: "Сдвиг: горизонтальные круги доверия, мосты «Юг — Юг» и культура союзов вместо гендерной конфронтации и одиночной конкуренции."
           },
           {
@@ -610,36 +677,42 @@
           {
             num: "Принцип 10", cat: "brics", axis: "Пример и преемственность", color: "#f59e0b",
             title: "Сила личного примера, наставничество и «возвращённый лифт»: своим шагом и поддержкой открывать путь женщинам вокруг",
-            desc: "Сначала вдохновлять соседок, коллег и дочерей самим своим живым шагом в работу, учёбу или своё дело, а поднявшись выше — помогать расти следующим через наставничество.",
-            shift: "Сдвиг: соединение «эффекта живого примера» (role model effect) и осознанной преемственности поколений."
+            desc: "Сначала вдохновлять соседок, коллег и дочерей самим своим живым шагом в работу, учёбу или своё дело, а поднявшись выше — открывать дорогу через наставничество тем, кто шагает и делает сам, без опеки и спасательства.",
+            shift: "Сдвиг: соединение «эффекта живого примера» (role model effect) и взрослого субъектного наставничества без спасательства."
           }
         ],
-        compTitle: "3. Научная сверка: что совпадает с мировыми стандартами, а в чём фундаментальное отличие от UN WEPs (2010), квот ЕС и DEI",
+        compTitle: "3. Научная сверка: что совпадает с мировыми стандартами, а в чём фундаментальное отличие от UN WEPs (2010) и корпоративного DEI",
         compSub: "Три прикладные точки здорового совпадения и шесть осей, по которым модель БРИКС+ шагает из доцифровой корпоративной опеки в когнитивную эпоху шестого → седьмого уклада.",
         shared: [
           ["Общее 1 · Непрерывное обновление навыков", "Признание того, что без регулярного прикладного дообучения профессиональная мобильность останавливается (WEP 4 ↔ модульные программы БРИКС+)."],
-          ["Общее 2 · Наставничество и передача опыта", "Механика Pay-It-Forward / Mentoring, где состоявшиеся лидеры открывают дорогу следующим (WEP 4/6 ↔ наш принцип «Возвращённый лифт»)."],
+          ["Общее 2 · Наставничество и передача опыта", "Механика Pay-It-Forward / Mentoring, где состоявшиеся лидеры открывают дорогу следующим (WEP 4/6 ↔ Принцип 10 «Возвращённый лифт»)."],
           ["Общее 3 · Доступ к рынкам и метрики", "Фокус на прямом доступе женских предприятий к контрактам и проверке прогресса измеримыми показателями, а не декларациями (WEP 5/7)."]
         ],
         thAxis: "Ось сравнения",
-        thWest: "Западные стандарты (UN WEPs 2010, квоты ЕС, DEI)",
+        thWest: "Западные корпоративные стандарты (UN WEPs 2010, box-ticking DEI)",
         thBrics: "Принципы женского лидерства БРИКС+ (модель 2027)",
         compRows: [
           ["1. Кто субъект", "Корпорация сверху вниз («обеспечьте, защитите, отчитайтесь»). Женщина выступает объектом опеки работодателя.", "Сама женщина-лидер как субъект и автор в науке, своём деле, управлении и обществе."],
-          ["2. Эпоха ИИ и знаний", "Написаны в 2010 г. под доцифровой офис: ноль упоминаний ИИ и экономики знаний как актива.", "Рождены в 6–7 укладе: ИИ — усилитель человека, бизнеса и систем; женщина — автор технологий."],
-          ["3. Механизм роста", "Законодательные гендерные квоты (40% в советах ЕС) и отчётность DEI, вызывающие стигму «взяли по квоте».", "Признание по реальному делу, защищённому результату и проверяемой пользе."],
+          ["2. Эпоха ИИ и знаний", "Написаны в 2010 г. под доцифровой офис: ноль упоминаний ИИ и экономики знаний как актива.", "Рождены в 6–7 укладе: ИИ — усилитель под контролем человека; авторское право, знания и данные — защищённый капитал."],
+          ["3. Механизм роста", "Формальный корпоративный токенизм и отчётность DEI «для галочки» (порождающие стигму «взяли для отчёта»).", "Уважение национальных правовых гарантий стран + признание по реальному делу, защищённому результату и пользе."],
           ["4. Семья и демография", "Индивидуалистическая рамка: рождение детей и уход за старшими трактуются как помеха карьере.", "Семья и связь поколений — источник устойчивости; рост лидера укрепляет семью и старт детей."],
           ["5. Отношение к мужчинам", "Конфликтное перераспределение власти (игра с нулевой суммой).", "Созидательное партнёрство с мужчинами, обществом и государством без гендерной конфронтации."],
           ["6. Культура, данные и ритм", "Универсальный идеологический шаблон и линейный карьерный стандарт.", "Уважение культурного кода, национальный суверенитет данных и свой баланс на всех 7 жизненных переходах."]
         ],
         posterTitle: "4. Сводный рисунок-схема концепции женского лидерства БРИКС+",
+        posterAlt: "Женское лидерство стран БРИКС+ в эпоху ИИ: историческая фора и 10 субъектных принципов",
         questionsTitle: "Открытые вопросы для научного диалога",
         questions: [
           "Достаточно ли этих 10 принципов, чтобы точно выразить общее ядро женского лидерства всех 10 стран БРИКС+ — от малого семейного дела до науки и крупных систем?",
           "Как точнее соединить в единой научной публикации историческую фору стран БРИКС+ в женском лидерстве и новую модель 7 жизненных переходов к 100-летию П. А. Сорокина?",
-          "Какие эмпирические индикаторы лучше всего покажут переход от модели «корпоративной опеки и квот» к субъектному лидерству реального дела в эпоху ИИ?"
+          "Какие эмпирические индикаторы лучше всего покажут переход от модели доцифровой корпоративной опеки и отчётности «для галочки» к субъектному лидерству реального дела в эпоху ИИ?"
         ],
-        footLeft: "Авторская рабочая концепция: Зинаида Юпитер, DBA · BRICS WOMEN FUTURE (2026–2027)",
+        b2bTitle: "5. Внедрение стандарта на практике: 14-дневный B2B-пилот многоязычного ИИ-Штаба «Люси» (МАКС + WhatsApp + Google Meet)",
+        b2bDesc: "Для университетов, деловых объединений, акселераторов и компаний стран БРИКС+: автоматические двуязычные протоколы встреч, живой трекинг задач команд, многоязычный мост коммуникаций (RU / EN / FA / ZH) и прикладной практикум ДПО (36 ч). Разработка ИП Юпитер В.Ю. (РФ) / Jupiter Group LLC (ОсОО «Юпитер групп», КР).",
+        b2bBtnPilot: "Запросить 14-дневный B2B-пилот ИИ-Штаба «Люси»",
+        b2bBtnSurvey: "Пройти 4-язычное исследование БРИКС+ (RU/EN/FA/ZH)",
+        b2bBtnLadyZi: "Платформа баланса Lady Zi",
+        footLeft: "© Зинаида Юпитер (Zinaida Jupiter, DBA), 2026–2027. Все права защищены. Издательские и коммерческие права: ИП Юпитер В.Ю. (РФ) / Jupiter Group LLC (ОсОО «Юпитер групп», КР).",
         footRight: "Сверка источников: UN WEPs (2010), EU Directive 2022/2381, ЮНЕСКО (2024), Hurun Global Rich List, WIPO, ЖДА БРИКС"
       },
       en: {
@@ -647,9 +720,9 @@
         btnPng: "Summary Diagram (PNG)",
         eyebrow: "Part II of Scientific Architecture · 21st-Century Agency Model Beyond Corporate Tutelage",
         h1: "BRICS+ Women's Leadership in the Era of AI, Robotics & New Tech: Historical Head Start & 10 Agency Principles",
-        lead: "In real historical practice, today's BRICS+ nations opened science, engineering, spaceflight, medicine, and state leadership to women 40–60 years earlier than the West. Yet lacking a unified international theory, universities and corporations in the 1990s–2010s imported pre-AI Western corporate tutelage and quota frameworks (UN WEPs 2010, DEI). Below is a working framework for an indigenous BRICS+ standard.",
-        authorBadge: "Working Concept Author: Zinaida Jupiter, DBA",
-        statusBadge: "For Scientific & Methodological Discussion · BRICS WOMEN FUTURE",
+        lead: "In real historical practice, today's BRICS+ nations opened science, engineering, spaceflight, medicine, and state leadership to women 40–60 years earlier than the West. Yet lacking a unified international theory, universities and corporations in the 1990s–2010s imported pre-AI Western top-down corporate tutelage and box-ticking DEI templates (UN WEPs 2010). Below is the authored working framework for an indigenous BRICS+ standard (v1.1).",
+        authorBadge: "© Concept Author: Zinaida Jupiter, DBA (2026–2027)",
+        statusBadge: "Edition v1.1 · BRICS WOMEN FUTURE · Rights: IP V.Yu. Jupiter (RU) / Jupiter Group LLC (KG)",
         histTitle: "1. The Historical Paradox: BRICS+ Practice Outpaced the West by Half a Century Without Codified Theory",
         histSub: "The gap emerged not in real female achievement, but in theoretical packaging: BRICS+ countries advanced within national traditions while the West exported its later corporate compliance templates globally.",
         tlBricsKicker: "Real Historical Practice Across BRICS+ Nations (Early Breakthroughs)",
@@ -688,8 +761,8 @@
           {
             num: "Principle 1", cat: "tech", axis: "AI & Systems", color: "#38bdf8",
             title: "AI as an Amplifier of the Person, Work, Business, and Systems",
-            desc: "Use artificial intelligence and technology to remove routine and multiply the capacity of individuals, enterprises, and systems while keeping meaning and decisions in human hands.",
-            shift: "Shift from 2010: direct response to AI and robotics entering the economy as a new quasi-subject."
+            desc: "Use artificial intelligence and technology to remove routine and multiply the capacity of individuals, teams, enterprises, and systems — keeping ultimate meaning, fact verification, ethical accountability, and ownership of created outcomes in human hands.",
+            shift: "Shift from 2010: direct response to AI and robotics entering the economy as a quasi-subject under clear human accountability."
           },
           {
             num: "Principle 2", cat: "tech", axis: "Knowledge & Innovation", color: "#0ea5e9",
@@ -699,9 +772,9 @@
           },
           {
             num: "Principle 3", cat: "tech", axis: "Reality & Public Utility", color: "#10b981",
-            title: "Grounding in Reality and Creating Tangible Value for People and Society",
-            desc: "See reality clearly and measure leadership by working outcomes and genuine public benefit rather than formal quotas or titles.",
-            shift: "Shift: meritocratic validation by real contribution rather than compliance reporting."
+            title: "Grounding in Reality, Tangible Utility, and Outcome-Based Recognition Beyond Box-Ticking Compliance",
+            desc: "See reality clearly, rely on facts, and measure leadership by working outcomes, competence, and genuine public utility — moving beyond formal box-ticking corporate compliance.",
+            shift: "Shift: while respecting each BRICS+ nation's sovereign legal guarantees, advancing beyond Western corporate tokenism (box-ticking DEI) to verified agency and real contribution."
           },
           {
             num: "Principle 4", cat: "tech", axis: "Dignity of Every Scale", color: "#f59e0b",
@@ -710,10 +783,10 @@
             shift: "Shift: overcoming corporate elitism that excluded 95% of women leading micro and family enterprises."
           },
           {
-            num: "Principle 5", cat: "tech", axis: "Economic Resilience", color: "#22c55e",
-            title: "Converting Competencies into Economic Resilience, Access to Capital, Markets, and Strategic Decisions",
-            desc: "Translate women's strong educational capital across BRICS+ into financial autonomy, investment access, new markets, and strategic decision-making.",
-            shift: "Shift: bridging the gap between high female university attainment and access to capital and governance."
+            num: "Principle 5", cat: "tech", axis: "Economy, Capital & IP", color: "#22c55e",
+            title: "Converting Competencies and Intellectual Property into Economic Resilience, Capital, and Strategic Decisions",
+            desc: "Translate women's high educational and scientific potential across BRICS+ into financial resilience, investment, and market access — protecting copyright and structuring one's knowledge, methodologies, and anonymized data as capitalizable economic assets.",
+            shift: "Shift: safeguarding creator IP in the AI era and capitalizing knowledge and data assets on the balance sheet rather than giving away methodologies for free."
           },
           {
             num: "Principle 6", cat: "society", axis: "Family & Generations", color: "#eab308",
@@ -729,8 +802,8 @@
           },
           {
             num: "Principle 8", cat: "brics", axis: "Partnership, Communities & Bridges", color: "#34d399",
-            title: "Constructive Partnership, Negotiation Culture, and Growth Through Trust Circles, Communities, and Direct Bridges Between Countries",
-            desc: "Build mutually beneficial alliances through skilled negotiation while leveraging digital trust communities and direct South–South cooperation across BRICS+ without brain-drain emigration.",
+            title: "Constructive Partnership and Growth Through Trust Circles, Communities, and Direct Bridges Between Countries",
+            desc: "Build mutually beneficial family, business, and scientific alliances while leveraging trusted professional communities and direct South–South cooperation across BRICS+ without intermediaries or brain-drain emigration.",
             shift: "Shift: win-win alliances, trust circles, and BRICS+ bridges instead of gender confrontation and isolated climbing."
           },
           {
@@ -742,36 +815,42 @@
           {
             num: "Principle 10", cat: "brics", axis: "Role Model & Continuity", color: "#f59e0b",
             title: "Power of Personal Example, Mentorship, and 'Sending the Elevator Back'",
-            desc: "Inspire neighbors, peers, and daughters first by one's own step into work, study, or business, and then actively open doors for the next women.",
-            shift: "Shift: uniting the grassroots role-model effect with structured intergenerational mentorship."
+            desc: "Inspire neighbors, peers, and daughters first by one's own real step into work, study, or enterprise, and once higher — open doors through mentorship for those who step forward and build on their own, without paternalism or rescuing.",
+            shift: "Shift: uniting the grassroots role-model effect with adult agency-driven mentorship — without paternalism or rescuing."
           }
         ],
-        compTitle: "3. Scientific Audit: Shared Ground vs. Fundamental Divergence from UN WEPs (2010), EU Quotas & DEI",
+        compTitle: "3. Scientific Audit: Shared Ground vs. Fundamental Divergence from UN WEPs (2010) & Corporate DEI",
         compSub: "Three healthy practical overlaps and six structural axes where the BRICS+ model moves beyond pre-digital corporate tutelage into the 6th → 7th cognitive paradigm.",
         shared: [
           ["Shared 1 · Continuous Skill Renewal", "Recognition that upward mobility stalls without regular applied upskilling (WEP 4 ↔ BRICS+ short modular elevators)."],
-          ["Shared 2 · Mentorship & Pay-It-Forward", "Experienced leaders opening pathways for emerging cohorts (WEP 4/6 ↔ Principle 9 'Sending the Elevator Back')."],
+          ["Shared 2 · Mentorship & Pay-It-Forward", "Experienced leaders opening pathways for emerging cohorts (WEP 4/6 ↔ Principle 10 'Sending the Elevator Back')."],
           ["Shared 3 · Market Access & Measurable Metrics", "Direct access for women-led firms to contracts and transparent outcome tracking rather than slogans (WEP 5/7)."]
         ],
         thAxis: "Comparison Axis",
-        thWest: "Western Frameworks (UN WEPs 2010, EU Directive 2022/2381, DEI)",
+        thWest: "Western Corporate Frameworks (UN WEPs 2010, Box-Ticking DEI)",
         thBrics: "BRICS+ Women's Leadership Principles (2027 Model)",
         compRows: [
           ["1. Primary Subject", "Top-down corporation ('ensure, protect, report'). Woman treated as an object of employer tutelage.", "The woman leader herself as active creator across science, enterprise, governance, and society."],
-          ["2. AI & Knowledge Asset Era", "Written in 2010 for pre-digital offices: zero mention of AI or data/knowledge as productive assets.", "Born in the 6th–7th paradigm: AI amplifies people, businesses, and systems; women author technology."],
-          ["3. Advancement Mechanism", "Statutory gender quotas (40% EU boards) and DEI reporting, often triggering quota stigma.", "Validation through real work, defended outcomes, and verifiable utility."],
+          ["2. AI & Knowledge Asset Era", "Written in 2010 for pre-digital offices: zero mention of AI or data/knowledge as productive assets.", "Born in the 6th–7th paradigm: human-governed AI amplifies systems; creator IP, knowledge, and data are protected capital."],
+          ["3. Advancement Mechanism", "Corporate DEI box-ticking and tokenism, often triggering 'compliance hire' stigma.", "Respect for national legal guarantees + validation through real outcomes, competence, and verifiable utility."],
           ["4. Family & Demography", "Atomized individual frame: childbearing and eldercare treated as private career friction.", "Family and intergenerational bond as a source of strength and two-generation multiplier."],
           ["5. Stance Toward Men", "Adversarial power redistribution (zero-sum gender framing).", "Constructive partnership with men, society, and the state without gender confrontation."],
           ["6. Culture, Data & Life Course", "Uniform ideological template and uninterrupted linear career norm.", "Respect for cultural code, national personal-data sovereignty, and own balance across 7 life transitions."]
         ],
         posterTitle: "4. Summary Visual Architecture: BRICS+ Women's Leadership in the AI Era",
+        posterAlt: "BRICS+ Women's Leadership in the AI Era: Historical Head Start & 10 Agency Principles",
         questionsTitle: "Open Questions for Scientific Dialogue",
         questions: [
           "Do these 10 principles capture the shared core of women's leadership across all 10 BRICS+ nations — from small family shops to science and major institutions?",
           "How can we best integrate BRICS+ historical leadership primacy with the 7 female life transitions model for P. A. Sorokin's 2027 centennial?",
-          "Which empirical indicators most rigorously measure the shift from corporate quota tutelage to agency-driven leadership in the AI era?"
+          "Which empirical indicators most rigorously measure the shift from pre-digital corporate tutelage and box-ticking compliance to agency-driven leadership in the AI era?"
         ],
-        footLeft: "Working Concept Author: Zinaida Jupiter, DBA · BRICS WOMEN FUTURE (2026–2027)",
+        b2bTitle: "5. Field Deployment: 14-Day B2B Pilot of the Multilingual AI-HQ \"Lucy\" (MAX + WhatsApp + Google Meet)",
+        b2bDesc: "For universities, business associations, accelerators, and enterprises across BRICS+: automated bilingual meeting minutes, live team task boards, a 4-language messaging bridge (RU / EN / FA / ZH), and an applied 36-hour executive AI sprint. Developed by IP V.Yu. Jupiter (RU) / Jupiter Group LLC (KG).",
+        b2bBtnPilot: "Request 14-Day B2B Pilot of AI-HQ \"Lucy\"",
+        b2bBtnSurvey: "Take the 4-Language BRICS+ Survey (RU/EN/FA/ZH)",
+        b2bBtnLadyZi: "Lady Zi Balance Platform",
+        footLeft: "© Zinaida Jupiter, DBA, 2026–2027. All rights reserved. Publishing & commercial rights: IP V.Yu. Jupiter (Russia) / Jupiter Group LLC (Kyrgyz Republic).",
         footRight: "Sources audited: UN WEPs (2010), EU Directive 2022/2381, UNESCO (2024), Hurun Global Rich List, WIPO, BRICS WBA"
       }
     };
@@ -790,13 +869,13 @@
       document.getElementById("timelineGrid").innerHTML = `
         <div class="tl-col brics">
           <div class="tl-kicker">${d.tlBricsKicker}</div>
-          <ul class="tl-list">
+          <ul class="tl-list" role="list">
             ${d.tlBrics.map(r => `<li class="tl-item"><span class="tl-year">${r[0]}</span><span>${r[1]}</span></li>`).join("")}
           </ul>
         </div>
         <div class="tl-col west">
           <div class="tl-kicker">${d.tlWestKicker}</div>
-          <ul class="tl-list">
+          <ul class="tl-list" role="list">
             ${d.tlWest.map(r => `<li class="tl-item"><span class="tl-year">${r[0]}</span><span>${r[1]}</span></li>`).join("")}
           </ul>
         </div>
@@ -835,11 +914,14 @@
 
       document.getElementById("compBody").innerHTML = d.compRows.map(r => `
         <tr>
-          <td class="axis-cell">${r[0]}</td>
+          <th scope="row" class="axis-cell">${r[0]}</th>
           <td>${r[1]}</td>
           <td>${r[2]}</td>
         </tr>
       `).join("");
+
+      const posterEl = document.getElementById("posterImg");
+      if (posterEl && d.posterAlt) posterEl.setAttribute("alt", d.posterAlt);
 
       document.getElementById("questionsBox").innerHTML = `
         <h3>${d.questionsTitle}</h3>
